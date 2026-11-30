@@ -171,4 +171,13 @@ export function useColumnDrag<K extends string>({ keys, onMove, busy }: {
 // The compact view's rows, for the torrent and search tables: cells keep 2px above and below, and
 // badges and buttons no more height than the text, so a row is about 25px instead of 37px (as
 // qui's dense rows) and more fit in the same height.
-export const COMPACT_ROWS = '[&_td]:py-0.5 [&_td_.rounded]:py-0 [&_td_[data-slot=button]]:h-5'
+export const COMPACT_ROWS = '[&_td]:py-0.5 [&_td_[data-pill]]:px-1.5 [&_td_[data-pill]]:py-0 [&_td_[data-slot=button]]:h-5'
+
+// The table frame's border drawn again over the table, with a 1px strip of the card inside it at the
+// start, where the rows scroll out of sight under the pinned tick boxes. When the page is scaled by
+// a fraction (zoom, or a pane that shrinks it), the scroller's edge falls inside a screen pixel that
+// is painted partly from each layer, and the rows' text showed there beside the boxes. The frame
+// needs `relative`.
+export function TableEdge() {
+  return <span aria-hidden className="pointer-events-none absolute -inset-px z-20 rounded-xl border shadow-[inset_1px_0_0_var(--card)] rtl:shadow-[inset_-1px_0_0_var(--card)]" />
+}

@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Αδυναμία προσθήκης {count} torrents",
   "Selected results": "Επιλεγμένα αποτελέσματα",
   "Add {count} torrents?": "Προσθήκη {count} torrents;",
-  "Couldn't change qBittorrent's language": "Αδυναμία αλλαγής της γλώσσας του qBittorrent"
+  "Couldn't change qBittorrent's language": "Αδυναμία αλλαγής της γλώσσας του qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "Το qBittorrent θα γράφει ξανά το αρχείο καταγραφής στα αγγλικά μετά την επανεκκίνησή του"
 }

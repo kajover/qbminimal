@@ -9,13 +9,13 @@ import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
-import { DOWN_SPEED_COLOR, formatEta, getStateBadge, getStateColor, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
+import { DOWN_SPEED_COLOR, formatEta, getStatePill, getStateColor, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import type { SortDirection } from '@/lib/listSettings'
 import type { RowProps } from '@/hooks/useRowPress'
 import type { Torrent } from '@/types'
 import { useTransferInfo } from '@/hooks/useApi'
 import { ColumnsContextMenu } from '@/components/ColumnMenuItems'
-import { COMPACT_ROWS, fittedWidth, textWidth, useColumnDrag, useColumnResize } from '@/components/TableColumns'
+import { COMPACT_ROWS, fittedWidth, textWidth, useColumnDrag, useColumnResize, TableEdge } from '@/components/TableColumns'
 import { ColumnFilterButton, SidebarFilterButton, type FilterTarget } from '@/components/ColumnFilters'
 import type { ColumnFilter, ColumnFilters } from '@/lib/columnFilters'
 import { modKey, withKeys } from '@/lib/shortcutKeys'
@@ -60,7 +60,7 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
       return (
         // Inline, so its text sits on the same line as the text in the other columns; the cell cuts
         // off a label too long for it.
-        <span className={cn('rounded px-1.5 py-0.5 text-xs font-medium', getStateBadge(torrent.state, torrent.completion_on))} title={torrent.error || undefined}>
+        <span data-pill className={getStatePill(torrent.state, torrent.completion_on)} title={torrent.error || undefined}>
           {getStateLabel(torrent.state, torrent.completion_on)}
         </span>
       )
@@ -209,7 +209,8 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   return (
     // Outside the frame it reaches as far down as the selection bar, which then covers its pages
     // bar; it sits into the page's bottom padding, so the page itself doesn't scroll.
-    <div ref={frame} data-list-edge className="flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)]" style={LINKED_SCROLL ? { timelineScope: '--table-x', '--table-scroll': `${scrollRange}px` } as CSSProperties : undefined}>
+    <div ref={frame} data-list-edge className="relative flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)]" style={LINKED_SCROLL ? { timelineScope: '--table-x', '--table-scroll': `${scrollRange}px` } as CSSProperties : undefined}>
+        <TableEdge />
       <div
         ref={head}
         // Only the titles' own wheel: the right-click menu's bubbles here through React too.

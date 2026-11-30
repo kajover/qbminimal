@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Torente care nu au putut fi adăugate: {count}",
   "Selected results": "Rezultate selectate",
   "Add {count} torrents?": "Adaugi torentele ({count})?",
-  "Couldn't change qBittorrent's language": "Limba qBittorrent nu a putut fi schimbată"
+  "Couldn't change qBittorrent's language": "Limba qBittorrent nu a putut fi schimbată",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent va scrie din nou jurnalul în engleză după repornire"
 }

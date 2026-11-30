@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Nepodařilo se přidat torrenty: {count}",
   "Selected results": "Vybrané výsledky",
   "Add {count} torrents?": "Přidat torrenty ({count})?",
-  "Couldn't change qBittorrent's language": "Jazyk qBittorrentu se nepodařilo změnit"
+  "Couldn't change qBittorrent's language": "Jazyk qBittorrentu se nepodařilo změnit",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent bude znovu psát protokol anglicky po restartu"
 }

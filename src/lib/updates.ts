@@ -18,6 +18,14 @@ export function isNewer(candidate: Version, current: Version) {
   return false
 }
 
+// qBittorrent before 5.3 puts a new language on top of the one it had rather than replacing it.
+// English, its own language, adds nothing, so after a switch from another language its log stays
+// in that language until qBittorrent restarts. 5.3 replaces the language while running.
+export function englishNeedsRestart(qbittorrentVersion: string, previousLocale: string): boolean {
+  const version = parseVersion(qbittorrentVersion)
+  return !!version && isNewer([5, 3, 0], version) && !previousLocale.startsWith('en')
+}
+
 export const formatVersion = (version: Version) => version.join('.')
 
 // The newest finished qBittorrent release among its git tags, which are named like release-5.1.2.

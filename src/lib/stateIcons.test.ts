@@ -24,12 +24,18 @@ describe('getStateIcon', () => {
   })
 })
 
-describe('getStateBadge', () => {
-  it('fills only downloading, seeding, stalled, queued and error states, as qui does', async () => {
-    const { getStateBadge } = await import('./torrentState')
-    for (const state of ['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'error', 'missingFiles']) expect(getStateBadge(state, 0), state).toMatch(/bg-/)
-    for (const state of ['forcedDL', 'forcedUP', 'metaDL', 'checkingDL', 'checkingResumeData', 'moving', 'allocating', 'stoppedDL', 'pausedDL']) expect(getStateBadge(state, 0), state).not.toMatch(/bg-/)
-    // Completed: stopped after finishing, green and outlined.
-    expect(getStateBadge('stoppedUP', 1)).toMatch(/ring-green/)
+describe('getStatePill', () => {
+  it('fills moving, waiting and failed states as qui does, borders the rest, all in their colors', async () => {
+    const { getStatePill } = await import('./torrentState')
+    for (const state of ['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'pausedDL', 'pausedUP', 'error', 'missingFiles']) expect(getStatePill(state, 0), state).toMatch(/tint-fill/)
+    for (const state of ['forcedDL', 'forcedUP', 'metaDL', 'checkingDL', 'checkingResumeData', 'moving', 'allocating', 'stoppedDL', 'stoppedUP']) expect(getStatePill(state, 0), state).toMatch(/tint-border/)
+    expect(getStatePill('downloading', 0)).toMatch(/bg-blue-500/)
+    expect(getStatePill('uploading', 1)).toMatch(/bg-green-500/)
+    expect(getStatePill('error', 0)).toMatch(/bg-red-500/)
+    // Stopped before finishing is yellow; completed (stopped after finishing) green.
+    expect(getStatePill('stoppedDL', 0)).toMatch(/border-yellow-500/)
+    expect(getStatePill('stoppedUP', 1)).toMatch(/border-green-600/)
+    // Every pill has qui's shape.
+    expect(getStatePill('downloading', 0)).toMatch(/rounded-md border px-2 py-0.5 text-xs font-medium/)
   })
 })

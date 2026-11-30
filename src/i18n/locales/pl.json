@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Nie udało się dodać torrentów: {count}",
   "Selected results": "Zaznaczone wyniki",
   "Add {count} torrents?": "Dodać torrenty ({count})?",
-  "Couldn't change qBittorrent's language": "Nie udało się zmienić języka qBittorrent"
+  "Couldn't change qBittorrent's language": "Nie udało się zmienić języka qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "Po ponownym uruchomieniu qBittorrent znów będzie zapisywać dziennik po angielsku"
 }

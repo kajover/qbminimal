@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Clock, HardDrive, Users } from 'lucide
 import { Checkbox } from '@/components/ui/checkbox'
 import { formatBytes } from '@/lib/format'
 import { getStateIcon } from '@/lib/stateIcons'
-import { DOWN_SPEED_COLOR, formatEta, getStateColor, getStateLabel, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
+import { DOWN_SPEED_COLOR, formatEta, getStateColor, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { RowProps } from '@/hooks/useRowPress'
 import type { Torrent } from '@/types'
@@ -78,35 +78,37 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         (isSelected || isOpen) && 'border-primary ring-1 ring-inset ring-primary',
       )}
     >
-      {showCheckboxes && (
-        <Checkbox
-          // Its top meets the top of the first line, as the status icon's does.
-          className="mt-px"
-          aria-label={t('Select {name}', { name: torrent.name })}
-          checked={isSelected}
-          onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
-        />
-      )}
-      <div className="min-w-0 flex-1">
-        {/* The status has room for the usual ones ("Downloading", "Missing Files"), so the
-            percentage beside it stays put as the status changes. */}
-        <div className="flex items-center gap-x-7 text-xs whitespace-nowrap">
-          {/* The table's status icon, then the status, in its color without a badge. */}
-          <span className={cn('inline-flex min-w-[8em] shrink-0 items-center gap-1.5', getStateColor(torrent.state, torrent.completion_on))} title={torrent.error || undefined}>
-            {createElement(getStateIcon(torrent.state, torrent.completion_on), { 'aria-hidden': true, className: 'size-3 shrink-0' })}
+      <div className="@container min-w-0 flex-1">
+        {/* The tick box, the table's status icon in its color, then the status in the table's pill,
+            lower, as in qui's dense rows. The icon is only a picture: the pill says the same in words.
+            The tick box sits in this line rather than in a column of its own, so the lines below
+            keep their width when it appears on a touch screen: nothing moves when selecting starts,
+            and the facts don't run out of room and wrap. */}
+        <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+          {showCheckboxes && (
+            <Checkbox
+              className="me-0.5"
+              aria-label={t('Select {name}', { name: torrent.name })}
+              checked={isSelected}
+              onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
+            />
+          )}
+          {createElement(getStateIcon(torrent.state, torrent.completion_on), { 'aria-hidden': true, className: cn('size-4 shrink-0', getStateColor(torrent.state, torrent.completion_on)) })}
+          <span data-pill className={cn(getStatePill(torrent.state, torrent.completion_on), 'px-1.5 py-0')} title={torrent.error || undefined}>
             {getStateLabel(torrent.state, torrent.completion_on)}
           </span>
-          <span className="text-muted-foreground tabular-nums">{Math.round(torrent.progress * 100)}%</span>
         </div>
         {/* One line, clipped; hovering or the details give the whole name. */}
         <p className="truncate text-sm" title={torrent.name}>{torrent.name}</p>
         {/* One line of facts, each with an icon. Hovering or a screen reader gives the words. */}
-        {/* One line, packed from the start with one even gap: 12px where there's room, down to 2px
-            on small phones, so the five facts (about 20rem) fit from about 360px wide. Every fact
-            but the last sits in a slot sized for a typical largest value, so nothing moves when
-            values change and the cards line up; the peers come last, where a longer count moves
-            nothing. */}
-        <div className="mt-0.5 flex items-center gap-x-[clamp(0.125rem,calc((100%-20rem)/4),0.75rem)] gap-y-0.5 text-xs whitespace-nowrap [:root[data-text-size]_&]:flex-wrap text-muted-foreground tabular-nums">
+        {/* One line, packed from the start with one even gap: 12px where there's room, down to 2px.
+            Every fact sits in a slot sized for a typical largest value (about 20rem for the five),
+            so nothing moves when values change and every card's row is as long. Too narrow even
+            for 2px gaps (small phones, larger text), it wraps rather than run past the card. */}
+        {/* The facts and the progress bar share one box, as wide as the facts need (up to the card's
+            width), so the bar starts with the first fact and its percentage ends with the last. */}
+        <div className="w-fit max-w-full">
+        <div className="mt-0.5 flex items-center gap-x-[clamp(0.125rem,calc((100cqw-20rem)/4),0.75rem)] gap-y-0.5 text-xs whitespace-nowrap @max-[20.5rem]:flex-wrap [:root[data-text-size]_&]:flex-wrap text-muted-foreground tabular-nums">
           <Fact icon={HardDrive} label={t('Size')} placeholder="999.9 MB">{formatBytes(torrent.size)}</Fact>
           <Speed icon={ArrowDown} bytes={torrent.dlspeed} color={DOWN_SPEED_COLOR} label={t('Down speed')} />
           <Speed icon={ArrowUp} bytes={torrent.upspeed} color={UP_SPEED_COLOR} label={t('Up speed')} />
@@ -115,14 +117,20 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           ) : (
             <Fact icon={ArrowUpDown} label={t('Ratio {value}', { value: torrent.ratio.toFixed(2) })} placeholder="99.99">{torrent.ratio.toFixed(2)}</Fact>
           )}
-          {/* Connected seeds and peers; the title adds how many are in the swarm. Last, so it
-              needs no slot of its own. */}
-          <Fact icon={Users} label={t('Seeds {seeds} · Peers {peers}', { seeds: pair(torrent.num_seeds, torrent.num_complete), peers: pair(torrent.num_leechs, torrent.num_incomplete) })} placeholder="">
+          {/* Connected seeds and peers; the title adds how many are in the swarm. Its slot fits two-
+              and one-digit counts, so the row, and the bar below it, has the same length on most cards. */}
+          <Fact icon={Users} label={t('Seeds {seeds} · Peers {peers}', { seeds: pair(torrent.num_seeds, torrent.num_complete), peers: pair(torrent.num_leechs, torrent.num_incomplete) })} placeholder="99/9">
             {Math.max(torrent.num_seeds, 0)}/{Math.max(torrent.num_leechs, 0)}
           </Fact>
         </div>
-        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-secondary">
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${torrent.progress * 100}%` }} />
+        {/* As in the table: the bar, and the percentage at its end, in whole percents rounded down
+            so only a finished torrent reads 100%. Right-aligned, so the % ends where the facts do. */}
+        <div className="mt-1 flex items-center gap-2">
+          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
+            <div className="h-full bg-primary transition-[width]" style={{ width: `${torrent.progress * 100}%` }} />
+          </div>
+          <span className="w-9 shrink-0 text-end text-xs text-muted-foreground tabular-nums">{Math.floor(torrent.progress * 100)}%</span>
+        </div>
         </div>
       </div>
     </li>
@@ -154,7 +162,10 @@ export function TorrentCards({ torrents, selected, showCheckboxes, onToggle, ope
   }
   return wrapList(
     // One column that may shrink, so a card with its checkbox stays within a phone's width.
-    <ul data-list-edge className="grid grid-cols-1 items-start gap-2 max-sm:-mx-2 lg:grid-cols-2 2xl:grid-cols-3">
+    // Cards as wide as their row of facts needs at its widest gaps (23rem, the content's 20rem plus
+    // four 0.75rem gaps), with the card's own 22px around it (border, padding): they stop growing
+    // there, and wide screens fit more of them. Narrower screens show one, as wide as it.
+    <ul data-list-edge className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,24.375rem),24.375rem))] items-start gap-2 max-sm:-mx-2">
       {torrents.map(torrent => (
         <TorrentCard
           key={torrent.hash}

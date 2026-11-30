@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "เพิ่ม {count} ทอร์เรนต์ไม่ได้",
   "Selected results": "ผลลัพธ์ที่เลือก",
   "Add {count} torrents?": "เพิ่ม {count} ทอร์เรนต์หรือไม่?",
-  "Couldn't change qBittorrent's language": "เปลี่ยนภาษาของ qBittorrent ไม่ได้"
+  "Couldn't change qBittorrent's language": "เปลี่ยนภาษาของ qBittorrent ไม่ได้",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent จะเขียนบันทึกเป็นภาษาอังกฤษอีกครั้งหลังจากรีสตาร์ท"
 }

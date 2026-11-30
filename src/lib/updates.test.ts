@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { countReleaseDownload, isNewer, newestRelease, parseVersion, sendPendingCounts } from './updates'
+import { countReleaseDownload, englishNeedsRestart, isNewer, newestRelease, parseVersion, sendPendingCounts } from './updates'
 
 describe('update check', () => {
   it('reads version numbers in their usual spellings', () => {
@@ -61,4 +61,13 @@ describe('counting an update on the zip', () => {
     expect(fetch).toHaveBeenCalledTimes(5)
     expect(localStorage.getItem('qbminimal.pendingCounts')).toBeNull()
   })
+})
+
+describe('englishNeedsRestart', () => {
+  it.each([
+    ['v5.2.3', 'de', true], ['5.1.4', 'fr', true],
+    ['v5.3.0', 'de', false], ['v5.4.1', 'de', false],
+    ['v5.2.3', 'en', false], ['v5.2.3', 'en_GB', false],
+    ['', 'de', false], ['v5.4.0alpha1', 'de', false],
+  ])('qBittorrent %s from %s: %s', (version, previous, expected) => expect(englishNeedsRestart(version, previous)).toBe(expected))
 })

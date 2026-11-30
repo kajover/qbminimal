@@ -33,6 +33,7 @@ export function GlobalSpeeds({ onOpen }: { onOpen: () => void }) {
       {limited && slot('≤ 999.9 MB/s', !!limit && limit > 0 && <span>≤ {formatBytes(limit)}/s</span>, 'opacity-60')}
     </span>
   )
+  // As tall as the buttons beside it (32px), its two 16px lines centring the digits on theirs.
   return (
     <button
       type="button"
@@ -40,7 +41,7 @@ export function GlobalSpeeds({ onOpen }: { onOpen: () => void }) {
       title={t('Statistics')}
       aria-label={`${t('Current speeds')}: ↓ ${formatBytes(speeds.down)}/s, ↑ ${formatBytes(speeds.up)}/s${alternative ? `. ${t('Alternative speed limits are on')}` : ''}. ${t('Statistics')}`}
       className={cn(
-        'hidden shrink-0 flex-col rounded-md px-1 py-0.5 text-xs leading-tight tabular-nums whitespace-nowrap outline-hidden hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring [:root[data-header-speeds=on]_&]:flex',
+        'hidden h-8 shrink-0 flex-col justify-center rounded-md px-1 text-xs leading-4 tabular-nums whitespace-nowrap outline-hidden hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring [:root[data-header-speeds=on]_&]:flex',
         alternative && 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400',
       )}
     >

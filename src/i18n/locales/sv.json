@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Kunde inte lägga till torrenter: {count}",
   "Selected results": "Markerade resultat",
   "Add {count} torrents?": "Lägga till torrenter ({count})?",
-  "Couldn't change qBittorrent's language": "Kunde inte ändra språk i qBittorrent"
+  "Couldn't change qBittorrent's language": "Kunde inte ändra språk i qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent skriver sin logg på engelska igen efter en omstart"
 }

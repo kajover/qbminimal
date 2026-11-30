@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "{count} torrent eklenemedi",
   "Selected results": "Seçili sonuçlar",
   "Add {count} torrents?": "{count} torrent eklensin mi?",
-  "Couldn't change qBittorrent's language": "qBittorrent'in dili değiştirilemedi"
+  "Couldn't change qBittorrent's language": "qBittorrent'in dili değiştirilemedi",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent yeniden başlatıldıktan sonra günlüğünü yine İngilizce yazar"
 }

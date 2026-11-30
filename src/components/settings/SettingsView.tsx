@@ -23,6 +23,7 @@ import { chosenTextSize, setTextSize, TEXT_SIZES, type TextSize } from '@/lib/te
 import { changedLanguage, chosenLanguage, currentLanguage, LANGUAGES, qbittorrentLocale, setLanguage, t, type LanguageChoice } from '@/i18n'
 import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { qbitClient } from '@/lib/api'
+import { englishNeedsRestart } from '@/lib/updates'
 
 // System is the default, so it comes first.
 const themeOptions: { value: Theme; label: string; icon: typeof Monitor }[] = [
@@ -140,15 +141,20 @@ function useStackedChoices() {
 // messages it logs from then on are in it. Those already in the log stay as they were written.
 async function changeLanguage(choice: LanguageChoice, queryClient: QueryClient) {
   await setLanguage(choice)
+  // Always sent, not checked against a copy of qBittorrent's settings, which could be out of date:
+  // qBittorrent itself ignores the language it already has.
   const locale = qbittorrentLocale(currentLanguage())
+  const before = queryClient.getQueryData<Record<string, unknown>>(['preferences'])?.locale
   try {
-    const prefs = await queryClient.fetchQuery({ queryKey: ['preferences'], queryFn: () => qbitClient.getPreferences() })
-    if (prefs.locale === locale) return
     await qbitClient.setPreferences({ locale })
     await queryClient.invalidateQueries({ queryKey: ['preferences'] })
   } catch {
     toast.error(t('Couldn\'t change qBittorrent\'s language'))
+    return
   }
+  if (locale !== 'en' || typeof before !== 'string') return
+  const version = await queryClient.fetchQuery({ queryKey: ['app', 'version'], queryFn: () => qbitClient.getAppVersion() }).catch(() => '')
+  if (englishNeedsRestart(version, before)) toast(t('qBittorrent writes its log in English again once it restarts'))
 }
 
 function AppSection() {

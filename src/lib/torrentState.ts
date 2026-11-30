@@ -16,7 +16,7 @@ function stateTone(state: string, completedOn: number): Tone {
 }
 
 // Each color is marked "tint", so the Monochrome choice under Settings > App can make it plain
-// (see index.css): "tint-fill" for a filled badge, "tint-ring" for an outlined one.
+// (see index.css): "tint-fill" for a filled pill, "tint-border" for a bordered one.
 const TEXT: Record<Tone, string> = {
   blue: 'tint text-blue-500',
   green: 'tint text-green-500',
@@ -25,30 +25,34 @@ const TEXT: Record<Tone, string> = {
   muted: 'tint text-muted-foreground',
 }
 
-const BADGE: Record<Tone, string> = {
-  blue: 'tint tint-fill bg-blue-500/15 text-blue-600 dark:text-blue-400',
-  green: 'tint tint-fill bg-green-500/15 text-green-700 dark:text-green-400',
-  yellow: 'tint tint-fill bg-yellow-500/15 text-yellow-700 dark:text-yellow-400',
-  red: 'tint tint-fill bg-red-500/15 text-red-600 dark:text-red-400',
-  muted: 'tint tint-fill bg-muted text-muted-foreground',
-}
-
 export const getStateColor = (state: string, completedOn: number): string => TEXT[stateTone(state, completedOn)]
-// As in qui, only the usual moving, waiting and failed states are filled: downloading, seeding,
-// stalled, queued and errors. The rest, such as forced, checking, moving and stopped (completed too),
-// are only outlined in their color.
-const FILLED_STATES = new Set(['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'error', 'missingFiles'])
+// Status pills in qui's shape (a small bordered box) and in the states' colors. As in qui, the
+// usual moving, waiting and failed states are filled, with a tint of their color: downloading,
+// seeding, stalled, queued, paused (qBittorrent 4) and errors. The rest, such as stopped (completed
+// too), checking, moving and forced, only have a border in their color. Every color is marked
+// "tint", so Monochrome under Settings > App makes it plain (index.css).
+const FILLED_STATES = new Set(['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'pausedDL', 'pausedUP', 'error', 'missingFiles'])
 
-const OUTLINE: Record<Tone, string> = {
-  blue: 'tint tint-ring text-blue-600 ring-1 ring-blue-500/60 ring-inset dark:text-blue-400',
-  green: 'tint tint-ring text-green-700 ring-1 ring-green-600/70 ring-inset dark:text-green-400 dark:ring-green-500/70',
-  yellow: 'tint tint-ring text-yellow-700 ring-1 ring-yellow-500/70 ring-inset dark:text-yellow-400',
-  red: 'tint tint-ring text-red-600 ring-1 ring-red-500/60 ring-inset dark:text-red-400',
-  muted: 'tint tint-ring text-muted-foreground ring-1 ring-border ring-inset',
+const FILLED: Record<Tone, string> = {
+  blue: 'tint tint-fill border-transparent bg-blue-500/15 text-blue-600 dark:text-blue-400',
+  green: 'tint tint-fill border-transparent bg-green-500/15 text-green-700 dark:text-green-400',
+  yellow: 'tint tint-fill border-transparent bg-yellow-500/15 text-yellow-700 dark:text-yellow-400',
+  red: 'tint tint-fill border-transparent bg-red-500/15 text-red-600 dark:text-red-400',
+  muted: 'tint tint-fill border-transparent bg-muted text-muted-foreground',
 }
 
-export const getStateBadge = (state: string, completedOn: number): string =>
-  (FILLED_STATES.has(state) ? BADGE : OUTLINE)[stateTone(state, completedOn)]
+const BORDERED: Record<Tone, string> = {
+  blue: 'tint tint-border border-blue-500/60 text-blue-600 dark:text-blue-400',
+  green: 'tint tint-border border-green-600/70 text-green-700 dark:border-green-500/70 dark:text-green-400',
+  yellow: 'tint tint-border border-yellow-500/70 text-yellow-700 dark:text-yellow-400',
+  red: 'tint tint-border border-red-500/60 text-red-600 dark:text-red-400',
+  muted: 'tint tint-border text-muted-foreground',
+}
+
+// The pill's shape and colors. The compact table and the cards make it lower, as qui's dense rows
+// do (COMPACT_ROWS finds it by its data-pill mark).
+export const getStatePill = (state: string, completedOn: number): string =>
+  `inline-flex w-fit max-w-full items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${(FILLED_STATES.has(state) ? FILLED : BORDERED)[stateTone(state, completedOn)]}`
 
 const LABELS: Record<string, string> = {
   downloading: 'Downloading',

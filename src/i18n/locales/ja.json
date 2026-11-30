@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "{count} 個のトレントを追加できませんでした",
   "Selected results": "選択した結果",
   "Add {count} torrents?": "{count} 個のトレントを追加しますか？",
-  "Couldn't change qBittorrent's language": "qBittorrent の言語を変更できませんでした"
+  "Couldn't change qBittorrent's language": "qBittorrent の言語を変更できませんでした",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent を再起動すると、ログが再び英語で書かれます"
 }

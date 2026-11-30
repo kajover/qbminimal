@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Торенти, които не можаха да се добавят: {count}",
   "Selected results": "Избрани резултати",
   "Add {count} torrents?": "Да се добавят ли торентите ({count})?",
-  "Couldn't change qBittorrent's language": "Езикът на qBittorrent не можа да се промени"
+  "Couldn't change qBittorrent's language": "Езикът на qBittorrent не можа да се промени",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent ще пише дневника си отново на английски след рестартиране"
 }

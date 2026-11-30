@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "טורנטים שלא ניתן היה להוסיף: {count}",
   "Selected results": "תוצאות שנבחרו",
   "Add {count} torrents?": "להוסיף טורנטים ({count})?",
-  "Couldn't change qBittorrent's language": "לא ניתן לשנות את השפה של qBittorrent"
+  "Couldn't change qBittorrent's language": "לא ניתן לשנות את השפה של qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent יכתוב שוב את היומן באנגלית לאחר הפעלה מחדש"
 }

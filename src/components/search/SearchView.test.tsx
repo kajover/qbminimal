@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -284,7 +284,7 @@ describe('search', () => {
     localStorage.removeItem('qbminimal.searchView')
   })
 
-  it('shows the cards\' tick boxes on touch screens only once one is ticked', async () => {
+  it('starts ticking cards on touch screens with a finger held on one, as on the torrent cards', async () => {
     const real = window.matchMedia
     // A touch screen: no fine pointer, everything else as in the other tests.
     window.matchMedia = ((query: string) => ({ ...real(query), matches: /min-width:/.test(query) })) as typeof window.matchMedia
@@ -296,11 +296,17 @@ describe('search', () => {
       const cards = () => within(screen.getByText('ubuntu-server.iso').closest('ul')!)
       await screen.findByText('ubuntu-server.iso')
       expect(cards().queryAllByRole('checkbox')).toHaveLength(0)
-      await userEvent.click(screen.getByText('ubuntu-server.iso'))
-      expect(screen.getByRole('checkbox', { name: 'Select ubuntu-server.iso' })).toBeChecked()
-      expect(screen.getByRole('checkbox', { name: 'Select ubuntu-desktop.iso' })).not.toBeChecked()
+      // A tap alone does nothing yet.
       await userEvent.click(screen.getByText('ubuntu-server.iso'))
       expect(cards().queryAllByRole('checkbox')).toHaveLength(0)
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      // Held, it ticks, and the boxes show.
+      fireEvent.pointerDown(screen.getByText('ubuntu-server.iso'), { pointerType: 'touch', clientX: 10, clientY: 10 })
+      await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Select ubuntu-server.iso' })).toBeChecked(), { timeout: 1500 })
+      fireEvent.pointerUp(screen.getByText('ubuntu-server.iso'), { pointerType: 'touch' })
+      // Now a tap ticks another.
+      await userEvent.click(screen.getByText('ubuntu-desktop.iso'))
+      expect(screen.getByRole('checkbox', { name: 'Select ubuntu-desktop.iso' })).toBeChecked()
     } finally {
       window.matchMedia = real
       localStorage.removeItem('qbminimal.searchView')

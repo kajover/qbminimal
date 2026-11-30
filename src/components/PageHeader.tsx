@@ -78,9 +78,9 @@ export function PageHeader({ title, middle, middleWidth, actions, className, ref
         {createPortal(
           // Tighter on phones, so the title keeps room beside the buttons.
           <div ref={setRow} className="flex min-w-0 flex-1 items-center gap-2 wide:gap-3">
-            {/* Just the title: the header has no room for a line below it. 1px lower, as the menu
-                button is, so its letters are centred on the menu's lines. */}
-            <h2 ref={heading} className={cn('min-w-0 shrink translate-y-px truncate text-lg font-semibold leading-tight', crowded && 'sr-only')}>{title}</h2>
+            {/* Just the title: the header has no room for a line below it. Its capitals sit on the
+                buttons' middle (index.css, .page-title). */}
+            <h2 ref={heading} className={cn('page-title min-w-0 shrink truncate', crowded && 'sr-only')}>{title}</h2>
             <div className="flex min-w-0 flex-1 justify-center">{inHeader && place(true)}</div>
             {/* As close together as the buttons above the search results. */}
             {actions && <div ref={buttons} className="flex shrink-0 items-center gap-1">{actions}</div>}
@@ -94,7 +94,7 @@ export function PageHeader({ title, middle, middleWidth, actions, className, ref
   return (
     <div ref={ref} className={cn('flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-2', className)}>
       <div className="min-w-0">
-        <h2 className="text-lg font-semibold leading-tight">{title}</h2>
+        <h2 className="page-title">{title}</h2>
       </div>
       {/* On phones its content places itself (for example fixed above the tab bar), so the wrapper
           takes no room in the row. */}

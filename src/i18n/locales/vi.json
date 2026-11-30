@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Không thể thêm {count} torrent",
   "Selected results": "Kết quả đã chọn",
   "Add {count} torrents?": "Thêm {count} torrent?",
-  "Couldn't change qBittorrent's language": "Không thể đổi ngôn ngữ của qBittorrent"
+  "Couldn't change qBittorrent's language": "Không thể đổi ngôn ngữ của qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent sẽ ghi nhật ký bằng tiếng Anh trở lại sau khi khởi động lại"
 }

@@ -1,6 +1,6 @@
 import { KEY_TAKING_LAYERS } from '@/hooks/useListShortcuts'
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, LogOut, Menu } from 'lucide-react'
+import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { HeaderSlot } from '@/components/HeaderSlot'
@@ -42,6 +42,17 @@ function PageItem({ id, label, icon: Icon, page, onNavigate }: (typeof MAIN_PAGE
 
 // The menu button: the pages and the way out. A little room between the items keeps the open
 // page's background apart from the one hovered next to it. Settings can add a sidebar or tab bar beside it.
+// The menu icon, drawn on whole pixels: three 2px lines 6px apart in a 20px box, so the middle one
+// covers exactly the two pixels around the buttons' middle and stays sharp. Lucide's, drawn on its
+// 24-unit grid at this size, put its lines between pixels.
+function MenuLines() {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+      <path d="M3 4h14M3 10h14M3 16h14" />
+    </svg>
+  )
+}
+
 function PagesMenu({ page, onNavigate }: { page: PageId; onNavigate: (page: PageId) => void }) {
   const { signOut } = useSession()
   // Closing gives focus back to the button, which browsers then ring as if reached by keyboard.
@@ -51,12 +62,10 @@ function PagesMenu({ page, onNavigate }: { page: PageId; onNavigate: (page: Page
   const notes = usePageNotes().all
   return (
     <DropdownMenu>
-      {/* The button sits a pixel lower: its middle line then meets the middle of the title's
-          lowercase letters, not of its capitals, so the two read as one line. The lines stay
-          centred in the highlight behind them. */}
+      {/* On the same middle as every other button in the header, as is the title beside it. */}
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative size-8 translate-y-px" aria-label={notes.length ? `${t('Menu')}: ${notes.map(note => note.label).join(', ')}` : t('Menu')} title={t('Menu')} onPointerDown={() => { byPointer.current = true }} onKeyDown={() => { byPointer.current = false }}>
-          <Menu className="size-5" />
+        <Button variant="ghost" size="icon" className="relative size-8" aria-label={notes.length ? `${t('Menu')}: ${notes.map(note => note.label).join(', ')}` : t('Menu')} title={t('Menu')} onPointerDown={() => { byPointer.current = true }} onKeyDown={() => { byPointer.current = false }}>
+          <MenuLines />
           {notes[0] && <span aria-hidden className={cn('absolute end-0.5 top-0.5 size-2.5 rounded-full ring-2 ring-background', notes[0].dot)} />}
         </Button>
       </DropdownMenuTrigger>

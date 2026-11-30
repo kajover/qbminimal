@@ -6,13 +6,14 @@ import { useRowWindow } from '@/hooks/useRowWindow'
 import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowUp, ArrowUpDown, CircleCheck, RotateCcw, Download, ExternalLink } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
+import { useLongPress } from '@/hooks/useLongPress'
 import { ViewSwitch } from '@/components/ViewSwitch'
 import { NEXT_VIEW } from '@/lib/listSettings'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { ColumnFilterButton, type FilterTarget } from '@/components/ColumnFilters'
 import { ColumnsContextMenu, ColumnsMenu, type ColumnChoices } from '@/components/ColumnMenuItems'
-import { canMeasureText, COMPACT_ROWS, fittedWidth, moveInOrder, textWidth, useColumnDrag, useColumnResize } from '@/components/TableColumns'
+import { canMeasureText, COMPACT_ROWS, fittedWidth, moveInOrder, textWidth, useColumnDrag, useColumnResize, TableEdge } from '@/components/TableColumns'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import { DEFAULT_SEARCH_HIDDEN, DEFAULT_SEARCH_SORT, FALLBACK_SEARCH_WIDTHS, loadSearchHidden, loadSearchOrder, loadSearchView, saveSearchOrder, SEARCH_SORT_KEYS, saveSearchView, loadSearchWidths, MIN_SEARCH_WIDTH, saveSearchHidden, saveSearchWidths, type ResizableSearchColumn as ResizableKey, type SearchSort, type SearchSortKey as SortKey, type SearchWidths } from '@/lib/searchSettings'
@@ -83,14 +84,15 @@ export interface ResultSelection {
   clear: () => void
 }
 
-// A card in the list. A tap anywhere on it ticks it, like its box; only its add icon asks to add it.
-function ResultCard({ result, details, isSelected, showCheckbox, added, links, onToggle }: {
+// A card in the list. As on the torrent cards: with a mouse a click ticks it; on touch screens a
+// finger held on it starts ticking, and taps tick once some are ticked. Only its add icon asks to add it.
+function ResultCard({ result, details, isSelected, ticking, added, links, onToggle }: {
   result: SearchResult
   // Size, plugin and date, as far as their columns are shown.
   details: string
   isSelected: boolean
-  // As on the torrent cards: always with a mouse, on touch screens once one is ticked.
-  showCheckbox: boolean
+  // A click or tap ticks it, and its box shows: always with a mouse, on touch screens once one is ticked.
+  ticking: boolean
   added: boolean
   links: ReactNode
   onToggle: (key: string, range: boolean) => void
@@ -98,13 +100,14 @@ function ResultCard({ result, details, isSelected, showCheckbox, added, links, o
   const key = resultKey(result)
   // Results without a .torrent link can't be added, so they don't tick either.
   const toggle = (range: boolean) => { if (result.fileUrl) onToggle(key, range) }
+  const press = useLongPress(result.fileUrl ? () => onToggle(key, false) : undefined)
   return (
     <li className={cn('flex items-start gap-2 rounded-xl border bg-card px-3 py-2.5', isSelected && 'border-primary ring-1 ring-inset ring-primary')}>
-      {showCheckbox && result.fileUrl && (
+      {ticking && result.fileUrl && (
         <Checkbox className="mt-0.5" aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
       )}
       {/* For screen readers the box above does the ticking; this is the larger place to tap. */}
-      <button type="button" tabIndex={-1} aria-hidden className="min-w-0 flex-1 text-start" onClick={(e) => toggle(e.shiftKey)}>
+      <button type="button" tabIndex={-1} aria-hidden className="min-w-0 flex-1 text-start" {...press.handlers} onClick={(e) => { if (!press.wasHeld() && ticking) toggle(e.shiftKey) }}>
         <span className="block text-xs text-muted-foreground">{t('{seeds} seeds · {leeches} leeches', { seeds: result.nbSeeders, leeches: result.nbLeechers })}</span>
         {/* One line, clipped; hovering, or the add prompt, gives the whole name. */}
         <span className="block truncate text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</span>
@@ -363,7 +366,8 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
 
       {/* Outside the frame as tall as the screen below the search box (2.25rem and its 1rem gap),
           down to where the torrent table ends, so only the rows scroll. */}
-      <div ref={frame} data-list-edge className={cn('flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-4.25rem)]', (!showTable || sorted.length === 0) && 'hidden')}>
+      <div ref={frame} data-list-edge className={cn('relative flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-4.25rem)]', (!showTable || sorted.length === 0) && 'hidden')}>
+        <TableEdge />
         <div
           ref={head}
           // Only the titles' own wheel: the right-click menu's bubbles here through React too.
@@ -377,7 +381,7 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
             <ContextMenuTrigger asChild>
             <thead>
               <tr>
-                <th className="px-2 align-middle">
+                <th className="sticky start-0 z-10 bg-card px-2 text-start align-middle">
                   <Tooltip label={allState === false ? t('Select all') : t('Clear selection')}>
                     <span className="inline-flex">
                       <Checkbox aria-label={allState === false ? t('Select all') : t('Clear selection')} checked={allState} onCheckedChange={selectAll} />
@@ -423,9 +427,13 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
                 <tr
                   key={resultKey(result)}
                   onClick={(e) => { if (result.fileUrl && !window.getSelection()?.toString()) toggle(resultKey(result), e.shiftKey) }}
-                  className={cn('border-b last:border-0', result.fileUrl && 'cursor-pointer', selected.has(resultKey(result)) ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/50')}
+                  className={cn('group border-b last:border-0', result.fileUrl && 'cursor-pointer', selected.has(resultKey(result)) ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/50')}
                 >
-                  <td className="px-2 py-1.5">
+                  {/* Pinned while the other columns scroll sideways, as on the torrent table: a solid
+                      background that mixes the row's tint into the card. */}
+                  <td className={cn('sticky start-0 z-10 px-2 py-1.5', selected.has(resultKey(result))
+                    ? 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]'
+                    : 'bg-card group-hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]')}>
                     {result.fileUrl && (
                       <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={selected.has(resultKey(result))} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(resultKey(result), e.shiftKey) }} />
                     )}
@@ -458,7 +466,7 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
             result={result}
             details={[shows('fileSize') && formatBytes(result.fileSize), shows('engineName') && result.engineName, shows('pubDate') && published(result) > 0 && formatDateTime(published(result))].filter(Boolean).join(' · ')}
             isSelected={selected.has(resultKey(result))}
-            showCheckbox={mouse || selected.size > 0}
+            ticking={mouse || selected.size > 0}
             added={isAdded(result)}
             links={links(result)}
             onToggle={toggle}

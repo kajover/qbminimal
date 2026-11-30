@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "{count} torrent nem adható hozzá",
   "Selected results": "Kijelölt találatok",
   "Add {count} torrents?": "Hozzáadsz {count} torrentet?",
-  "Couldn't change qBittorrent's language": "A qBittorrent nyelve nem módosítható"
+  "Couldn't change qBittorrent's language": "A qBittorrent nyelve nem módosítható",
+  "qBittorrent writes its log in English again once it restarts": "A qBittorrent újraindítás után ismét angolul írja a naplóját"
 }

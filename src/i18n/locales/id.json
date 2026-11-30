@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "Tidak dapat menambahkan {count} torrent",
   "Selected results": "Hasil yang dipilih",
   "Add {count} torrents?": "Tambahkan {count} torrent?",
-  "Couldn't change qBittorrent's language": "Tidak dapat mengubah bahasa qBittorrent"
+  "Couldn't change qBittorrent's language": "Tidak dapat mengubah bahasa qBittorrent",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent akan menulis lognya dalam bahasa Inggris lagi setelah dimulai ulang"
 }

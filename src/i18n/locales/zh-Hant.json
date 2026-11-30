@@ -1414,5 +1414,6 @@
   "Couldn't add {count} torrents": "無法新增 {count} 個種子",
   "Selected results": "所選結果",
   "Add {count} torrents?": "要新增 {count} 個種子嗎？",
-  "Couldn't change qBittorrent's language": "無法變更 qBittorrent 的語言"
+  "Couldn't change qBittorrent's language": "無法變更 qBittorrent 的語言",
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent 重新啟動後會再次以英文寫入記錄"
 }

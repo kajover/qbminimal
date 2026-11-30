@@ -28,6 +28,7 @@ import type { ShareLimits } from './shareLimits'
 // As the newest qBittorrent unless told otherwise, so every feature shows; VITE_DEMO_WEB_API
 // picks an older version to try what the app does there.
 const DEMO_WEB_API: string = import.meta.env.VITE_DEMO_WEB_API || '2.17.0'
+const DEMO_QBITTORRENT = isApiAtLeast(DEMO_WEB_API, [2, 16, 0]) ? 'v5.3.0' : 'v5.2.3'
 const DEMO_SESSION_KEY = 'qbminimal.demoSession'
 const NOW = Math.floor(Date.now() / 1000)
 
@@ -260,7 +261,7 @@ class DemoClient implements ApiClient {
     try { sessionStorage.removeItem(DEMO_SESSION_KEY) } catch { /* nothing kept */ }
   }
 
-  async getAppVersion() { return isApiAtLeast(DEMO_WEB_API, [2, 16, 0]) ? 'v5.3.0' : 'v5.2.3' }
+  async getAppVersion() { return DEMO_QBITTORRENT }
   async getWebApiVersion() { return DEMO_WEB_API }
   async getBuildInfo() { return { qt: '6.8.2', libtorrent: '2.0.11.0', boost: '1.86.0', openssl: '3.4.1', zlib: '1.3.1', bitness: 64, platform: 'linux' } }
   async getProcessInfo() { return { launch_time: NOW - 26 * 3600 } }
@@ -592,7 +593,7 @@ class DemoClient implements ApiClient {
     const texts = [startedIn, ...this.locales.map(change => change.locale)].some(locale => locale !== 'en') ? (await import('./demoLogTexts.json')).default as LogTexts : null
     const line = (time: number, logLine: LogLine) => logText(texts, localeAt(time), logLine)
     const all: LogEntry[] = [
-      { id: 0, timestamp: NOW - 26 * 3600, type: 1, message: line(NOW - 26 * 3600, ['qBittorrent %1 started. Process ID: %2', 'v5.2.3', '4711']) },
+      { id: 0, timestamp: NOW - 26 * 3600, type: 1, message: line(NOW - 26 * 3600, ['qBittorrent %1 started. Process ID: %2', DEMO_QBITTORRENT, '4711']) },
       { id: 1, timestamp: NOW - 26 * 3600 + 2, type: 2, message: line(NOW - 26 * 3600 + 2, ['Successfully listening on IP. IP: "%1". Port: "%2/%3"', '0.0.0.0', 'TCP', '51413']) },
       ...DEMO_LOG_LINES.map((logLine, i) => ({ id: 2 + i, timestamp: NOW - 500 + i * 8, type: i % 9 === 4 ? 4 : 2, message: line(NOW - 500 + i * 8, logLine) })),
     ]
