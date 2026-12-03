@@ -1249,7 +1249,6 @@
   "Untagged": "Nemarcate",
   "Install update": "Instalează actualizarea",
   "Install version {version}?": "Instalezi versiunea {version}?",
-  "Downloading update... {percent}%": "Se descarcă actualizarea... {percent}%",
   "Couldn't add the update to qBittorrent": "Nu s-a putut adăuga actualizarea în qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Descărcarea actualizării nu avansează. Verifică dacă qBittorrent poate ajunge la github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent a raportat o eroare la descărcarea actualizării",
@@ -1415,5 +1414,8 @@
   "Selected results": "Rezultate selectate",
   "Add {count} torrents?": "Adaugi torentele ({count})?",
   "Couldn't change qBittorrent's language": "Limba qBittorrent nu a putut fi schimbată",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent va scrie din nou jurnalul în engleză după repornire"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent va scrie din nou jurnalul în engleză după repornire",
+  "Preparing update...": "Se pregătește actualizarea...",
+  "Installing update {percent}%": "Se instalează actualizarea {percent}%",
+  "Switching to {version}...": "Se trece la {version}..."
 }

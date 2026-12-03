@@ -1249,7 +1249,6 @@
   "Untagged": "Címkézetlen",
   "Install update": "Frissítés telepítése",
   "Install version {version}?": "Telepíted a(z) {version} verziót?",
-  "Downloading update... {percent}%": "Frissítés letöltése... {percent}%",
   "Couldn't add the update to qBittorrent": "Nem sikerült hozzáadni a frissítést a qBittorrenthez",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "A frissítés letöltése nem halad. Ellenőrizd, hogy a qBittorrent eléri-e a github.com oldalt.",
   "qBittorrent reported an error while downloading the update": "A qBittorrent hibát jelzett a frissítés letöltésekor",
@@ -1415,5 +1414,8 @@
   "Selected results": "Kijelölt találatok",
   "Add {count} torrents?": "Hozzáadsz {count} torrentet?",
   "Couldn't change qBittorrent's language": "A qBittorrent nyelve nem módosítható",
-  "qBittorrent writes its log in English again once it restarts": "A qBittorrent újraindítás után ismét angolul írja a naplóját"
+  "qBittorrent writes its log in English again once it restarts": "A qBittorrent újraindítás után ismét angolul írja a naplóját",
+  "Preparing update...": "Frissítés előkészítése...",
+  "Installing update {percent}%": "Frissítés telepítése {percent}%",
+  "Switching to {version}...": "Váltás erre: {version}..."
 }

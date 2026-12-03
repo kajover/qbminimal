@@ -1,6 +1,7 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
 import { Download, ExternalLink, RefreshCw } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { ProgressRing } from '@/components/ProgressRing'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { usePreferences } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
@@ -8,12 +9,10 @@ import { useUpdateNotice } from '@/hooks/useUpdateNotice'
 import { qbitClient } from '@/lib/api'
 import { canInstall, installUpdate, pageActions, UpdateError, type UpdateFailure } from '@/lib/selfUpdate'
 import { checkForUpdates } from '@/lib/updateNotice'
-import { cancelInstall, getInstallState, setInstallState, startInstallControl, subscribeInstall } from '@/lib/updateInstall'
+import { cancelInstall, getInstallState, setInstallState, startInstallControl, useInstallState, installLabel, type InstallStep } from '@/lib/updateInstall'
 import { countReleaseDownload, QBITTORRENT_DOWNLOADS, QBMINIMAL_RELEASES } from '@/lib/updates'
 import { t } from '@/i18n'
-
-// How long the full bar shows before the update counts as installed: its fill takes 300ms.
-const FINISH_MS = 600
+import { cn } from '@/lib/utils'
 
 // Asks GitHub for the newest qbminimal and qBittorrent releases: by itself, in the background after
 // signing in at most every 12 hours (see Layout), or when the button is pressed. The last answer
@@ -23,7 +22,7 @@ export function UpdateCheck() {
   const { data: prefs } = usePreferences()
   const [checking, setChecking] = useState(false)
   // Outside this component: the install carries on while other pages are open.
-  const { percent: installing, installed } = useSyncExternalStore(subscribeInstall, getInstallState)
+  const { percent: installing, installed, step } = useInstallState()
 
   const torrentUrl = notice.latest?.qbminimalTorrent
   const latestVersion = notice.latest?.qbminimal
@@ -32,19 +31,18 @@ export function UpdateCheck() {
   const install = async () => {
     if (!installable || !torrentUrl || !latestVersion || getInstallState().percent !== null) return
     const control = startInstallControl()
-    setInstallState({ percent: 0 })
+    setInstallState({ percent: 0, step: 'preparing', version: latestVersion })
     try {
       const oldPath = String(prefs?.alternative_webui_path)
       const { oldRemoved } = await installUpdate({
         client: qbitClient, torrentUrl, version: latestVersion, currentPath: oldPath,
         onProgress: percent => setInstallState({ percent }), signal: control.signal, currentVersion: __APP_VERSION__,
         onAdded: () => countReleaseDownload(latestVersion),
+        onStep: next => setInstallState(next === 'switching' ? { step: next, percent: 100 } : { step: next }),
       })
-      // The bar fills to the end and stays there a moment, so the notice never comes while it
-      // still shows part of the download (the last steps often take less than one poll).
-      setInstallState({ percent: 100 })
-      await new Promise(resolve => setTimeout(resolve, FINISH_MS))
-      setInstallState({ percent: null, installed: true })
+      // The download ends at 100% and "Switching to" shows while qBittorrent moves over, so the
+      // notice never comes while part of the download still shows.
+      setInstallState({ percent: null, step: null, installed: true })
       // Stays until it's answered, so nothing typed elsewhere is lost to a reload.
       // Short: only where the old version stays is worth saying.
       toast.success(t('Update installed'), {
@@ -64,7 +62,7 @@ export function UpdateCheck() {
       const reason = error instanceof UpdateError ? error.reason : 'add'
       if (reason === 'canceled') toast(messages.canceled)
       else toast.error(messages[reason])
-      setInstallState({ percent: null })
+      setInstallState({ percent: null, step: null })
     }
   }
 
@@ -90,7 +88,7 @@ export function UpdateCheck() {
             <Button size="sm" onClick={pageActions.reload}><RefreshCw />{t('Reload')}</Button>
           ) : installing !== null ? (
             <>
-              <span role="status" className="text-sm">{t('Downloading update... {percent}%', { percent: installing })}</span>
+              <InstallProgress percent={installing} step={step ?? 'preparing'} />
               <Button variant="outline" size="sm" onClick={cancelInstall}>{t('Cancel')}</Button>
             </>
           ) : installable && (
@@ -111,11 +109,6 @@ export function UpdateCheck() {
           </Button>
         </div>
       </div>
-      {installing !== null && (
-        <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${installing}%` }} />
-        </div>
-      )}
       {notice.latest && (
         <dl className="space-y-1 text-sm" aria-live="polite">
           {rows.map(([name, latest, newer, link]) => (
@@ -138,6 +131,20 @@ export function UpdateCheck() {
           <p className="text-xs text-muted-foreground">{t('Last checked {time}', { time: new Date(notice.lastChecked).toLocaleString() })}</p>
         </dl>
       )}
+    </div>
+  )
+}
+
+// What the install is doing, in the Install button's place. A ring fills as the update downloads;
+// before and after that it turns. While downloading it keeps the width of "100%" (an invisible copy
+// sizes it), with its contents at the start, so a growing percent moves nothing.
+function InstallProgress({ percent, step }: { percent: number; step: InstallStep }) {
+  const face = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full justify-start tabular-nums pointer-events-none')
+  const downloading = step === 'downloading'
+  return (
+    <div role="status" className="inline-grid *:col-start-1 *:row-start-1">
+      {downloading && <div aria-hidden className={cn(face, 'invisible')}><ProgressRing percent={100} className="size-4" />{installLabel(step, 100)}</div>}
+      <div className={face}><ProgressRing percent={downloading ? percent : null} className="size-4" />{installLabel(step, percent)}</div>
     </div>
   )
 }

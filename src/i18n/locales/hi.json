@@ -1249,7 +1249,6 @@
   "Untagged": "उपनाम रहित",
   "Install update": "अपडेट इंस्टॉल करें",
   "Install version {version}?": "संस्करण {version} इंस्टॉल करें?",
-  "Downloading update... {percent}%": "अपडेट डाउनलोड हो रहा है... {percent}%",
   "Couldn't add the update to qBittorrent": "अपडेट को qBittorrent में नहीं जोड़ा जा सका",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "अपडेट का डाउनलोड आगे नहीं बढ़ रहा। जाँचें कि qBittorrent github.com तक पहुँच सकता है।",
   "qBittorrent reported an error while downloading the update": "अपडेट डाउनलोड करते समय qBittorrent ने त्रुटि बताई",
@@ -1415,5 +1414,8 @@
   "Selected results": "चुने गए परिणाम",
   "Add {count} torrents?": "{count} टोरेंट जोड़ें?",
   "Couldn't change qBittorrent's language": "qBittorrent की भाषा बदली नहीं जा सकी",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent फिर से शुरू होने के बाद अपना लॉग दोबारा अंग्रेज़ी में लिखेगा"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent फिर से शुरू होने के बाद अपना लॉग दोबारा अंग्रेज़ी में लिखेगा",
+  "Preparing update...": "अपडेट तैयार हो रहा है...",
+  "Installing update {percent}%": "अपडेट इंस्टॉल हो रहा है {percent}%",
+  "Switching to {version}...": "{version} पर स्विच हो रहा है..."
 }

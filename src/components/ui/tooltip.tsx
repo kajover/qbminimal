@@ -15,7 +15,7 @@ function Tooltip({ label, children, side = "top" }: { label: string; children: R
             side={side}
             sideOffset={6}
             collisionPadding={8}
-            className={cn("bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 z-[60] rounded-md px-2 py-1 text-xs text-balance")}
+            className={cn("bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 z-[60] w-max max-w-[calc(100vw-1rem)] rounded-md px-2 py-1 text-xs")}
           >
             {label}
           </TooltipPrimitive.Content>

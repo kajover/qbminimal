@@ -9,6 +9,8 @@ import { DropOverlay } from '@/components/DropOverlay'
 import { GlobalSpeeds } from '@/components/GlobalSpeeds'
 import { EXTRA_PAGES, MAIN_PAGES, MENU_PAGES, type PageId } from '@/components/navigation'
 import { StatusDots } from '@/components/StatusDots'
+import { ProgressRing } from '@/components/ProgressRing'
+import { installLabel, useInstallState } from '@/lib/updateInstall'
 import { usePageNotes } from '@/hooks/useStatusNotes'
 import { useSession } from '@/hooks/useSession'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -27,6 +29,24 @@ interface LayoutProps {
   shownPage?: PageId
   onNavigate: (page: PageId) => void
   children: ReactNode
+}
+
+// While an update installs, its progress shows in one place on every page: on the menu button, or
+// with the menu bar on, beside Settings in the sidebar or tab bar. The label is for screen readers; the ring says it to the eye.
+function useInstallNote() {
+  const { percent, step } = useInstallState()
+  return percent === null ? null : { percent: step === 'downloading' ? percent : null, label: installLabel(step ?? 'preparing', percent) }
+}
+
+function InstallRing({ className }: { className?: string }) {
+  const note = useInstallNote()
+  if (!note) return null
+  return (
+    <span className={cn('shrink-0', className)} title={note.label}>
+      <ProgressRing percent={note.percent} className="size-4" />
+      <span className="sr-only">{note.label}</span>
+    </span>
+  )
 }
 
 function PageItem({ id, label, icon: Icon, page, onNavigate }: (typeof MAIN_PAGES)[number] & { page: PageId; onNavigate: (page: PageId) => void }) {
@@ -60,13 +80,21 @@ function PagesMenu({ page, onNavigate }: { page: PageId; onNavigate: (page: Page
   const byPointer = useRef(false)
   // A dot in the colour of the first thing out of the ordinary, as the statistics show it.
   const notes = usePageNotes().all
+  // With the menu bar on, Settings in the sidebar or tab bar shows the install instead.
+  const menuBar = useDisplayOption('menuBar')
+  const installNote = useInstallNote()
+  const install = menuBar ? null : installNote
+  const labels = [...(install ? [install.label] : []), ...notes.map(note => note.label)]
   return (
     <DropdownMenu>
       {/* On the same middle as every other button in the header, as is the title beside it. */}
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative size-8" aria-label={notes.length ? `${t('Menu')}: ${notes.map(note => note.label).join(', ')}` : t('Menu')} title={t('Menu')} onPointerDown={() => { byPointer.current = true }} onKeyDown={() => { byPointer.current = false }}>
+        <Button variant="ghost" size="icon" className="relative size-8" aria-label={labels.length ? `${t('Menu')}: ${labels.join(', ')}` : t('Menu')} title={t('Menu')} onPointerDown={() => { byPointer.current = true }} onKeyDown={() => { byPointer.current = false }}>
           <MenuLines />
-          {notes[0] && <span aria-hidden className={cn('absolute end-0.5 top-0.5 size-2.5 rounded-full ring-2 ring-background', notes[0].dot)} />}
+          {/* An install in progress shows in place of the dot: it says more, and it soon ends. */}
+          {install ? (
+            <span aria-hidden className="absolute -end-0.5 -top-0.5 rounded-full bg-background p-px"><ProgressRing percent={install.percent} className="size-3.5" /></span>
+          ) : notes[0] && <span aria-hidden className={cn('absolute end-0.5 top-0.5 size-2.5 rounded-full ring-2 ring-background', notes[0].dot)} />}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="flex w-52 flex-col gap-0.5" onPointerDown={() => { byPointer.current = true }} onKeyDown={() => { byPointer.current = false }} onCloseAutoFocus={(e) => { if (byPointer.current) e.preventDefault() }}>
@@ -277,6 +305,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
       <Icon className="size-4" />
       <span className="truncate">{label}</span>
       {(id === 'torrents' || id === 'statistics') && <StatusDots notes={notes[id]} />}
+      {id === 'settings' && <InstallRing className="ms-auto" />}
     </Button>
   )
 
@@ -375,6 +404,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
               <span className="relative">
                 <Icon className="size-4.5 [:root[data-tab-labels=off]_&]:size-5" />
                 {id === 'torrents' && notes.torrents[0] && <span aria-hidden className={cn('absolute -end-1 -top-0.5 size-2 rounded-full ring-2 ring-background', notes.torrents[0].dot)} />}
+                {id === 'settings' && <InstallRing className="absolute -end-1.5 -top-1 rounded-full bg-background p-px [&_svg]:size-3" />}
               </span>
               {/* Hidden in Settings, the names stay for screen readers. */}
               <span className="max-w-full truncate text-xs [:root[data-tab-labels=off]_&]:sr-only">{label}</span>

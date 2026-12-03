@@ -3,6 +3,7 @@
 // web seed on GitHub, so it is added next to the current Web UI folder, and the Web UI path is then
 // pointed at the new folder.
 import type { Torrent } from '@/types'
+import type { InstallStep } from './updateInstall'
 import { isNewer, parseVersion, UPDATE_TORRENT_ASSET } from './updates'
 
 // Tags earlier versions put on their update torrents. The update torrents are now found by their
@@ -80,6 +81,8 @@ export interface InstallOptions {
   currentVersion?: string
   // Called once qBittorrent has taken the update's torrent.
   onAdded?: () => void
+  // Called as each part of the install starts.
+  onStep?: (step: InstallStep) => void
 }
 
 // The torrent of a release, which every release from 1.6.8 on has. Older folders can't be removed
@@ -139,7 +142,7 @@ export const pageActions = { reload: () => window.location.reload() }
 // removes the torrent, keeping the files. Throws an UpdateError; stopping it with `signal`
 // removes the torrent and its files.
 // Says whether the previous version's files were removed too.
-export async function installUpdate({ client, torrentUrl, version, currentPath, onProgress, signal, pollMs = 1000, stallMs = STALL_MS, currentVersion, onAdded }: InstallOptions): Promise<{ oldRemoved: boolean }> {
+export async function installUpdate({ client, torrentUrl, version, currentPath, onProgress, signal, pollMs = 1000, stallMs = STALL_MS, currentVersion, onAdded, onStep }: InstallOptions): Promise<{ oldRemoved: boolean }> {
   const target = updateTarget(currentPath, version)
   if (!target) throw new UpdateError('add')
   const mine = async () => (await client.getTorrentsInfo()).filter(torrent => torrent.name === target.name && sameFolder(torrent.save_path, target.savePath))
@@ -149,6 +152,7 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
   }
 
   // A torrent left by an earlier try carries on instead of being added twice.
+  onStep?.('preparing')
   try {
     if (!(await mine()).length) {
       const result = await client.addTorrents({
@@ -166,6 +170,7 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
   let forced = false
   let best = 0
   let lastMoved = Date.now()
+  onStep?.('downloading')
   onProgress(0)
   for (;;) {
     if (signal?.aborted) {
@@ -200,6 +205,7 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
     await sleep(pollMs, signal)
   }
 
+  onStep?.('switching')
   try {
     await client.setPreferences({ alternative_webui_path: target.webUiPath })
   } catch {

@@ -17,47 +17,19 @@ Built with React 19, TypeScript 7, Vite 8, and Tailwind CSS 4.
 
 ## Screenshots
 
-On a desktop, as a table with a torrent's details below it, and as cards. Without the menu bar, the pages are in the menu button at the top left:
+On a desktop, as a table with the filter sidebar and a torrent's details, and as cards:
 
 <p>
-  <img src="docs/screenshots/desktop-table.png" alt="The torrent list as a table on a desktop, with the selected torrent's details below it" width="49%">
+  <img src="docs/screenshots/desktop-table-filters.png" alt="The torrent table on a desktop with the filter sidebar beside it and the selected torrent's details below it" width="49%">
   <img src="docs/screenshots/desktop-cards.png" alt="The torrent list as cards on a desktop" width="49%">
 </p>
 
-With the menu bar on, a sidebar holds the pages:
-
-<p>
-  <img src="docs/screenshots/desktop-table-menubar.png" alt="The torrent table on a desktop with the sidebar of pages" width="49%">
-  <img src="docs/screenshots/desktop-cards-menubar.png" alt="The torrent cards on a desktop with the sidebar of pages" width="49%">
-</p>
-
-On a phone, as cards and as a table, without and with the tab bar:
+On a phone, as cards and as a table, and in dark mode:
 
 <p>
   <img src="docs/screenshots/mobile-cards.png" alt="The torrent list as cards on a phone" width="200">
   <img src="docs/screenshots/mobile-table.png" alt="The torrent list as a table on a phone" width="200">
-  <img src="docs/screenshots/mobile-cards-menubar.png" alt="The torrent cards on a phone with the tab bar" width="200">
-  <img src="docs/screenshots/mobile-table-menubar.png" alt="The torrent table on a phone with the tab bar" width="200">
-</p>
-
-With the filter sidebar open beside the table and a torrent's details below it, in light and dark mode:
-
-<p>
-  <img src="docs/screenshots/desktop-table-filters.png" alt="The torrent table on a desktop with the filter sidebar beside it and the selected torrent's details below it" width="49%">
-  <img src="docs/screenshots/desktop-table-filters-dark.png" alt="The torrent table in dark mode on a desktop with the filter sidebar beside it and the selected torrent's details below it" width="49%">
-</p>
-
-In dark mode, on a desktop and on a phone:
-
-<p>
-  <img src="docs/screenshots/desktop-table-dark.png" alt="The torrent table in dark mode on a desktop, with the selected torrent's details below it" width="66%">
   <img src="docs/screenshots/mobile-cards-dark.png" alt="The torrent cards in dark mode on a phone" width="200">
-</p>
-
-In monochrome (Settings, Colors), with statuses and speeds in plain text:
-
-<p>
-  <img src="docs/screenshots/desktop-table-monochrome.png" alt="The torrent table in monochrome on a desktop, with the selected torrent's details below it" width="66%">
 </p>
 
 ## Features

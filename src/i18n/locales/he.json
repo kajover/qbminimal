@@ -1249,7 +1249,6 @@
   "Untagged": "חסר־תגית",
   "Install update": "התקנת העדכון",
   "Install version {version}?": "להתקין את גרסה {version}?",
-  "Downloading update... {percent}%": "מוריד עדכון... {percent}%",
   "Couldn't add the update to qBittorrent": "לא ניתן היה להוסיף את העדכון ל-qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "הורדת העדכון לא מתקדמת. בדוק ש-qBittorrent יכול להגיע ל-github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent דיווח על שגיאה בהורדת העדכון",
@@ -1415,5 +1414,8 @@
   "Selected results": "תוצאות שנבחרו",
   "Add {count} torrents?": "להוסיף טורנטים ({count})?",
   "Couldn't change qBittorrent's language": "לא ניתן לשנות את השפה של qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent יכתוב שוב את היומן באנגלית לאחר הפעלה מחדש"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent יכתוב שוב את היומן באנגלית לאחר הפעלה מחדש",
+  "Preparing update...": "מכין עדכון...",
+  "Installing update {percent}%": "מתקין עדכון {percent}%",
+  "Switching to {version}...": "עובר לגרסה {version}..."
 }

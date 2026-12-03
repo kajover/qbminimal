@@ -1249,7 +1249,6 @@
   "Untagged": "Sans étiquette",
   "Install update": "Installer la mise à jour",
   "Install version {version}?": "Installer la version {version} ?",
-  "Downloading update... {percent}%": "Téléchargement de la mise à jour... {percent} %",
   "Couldn't add the update to qBittorrent": "Impossible d'ajouter la mise à jour à qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Le téléchargement de la mise à jour n'avance pas. Vérifiez que qBittorrent peut joindre github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent a signalé une erreur pendant le téléchargement de la mise à jour",
@@ -1415,5 +1414,8 @@
   "Selected results": "Résultats sélectionnés",
   "Add {count} torrents?": "Ajouter {count} torrents ?",
   "Couldn't change qBittorrent's language": "Impossible de changer la langue de qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent écrira de nouveau son journal en anglais après son redémarrage"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent écrira de nouveau son journal en anglais après son redémarrage",
+  "Preparing update...": "Préparation de la mise à jour...",
+  "Installing update {percent}%": "Installation de la mise à jour {percent} %",
+  "Switching to {version}...": "Passage à la version {version}..."
 }

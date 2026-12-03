@@ -1249,7 +1249,6 @@
   "Untagged": "بدون برچسب",
   "Install update": "نصب به‌روزرسانی",
   "Install version {version}?": "نسخهٔ {version} نصب شود؟",
-  "Downloading update... {percent}%": "در حال دانلود به‌روزرسانی... {percent}٪",
   "Couldn't add the update to qBittorrent": "افزودن به‌روزرسانی به qBittorrent ممکن نشد",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "دانلود به‌روزرسانی پیش نمی‌رود. بررسی کنید qBittorrent به github.com دسترسی دارد.",
   "qBittorrent reported an error while downloading the update": "qBittorrent هنگام دانلود به‌روزرسانی خطایی گزارش کرد",
@@ -1415,5 +1414,8 @@
   "Selected results": "نتایج انتخاب‌شده",
   "Add {count} torrents?": "{count} تورنت افزوده شود؟",
   "Couldn't change qBittorrent's language": "تغییر زبان qBittorrent ممکن نبود",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent پس از راه‌اندازی دوباره، گزارش خود را دوباره به انگلیسی می‌نویسد"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent پس از راه‌اندازی دوباره، گزارش خود را دوباره به انگلیسی می‌نویسد",
+  "Preparing update...": "در حال آماده‌سازی به‌روزرسانی...",
+  "Installing update {percent}%": "در حال نصب به‌روزرسانی {percent}٪",
+  "Switching to {version}...": "در حال رفتن به {version}..."
 }

@@ -1249,7 +1249,6 @@
   "Untagged": "タグなし",
   "Install update": "アップデートをインストール",
   "Install version {version}?": "バージョン {version} をインストールしますか?",
-  "Downloading update... {percent}%": "アップデートをダウンロード中... {percent}%",
   "Couldn't add the update to qBittorrent": "アップデートを qBittorrent に追加できませんでした",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "アップデートのダウンロードが進んでいません。qBittorrent が github.com に接続できるか確認してください。",
   "qBittorrent reported an error while downloading the update": "アップデートのダウンロード中に qBittorrent がエラーを報告しました",
@@ -1415,5 +1414,8 @@
   "Selected results": "選択した結果",
   "Add {count} torrents?": "{count} 個のトレントを追加しますか？",
   "Couldn't change qBittorrent's language": "qBittorrent の言語を変更できませんでした",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent を再起動すると、ログが再び英語で書かれます"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent を再起動すると、ログが再び英語で書かれます",
+  "Preparing update...": "アップデートを準備中...",
+  "Installing update {percent}%": "アップデートをインストール中 {percent}%",
+  "Switching to {version}...": "{version} に切り替え中..."
 }

@@ -436,6 +436,12 @@
   border-color: var(--border);
   color: var(--foreground);
 }
+:root[data-colors='off'] .tint-icon-fill > circle:first-child {
+  fill: var(--muted);
+}
+:root[data-colors='off'] .tint-icon-border > circle:first-child {
+  stroke: var(--border);
+}
 :root[data-colors='off'] .tint-ring {
   --tw-ring-color: var(--border);
   color: var(--foreground);

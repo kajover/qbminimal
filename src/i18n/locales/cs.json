@@ -1249,7 +1249,6 @@
   "Untagged": "Neoznačeno",
   "Install update": "Nainstalovat aktualizaci",
   "Install version {version}?": "Nainstalovat verzi {version}?",
-  "Downloading update... {percent}%": "Stahování aktualizace... {percent} %",
   "Couldn't add the update to qBittorrent": "Aktualizaci se nepodařilo přidat do qBittorrentu",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Stahování aktualizace se nehýbe. Zkontrolujte, zda se qBittorrent dostane na github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent ohlásil při stahování aktualizace chybu",
@@ -1415,5 +1414,8 @@
   "Selected results": "Vybrané výsledky",
   "Add {count} torrents?": "Přidat torrenty ({count})?",
   "Couldn't change qBittorrent's language": "Jazyk qBittorrentu se nepodařilo změnit",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent bude znovu psát protokol anglicky po restartu"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent bude znovu psát protokol anglicky po restartu",
+  "Preparing update...": "Příprava aktualizace...",
+  "Installing update {percent}%": "Instalace aktualizace {percent} %",
+  "Switching to {version}...": "Přepínání na {version}..."
 }

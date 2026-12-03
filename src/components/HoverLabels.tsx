@@ -121,13 +121,15 @@ export function HoverLabels() {
     setPosition({ left, top })
   }, [shown])
 
+  // One line, as wide as its text, up to the window's width (less the 4px kept clear on each
+  // side). Only a label wider than that wraps, and then fills its lines.
   if (!shown) return null
   return (
     <div
       ref={box}
       role="tooltip"
       style={position ?? { left: 0, top: 0, visibility: 'hidden' }}
-      className="pointer-events-none fixed z-[70] max-w-72 rounded-md bg-foreground px-2 py-1 text-xs text-balance text-background animate-in fade-in-0"
+      className="pointer-events-none fixed z-[70] w-max max-w-[calc(100vw-0.5rem)] rounded-md bg-foreground px-2 py-1 text-xs text-background animate-in fade-in-0"
     >
       {shown.text}
     </div>

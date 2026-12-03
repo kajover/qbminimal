@@ -15,17 +15,6 @@ function stateTone(state: string, completedOn: number): Tone {
   return 'muted'
 }
 
-// Each color is marked "tint", so the Monochrome choice under Settings > App can make it plain
-// (see index.css): "tint-fill" for a filled pill, "tint-border" for a bordered one.
-const TEXT: Record<Tone, string> = {
-  blue: 'tint text-blue-500',
-  green: 'tint text-green-500',
-  yellow: 'tint text-yellow-500',
-  red: 'tint text-red-500',
-  muted: 'tint text-muted-foreground',
-}
-
-export const getStateColor = (state: string, completedOn: number): string => TEXT[stateTone(state, completedOn)]
 // Status pills in qui's shape (a small bordered box) and in the states' colors. As in qui, the
 // usual moving, waiting and failed states are filled, with a tint of their color: downloading,
 // seeding, stalled, queued, paused (qBittorrent 4) and errors. The rest, such as stopped (completed
@@ -33,26 +22,66 @@ export const getStateColor = (state: string, completedOn: number): string => TEX
 // "tint", so Monochrome under Settings > App makes it plain (index.css).
 const FILLED_STATES = new Set(['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'pausedDL', 'pausedUP', 'error', 'missingFiles'])
 
+// The text color of each tone, shared by the pill and the icon.
+const TEXT: Record<Tone, string> = {
+  blue: 'text-blue-600 dark:text-blue-400',
+  green: 'text-green-700 dark:text-green-400',
+  yellow: 'text-yellow-700 dark:text-yellow-400',
+  red: 'text-red-600 dark:text-red-400',
+  muted: 'text-muted-foreground',
+}
+
 const FILLED: Record<Tone, string> = {
-  blue: 'tint tint-fill border-transparent bg-blue-500/15 text-blue-600 dark:text-blue-400',
-  green: 'tint tint-fill border-transparent bg-green-500/15 text-green-700 dark:text-green-400',
-  yellow: 'tint tint-fill border-transparent bg-yellow-500/15 text-yellow-700 dark:text-yellow-400',
-  red: 'tint tint-fill border-transparent bg-red-500/15 text-red-600 dark:text-red-400',
-  muted: 'tint tint-fill border-transparent bg-muted text-muted-foreground',
+  blue: 'bg-blue-500/15',
+  green: 'bg-green-500/15',
+  yellow: 'bg-yellow-500/15',
+  red: 'bg-red-500/15',
+  muted: 'bg-muted',
 }
 
 const BORDERED: Record<Tone, string> = {
-  blue: 'tint tint-border border-blue-500/60 text-blue-600 dark:text-blue-400',
-  green: 'tint tint-border border-green-600/70 text-green-700 dark:border-green-500/70 dark:text-green-400',
-  yellow: 'tint tint-border border-yellow-500/70 text-yellow-700 dark:text-yellow-400',
-  red: 'tint tint-border border-red-500/60 text-red-600 dark:text-red-400',
-  muted: 'tint tint-border text-muted-foreground',
+  blue: 'border-blue-500/60',
+  green: 'border-green-600/70 dark:border-green-500/70',
+  yellow: 'border-yellow-500/70',
+  red: 'border-red-500/60',
+  muted: '',
 }
 
 // The pill's shape and colors. The compact table and the cards make it lower, as qui's dense rows
 // do (COMPACT_ROWS finds it by its data-pill mark).
-export const getStatePill = (state: string, completedOn: number): string =>
-  `inline-flex w-fit max-w-full items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${(FILLED_STATES.has(state) ? FILLED : BORDERED)[stateTone(state, completedOn)]}`
+export function getStatePill(state: string, completedOn: number): string {
+  const tone = stateTone(state, completedOn)
+  const colors = FILLED_STATES.has(state) ? `tint-fill border-transparent ${FILLED[tone]}` : `tint-border ${BORDERED[tone]}`
+  return `inline-flex w-fit max-w-full items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap tint ${colors} ${TEXT[tone]}`
+}
+
+// Status icons in their pill's colors: the glyph in the pill's text color; the circle filled with
+// the pill's tint (no outline) where the pill is filled, else outlined 1px in the pill's border
+// color. 1.5 of the icon's 24 units is 1px at 16px, as thick as the pill's border; filled, the
+// disc reaches as far as the outline's outer edge. "tint-icon-*" lets Monochrome make it plain.
+const DISC: Record<Tone, string> = {
+  blue: '[&>circle:first-child]:fill-blue-500/15',
+  green: '[&>circle:first-child]:fill-green-500/15',
+  yellow: '[&>circle:first-child]:fill-yellow-500/15',
+  red: '[&>circle:first-child]:fill-red-500/15',
+  muted: '[&>circle:first-child]:fill-muted',
+}
+
+const RING: Record<Tone, string> = {
+  blue: '[&>circle:first-child]:stroke-blue-500/60',
+  green: '[&>circle:first-child]:stroke-green-600/70 dark:[&>circle:first-child]:stroke-green-500/70',
+  yellow: '[&>circle:first-child]:stroke-yellow-500/70',
+  red: '[&>circle:first-child]:stroke-red-500/60',
+  muted: '[&>circle:first-child]:stroke-border',
+}
+
+export function getStateIconStyle(state: string, completedOn: number): string {
+  const tone = stateTone(state, completedOn)
+  const circle = FILLED_STATES.has(state)
+    ? `tint-icon-fill [&>circle:first-child]:[r:10.75] [&>circle:first-child]:stroke-transparent ${DISC[tone]}`
+    : `tint-icon-border [&>circle:first-child]:[stroke-width:1.5] ${RING[tone]}`
+  return `tint ${circle} ${TEXT[tone]}`
+}
 
 const LABELS: Record<string, string> = {
   downloading: 'Downloading',

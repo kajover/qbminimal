@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Clock, HardDrive, Users } from 'lucide
 import { Checkbox } from '@/components/ui/checkbox'
 import { formatBytes } from '@/lib/format'
 import { getStateIcon } from '@/lib/stateIcons'
-import { DOWN_SPEED_COLOR, formatEta, getStateColor, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
+import { DOWN_SPEED_COLOR, formatEta, getStateIconStyle, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { RowProps } from '@/hooks/useRowPress'
 import type { Torrent } from '@/types'
@@ -93,7 +93,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
               onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
             />
           )}
-          {createElement(getStateIcon(torrent.state, torrent.completion_on), { 'aria-hidden': true, className: cn('size-4 shrink-0', getStateColor(torrent.state, torrent.completion_on)) })}
+          {createElement(getStateIcon(torrent.state, torrent.completion_on), { 'aria-hidden': true, className: cn('size-4 shrink-0', getStateIconStyle(torrent.state, torrent.completion_on)) })}
           <span data-pill className={cn(getStatePill(torrent.state, torrent.completion_on), 'px-1.5 py-0')} title={torrent.error || undefined}>
             {getStateLabel(torrent.state, torrent.completion_on)}
           </span>
@@ -124,12 +124,14 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           </Fact>
         </div>
         {/* As in the table: the bar, and the percentage at its end, in whole percents rounded down
-            so only a finished torrent reads 100%. Right-aligned, so the % ends where the facts do. */}
+            so only a finished torrent reads 100%. Right-aligned, so the % ends where the facts do.
+            The percentage's box is trimmed to its digits (padded back to a line), so the bar sits on
+            the digits' middle whatever the font's line spacing. */}
         <div className="mt-1 flex items-center gap-2">
           <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
             <div className="h-full bg-primary transition-[width]" style={{ width: `${torrent.progress * 100}%` }} />
           </div>
-          <span className="w-9 shrink-0 text-end text-xs text-muted-foreground tabular-nums">{Math.floor(torrent.progress * 100)}%</span>
+          <span className="w-9 shrink-0 py-[calc((1lh-1cap)/2)] text-end text-xs text-muted-foreground tabular-nums [text-box:trim-both_cap_alphabetic]">{Math.floor(torrent.progress * 100)}%</span>
         </div>
         </div>
       </div>

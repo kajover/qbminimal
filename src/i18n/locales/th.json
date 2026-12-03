@@ -1249,7 +1249,6 @@
   "Untagged": "ไม่ติดแท็ก",
   "Install update": "ติดตั้งอัปเดต",
   "Install version {version}?": "ติดตั้งเวอร์ชัน {version} หรือไม่?",
-  "Downloading update... {percent}%": "กำลังดาวน์โหลดอัปเดต... {percent}%",
   "Couldn't add the update to qBittorrent": "เพิ่มอัปเดตลงใน qBittorrent ไม่ได้",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "การดาวน์โหลดอัปเดตไม่คืบหน้า ตรวจสอบว่า qBittorrent เข้าถึง github.com ได้",
   "qBittorrent reported an error while downloading the update": "qBittorrent รายงานข้อผิดพลาดขณะดาวน์โหลดอัปเดต",
@@ -1415,5 +1414,8 @@
   "Selected results": "ผลลัพธ์ที่เลือก",
   "Add {count} torrents?": "เพิ่ม {count} ทอร์เรนต์หรือไม่?",
   "Couldn't change qBittorrent's language": "เปลี่ยนภาษาของ qBittorrent ไม่ได้",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent จะเขียนบันทึกเป็นภาษาอังกฤษอีกครั้งหลังจากรีสตาร์ท"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent จะเขียนบันทึกเป็นภาษาอังกฤษอีกครั้งหลังจากรีสตาร์ท",
+  "Preparing update...": "กำลังเตรียมอัปเดต...",
+  "Installing update {percent}%": "กำลังติดตั้งอัปเดต {percent}%",
+  "Switching to {version}...": "กำลังเปลี่ยนเป็น {version}..."
 }

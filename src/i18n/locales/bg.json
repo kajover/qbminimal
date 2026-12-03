@@ -1249,7 +1249,6 @@
   "Untagged": "Без етикет",
   "Install update": "Инсталиране на актуализацията",
   "Install version {version}?": "Да се инсталира ли версия {version}?",
-  "Downloading update... {percent}%": "Изтегляне на актуализацията... {percent}%",
   "Couldn't add the update to qBittorrent": "Актуализацията не можа да се добави към qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Изтеглянето на актуализацията не напредва. Проверете дали qBittorrent има достъп до github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent съобщи за грешка при изтеглянето на актуализацията",
@@ -1415,5 +1414,8 @@
   "Selected results": "Избрани резултати",
   "Add {count} torrents?": "Да се добавят ли торентите ({count})?",
   "Couldn't change qBittorrent's language": "Езикът на qBittorrent не можа да се промени",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent ще пише дневника си отново на английски след рестартиране"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent ще пише дневника си отново на английски след рестартиране",
+  "Preparing update...": "Подготовка на актуализацията...",
+  "Installing update {percent}%": "Инсталиране на актуализацията {percent}%",
+  "Switching to {version}...": "Превключване към {version}..."
 }

@@ -1249,7 +1249,6 @@
   "Untagged": "Etiketlenmemiş",
   "Install update": "Güncellemeyi yükle",
   "Install version {version}?": "{version} sürümü yüklensin mi?",
-  "Downloading update... {percent}%": "Güncelleme indiriliyor... %{percent}",
   "Couldn't add the update to qBittorrent": "Güncelleme qBittorrent'e eklenemedi",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Güncelleme indirmesi ilerlemiyor. qBittorrent'in github.com'a ulaşabildiğini kontrol edin.",
   "qBittorrent reported an error while downloading the update": "qBittorrent güncellemeyi indirirken bir hata bildirdi",
@@ -1415,5 +1414,8 @@
   "Selected results": "Seçili sonuçlar",
   "Add {count} torrents?": "{count} torrent eklensin mi?",
   "Couldn't change qBittorrent's language": "qBittorrent'in dili değiştirilemedi",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent yeniden başlatıldıktan sonra günlüğünü yine İngilizce yazar"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent yeniden başlatıldıktan sonra günlüğünü yine İngilizce yazar",
+  "Preparing update...": "Güncelleme hazırlanıyor...",
+  "Installing update {percent}%": "Güncelleme yükleniyor %{percent}",
+  "Switching to {version}...": "{version} sürümüne geçiliyor..."
 }

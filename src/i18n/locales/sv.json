@@ -1249,7 +1249,6 @@
   "Untagged": "Utan taggar",
   "Install update": "Installera uppdatering",
   "Install version {version}?": "Installera version {version}?",
-  "Downloading update... {percent}%": "Laddar ner uppdatering... {percent} %",
   "Couldn't add the update to qBittorrent": "Det gick inte att lägga till uppdateringen i qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Nedladdningen av uppdateringen går inte framåt. Kontrollera att qBittorrent når github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent rapporterade ett fel när uppdateringen laddades ner",
@@ -1415,5 +1414,8 @@
   "Selected results": "Markerade resultat",
   "Add {count} torrents?": "Lägga till torrenter ({count})?",
   "Couldn't change qBittorrent's language": "Kunde inte ändra språk i qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent skriver sin logg på engelska igen efter en omstart"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent skriver sin logg på engelska igen efter en omstart",
+  "Preparing update...": "Förbereder uppdatering...",
+  "Installing update {percent}%": "Installerar uppdatering {percent} %",
+  "Switching to {version}...": "Byter till {version}..."
 }

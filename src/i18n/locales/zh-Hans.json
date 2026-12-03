@@ -1249,7 +1249,6 @@
   "Untagged": "无标签",
   "Install update": "安装更新",
   "Install version {version}?": "安装版本 {version}?",
-  "Downloading update... {percent}%": "正在下载更新... {percent}%",
   "Couldn't add the update to qBittorrent": "无法把更新添加到 qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "更新下载没有进展。请检查 qBittorrent 能否访问 github.com。",
   "qBittorrent reported an error while downloading the update": "qBittorrent 在下载更新时报告了错误",
@@ -1415,5 +1414,8 @@
   "Selected results": "所选结果",
   "Add {count} torrents?": "添加 {count} 个种子？",
   "Couldn't change qBittorrent's language": "无法更改 qBittorrent 的语言",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent 重启后会重新用英语写入日志"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent 重启后会重新用英语写入日志",
+  "Preparing update...": "正在准备更新...",
+  "Installing update {percent}%": "正在安装更新 {percent}%",
+  "Switching to {version}...": "正在切换到 {version}..."
 }

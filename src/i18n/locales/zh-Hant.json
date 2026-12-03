@@ -1249,7 +1249,6 @@
   "Untagged": "未標籤",
   "Install update": "安裝更新",
   "Install version {version}?": "安裝版本 {version}?",
-  "Downloading update... {percent}%": "正在下載更新... {percent}%",
   "Couldn't add the update to qBittorrent": "無法把更新加入 qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "更新下載沒有進展。請檢查 qBittorrent 能否連上 github.com。",
   "qBittorrent reported an error while downloading the update": "qBittorrent 在下載更新時回報了錯誤",
@@ -1415,5 +1414,8 @@
   "Selected results": "所選結果",
   "Add {count} torrents?": "要新增 {count} 個種子嗎？",
   "Couldn't change qBittorrent's language": "無法變更 qBittorrent 的語言",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent 重新啟動後會再次以英文寫入記錄"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent 重新啟動後會再次以英文寫入記錄",
+  "Preparing update...": "正在準備更新...",
+  "Installing update {percent}%": "正在安裝更新 {percent}%",
+  "Switching to {version}...": "正在切換到 {version}..."
 }

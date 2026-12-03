@@ -1249,7 +1249,6 @@
   "Untagged": "Tak Bertag",
   "Install update": "Pasang pembaruan",
   "Install version {version}?": "Pasang versi {version}?",
-  "Downloading update... {percent}%": "Mengunduh pembaruan... {percent}%",
   "Couldn't add the update to qBittorrent": "Tidak bisa menambahkan pembaruan ke qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Unduhan pembaruan tidak bergerak. Periksa apakah qBittorrent bisa menjangkau github.com.",
   "qBittorrent reported an error while downloading the update": "qBittorrent melaporkan kesalahan saat mengunduh pembaruan",
@@ -1415,5 +1414,8 @@
   "Selected results": "Hasil yang dipilih",
   "Add {count} torrents?": "Tambahkan {count} torrent?",
   "Couldn't change qBittorrent's language": "Tidak dapat mengubah bahasa qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent akan menulis lognya dalam bahasa Inggris lagi setelah dimulai ulang"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent akan menulis lognya dalam bahasa Inggris lagi setelah dimulai ulang",
+  "Preparing update...": "Menyiapkan pembaruan...",
+  "Installing update {percent}%": "Memasang pembaruan {percent}%",
+  "Switching to {version}...": "Beralih ke {version}..."
 }

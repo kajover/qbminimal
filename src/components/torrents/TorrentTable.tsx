@@ -9,7 +9,7 @@ import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
-import { DOWN_SPEED_COLOR, formatEta, getStatePill, getStateColor, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
+import { DOWN_SPEED_COLOR, formatEta, getStatePill, getStateIconStyle, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import type { SortDirection } from '@/lib/listSettings'
 import type { RowProps } from '@/hooks/useRowPress'
 import type { Torrent } from '@/types'
@@ -66,7 +66,7 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
       )
     case 'state_icon': {
       const label = getStateLabel(torrent.state, torrent.completion_on)
-      return createElement(getStateIcon(torrent.state, torrent.completion_on), { role: 'img', 'aria-label': label, className: cn('inline size-4 align-text-bottom', getStateColor(torrent.state, torrent.completion_on)) }, <title>{label}</title>)
+      return createElement(getStateIcon(torrent.state, torrent.completion_on), { role: 'img', 'aria-label': label, className: cn('inline size-4 align-text-bottom', getStateIconStyle(torrent.state, torrent.completion_on)) }, <title>{label}</title>)
     }
     case 'num_seeds': return pair(torrent.num_seeds, torrent.num_complete)
     case 'num_leechs': return pair(torrent.num_leechs, torrent.num_incomplete)

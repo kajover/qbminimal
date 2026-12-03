@@ -1249,7 +1249,6 @@
   "Untagged": "Χωρίς ετικέτα",
   "Install update": "Εγκατάσταση ενημέρωσης",
   "Install version {version}?": "Εγκατάσταση της έκδοσης {version};",
-  "Downloading update... {percent}%": "Λήψη ενημέρωσης... {percent}%",
   "Couldn't add the update to qBittorrent": "Δεν ήταν δυνατή η προσθήκη της ενημέρωσης στο qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Η λήψη της ενημέρωσης δεν προχωρά. Ελέγξτε ότι το qBittorrent μπορεί να φτάσει στο github.com.",
   "qBittorrent reported an error while downloading the update": "Το qBittorrent ανέφερε σφάλμα κατά τη λήψη της ενημέρωσης",
@@ -1415,5 +1414,8 @@
   "Selected results": "Επιλεγμένα αποτελέσματα",
   "Add {count} torrents?": "Προσθήκη {count} torrents;",
   "Couldn't change qBittorrent's language": "Αδυναμία αλλαγής της γλώσσας του qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "Το qBittorrent θα γράφει ξανά το αρχείο καταγραφής στα αγγλικά μετά την επανεκκίνησή του"
+  "qBittorrent writes its log in English again once it restarts": "Το qBittorrent θα γράφει ξανά το αρχείο καταγραφής στα αγγλικά μετά την επανεκκίνησή του",
+  "Preparing update...": "Προετοιμασία ενημέρωσης...",
+  "Installing update {percent}%": "Εγκατάσταση ενημέρωσης {percent}%",
+  "Switching to {version}...": "Μετάβαση στην {version}..."
 }

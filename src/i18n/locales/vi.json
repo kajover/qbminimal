@@ -1249,7 +1249,6 @@
   "Untagged": "Không được gắn thẻ",
   "Install update": "Cài đặt bản cập nhật",
   "Install version {version}?": "Cài đặt phiên bản {version}?",
-  "Downloading update... {percent}%": "Đang tải bản cập nhật... {percent}%",
   "Couldn't add the update to qBittorrent": "Không thể thêm bản cập nhật vào qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "Bản cập nhật không tải tiếp được. Hãy kiểm tra qBittorrent có truy cập được github.com không.",
   "qBittorrent reported an error while downloading the update": "qBittorrent báo lỗi khi tải bản cập nhật",
@@ -1415,5 +1414,8 @@
   "Selected results": "Kết quả đã chọn",
   "Add {count} torrents?": "Thêm {count} torrent?",
   "Couldn't change qBittorrent's language": "Không thể đổi ngôn ngữ của qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "qBittorrent sẽ ghi nhật ký bằng tiếng Anh trở lại sau khi khởi động lại"
+  "qBittorrent writes its log in English again once it restarts": "qBittorrent sẽ ghi nhật ký bằng tiếng Anh trở lại sau khi khởi động lại",
+  "Preparing update...": "Đang chuẩn bị bản cập nhật...",
+  "Installing update {percent}%": "Đang cài đặt bản cập nhật {percent}%",
+  "Switching to {version}...": "Đang chuyển sang {version}..."
 }

@@ -76,7 +76,7 @@ describe('install update', () => {
     // Another page opens, then Settings again.
     settings.unmount()
     renderIt()
-    expect(await screen.findByRole('status')).toHaveTextContent(/Downloading update/)
+    expect(await screen.findByRole('status')).toHaveTextContent(/Installing update/)
     expect(screen.queryByRole('button', { name: 'Install update' })).toBeNull()
     await screen.findByRole('button', { name: 'Reload' }, { timeout: 5000 })
   })

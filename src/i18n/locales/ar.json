@@ -1249,7 +1249,6 @@
   "Untagged": "غير موسوم",
   "Install update": "تثبيت التحديث",
   "Install version {version}?": "تثبيت الإصدار {version}؟",
-  "Downloading update... {percent}%": "جارٍ تنزيل التحديث... {percent}%",
   "Couldn't add the update to qBittorrent": "تعذّرت إضافة التحديث إلى qBittorrent",
   "The update download isn't moving. Check that qBittorrent can reach github.com.": "تنزيل التحديث متوقف. تأكد من أن qBittorrent يستطيع الوصول إلى github.com.",
   "qBittorrent reported an error while downloading the update": "أبلغ qBittorrent عن خطأ أثناء تنزيل التحديث",
@@ -1415,5 +1414,8 @@
   "Selected results": "النتائج المحددة",
   "Add {count} torrents?": "إضافة {count} تورنت؟",
   "Couldn't change qBittorrent's language": "تعذر تغيير لغة qBittorrent",
-  "qBittorrent writes its log in English again once it restarts": "سيكتب qBittorrent سجله بالإنجليزية مجددًا بعد إعادة تشغيله"
+  "qBittorrent writes its log in English again once it restarts": "سيكتب qBittorrent سجله بالإنجليزية مجددًا بعد إعادة تشغيله",
+  "Preparing update...": "جارٍ تجهيز التحديث...",
+  "Installing update {percent}%": "جارٍ تثبيت التحديث... {percent}%",
+  "Switching to {version}...": "جارٍ التبديل إلى {version}..."
 }
