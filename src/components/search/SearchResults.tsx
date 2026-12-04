@@ -4,7 +4,8 @@ import { pageScroller, ROOM_FOR_TABLE, WIDE } from '@/lib/pageScroll'
 import { useGrowingList } from '@/hooks/useGrowingList'
 import { useRowWindow } from '@/hooks/useRowWindow'
 import { createPortal } from 'react-dom'
-import { ArrowDown, ArrowUp, ArrowUpDown, CircleCheck, RotateCcw, Download, ExternalLink } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, CircleCheck, Copy, RotateCcw, Download, ExternalLink, MoreVertical, TextCursorInput } from 'lucide-react'
+import { copyAndSay } from '@/components/CopyButton'
 import { Checkbox } from '@/components/ui/checkbox'
 import { useLongPress } from '@/hooks/useLongPress'
 import { ViewSwitch } from '@/components/ViewSwitch'
@@ -120,11 +121,13 @@ function ResultCard({ result, details, isSelected, ticking, added, links, onTogg
 
 // Found torrents, sortable, 50 a page unless chosen otherwise: a table on wide screens and a list on phones.
 
-export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, onFilterChange, selection, onShown }: {
+export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarSlot, filters, onFilterChange, selection, onShown }: {
   // The search shown: another one starts again at the top, sorted by seeds.
   searchId: number | null
   results: SearchResult[]
   onAdd: (result: SearchResult) => void
+  // Puts a result's name in the search box, to search for it.
+  onSearchText: (text: string) => void
   // The column filters, kept by the page so the sidebar can show and change them.
   filters: ColumnFilters
   onFilterChange: (id: string, filter: ColumnFilter | null) => void
@@ -287,6 +290,7 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
   const sortLabel = COLUMNS.find(c => c.key === sort.key)?.label ?? ''
   const arrow = sort.desc ? '↓' : '↑'
 
+  const copy = (text: string, label: string) => void copyAndSay(text, label)
   // Smaller in the table, so its rows are as low as the torrent table's.
   const links = (result: SearchResult, inTable = false) => (
     <span className={cn('flex items-center', inTable ? 'gap-0.5' : 'gap-1')}>
@@ -300,6 +304,19 @@ export function SearchResults({ searchId, results, onAdd, toolbarSlot, filters, 
           <a href={result.descrLink} target="_blank" rel="noopener noreferrer" aria-label={t('Open its page')} title={t('Open its page')} onClick={(e) => e.stopPropagation()}><ExternalLink className="size-4" /></a>
         </Button>
       )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Actions for {label}', { label: result.fileName })} title={t('Actions')} onClick={(e) => e.stopPropagation()}>
+            <MoreVertical className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+          <DropdownMenuItem onClick={() => copy(result.fileName, t('Name'))}><Copy />{t('Copy name')}</DropdownMenuItem>
+          {result.fileUrl && <DropdownMenuItem onClick={() => copy(result.fileUrl, t('Download link'))}><Copy />{t('Copy download link')}</DropdownMenuItem>}
+          {result.descrLink && <DropdownMenuItem onClick={() => copy(result.descrLink, t('Page address'))}><Copy />{t('Copy page address')}</DropdownMenuItem>}
+          <DropdownMenuItem onClick={() => onSearchText(result.fileName)}><TextCursorInput />{t('Search for this name')}</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </span>
   )
 

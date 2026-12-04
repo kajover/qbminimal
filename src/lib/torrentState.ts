@@ -57,8 +57,9 @@ export function getStatePill(state: string, completedOn: number): string {
 
 // Status icons in their pill's colors: the glyph in the pill's text color; the circle filled with
 // the pill's tint (no outline) where the pill is filled, else outlined 1px in the pill's border
-// color. 1.5 of the icon's 24 units is 1px at 16px, as thick as the pill's border; filled, the
-// disc reaches as far as the outline's outer edge. "tint-icon-*" lets Monochrome make it plain.
+// color (see RING). 1.5 of the icon's 24 units is 1px at 16px, as thick as the pill's border;
+// filled, the disc reaches as far as the outline's outer edge. "tint-icon-*" lets Monochrome
+// make it plain.
 const DISC: Record<Tone, string> = {
   blue: '[&>circle:first-child]:fill-blue-500/15',
   green: '[&>circle:first-child]:fill-green-500/15',
@@ -67,6 +68,8 @@ const DISC: Record<Tone, string> = {
   muted: '[&>circle:first-child]:fill-muted',
 }
 
+// Exactly the pill's border colors (BORDERED): a ring of the same width in the same color looks
+// the same. Stronger ones looked darker than the border, even close up.
 const RING: Record<Tone, string> = {
   blue: '[&>circle:first-child]:stroke-blue-500/60',
   green: '[&>circle:first-child]:stroke-green-600/70 dark:[&>circle:first-child]:stroke-green-500/70',

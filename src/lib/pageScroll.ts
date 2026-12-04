@@ -14,6 +14,9 @@ export function pageScroller(): HTMLElement {
 // from the screen's edge as the tab bar would be, reaching into the page's bottom padding.
 export const FILL_BOTTOM = 'window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))]'
 export const FILL_PAGE = `flex flex-col gap-4 frame:h-full window-scroll:h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)] ${FILL_BOTTOM}`
+// The same room as a limit only: a short page stays short, a long one stops at the bottom, where
+// whatever inside may shrink (min-h-0) scrolls on its own.
+export const FIT_PAGE = `flex flex-col gap-4 frame:max-h-full window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)] ${FILL_BOTTOM}`
 
 // Desktop layouts wherever they fit, not only on wide screens: these parts span the page, so the
 // window's width tells their room. A table from a tablet up; the filters beside the list while it

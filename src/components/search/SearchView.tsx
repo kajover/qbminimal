@@ -242,7 +242,7 @@ export function SearchView() {
       <div className={cn('frame:flex frame:min-h-0 frame:flex-1', sidebarOpen && sideBySide && 'flex items-start gap-4 frame:items-stretch')}>
         {!sideBySide && <FilterSheet open={sheetOpen} onOpenChange={setSheetOpen} list={resultsColumn}>{sidebar}</FilterSheet>}
         <div ref={setResultsColumn} className="flex min-w-0 flex-1 flex-col gap-4 frame:min-h-0">
-          <SearchResults searchId={search.jobId ?? null} results={search.results} onAdd={(result) => setAdding([result])} toolbarSlot={toolbarSlot} filters={filters} onFilterChange={setFilter} selection={resultSelection} onShown={onShown} />
+          <SearchResults searchId={search.jobId ?? null} results={search.results} onAdd={(result) => setAdding([result])} onSearchText={(text) => { setPattern(text); document.getElementById('search-pattern')?.focus() }} toolbarSlot={toolbarSlot} filters={filters} onFilterChange={setFilter} selection={resultSelection} onShown={onShown} />
           {search.results.length === 0 && search.searched && !search.running && <p className="py-8 text-center text-sm text-muted-foreground">{t('Nothing found')}</p>}
           {/* Room for the selection bar above the tab bar, so it never covers the last card. */}
           {hasSelection && !barInHeader && <div aria-hidden className="h-10 shrink-0 wide:hidden" />}

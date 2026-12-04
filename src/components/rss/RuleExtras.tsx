@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { Eye, MoreVertical, Pencil, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Copy, Eraser, Eye, MoreVertical, Pencil, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
+import type { RSSRule } from '@/types'
 import { t } from '@/i18n'
 
 function MatchesDialog({ name, onClose }: { name: string; onClose: () => void }) {
@@ -40,9 +41,11 @@ function MatchesDialog({ name, onClose }: { name: string; onClose: () => void })
   )
 }
 
-function RenameDialog({ name, existing, onClose }: { name: string; existing: string[]; onClose: () => void }) {
+// Renames a rule, or with `clone` saves a copy of it under a new name. The copy starts with no
+// matches of its own.
+function NameDialog({ name, existing, clone, onClose }: { name: string; existing: string[]; clone?: RSSRule; onClose: () => void }) {
   const queryClient = useQueryClient()
-  const [value, setValue] = useState(name)
+  const [value, setValue] = useState(clone ? t('{name} (copy)', { name }) : name)
   const [saving, setSaving] = useState(false)
 
   const submit = async (e: FormEvent) => {
@@ -52,12 +55,13 @@ function RenameDialog({ name, existing, onClose }: { name: string; existing: str
     if (existing.includes(next)) return toast.error(t('A rule with this name already exists'))
     setSaving(true)
     try {
-      await qbitClient.renameRSSRule(name, next)
+      if (clone) await qbitClient.setRSSRule(next, { ...clone, lastMatch: '', previouslyMatchedEpisodes: [] })
+      else await qbitClient.renameRSSRule(name, next)
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
-      toast.success(t('Rule renamed'))
+      toast.success(clone ? t('Rule copied') : t('Rule renamed'))
       onClose()
     } catch (err) {
-      toast.error(t('Failed to rename rule'), { description: err instanceof Error ? err.message : undefined })
+      toast.error(clone ? t('Failed to copy rule') : t('Failed to rename rule'), { description: err instanceof Error ? err.message : undefined })
     } finally {
       setSaving(false)
     }
@@ -67,13 +71,13 @@ function RenameDialog({ name, existing, onClose }: { name: string; existing: str
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t('Rename rule')}</DialogTitle>
+          <DialogTitle>{clone ? t('Copy rule') : t('Rename rule')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3">
           <Input aria-label={t('New rule name')} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>{t('Cancel')}</Button>
-            <Button type="submit" disabled={saving}><Pencil />{t('Rename')}</Button>
+            <Button type="submit" disabled={saving}>{clone ? <Copy /> : <Pencil />}{clone ? t('Copy') : t('Rename')}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -81,9 +85,42 @@ function RenameDialog({ name, existing, onClose }: { name: string; existing: str
   )
 }
 
-// One rule's actions behind a menu, as for each feed: its matches, rename, edit and delete.
-export function RuleMenu({ name, existing, onEdit, onDelete }: { name: string; existing: string[]; onEdit: () => void; onDelete: () => void }) {
-  const [open, setOpen] = useState<'matches' | 'rename' | null>(null)
+// Forgets the episodes a rule has added, so the smart episode filter takes them again.
+function ClearEpisodesDialog({ name, rule, onClose }: { name: string; rule: RSSRule; onClose: () => void }) {
+  const queryClient = useQueryClient()
+  const [saving, setSaving] = useState(false)
+  const clear = async () => {
+    setSaving(true)
+    try {
+      await qbitClient.setRSSRule(name, { ...rule, previouslyMatchedEpisodes: [] })
+      await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
+      toast.success(t('Downloaded episodes cleared'))
+      onClose()
+    } catch (err) {
+      toast.error(t('Failed to save rule'), { description: err instanceof Error ? err.message : undefined })
+    } finally {
+      setSaving(false)
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('Clear downloaded episodes?')}</DialogTitle>
+          <DialogDescription>{t('Episodes {name} has added: {count}. Cleared, the rule can add them again.', { name, count: rule.previouslyMatchedEpisodes?.length ?? 0 })}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>{t('Cancel')}</Button>
+          <Button type="button" disabled={saving} onClick={clear}><Eraser />{t('Clear')}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+// One rule's actions behind a menu, as for each feed: its matches, rename, copy, edit and delete.
+export function RuleMenu({ name, rule, existing, onEdit, onDelete }: { name: string; rule: RSSRule; existing: string[]; onEdit: () => void; onDelete: () => void }) {
+  const [open, setOpen] = useState<'matches' | 'rename' | 'clone' | 'clear' | null>(null)
   return (
     <>
       <DropdownMenu>
@@ -97,11 +134,15 @@ export function RuleMenu({ name, existing, onEdit, onDelete }: { name: string; e
           <DropdownMenuItem onClick={() => setOpen('rename')}><Pencil className="size-4" />{t('Rename')}</DropdownMenuItem>
           {/* Not the pencil, which renames, as everywhere else. */}
           <DropdownMenuItem onClick={onEdit}><SlidersHorizontal className="size-4" />{t('Edit')}</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setOpen('clone')}><Copy className="size-4" />{t('Copy rule')}</DropdownMenuItem>
+          {(rule.previouslyMatchedEpisodes?.length ?? 0) > 0 && <DropdownMenuItem onClick={() => setOpen('clear')}><Eraser className="size-4" />{t('Clear downloaded episodes')}</DropdownMenuItem>}
           <DropdownMenuItem variant="destructive" onClick={onDelete}><Trash2 className="size-4" />{t('Delete')}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       {open === 'matches' && <MatchesDialog name={name} onClose={() => setOpen(null)} />}
-      {open === 'rename' && <RenameDialog name={name} existing={existing} onClose={() => setOpen(null)} />}
+      {open === 'rename' && <NameDialog name={name} existing={existing} onClose={() => setOpen(null)} />}
+      {open === 'clone' && <NameDialog name={name} existing={existing} clone={rule} onClose={() => setOpen(null)} />}
+      {open === 'clear' && <ClearEpisodesDialog name={name} rule={rule} onClose={() => setOpen(null)} />}
     </>
   )
 }

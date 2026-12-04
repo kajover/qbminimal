@@ -12,7 +12,7 @@ import { finishNoticesOn, notifyInBackground } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
 import { isErrored } from '@/lib/statusNotes'
 import { recordSpeeds, recordTorrentSpeeds } from '@/lib/speedHistory'
-import type { RSSRule, Torrent } from '@/types'
+import type { RSSRule, Torrent, TorrentPeers } from '@/types'
 import { t } from '@/i18n'
 
 // React Query hooks over the API client. Every query only runs once signed in, because the app
@@ -155,7 +155,13 @@ const perTorrent = <T>(hash: string, part: string, load: () => Promise<T>, refet
 
 export const useTorrentFiles = (hash: string) => useQuery(perTorrent(hash, 'files', () => qbitClient.getTorrentFiles(hash)))
 export const useTorrentTrackers = (hash: string) => useQuery(perTorrent(hash, 'trackers', () => qbitClient.getTorrentTrackers(hash)))
-export const useTorrentPeers = (hash: string) => useQuery(perTorrent(hash, 'peers', () => qbitClient.getTorrentPeers(hash)))
+// Each refresh sends back the list it has, so only the peers that changed come again.
+const peersQuery = (client: QueryClient, hash: string) =>
+  perTorrent(hash, 'peers', () => qbitClient.getTorrentPeers(hash, client.getQueryData<TorrentPeers>(['torrent', hash, 'peers'])))
+export function useTorrentPeers(hash: string) {
+  const client = useQueryClient()
+  return useQuery(peersQuery(client, hash))
+}
 // The other tabs' lists, fetched soon after the details open, so a first switch to a tab shows them
 // at once. Not straight away: going through the list with the details open fetches only where it stops.
 export function usePrefetchDetails(hash: string) {
@@ -164,7 +170,7 @@ export function usePrefetchDetails(hash: string) {
     const timer = setTimeout(() => {
       void client.prefetchQuery(perTorrent(hash, 'files', () => qbitClient.getTorrentFiles(hash)))
       void client.prefetchQuery(perTorrent(hash, 'trackers', () => qbitClient.getTorrentTrackers(hash)))
-      void client.prefetchQuery(perTorrent(hash, 'peers', () => qbitClient.getTorrentPeers(hash)))
+      void client.prefetchQuery(peersQuery(client, hash))
     }, 400)
     return () => clearTimeout(timer)
   }, [client, hash])
@@ -252,7 +258,26 @@ export const useRemoveRSSRule = () => useServerChange((name: string) => qbitClie
 
 // --- Logs ---
 
-export const useLogs = (levels: LogLevels) =>
-  useQuery({ queryKey: ['logs', 'main', levels], queryFn: () => qbitClient.getLogs(levels), refetchInterval: NORMAL })
-export const usePeerLog = (enabled: boolean) =>
-  useQuery({ queryKey: ['logs', 'peers'], queryFn: () => qbitClient.getPeerLog(), enabled, refetchInterval: NORMAL })
+// After the first fetch only entries newer than the last one held are asked for, and added to it.
+// A restart of qBittorrent numbers its log from 0 again, but it also ends the sign-in, which
+// clears these lists.
+// qBittorrent keeps this many of each log and drops older ones; so does the list held here, which
+// otherwise would grow for as long as the page stays open.
+const LOG_LIMIT = 20_000
+function growingLog<T extends { id: number }>(client: QueryClient, queryKey: QueryKey, load: (lastKnownId: number) => Promise<T[]>) {
+  return async () => {
+    const held = client.getQueryData<T[]>(queryKey)
+    const fresh = await load(held?.at(-1)?.id ?? -1)
+    return held ? (fresh.length ? [...held, ...fresh].slice(-LOG_LIMIT) : held) : fresh
+  }
+}
+export function useLogs(levels: LogLevels) {
+  const client = useQueryClient()
+  const queryKey = ['logs', 'main', levels]
+  return useQuery({ queryKey, queryFn: growingLog(client, queryKey, id => qbitClient.getLogs(levels, id)), refetchInterval: NORMAL })
+}
+export function usePeerLog(enabled: boolean) {
+  const client = useQueryClient()
+  const queryKey = ['logs', 'peers']
+  return useQuery({ queryKey, queryFn: growingLog(client, queryKey, id => qbitClient.getPeerLog(id)), enabled, refetchInterval: NORMAL })
+}

@@ -16,7 +16,7 @@ describe('renaming', () => {
   it('moves a category\'s torrents to the new name and keeps its save path', async () => {
     const api = client()
     await renameCategory(api, torrents, 'Linux', 'Distros', '/data/linux')
-    expect(api.createCategory).toHaveBeenCalledWith('Distros', '/data/linux')
+    expect(api.createCategory).toHaveBeenCalledWith('Distros', '/data/linux', undefined)
     expect(api.setCategory).toHaveBeenCalledWith(['a', 'c'], 'Distros')
     expect(api.removeCategories).toHaveBeenCalledWith(['Linux'])
   })

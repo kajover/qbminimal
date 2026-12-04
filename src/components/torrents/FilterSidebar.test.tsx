@@ -100,7 +100,7 @@ describe('the filter sidebar', () => {
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'New category name' }), 'Books')
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Save path (blank = default)' }), '/data/books')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
-    expect(api.createCategory).toHaveBeenCalledWith('Books', '/data/books')
+    expect(api.createCategory).toHaveBeenCalledWith('Books', '/data/books', { incomplete: 'global', downloadPath: '' })
   })
 
   it('renames a category, moving its torrents and keeping it chosen', async () => {
@@ -113,7 +113,7 @@ describe('the filter sidebar', () => {
     await userEvent.clear(name)
     await userEvent.type(name, 'Distros')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
-    expect(api.createCategory).toHaveBeenCalledWith('Distros', '/data/linux')
+    expect(api.createCategory).toHaveBeenCalledWith('Distros', '/data/linux', { incomplete: 'global', downloadPath: '' })
     expect(api.setCategory).toHaveBeenCalledWith(['h0'], 'Distros')
     expect(api.removeCategories).toHaveBeenCalledWith(['Linux'])
   })
@@ -125,8 +125,21 @@ describe('the filter sidebar', () => {
     const dialog = await screen.findByRole('dialog')
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Save path (blank = default)' }), '/data/video')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
-    expect(api.editCategory).toHaveBeenCalledWith('Video', '/data/video')
+    expect(api.editCategory).toHaveBeenCalledWith('Video', '/data/video', { incomplete: 'global', downloadPath: '' })
     expect(api.createCategory).not.toHaveBeenCalled()
+  })
+
+  it('creates a subcategory with a folder of its own for incomplete files', async () => {
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Video' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New subcategory' }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('textbox', { name: 'New category name' })).toHaveValue('Video/')
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'New category name' }), 'Films')
+    await userEvent.selectOptions(within(dialog).getByRole('combobox', { name: 'Incomplete files' }), 'own')
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Folder for incomplete files' }), '/data/incomplete')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Create' }))
+    expect(api.createCategory).toHaveBeenCalledWith('Video/Films', '', { incomplete: 'own', downloadPath: '/data/incomplete' })
   })
 
   it('renames a tag on every torrent that has it, and refuses a name in use', async () => {

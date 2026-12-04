@@ -13,6 +13,10 @@ const API_FEATURES = {
   creatorIgnoreDotfiles: [2, 16, 0],
   // transfer/pauseSession and transfer/resumeSession
   sessionPause: [2, 16, 2],
+  // torrents/cancelFetchMetadata
+  cancelMetadata: [2, 17, 0],
+  // Seeding limits per category
+  categoryShareLimits: [2, 16, 2],
 } as const
 
 export type ApiFeature = keyof typeof API_FEATURES

@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { Check, ChevronDown, ChevronRight, Download, File, Folder, Pencil, SquareMinus, SquarePlus } from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Download, File, Folder, Pencil, Replace, SquareMinus, SquarePlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { NativeSelect } from '@/components/NativeSelect'
@@ -13,6 +13,7 @@ import { allNodePaths, buildFileTree, filterFileTree, folderPaths, sortFileTree,
 import { disguiseFiles, useIncognito } from '@/lib/incognito'
 import { CopyButton } from '@/components/CopyButton'
 import { SearchInput } from '@/components/SearchInput'
+import { MultiRenameDialog } from './MultiRenameDialog'
 import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
 import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -98,6 +99,7 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
   const action = useTorrentAction()
   const canServe = useApiFeature('fileDownload')
   const [renaming, setRenaming] = useState<string | null>(null)
+  const [multiRename, setMultiRename] = useState(false)
   const [closed, setClosed] = useState<Set<string>>(new Set())
   const [search, setSearch] = useState('')
   // Rows opened on phones for their details.
@@ -309,6 +311,9 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
       {/* The search, how many files there are and their size, and the sorting, on one row. */}
       <div className="flex items-center gap-2 px-2 pb-1.5">
         <SearchInput aria-label={t('Search')} placeholder={t('Search')} value={search} onValueChange={setSearch} className="w-40 min-w-0 shrink sm:w-64" inputClassName="h-7 text-xs" />
+        <Button type="button" variant="ghost" size="icon" className="size-7 shrink-0" disabled={incognito || !all.length} aria-label={t('Rename files')} title={incognito ? t('Renaming is off in incognito mode') : t('Rename files')} onClick={() => setMultiRename(true)}>
+          <Replace className="size-3.5" />
+        </Button>
         <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">
           {all.length === 1 ? t('1 file ({size})', { size: bytes(all) }) : t('{count} files ({size})', { count: all.length, size: bytes(all) })}
         </span>
@@ -332,7 +337,7 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
           : tree.length === 0 ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Nothing matches')}</p>
           : tree.map(node => render(node, 0))}
       </div>
-
+      <MultiRenameDialog key={String(multiRename)} hash={hash} files={all} open={multiRename} onOpenChange={setMultiRename} />
     </div>
   )
 }

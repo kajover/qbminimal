@@ -1,4 +1,5 @@
-import { CheckCheck, Clock, Folder, FolderInput, Link, MoreVertical, Pencil, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
+import { copyAndSay } from '@/components/CopyButton'
+import { CheckCheck, Clock, Copy, Folder, FolderInput, Link, MoreVertical, Pencil, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { getRSSParent } from '@/lib/rss'
@@ -67,6 +68,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
           [t('Rename'), Pencil, () => onPrompt({ kind: 'rename', path: feed.path, isFolder: false })],
           [t('Move to folder'), FolderInput, () => onPrompt({ kind: 'move', path: feed.path })],
           [t('Change address'), Link, () => onPrompt({ kind: 'url', feed })],
+          [t('Copy address'), Copy, () => void copyAndSay(feed.url, t('Feed address'))],
           [t('Refresh time'), Clock, () => onPrompt({ kind: 'interval', feed })],
           [t('Delete'), Trash2, () => onPrompt({ kind: 'remove', path: feed.path, isFolder: false }), true],
         ])}

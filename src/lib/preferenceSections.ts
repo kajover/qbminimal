@@ -101,6 +101,8 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         prefs: [
           bool('excluded_file_names_enabled', () => t('Skip files matching these names')),
           { key: 'excluded_file_names', get label() { return t('Names or patterns, one per line') }, type: 'textarea', dependsOn: 'excluded_file_names_enabled' },
+          // Such files are set to "Do not download", like "readme" or "setup.".
+          bool('exclude_files_without_extension', () => t('Skip files without an extension')),
         ],
       },
       {
@@ -395,6 +397,8 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           bool('confirm_remove_all_tags', () => t('Confirm removing all tags (qBittorrent\'s own interface)')),
           bool('confirm_remove_tracker_from_all_torrents', () => t('Confirm removing a tracker from all torrents (qBittorrent\'s own interface)')),
           bool('recheck_completed_torrents', () => t('Recheck torrents when they complete')),
+          bool('start_paused', () => t('Start with every transfer paused')),
+          int('shutdown_timeout', () => t('Wait for trackers when quitting (-1 = no limit)'), { unit: 'seconds' }),
           text('app_instance_name', () => t('Instance name')),
           int('refresh_interval', () => t('Refresh interval'), { unit: 'ms' }),
           bool('resolve_peer_host_names', () => t('Resolve peer host names')),
@@ -414,6 +418,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         prefs: [
           int('bdecode_depth_limit', () => t('Bdecode depth limit')),
           int('bdecode_token_limit', () => t('Bdecode token limit')),
+          int('load_torrent_max_directory_depth', () => t('Deepest folder level in a .torrent file')),
           int('async_io_threads', () => t('Asynchronous I/O threads')),
           int('hashing_threads', () => t('Hashing threads')),
           int('file_pool_size', () => t('File pool size')),

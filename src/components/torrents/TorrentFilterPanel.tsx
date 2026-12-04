@@ -1,26 +1,29 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderX, Globe, Pencil, Plus, Tag, Tags, Trash2, type LucideIcon } from 'lucide-react'
+import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
 import { FilterItem, ItemMenu, NothingMatches, Section, SidebarHeader } from '@/components/FilterSidebarParts'
 import { useSidebarSections } from '@/hooks/useSidebarSections'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AddFilterButton, ColumnFilterChips, type FilterTarget } from '@/components/ColumnFilters'
 import { activeCount } from '@/lib/columnFilters'
-import { useTorrentAction } from '@/hooks/useApi'
+import { useApiFeature, useTorrentAction, useTrackerMap } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { readStored, writeStored } from '@/lib/storage'
 import { renameCategory, renameTag } from '@/lib/renameLabels'
-import { choiceState, chosenCount, parseTags, STATUS_FILTERS, TRACKERLESS, UNCATEGORIZED, UNTAGGED, withChoice, type ChoiceState, type FilterList } from '@/lib/torrentFilters'
+import { getTrackerHost, choiceState, chosenCount, parseTags, STATUS_FILTERS, TRACKERLESS, UNCATEGORIZED, UNTAGGED, withChoice, type ChoiceState, type FilterList } from '@/lib/torrentFilters'
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
 import { saveFilterViews, sameFilters, upsertView, type FilterView } from '@/lib/filterViews'
 import type { Torrent, TorrentCategory } from '@/types'
 import { SaveViewButton } from './FilterViews'
+import { selectClass, ShareLimitDetails, ShareModeOptions } from './ShareLimitsForm'
+import { categoryLimitForm, incompleteFolder, type CategoryExtras, type IncompleteFolder } from '@/lib/categoryOptions'
+import { parseShareLimits, type ShareLimitMode } from '@/lib/shareLimits'
 import { t } from '@/i18n'
 
 // The names of the "none" choices, shown first in their sections.
@@ -84,9 +87,12 @@ const initialFolded = (): string[] => {
 const EMPTY_STATUSES_KEY = 'qbminimal.showEmptyStatuses'
 
 type Prompt =
-  | { kind: 'newCategory' }
-  | { kind: 'editCategory'; name: string; savePath: string }
+  | { kind: 'newCategory'; parent?: string }
+  | { kind: 'editCategory'; name: string; category?: TorrentCategory }
   | { kind: 'deleteCategory'; name: string }
+  | { kind: 'deleteUnusedCategories'; names: string[] }
+  | { kind: 'deleteUnusedTags'; names: string[] }
+  | { kind: 'removeTracker'; host: string; count: number }
   | { kind: 'newTags' }
   | { kind: 'editTag'; name: string }
   | { kind: 'deleteTag'; name: string }
@@ -100,17 +106,28 @@ interface PromptDialogProps {
   torrents: readonly Torrent[]
   // The names already taken, which a new or renamed one can't use.
   taken: { categories: string[]; tags: string[]; views: string[] }
-  onDeleted: (list: FilterList, value: string) => void
+  onDeleted: (list: FilterList, values: string[]) => void
   onRenamed: (list: FilterList, from: string, to: string) => void
   onRenameView: (from: string, to: string) => void
   onDeleteView: (name: string) => void
 }
 
+const CATEGORY_REMOVAL_WARNINGS: Record<string, string> = {
+  get Remove() { return t('qBittorrent will remove torrents in this category without asking once they reach a limit, or right away if they\'re already past one. Their files are kept.') },
+  get RemoveWithContent() { return t('qBittorrent will remove torrents in this category and permanently delete their files without asking once they reach a limit, or right away if they\'re already past one.') },
+}
+
 // Creating, editing, renaming and deleting categories, tags and views, one small dialog at a time.
 function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, onRenameView, onDeleteView }: PromptDialogProps) {
   const action = useTorrentAction()
-  const [name, setName] = useState(prompt && 'name' in prompt ? prompt.name : '')
-  const [path, setPath] = useState(prompt?.kind === 'editCategory' ? prompt.savePath : '')
+  const { data: trackerMap } = useTrackerMap()
+  const [name, setName] = useState(prompt && 'name' in prompt ? prompt.name : prompt?.kind === 'newCategory' && prompt.parent ? `${prompt.parent}/` : '')
+  // A category's settings, from the one being edited.
+  const editing = prompt?.kind === 'editCategory' ? prompt.category : undefined
+  const [path, setPath] = useState(editing?.savePath ?? '')
+  const [folder, setFolder] = useState(() => incompleteFolder(editing))
+  const [limits, setLimits] = useState(() => categoryLimitForm(editing))
+  const limitsSupported = useApiFeature('categoryShareLimits')
   const run = (work: () => Promise<unknown>, failed: string, done: string, after?: () => void) =>
     action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.(); onClose() }, () => undefined)
   const clash = (list: string[], from?: string) => {
@@ -126,9 +143,15 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       if (!wanted) return void toast.error(t('Enter a category name'))
       const from = prompt.kind === 'editCategory' ? prompt.name : undefined
       if (clash(taken.categories, from)) return void toast.error(t('There is already a category called {name}', { name: wanted }))
-      if (!from) void run(() => qbitClient.createCategory(wanted, path.trim()), t('Failed to create category'), t('Category created'))
-      else if (wanted === from) void run(() => qbitClient.editCategory(from, path.trim()), t('Failed to change category'), t('Category saved'))
-      else void run(() => renameCategory(qbitClient, torrents, from, wanted, path.trim()), t('Failed to change category'), t('Category saved'), () => onRenamed('categories', from, wanted))
+      const extras: CategoryExtras = { ...folder }
+      if (limitsSupported) {
+        const parsed = parseShareLimits(limits)
+        if (!parsed) return void toast.error(t('Check the seeding limits'), { description: t('Use 0 or higher, with whole minutes. Leave a box blank for no limit.') })
+        extras.limits = parsed
+      }
+      if (!from) void run(() => qbitClient.createCategory(wanted, path.trim(), extras), t('Failed to create category'), t('Category created'))
+      else if (wanted === from) void run(() => qbitClient.editCategory(from, path.trim(), extras), t('Failed to change category'), t('Category saved'))
+      else void run(() => renameCategory(qbitClient, torrents, from, wanted, path.trim(), extras), t('Failed to change category'), t('Category saved'), () => onRenamed('categories', from, wanted))
     } else if (prompt.kind === 'newTags') {
       const tags = parseTags(name)
       if (!tags.length) return void toast.error(t('Enter at least one tag'))
@@ -147,15 +170,31 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       onDeleteView(prompt.name)
       onClose()
     } else if (prompt.kind === 'deleteCategory') {
-      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', prompt.name))
+      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', [prompt.name]))
+    } else if (prompt.kind === 'deleteUnusedCategories') {
+      void run(() => qbitClient.removeCategories(prompt.names), t('Failed to delete category'), t('Unused categories deleted'), () => onDeleted('categories', prompt.names))
+    } else if (prompt.kind === 'deleteUnusedTags') {
+      void run(() => qbitClient.deleteTags(prompt.names), t('Failed to delete tag'), t('Unused tags deleted'), () => onDeleted('tags', prompt.names))
+    } else if (prompt.kind === 'removeTracker') {
+      // qBittorrent removes trackers one torrent at a time; this host may be behind several URLs.
+      const urlsByHash = new Map<string, string[]>()
+      for (const [url, hashes] of Object.entries(trackerMap ?? {})) {
+        if (getTrackerHost(url) === prompt.host) hashes.forEach(hash => urlsByHash.set(hash, [...urlsByHash.get(hash) ?? [], url]))
+      }
+      void run(() => Promise.all([...urlsByHash].map(([hash, urls]) => qbitClient.removeTrackers(hash, urls))), t('Failed to remove tracker'), t('Tracker removed'), () => onDeleted('trackers', [prompt.host]))
     } else {
-      void run(() => qbitClient.deleteTags([prompt.name]), t('Failed to delete tag'), t('Tag deleted'), () => onDeleted('tags', prompt.name))
+      void run(() => qbitClient.deleteTags([prompt.name]), t('Failed to delete tag'), t('Tag deleted'), () => onDeleted('tags', [prompt.name]))
     }
   }
 
   const deleting = prompt?.kind === 'deleteCategory' || prompt?.kind === 'deleteTag' || prompt?.kind === 'deleteView'
+    || prompt?.kind === 'deleteUnusedCategories' || prompt?.kind === 'deleteUnusedTags' || prompt?.kind === 'removeTracker'
   const creating = prompt?.kind === 'newCategory' || prompt?.kind === 'newTags'
-  const title = !prompt ? '' : prompt.kind === 'newCategory' ? t('New category') : prompt.kind === 'editCategory' ? t('Edit category')
+  const category = prompt?.kind === 'newCategory' || prompt?.kind === 'editCategory'
+  const title = !prompt ? '' : prompt.kind === 'newCategory' ? (prompt.parent ? t('New subcategory') : t('New category')) : prompt.kind === 'editCategory' ? t('Edit category')
+    : prompt.kind === 'deleteUnusedCategories' ? t('Delete unused categories?')
+    : prompt.kind === 'deleteUnusedTags' ? t('Delete unused tags?')
+    : prompt.kind === 'removeTracker' ? t('Remove {host} from every torrent?', { host: prompt.host })
     : prompt.kind === 'newTags' ? t('New tags') : prompt.kind === 'editTag' ? t('Rename tag') : prompt.kind === 'renameView' ? t('Rename view')
     : prompt.kind === 'deleteCategory' ? t('Delete the {name} category?', { name: prompt.name })
     : prompt.kind === 'deleteView' ? t('Delete the {name} view?', { name: prompt.name })
@@ -163,15 +202,18 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
   const nameLabel = prompt?.kind === 'newCategory' ? t('New category name') : prompt?.kind === 'newTags' ? t('New tags, separated by commas') : t('Name')
   return (
     <Dialog open={!!prompt} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
+      {/* A category's settings can be taller than a phone held sideways, so the dialog scrolls. */}
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <form onSubmit={submit} className="grid gap-4">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
-            <DialogDescription className={cn(!deleting && prompt?.kind !== 'editTag' && 'sr-only')}>
+            <DialogDescription className={cn(!deleting && prompt?.kind !== 'editTag' && 'sr-only', 'break-words')}>
               {prompt?.kind === 'deleteCategory' ? t('Torrents in it will have no category. Their files stay where they are.')
                 : prompt?.kind === 'deleteTag' ? t('It will be removed from every torrent.')
                 : prompt?.kind === 'deleteView' ? t('Only the saved filters go. Torrents stay as they are.')
                 : prompt?.kind === 'editTag' ? t('Every torrent with this tag gets the new name.')
+                : prompt?.kind === 'deleteUnusedCategories' || prompt?.kind === 'deleteUnusedTags' ? t('No torrent has these: {names}', { names: prompt.names.join(', ') })
+                : prompt?.kind === 'removeTracker' ? t('Torrents with this tracker: {count}', { count: prompt.count })
                 : title}
             </DialogDescription>
           </DialogHeader>
@@ -181,17 +223,45 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
               <Input id="prompt-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
             </div>
           )}
-          {(prompt?.kind === 'newCategory' || prompt?.kind === 'editCategory') && (
-            <div className="grid gap-1.5">
-              <Label htmlFor="category-save-path" className="text-xs text-muted-foreground">{t('Save path (blank = default)')}</Label>
-              <Input id="category-save-path" value={path} onChange={(e) => setPath(e.target.value)} />
-            </div>
+          {category && (
+            <>
+              <div className="grid gap-1.5">
+                <Label htmlFor="category-save-path" className="text-xs text-muted-foreground">{t('Save path (blank = default)')}</Label>
+                <Input id="category-save-path" value={path} onChange={(e) => setPath(e.target.value)} />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="category-incomplete" className="text-xs text-muted-foreground">{t('Incomplete files')}</Label>
+                <select id="category-incomplete" value={folder.incomplete} onChange={(e) => setFolder({ ...folder, incomplete: e.target.value as IncompleteFolder })} className={cn(selectClass, 'h-9 text-sm')}>
+                  <option value="global">{t('Use qBittorrent\'s global setting')}</option>
+                  <option value="own">{t('In a folder of their own')}</option>
+                  <option value="savePath">{t('In the save path')}</option>
+                </select>
+              </div>
+              {folder.incomplete === 'own' && (
+                <div className="grid gap-1.5">
+                  <Label htmlFor="category-download-path" className="text-xs text-muted-foreground">{t('Folder for incomplete files')}</Label>
+                  <Input id="category-download-path" value={folder.downloadPath} onChange={(e) => setFolder({ ...folder, downloadPath: e.target.value })} />
+                </div>
+              )}
+              {/* Older qBittorrent versions have seeding limits only for each torrent. */}
+              {limitsSupported && (
+                <div className="@container grid gap-2">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="category-share-mode" className="text-xs text-muted-foreground">{t('Seeding limits')}</Label>
+                    <select id="category-share-mode" value={limits.mode} onChange={(e) => setLimits({ ...limits, mode: e.target.value as ShareLimitMode })} className={cn(selectClass, 'h-9 text-sm')}>
+                      <ShareModeOptions />
+                    </select>
+                  </div>
+                  {limits.mode === 'custom' && <ShareLimitDetails idPrefix="category-share" form={limits} onChange={setLimits} supportsAction warnings={CATEGORY_REMOVAL_WARNINGS} roomy />}
+                </div>
+              )}
+            </>
           )}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>{t('Cancel')}</Button>
             <Button type="submit" variant={deleting ? 'destructive' : 'default'} disabled={action.isPending}>
               {deleting ? <Trash2 /> : creating ? <Plus /> : <Pencil />}
-              {deleting ? t('Delete') : creating ? t('Create') : t('Save')}
+              {prompt?.kind === 'removeTracker' ? t('Remove') : deleting ? t('Delete') : creating ? t('Create') : t('Save')}
             </Button>
           </DialogFooter>
         </form>
@@ -208,26 +278,66 @@ interface FilterSidebarProps {
   views: FilterView[]
   onViewsChange: (views: FilterView[]) => void
   columnTargets: FilterTarget[]
+  // Starting, stopping and deleting every torrent a choice shows, from its menu.
+  groupActions: GroupActions
+}
+
+export interface GroupActions {
+  start: (torrents: Torrent[]) => void
+  forceStart: (torrents: Torrent[]) => void
+  stop: (torrents: Torrent[]) => void
+  remove: (torrents: Torrent[]) => void
+}
+
+// The actions on every torrent a choice shows, as qBittorrent offers them. Worked out when the
+// menu opens, so they cover what the choice shows then.
+function GroupItems({ list, listKey, value, actions }: { list: TorrentList; listKey: FilterList; value: string; actions: GroupActions }) {
+  const torrents = list.torrentsIn(listKey, value)
+  if (!torrents.length) return null
+  return (
+    <>
+      <DropdownMenuItem onClick={() => actions.start(torrents)}><Play />{t('Start torrents')}</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => actions.forceStart(torrents)}><Zap />{t('Force start torrents')}</DropdownMenuItem>
+      <DropdownMenuItem onClick={() => actions.stop(torrents)}><Pause />{t('Stop torrents')}</DropdownMenuItem>
+      <DropdownMenuItem variant="destructive" onClick={() => actions.remove(torrents)}><Trash2 />{t('Delete torrents')}</DropdownMenuItem>
+    </>
+  )
 }
 
 // Saved views, then status, categories, tags and trackers, each with tick boxes for any number of
 // choices and a count of the torrents each would show. A choice can also be excluded, hiding what it matches. Views, categories and tags can be added,
 // renamed, changed and deleted right here.
-export function FilterSidebar({ list, torrents, categories, tags, views, onViewsChange, columnTargets }: FilterSidebarProps) {
+export function FilterSidebar({ list, torrents, categories, tags, views, onViewsChange, columnTargets, groupActions }: FilterSidebarProps) {
   const { filters } = list
   const { folded, fold, searchProps, matching } = useSidebarSections(FOLDED_KEY, initialFolded)
   const [prompt, setPrompt] = useState<Prompt | null>(null)
   const [showEmpty, setShowEmpty] = useState(() => readStored(EMPTY_STATUSES_KEY) === 'true')
-  const items = (key: FilterList, id: string, menu?: (name: string) => ReactNode) => {
+  // Each choice's menu: its own items first, then the actions on its torrents. Choices with
+  // neither get none.
+  const items = (key: FilterList, id: string, own?: (name: string) => ReactNode) => {
+    const menu = (choice: Choice) => {
+      const mine = own && !choice.value.startsWith('\u0000') ? own(choice.value) : null
+      if (!mine && !choice.count) return undefined
+      return (
+        <ItemMenu name={choice.label}>
+          {mine}
+          {mine && choice.count > 0 && <DropdownMenuSeparator />}
+          {choice.count > 0 && <GroupItems list={list} listKey={key} value={choice.value} actions={groupActions} />}
+        </ItemMenu>
+      )
+    }
     let choices = choicesFor(key, list, categories, tags)
     // A picked or excluded status stays in sight, so it can be let go.
     if (key === 'statuses' && !showEmpty) choices = choices.filter(choice => choice.count > 0 || choiceState(filters, key, choice.value))
     const shown = matching(id, choices, choice => choice.label)
     if (!shown.length) return <NothingMatches />
-    return shown.map(choice => <ChoiceItem key={choice.value} list={list} listKey={key} choice={choice} menu={menu && !choice.value.startsWith('\u0000') ? menu(choice.value) : undefined} />)
+    return shown.map(choice => <ChoiceItem key={choice.value} list={list} listKey={key} choice={choice} menu={menu(choice)} />)
   }
-  // A deleted category or tag can't stay chosen, or it would hide every torrent.
-  const forget = (key: FilterList, value: string) => { if (choiceState(filters, key, value)) list.applyFilters(withChoice(filters, key, value, null)) }
+  // A deleted category, tag or tracker can't stay chosen, or it would hide every torrent.
+  const forget = (key: FilterList, values: string[]) => {
+    const next = values.reduce((current, value) => (choiceState(current, key, value) ? withChoice(current, key, value, null) : current), filters)
+    if (next !== filters) list.applyFilters(next)
+  }
   // The quick search narrows the views by name too.
   const query = list.query.trim().toLowerCase()
   const shownViews = matching('views', query ? views.filter(view => view.name.toLowerCase().includes(query)) : views, view => view.name)
@@ -248,6 +358,10 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   const removeView = (name: string) => changeViews(views.filter(view => view.name !== name))
   const categoryNames = Object.keys(categories).sort((a, b) => a.localeCompare(b))
   const tagNames = [...tags].sort((a, b) => a.localeCompare(b))
+  // Categories and tags no torrent has, for "Delete unused".
+  // qBittorrent deletes a category's subcategories with it, so one whose subcategories have torrents is in use.
+  const unusedCategories = categoryNames.filter(name => !torrents.some(torrent => torrent.category === name || torrent.category?.startsWith(`${name}/`)))
+  const unusedTags = tagNames.filter(name => !list.counts.tag[name])
   // Clears one section's choices, from its count.
   const clearList = (key: FilterList) => () => list.applyFilters({ ...filters, [key]: [], excluded: { ...filters.excluded, [key]: [] } })
   const toggleEmpty = () => {
@@ -308,29 +422,34 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
           </Button>
         )}
       >
-        {items('statuses', 'status')}
+        {items('statuses', 'status', () => null)}
       </Section>
 
       <Section id="categories" title={t('Categories')} icon={Folder} chosen={chosenCount(filters, 'categories')} onClear={clearList('categories')} folded={folded.includes('categories')} onFold={fold} onAdd={() => setPrompt({ kind: 'newCategory' })} addLabel={t('New category')} {...searchProps('categories')}>
         {items('categories', 'categories', name => (
-          <ItemMenu name={name}>
-            <DropdownMenuItem onClick={() => setPrompt({ kind: 'editCategory', name, savePath: categories[name]?.savePath ?? '' })}><Pencil />{t('Edit category')}</DropdownMenuItem>
+          <>
+            <DropdownMenuItem onClick={() => setPrompt({ kind: 'editCategory', name, category: categories[name] })}><Pencil />{t('Edit category')}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setPrompt({ kind: 'newCategory', parent: name })}><FolderPlus />{t('New subcategory')}</DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteCategory', name })}><Trash2 />{t('Delete')}</DropdownMenuItem>
-          </ItemMenu>
+            {unusedCategories.length > 0 && <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteUnusedCategories', names: unusedCategories })}><Trash2 />{t('Delete unused categories')}</DropdownMenuItem>}
+          </>
         ))}
       </Section>
 
       <Section id="tags" title={t('Tags')} icon={Tags} chosen={chosenCount(filters, 'tags')} onClear={clearList('tags')} folded={folded.includes('tags')} onFold={fold} onAdd={() => setPrompt({ kind: 'newTags' })} addLabel={t('New tags')} {...searchProps('tags')}>
         {items('tags', 'tags', name => (
-          <ItemMenu name={name}>
+          <>
             <DropdownMenuItem onClick={() => setPrompt({ kind: 'editTag', name })}><Pencil />{t('Rename')}</DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteTag', name })}><Trash2 />{t('Delete')}</DropdownMenuItem>
-          </ItemMenu>
+            {unusedTags.length > 0 && <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteUnusedTags', names: unusedTags })}><Trash2 />{t('Delete unused tags')}</DropdownMenuItem>}
+          </>
         ))}
       </Section>
 
       <Section id="trackers" title={t('Trackers')} icon={Globe} chosen={chosenCount(filters, 'trackers')} onClear={clearList('trackers')} folded={folded.includes('trackers')} onFold={fold} {...searchProps('trackers')}>
-        {items('trackers', 'trackers')}
+        {items('trackers', 'trackers', host => (
+          <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'removeTracker', host, count: list.counts.tracker[host] ?? 0 })}><Trash2 />{t('Remove from every torrent')}</DropdownMenuItem>
+        ))}
       </Section>
 
       {/* Keyed so each prompt starts with empty fields, or the category's own save path. */}

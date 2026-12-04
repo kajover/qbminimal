@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Check, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Check, Globe, Pencil, Plus, Trash2 } from 'lucide-react'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
@@ -24,6 +24,17 @@ const STATUS = perLanguage((): Record<number, [label: string, className: string]
 }))
 const statusOf = (tracker: TorrentTracker) => STATUS()[tracker.status] ?? [String(tracker.status), 'text-muted-foreground']
 const count = (value: number | undefined) => Math.max(value ?? 0, 0)
+
+// The same plain icon for every tracker, as in the sidebar: fetching each tracker's own icon would
+// tell it this address.
+function TrackerUrl({ url }: { url: string }) {
+  return (
+    <p className="flex items-start gap-1.5 font-mono" dir="ltr">
+      <Globe aria-hidden className="mt-px size-3.5 shrink-0 text-muted-foreground" />
+      <span className="min-w-0 break-all">{url}</span>
+    </p>
+  )
+}
 
 type SortField = 'url' | 'status' | 'tier' | 'seeds' | 'peers' | 'downloaded'
 const SORT_FIELDS = perLanguage((): [SortField, string][] => [
@@ -124,7 +135,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
       <li className="px-2 py-1.5 text-xs">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            <p className="break-all font-mono" dir="ltr">{tracker.url}</p>
+            <TrackerUrl url={tracker.url} />
             {tracker.msg && <p className="mt-0.5 text-muted-foreground">{tracker.msg}</p>}
             <p className="mt-0.5 text-muted-foreground tabular-nums">
               <span className={statusClass}>{statusLabel}</span>
@@ -143,7 +154,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
     <tr className="align-top hover:bg-muted/50" title={t('Seeds {seeds} · Peers {peers}', { seeds, peers })}>
       {/* The tracker's own message, such as an error, under its address. */}
       <td className="min-w-0 px-2 py-1.5">
-        <p className="break-all font-mono" dir="ltr">{tracker.url}</p>
+        <TrackerUrl url={tracker.url} />
         {tracker.msg && <p className="mt-0.5 text-muted-foreground">{tracker.msg}</p>}
       </td>
       <td className={cn('truncate px-2 py-1.5 whitespace-nowrap', statusClass)} title={statusLabel}>{statusLabel}</td>

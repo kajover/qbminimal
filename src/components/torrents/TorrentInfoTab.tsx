@@ -100,6 +100,8 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
           <Identity label={t('Hash')} value={x.hash} mark={{ 'data-details-close': '' }} />
           <Identity label={t('Hash (v2)')} value={x.infohash_v2} />
           <Identity label={t('Save path')} value={x.save_path} />
+          {/* The torrent's own folder, or its file when it has one. */}
+          <Identity label={t('Content path')} value={x.content_path} />
           {/* qBittorrent's temporary path; without one, incomplete files are in the save path, shown again. */}
           <Identity label={t('Incomplete files')} value={x.download_path || x.save_path} />
           <Identity label={t('Magnet link')} value={x.magnet_uri} full extra={exportButton} />

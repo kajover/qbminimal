@@ -13,6 +13,7 @@ import { SearchInput } from '@/components/SearchInput'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS } from './rssActions'
 import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
+import { ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
 import { t } from '@/i18n'
 
 const EMPTY_RULE: RSSRule = { enabled: true, mustContain: '', mustNotContain: '', useRegex: false, affectedFeeds: [], assignedCategory: '', savePath: '' }
@@ -21,6 +22,15 @@ interface Editing {
   name: string
   isNew: boolean
   rule: RSSRule
+  adding: RuleAdding
+}
+
+const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+
+// When the rule last added a torrent, in this device's format.
+function lastMatchText(lastMatch: string | undefined) {
+  const date = lastMatch ? new Date(lastMatch) : null
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleString() : t('Never')
 }
 
 export function RSSRules() {
@@ -75,6 +85,7 @@ export function RSSRules() {
     else toast.success(imported === 1 ? t('Imported 1 rule') : t('Imported {imported} rules', { imported }), { description: replaced > 0 ? t('{replaced} replaced a rule with the same name.', { replaced }) : undefined })
   }
   const update = (patch: Partial<RSSRule>) => setEditing(current => current && { ...current, rule: { ...current.rule, ...patch } })
+  const updateAdding = (patch: Partial<RuleAdding>) => setEditing(current => current && { ...current, adding: { ...current.adding, ...patch } })
 
   const open = (next: Editing) => {
     setEditing(next)
@@ -90,11 +101,7 @@ export function RSSRules() {
       toast.error(t('A rule with this name already exists'))
       return
     }
-    // Newer qBittorrent versions keep these in torrentParams, which takes priority when present.
-    const { rule } = editing
-    const def: RSSRule = rule.torrentParams
-      ? { ...rule, torrentParams: { ...rule.torrentParams, category: rule.assignedCategory, save_path: rule.savePath } }
-      : rule
+    const def = withRuleAdding(editing.rule, editing.adding)
     try {
       await setRule.mutateAsync({ name, rule: def })
       toast.success(t('Rule saved'))
@@ -131,7 +138,7 @@ export function RSSRules() {
         <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Export rules')} title={t('Export rules to a file')} disabled={!rules || Object.keys(rules).length === 0} onClick={download}>
           <Download />
         </Button>
-        <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Add rule')} title={withKeys(t('Add rule'), 'N')} data-key="n" onClick={() => open({ name: '', isNew: true, rule: EMPTY_RULE })}>
+        <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Add rule')} title={withKeys(t('Add rule'), 'N')} data-key="n" onClick={() => open({ name: '', isNew: true, rule: EMPTY_RULE, adding: ruleAdding(EMPTY_RULE) })}>
           <Plus />
         </Button>
         </div>
@@ -152,9 +159,10 @@ export function RSSRules() {
                   {rule.enabled ? t('On') : t('Off')}{rule.mustContain ? t(' · Must contain: {mustContain}', { mustContain: rule.mustContain }) : ''}
                 </p>
               </div>
-              <RuleMenu name={name} existing={Object.keys(rules ?? {})} onDelete={() => { setRemoving(name); setRemoveOpen(true) }} onEdit={() => open({
+              <RuleMenu name={name} rule={rule} existing={Object.keys(rules ?? {})} onDelete={() => { setRemoving(name); setRemoveOpen(true) }} onEdit={() => open({
                 name,
                 isNew: false,
+                adding: ruleAdding(rule),
                 rule: {
                   ...EMPTY_RULE,
                   ...rule,
@@ -189,7 +197,7 @@ export function RSSRules() {
               </div>
               <div className="space-y-1">
                 <Label htmlFor="rule-category">{t('Category')}</Label>
-                <select id="rule-category" value={editing.rule.assignedCategory} onChange={(e) => update({ assignedCategory: e.target.value })} className="border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm">
+                <select id="rule-category" value={editing.rule.assignedCategory} onChange={(e) => update({ assignedCategory: e.target.value })} className={selectClass}>
                   <option value="">{t('No category')}</option>
                   {editing.rule.assignedCategory && !categories?.[editing.rule.assignedCategory] && <option value={editing.rule.assignedCategory}>{editing.rule.assignedCategory}</option>}
                   {Object.keys(categories ?? {}).map(category => <option key={category} value={category}>{category}</option>)}
@@ -198,6 +206,44 @@ export function RSSRules() {
               <div className="space-y-1">
                 <Label htmlFor="rule-path">{t('Save location')}</Label>
                 <Input id="rule-path" value={editing.rule.savePath} onChange={(e) => update({ savePath: e.target.value })} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="rule-tags">{t('Tags, separated by commas')}</Label>
+                <Input id="rule-tags" value={editing.adding.tags} onChange={(e) => updateAdding({ tags: e.target.value })} />
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <Label htmlFor="rule-start">{t('When added')}</Label>
+                  <select id="rule-start" value={editing.adding.addStopped} onChange={(e) => updateAdding({ addStopped: e.target.value as Choice3 })} className={selectClass}>
+                    <option value="">{t('qBittorrent\'s default')}</option>
+                    <option value="false">{t('Start')}</option>
+                    <option value="true">{t('Don\'t start')}</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="rule-layout">{t('Content layout')}</Label>
+                  <select id="rule-layout" value={editing.adding.contentLayout} onChange={(e) => updateAdding({ contentLayout: e.target.value as ContentLayout })} className={selectClass}>
+                    <option value="">{t('qBittorrent\'s default')}</option>
+                    <option value="Original">{t('Original')}</option>
+                    <option value="Subfolder">{t('Create subfolder')}</option>
+                    <option value="NoSubfolder">{t('Don\'t create subfolder')}</option>
+                  </select>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="rule-episodes">{t('Episode filter')}</Label>
+                {/* Inter would draw the x between digits as ×, but an x is what to type. */}
+                <Input id="rule-episodes" className="[font-feature-settings:'calt'_0]" placeholder="1x2;8-15;30-;" value={editing.rule.episodeFilter ?? ''} onChange={(e) => update({ episodeFilter: e.target.value })} />
+                <p className="text-xs text-muted-foreground [font-feature-settings:'calt'_0]">{t('A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.')}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox id="rule-smart" checked={!!editing.rule.smartFilter} onCheckedChange={(checked) => update({ smartFilter: !!checked })} />
+                <Label htmlFor="rule-smart">{t('Smart episode filter: skip episodes already added')}</Label>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="rule-ignore">{t('After a match, ignore new ones for (days, 0 = never)')}</Label>
+                <Input id="rule-ignore" type="number" min={0} step={1} value={editing.rule.ignoreDays ?? 0} onChange={(e) => update({ ignoreDays: Math.max(0, Math.floor(Number(e.target.value) || 0)) })} />
+                {!editing.isNew && <p className="text-xs text-muted-foreground">{t('Last match: {date}', { date: lastMatchText(editing.rule.lastMatch) })}</p>}
               </div>
               <div className="flex items-center gap-2">
                 <Checkbox id="rule-regex" checked={editing.rule.useRegex} onCheckedChange={(checked) => update({ useRegex: !!checked })} />

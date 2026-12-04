@@ -9,7 +9,6 @@ import type {
   TorrentCategory,
   TorrentCreatorTask,
   TorrentFile,
-  TorrentPeer,
   TorrentPeers,
   Torrent,
   TorrentTracker,
@@ -18,7 +17,9 @@ import type {
 import type { MainDataUpdate } from './mainData'
 import { flattenRSSTree, listRSSFolders, type RawRSSTree } from './rss'
 import type { ShareLimits } from './shareLimits'
+import { categoryParams, type CategoryExtras } from './categoryOptions'
 import { encodeTrackerUrls } from './trackers'
+import { applyPeersUpdate, type PeersUpdate } from './peersSync'
 import { demoClient } from './demoClient'
 
 // Relative, so the app also works when qBittorrent sits under a sub-path behind a reverse proxy.
@@ -206,6 +207,14 @@ class QbitClient {
 
   // Asks for a link's file list. qBittorrent answers with only the hash until it has the metadata.
   fetchMetadata = (source: string) => this.post<unknown>('torrents/fetchMetadata', { source })
+  // Stops qBittorrent looking for a magnet link's file list (Web API 2.17).
+  cancelFetchMetadata = (source: string) => this.post('torrents/cancelFetchMetadata', { source })
+  // The .torrent file of a magnet link whose file list qBittorrent has fetched.
+  async saveMetadata(source: string): Promise<Blob> {
+    const response = await fetch(`${API_ROOT}/torrents/saveMetadata`, { method: 'POST', credentials: 'same-origin', body: encode({ source }) })
+    if (!response.ok) throw new ApiError(response.status, (await response.text()).trim() || `qBittorrent answered with status ${response.status}`)
+    return response.blob()
+  }
 
   pauseTorrents = (hashes: string[]) => this.post('torrents/stop', { hashes: many(hashes) })
   resumeTorrents = (hashes: string[]) => this.post('torrents/start', { hashes: many(hashes) })
@@ -261,9 +270,9 @@ class QbitClient {
   editTracker = (hash: string, url: string, newUrl: string) => this.post('torrents/editTracker', { hash, url, origUrl: url, newUrl })
   removeTrackers = (hash: string, urls: string[]) => this.post('torrents/removeTrackers', { hash, urls: encodeTrackerUrls(urls) })
 
-  async getTorrentPeers(hash: string): Promise<TorrentPeers> {
-    const data = await this.get<{ peers?: Record<string, TorrentPeer>; show_flags?: boolean }>('sync/torrentPeers', { hash, rid: 0 })
-    return { peers: data?.peers ?? {}, showFlags: data?.show_flags !== false }
+  // With the list from the last refresh, qBittorrent sends only what changed since.
+  async getTorrentPeers(hash: string, previous?: TorrentPeers): Promise<TorrentPeers> {
+    return applyPeersUpdate(previous, await this.get<PeersUpdate>('sync/torrentPeers', { hash, rid: previous?.rid ?? 0 }))
   }
 
   addPeers = (hashes: string[], peers: string[]) =>
@@ -277,8 +286,8 @@ class QbitClient {
   // --- Categories and tags ---
 
   getCategories = () => this.get<Record<string, TorrentCategory>>('torrents/categories')
-  createCategory = (category: string, savePath: string) => this.post('torrents/createCategory', { category, savePath })
-  editCategory = (category: string, savePath: string) => this.post('torrents/editCategory', { category, savePath })
+  createCategory = (category: string, savePath: string, extras?: CategoryExtras) => this.post('torrents/createCategory', { category, savePath, ...(extras && categoryParams(extras)) })
+  editCategory = (category: string, savePath: string, extras?: CategoryExtras) => this.post('torrents/editCategory', { category, savePath, ...(extras && categoryParams(extras)) })
   removeCategories = (categories: string[]) => this.post('torrents/removeCategories', { categories: categories.join('\n') })
   setCategory = (hashes: string[], category: string) => this.post('torrents/setCategory', { hashes: many(hashes), category })
   getTags = () => this.get<string[]>('torrents/tags')
@@ -349,7 +358,7 @@ class QbitClient {
   // --- Logs ---
 
   getLogs = (levels: LogLevels, lastKnownId = -1) => this.get<LogEntry[]>('log/main', { ...levels, last_known_id: lastKnownId })
-  getPeerLog = () => this.get<PeerLogEntry[]>('log/peers', { last_known_id: -1 })
+  getPeerLog = (lastKnownId = -1) => this.get<PeerLogEntry[]>('log/peers', { last_known_id: lastKnownId })
 }
 
 // Everything the app calls. The demo implements the same thing without a server.

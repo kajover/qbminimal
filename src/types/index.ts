@@ -157,11 +157,23 @@ export interface TorrentPeers {
   peers: Record<string, TorrentPeer>
   // Whether qBittorrent looks up peer countries.
   showFlags: boolean
+  // The update this list is up to, sent back so qBittorrent answers with the changes only.
+  rid?: number
 }
 
 export interface TorrentCategory {
   name: string
   savePath?: string
+  // A folder of its own for incomplete torrents, false for the save path, null for qBittorrent's
+  // global setting. Some versions name it downloadPath.
+  download_path?: string | false | null
+  downloadPath?: string | false | null
+  // Seeding limits, from Web API 2.16.2: -2 is the global limit, -1 none.
+  ratio_limit?: number
+  seeding_time_limit?: number
+  inactive_seeding_time_limit?: number
+  share_limit_action?: string
+  share_limits_mode?: string
 }
 
 export interface TorrentCreatorTask {
@@ -212,7 +224,16 @@ export interface RSSRule {
   affectedFeeds: string[]
   assignedCategory: string
   savePath: string
-  torrentParams?: { category?: string; save_path?: string; [key: string]: unknown }
+  // Episodes like 1x01-5 or 2x01-; smartFilter skips repacks and episodes already added.
+  episodeFilter?: string
+  smartFilter?: boolean
+  // After a match, later ones are ignored for this many days (0 = never).
+  ignoreDays?: number
+  lastMatch?: string
+  previouslyMatchedEpisodes?: string[]
+  addPaused?: boolean | null
+  torrentContentLayout?: string | null
+  torrentParams?: { category?: string; save_path?: string; tags?: string[]; stopped?: boolean; content_layout?: string; [key: string]: unknown }
   [key: string]: unknown
 }
 

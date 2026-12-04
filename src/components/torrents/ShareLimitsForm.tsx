@@ -6,12 +6,12 @@ import { Label } from '@/components/ui/label'
 import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
-import { getShareLimitForm, parseShareLimits, type ShareLimitMode } from '@/lib/shareLimits'
+import { getShareLimitForm, parseShareLimits, type ShareLimitForm, type ShareLimitMode } from '@/lib/shareLimits'
 import type { Torrent } from '@/types'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs'
+export const selectClass = 'border-input dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs'
 
 const REMOVAL_WARNINGS: Record<string, string> = {
   get Remove() { return t('qBittorrent will remove this torrent without asking once a limit is reached, or right away if it\'s already past one. Its files are kept.') },
@@ -24,7 +24,6 @@ export function ShareLimitsForm({ torrent, className }: { torrent: Torrent; clas
   const [form, setForm] = useState(() => getShareLimitForm(torrent))
   // Older qBittorrent versions don't report this setting, so it can't be shown or kept.
   const supportsAction = torrent.share_limit_action !== undefined
-  const warning = form.mode === 'custom' ? REMOVAL_WARNINGS[form.action] : undefined
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -57,66 +56,81 @@ export function ShareLimitsForm({ torrent, className }: { torrent: Torrent; clas
         </div>
       </div>
 
-      {form.mode === 'custom' && (
-        <>
-          <div className="grid grid-cols-1 gap-2 @md:grid-cols-3">
-            <div className="space-y-1">
-              <Label htmlFor="torrent-share-ratio" className="text-xs text-muted-foreground">{t('Ratio')}</Label>
-              <Input id="torrent-share-ratio" type="number" min={0} step="any" placeholder={t('No limit')} value={form.ratio} onChange={(e) => setForm({ ...form, ratio: e.target.value })} className="h-7 text-xs" />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="torrent-share-seeding" className="text-xs text-muted-foreground">{t('Seeding time (minutes)')}</Label>
-              <Input id="torrent-share-seeding" type="number" min={0} step={1} placeholder={t('No limit')} value={form.seedingMinutes} onChange={(e) => setForm({ ...form, seedingMinutes: e.target.value })} className="h-7 text-xs" />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="torrent-share-inactive" className="text-xs text-muted-foreground">{t('Inactive time (minutes)')}</Label>
-              <Input id="torrent-share-inactive" type="number" min={0} step={1} placeholder={t('No limit')} value={form.inactiveMinutes} onChange={(e) => setForm({ ...form, inactiveMinutes: e.target.value })} className="h-7 text-xs" />
-            </div>
-          </div>
-
-          {supportsAction && (
-            <div className="space-y-1">
-              <Label htmlFor="torrent-share-action" className="text-xs text-muted-foreground">{t('When a limit is reached')}</Label>
-              <select
-                id="torrent-share-action"
-                value={form.action}
-                onChange={(e) => setForm({ ...form, action: e.target.value })}
-                className={selectClass}
-              >
-                <option value="Default">{t('Use qBittorrent\'s global setting')}</option>
-                <option value="Stop">{t('Stop the torrent')}</option>
-                <option value="EnableSuperSeeding">{t('Switch to super seeding')}</option>
-                <option value="Remove">{t('Remove the torrent, keep its files')}</option>
-                <option value="RemoveWithContent">{t('Remove the torrent and delete its files')}</option>
-              </select>
-            </div>
-          )}
-
-          {form.limitsMode !== undefined && (
-            <div className="space-y-1">
-              <Label htmlFor="torrent-share-limits-mode" className="text-xs text-muted-foreground">{t('Stop seeding when')}</Label>
-              <select
-                id="torrent-share-limits-mode"
-                value={form.limitsMode}
-                onChange={(e) => setForm({ ...form, limitsMode: e.target.value })}
-                className={selectClass}
-              >
-                <option value="Default">{t('qBittorrent\'s global setting decides')}</option>
-                <option value="MatchAny">{t('Any one limit is reached')}</option>
-                <option value="MatchAll">{t('Every set limit is reached')}</option>
-              </select>
-            </div>
-          )}
-
-          {warning && <p role="alert" className="text-xs text-destructive">{warning}</p>}
-        </>
-      )}
-
+      {form.mode === 'custom' && <ShareLimitDetails idPrefix="torrent-share" form={form} onChange={setForm} supportsAction={supportsAction} warnings={REMOVAL_WARNINGS} />}
     </form>
   )
 }
 
-// The choices for a torrent's seeding limits, for a drop-down.
+// A form's own limits and what happens at them, shown when it has custom limits. Torrents and
+// categories share it.
+export function ShareLimitDetails({ idPrefix, form, onChange, supportsAction, warnings, roomy }: {
+  idPrefix: string
+  // Fields as tall as a dialog's, rather than the details' small ones.
+  roomy?: boolean
+  form: ShareLimitForm
+  onChange: (form: ShareLimitForm) => void
+  supportsAction: boolean
+  warnings: Record<string, string>
+}) {
+  const warning = warnings[form.action]
+  const field = roomy ? 'h-9 text-sm' : 'h-7 text-xs'
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-2 @md:grid-cols-3">
+        <div className="space-y-1">
+          <Label htmlFor={`${idPrefix}-ratio`} className="text-xs text-muted-foreground">{t('Ratio')}</Label>
+          <Input id={`${idPrefix}-ratio`} type="number" min={0} step="any" placeholder={t('No limit')} value={form.ratio} onChange={(e) => onChange({ ...form, ratio: e.target.value })} className={field} />
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor={`${idPrefix}-seeding`} className="text-xs text-muted-foreground">{t('Seeding time (minutes)')}</Label>
+          <Input id={`${idPrefix}-seeding`} type="number" min={0} step={1} placeholder={t('No limit')} value={form.seedingMinutes} onChange={(e) => onChange({ ...form, seedingMinutes: e.target.value })} className={field} />
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor={`${idPrefix}-inactive`} className="text-xs text-muted-foreground">{t('Inactive time (minutes)')}</Label>
+          <Input id={`${idPrefix}-inactive`} type="number" min={0} step={1} placeholder={t('No limit')} value={form.inactiveMinutes} onChange={(e) => onChange({ ...form, inactiveMinutes: e.target.value })} className={field} />
+        </div>
+      </div>
+
+      {supportsAction && (
+        <div className="space-y-1">
+          <Label htmlFor={`${idPrefix}-action`} className="text-xs text-muted-foreground">{t('When a limit is reached')}</Label>
+          <select
+            id={`${idPrefix}-action`}
+            value={form.action}
+            onChange={(e) => onChange({ ...form, action: e.target.value })}
+            className={cn(selectClass, roomy && field)}
+          >
+            <option value="Default">{t('Use qBittorrent\'s global setting')}</option>
+            <option value="Stop">{t('Stop the torrent')}</option>
+            <option value="EnableSuperSeeding">{t('Switch to super seeding')}</option>
+            <option value="Remove">{t('Remove the torrent, keep its files')}</option>
+            <option value="RemoveWithContent">{t('Remove the torrent and delete its files')}</option>
+          </select>
+        </div>
+      )}
+
+      {form.limitsMode !== undefined && (
+        <div className="space-y-1">
+          <Label htmlFor={`${idPrefix}-limits-mode`} className="text-xs text-muted-foreground">{t('Stop seeding when')}</Label>
+          <select
+            id={`${idPrefix}-limits-mode`}
+            value={form.limitsMode}
+            onChange={(e) => onChange({ ...form, limitsMode: e.target.value })}
+            className={cn(selectClass, roomy && field)}
+          >
+            <option value="Default">{t('qBittorrent\'s global setting decides')}</option>
+            <option value="MatchAny">{t('Any one limit is reached')}</option>
+            <option value="MatchAll">{t('Every set limit is reached')}</option>
+          </select>
+        </div>
+      )}
+
+      {warning && <p role="alert" className="text-xs text-destructive">{warning}</p>}
+    </>
+  )
+}
+
+// The choices for seeding limits, for a drop-down.
 export function ShareModeOptions() {
   return (
     <>

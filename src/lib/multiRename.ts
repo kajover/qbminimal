@@ -1,0 +1,125 @@
+// Renaming many of a torrent's files and folders at once by search and replace, as qBittorrent's
+// own "Rename Files" does, with the same options and the same $ variables in the replacement:
+// $0-$9 and named groups from a regular expression, and $d, $dd, ... for a running number.
+
+export type RenamePart = 'all' | 'name' | 'extension'
+
+export interface RenameOptions {
+  search: string
+  replacement: string
+  useRegex: boolean
+  allOccurrences: boolean
+  caseSensitive: boolean
+  part: RenamePart
+  includeFiles: boolean
+  includeFolders: boolean
+  // The first number $d stands for.
+  numberFrom: number
+}
+
+export interface RenameEntry {
+  // The whole path in the torrent, and whether it's a folder.
+  path: string
+  folder: boolean
+}
+
+export interface PlannedRename extends RenameEntry {
+  name: string
+  newName: string
+  newPath: string
+}
+
+// Every folder and file of a torrent, each folder before what's in it.
+export function renameEntries(filePaths: string[]): RenameEntry[] {
+  const folders = new Set<string>()
+  for (const path of filePaths) {
+    const parts = path.split('/')
+    for (let i = 1; i < parts.length; i++) folders.add(parts.slice(0, i).join('/'))
+  }
+  const entries = [...[...folders].map(path => ({ path, folder: true })), ...filePaths.map(path => ({ path, folder: false }))]
+  const compare = (a: RenameEntry, b: RenameEntry) => {
+    const x = a.path.split('/')
+    const y = b.path.split('/')
+    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i].localeCompare(y[i])
+    return x.length - y.length
+  }
+  return entries.sort(compare)
+}
+
+// Swaps `token` for `value`, except where a backslash comes before it: then the token stays,
+// with its backslash unless `dropEscape`.
+function fill(text: string, token: string, value: string, dropEscape = false) {
+  let result = ''
+  for (let i = 0; i < text.length;) {
+    if (text[i] === '\\' && text.startsWith(token, i + 1)) {
+      result += dropEscape ? token : `\\${token}`
+      i += 1 + token.length
+    } else if (text.startsWith(token, i)) {
+      result += value
+      i += token.length
+    } else {
+      result += text[i++]
+    }
+  }
+  return result
+}
+
+const SPECIAL = /[/\-\\^$*+?.()|[\]{}]/g
+
+// The pattern, null without a search, or a message when the regular expression is invalid.
+export function renamePattern({ search, useRegex, allOccurrences, caseSensitive }: RenameOptions): RegExp | string | null {
+  if (!search) return null
+  const flags = (allOccurrences ? 'g' : '') + (caseSensitive ? '' : 'i')
+  try {
+    return new RegExp(useRegex ? search : search.replace(SPECIAL, '\\$&'), flags)
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error)
+  }
+}
+
+function matchesIn(pattern: RegExp, text: string): RegExpExecArray[] {
+  pattern.lastIndex = 0
+  const found: RegExpExecArray[] = []
+  for (let last = 0; found.length < 250;) {
+    const match = pattern.exec(text)
+    if (!match) break
+    found.push(match)
+    // An empty match doesn't move on, so it would repeat forever.
+    if (!pattern.global || pattern.lastIndex === last) break
+    last = pattern.lastIndex
+  }
+  return found
+}
+
+// The renames the options make, in the order of `entries`; names that stay the same are left out.
+export function planRenames(entries: RenameEntry[], options: RenameOptions): PlannedRename[] {
+  const pattern = renamePattern(options)
+  if (!(pattern instanceof RegExp)) return []
+  const planned: PlannedRename[] = []
+  let number = options.numberFrom
+  for (const entry of entries) {
+    if (entry.folder ? !options.includeFolders : !options.includeFiles) continue
+    const slash = entry.path.lastIndexOf('/')
+    const name = entry.path.slice(slash + 1)
+    const dot = name.lastIndexOf('.')
+    const extension = dot > 0 ? name.slice(dot) : ''
+    const stem = name.slice(0, name.length - extension.length)
+    const [text, offset] = options.part === 'name' ? [stem, 0] : options.part === 'extension' ? [extension, stem.length] : [name, 0]
+    const matches = matchesIn(pattern, text)
+    if (!matches.length) continue
+    let newName = name
+    for (const match of [...matches].reverse()) {
+      let replacement = options.replacement
+      match.forEach((group, index) => { if (group) replacement = fill(replacement, `$${index}`, group) })
+      for (const [key, group] of Object.entries(match.groups ?? {})) replacement = fill(replacement, `$${key}`, group ?? '')
+      for (let width = 8; width > 0; width--) replacement = fill(replacement, `$${'d'.repeat(width)}`, String(number).padStart(width, '0'))
+      replacement = fill(replacement, '$', '', true)
+      const start = match.index + offset
+      newName = newName.slice(0, start) + replacement + newName.slice(start + match[0].length)
+    }
+    number++
+    if (newName === name) continue
+    planned.push({ ...entry, name, newName, newPath: `${entry.path.slice(0, slash + 1)}${newName}` })
+  }
+  return planned
+}

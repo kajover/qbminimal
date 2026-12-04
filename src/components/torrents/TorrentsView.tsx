@@ -6,7 +6,7 @@ import { altKey, withKeys } from '@/lib/shortcutKeys'
 import { cn } from '@/lib/utils'
 import { PageBoundary } from '@/components/PageBoundary'
 import { PageHeader } from '@/components/PageHeader'
-import { useCategories, useDeleteTorrents, usePauseTorrents, useResumeTorrents, useSessionPausedWarning, useTags, useTorrents, useTrackerMap } from '@/hooks/useApi'
+import { useTorrentAction, useCategories, useDeleteTorrents, usePauseTorrents, useResumeTorrents, useSessionPausedWarning, useTags, useTorrents, useTrackerMap } from '@/hooks/useApi'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useRowPress, type RowProps } from '@/hooks/useRowPress'
 import { revealRow } from '@/hooks/useRowWindow'
@@ -20,6 +20,7 @@ import { announce } from '@/lib/announce'
 import { pageScroller, ROOM_FOR_HEADER_SEARCH, ROOM_FOR_SIDEBAR, WIDE } from '@/lib/pageScroll'
 import { loadBarActions, saveBarActions } from '@/lib/actionBar'
 import { toast } from '@/hooks/use-toast'
+import { qbitClient } from '@/lib/api'
 import { getColumn, loadColumnLayout, saveColumnLayout, TORRENT_FILTER_COLUMNS, type ColumnLayout } from '@/lib/torrentColumns'
 import { choiceOptions, NONE } from '@/lib/columnFilters'
 import { type FilterTarget } from '@/components/ColumnFilters'
@@ -30,7 +31,7 @@ import { ActionBarDialog } from './ActionBarDialog'
 import { DeleteTorrentsDialog } from './DeleteTorrentsDialog'
 import { TorrentCards } from './TorrentCards'
 import { viewLabel } from '@/lib/listSettings'
-import { FilterChoices, FilterSidebar } from './TorrentFilterPanel'
+import { FilterChoices, FilterSidebar, type GroupActions } from './TorrentFilterPanel'
 import { FilterSheet } from '@/components/FilterSidebarParts'
 import { useMarkedTorrents } from '@/hooks/useTrackerIssues'
 import { MoreMenu, TorrentContextMenu } from './TorrentMenus'
@@ -60,6 +61,7 @@ export function TorrentsView() {
   const resume = useResumeTorrents()
   const warnIfPaused = useSessionPausedWarning()
   const remove = useDeleteTorrents()
+  const torrentAction = useTorrentAction()
   const wide = useMediaQuery(WIDE)
   // The filters beside the list, and the quick search in the header, wherever they fit.
   const sideBySide = useMediaQuery(ROOM_FOR_SIDEBAR)
@@ -228,10 +230,18 @@ export function TorrentsView() {
     if (detailsHash && hashes.includes(detailsHash)) closeDetails()
     setDeleteOpen(false)
   }
-  const started = done(selectedTorrents, name => t('Started {name}', { name }), count => t('Torrents started: {count}', { count }))
   // While all transfers are paused, the warning stands in for "Started".
-  const start = () => resume.mutate(selectedTorrents.map(t => t.hash), { onSuccess: () => { if (!warnIfPaused()) started() } })
-  const stop = () => pause.mutate(selectedTorrents.map(t => t.hash), { onSuccess: done(selectedTorrents, name => t('Stopped {name}', { name }), count => t('Torrents stopped: {count}', { count })) })
+  const startTorrents = (targets: Torrent[]) => resume.mutate(targets.map(t => t.hash), { onSuccess: () => { if (!warnIfPaused()) done(targets, name => t('Started {name}', { name }), count => t('Torrents started: {count}', { count }))() } })
+  const stopTorrents = (targets: Torrent[]) => pause.mutate(targets.map(t => t.hash), { onSuccess: done(targets, name => t('Stopped {name}', { name }), count => t('Torrents stopped: {count}', { count })) })
+  const start = () => startTorrents(selectedTorrents)
+  const stop = () => stopTorrents(selectedTorrents)
+  const groupActions: GroupActions = {
+    start: startTorrents,
+    forceStart: targets => void torrentAction.mutateAsync({ work: () => qbitClient.setForceStart(targets.map(t => t.hash), true), failed: t('Failed to change force start') })
+      .then(() => { if (!warnIfPaused()) done(targets, name => t('Started {name}', { name }), count => t('Torrents started: {count}', { count }))() }, () => undefined),
+    stop: stopTorrents,
+    remove: askToDelete,
+  }
 
   const press = useRowPress<Torrent>({
     onPress: (event: MouseEvent, torrent, touch) => {
@@ -417,12 +427,13 @@ export function TorrentsView() {
   const sidebar = (
     <FilterSidebar
       list={list}
-      torrents={torrents}
+      torrents={marked}
       categories={categories ?? {}}
       tags={tags ?? []}
       views={views}
       onViewsChange={setViews}
       columnTargets={[...filterTargets.values()]}
+      groupActions={groupActions}
     />
   )
 

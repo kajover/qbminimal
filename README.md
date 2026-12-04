@@ -17,10 +17,14 @@ Built with React 19, TypeScript 7, Vite 8, and Tailwind CSS 4.
 
 ## Screenshots
 
-On a desktop, as a table with the filter sidebar and a torrent's details, and as cards:
+On a desktop, as a table with the filter sidebar and a torrent's details, in light and dark mode, and as cards:
 
 <p>
   <img src="docs/screenshots/desktop-table-filters.png" alt="The torrent table on a desktop with the filter sidebar beside it and the selected torrent's details below it" width="49%">
+  <img src="docs/screenshots/desktop-table-filters-dark.png" alt="The same torrent table with the filter sidebar and details in dark mode" width="49%">
+</p>
+
+<p>
   <img src="docs/screenshots/desktop-cards.png" alt="The torrent list as cards on a desktop" width="49%">
 </p>
 

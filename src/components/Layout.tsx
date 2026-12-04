@@ -111,8 +111,9 @@ function PagesMenu({ page, onNavigate }: { page: PageId; onNavigate: (page: Page
   )
 }
 
-// Pages that fill the frame's height, so only their lists scroll, not the page.
-const FILLS_FRAME = new Set<string>(['torrents', 'search', 'statistics', 'rss'])
+// Pages that fill the frame's height, so only their lists scroll, not the page. Add only stops
+// there (FIT_PAGE), so an opened file list scrolls inside the form.
+const FILLS_FRAME = new Set<string>(['torrents', 'search', 'statistics', 'rss', 'add'])
 
 // The phone tab bar's own height, as --nav-bar-height (index.css adds its gap above the home
 // indicator to make --bottom-nav-height), and the header's, as --header-height. The page scrolls

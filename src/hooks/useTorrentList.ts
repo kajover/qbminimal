@@ -5,7 +5,7 @@ import { ROOM_FOR_TABLE } from '@/lib/pageScroll'
 import { DEFAULT_LIST_SETTINGS, loadListSettings, NEXT_VIEW, saveListSettings, type ListView, type SortDirection, type SortField } from '@/lib/listSettings'
 import { compareTorrents, TORRENT_FILTER_COLUMNS } from '@/lib/torrentColumns'
 import { activeCount, applyColumnFilters, loadColumnFilters, saveColumnFilters, withFilter, type ColumnFilter } from '@/lib/columnFilters'
-import { countFilterOptions, cycleChoice, excludeChoice, filterTorrents, searchTorrents, withoutSidebarColumns, groupTrackersByHost, hasSidebarFilters, NO_FILTERS, type FilterList, type TorrentFilters } from '@/lib/torrentFilters'
+import { countFilterOptions, cycleChoice, excludeChoice, filterTorrents, searchTorrents, withChoice, withoutSidebarColumns, groupTrackersByHost, hasSidebarFilters, NO_FILTERS, type FilterList, type TorrentFilters } from '@/lib/torrentFilters'
 import type { Torrent } from '@/types'
 
 const COLUMN_FILTERS_TABLE = 'torrents'
@@ -132,6 +132,8 @@ export function useTorrentList(torrents: Torrent[], trackerMap: Record<string, s
     narrowed: hasSidebarFilters(filters) || activeCount(filters.columns) > 0,
     counts,
     trackerHosts: [...hosts.keys()].sort(),
+    // Every torrent one sidebar choice shows on its own, for the actions in its menu.
+    torrentsIn: (key: FilterList, value: string) => filterTorrents(torrents, withChoice(NO_FILTERS, key, value, 'in'), hosts),
     sort,
     sortShown,
     // Picking the sorted column again flips the direction. A first pick of the default column,

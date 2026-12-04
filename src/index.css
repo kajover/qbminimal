@@ -323,6 +323,14 @@
   top: round(-0.0775em, 1px);
 }
 
+/* The pixel-font titles without macOS's font smoothing, which thickens letters a little: on a
+   pixel font that blurs the squares' edges. Other text keeps it. */
+.brand-title,
+.page-title {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* Page titles in the header, in Silkscreen too. The line
    is exactly Silkscreen's own (1em above the baseline, 0.25em below), so the baseline falls on a
    whole pixel and the title's clipping, there for the "…" of a long one, cuts off nothing. A line
@@ -365,6 +373,8 @@
   line-height: 1.25;
   /* The body font's capitals already sit on the line box's middle. */
   top: 0;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 /* On/off switches. Safari 17.4 and newer draw their own iOS switch in the system's color; main.tsx

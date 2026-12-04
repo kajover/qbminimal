@@ -57,7 +57,8 @@ export function TorrentFilePicker({ metadata, priorities, onChange }: Props) {
         <Button type="button" size="sm" variant="ghost" onClick={() => onChange(metadata.files.map(() => 1))}><ListChecks />{t('Select all')}</Button>
         <Button type="button" size="sm" variant="ghost" onClick={() => onChange(metadata.files.map(() => 0))}><ListX />{t('Select none')}</Button>
       </div>
-      <ul className="max-h-64 space-y-1 overflow-y-auto pe-1.5">
+      {/* The box around this list scrolls, with the name above it. */}
+      <ul className="space-y-1">
         {metadata.files.map((file, i) => {
           const { name, folder } = splitPath(file.path, metadata.name)
           return (

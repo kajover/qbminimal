@@ -20,12 +20,7 @@ export function CopyButton({ text, label, className, iconClassName = 'size-3.5' 
 
   const name = t('Copy {label}', { label })
   const copy = async () => {
-    if (await copyText(text)) {
-      setCopied(true)
-      toast.success(t('{label} copied', { label }))
-    } else {
-      toast.error(t("Couldn't copy {label}", { label }))
-    }
+    if (await copyAndSay(text, label)) setCopied(true)
   }
   return (
     <Tooltip label={name}>
@@ -34,4 +29,12 @@ export function CopyButton({ text, label, className, iconClassName = 'size-3.5' 
       </Button>
     </Tooltip>
   )
+}
+
+// Copies text and says whether it worked, for menus that copy.
+export async function copyAndSay(text: string, label: string): Promise<boolean> {
+  const ok = await copyText(text)
+  if (ok) toast.success(t('{label} copied', { label }))
+  else toast.error(t("Couldn't copy {label}", { label }))
+  return ok
 }

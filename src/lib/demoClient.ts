@@ -16,6 +16,7 @@ import type {
 } from '@/types'
 import type { ApiClient, LogLevels, QueueMove, SearchJob, SearchPlugin } from './api'
 import { isApiAtLeast } from './apiVersion'
+import { categoryParams, type CategoryExtras } from './categoryOptions'
 import { currentLanguage, qbittorrentLocale } from '@/i18n'
 import type { MainDataUpdate, ServerState } from './mainData'
 import { STAND_INS } from './incognito'
@@ -176,7 +177,7 @@ function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torre
   }
 }
 
-const VERSION_5_3_PREFS = new Set(['torrent_files_backup_enabled', 'torrent_files_backup_dir', 'torrent_files_finished_backup_dir_enabled', 'torrent_files_finished_backup_dir', 'remove_torrent_file_backup', 'mail_notification_encryption_type', 'web_ui_sessions_count_limit', 'i2p_pex_enabled', 'i2p_inbound_length_variance', 'i2p_outbound_length_variance', 'confirm_remove_all_tags', 'confirm_remove_tracker_from_all_torrents', 'enable_multi_connections_from_same_peer_id', 'seeding_outgoing_connections', 'max_outstanding_block_requests', 'webtorrent_stun_server', 'store_search_jobs', 'store_search_job_results'])
+const VERSION_5_3_PREFS = new Set(['torrent_files_backup_enabled', 'torrent_files_backup_dir', 'torrent_files_finished_backup_dir_enabled', 'torrent_files_finished_backup_dir', 'remove_torrent_file_backup', 'mail_notification_encryption_type', 'web_ui_sessions_count_limit', 'i2p_pex_enabled', 'i2p_inbound_length_variance', 'i2p_outbound_length_variance', 'confirm_remove_all_tags', 'confirm_remove_tracker_from_all_torrents', 'enable_multi_connections_from_same_peer_id', 'seeding_outgoing_connections', 'max_outstanding_block_requests', 'webtorrent_stun_server', 'store_search_jobs', 'store_search_job_results', 'exclude_files_without_extension', 'load_torrent_max_directory_depth'])
 const DROPPED_IN_5_3 = new Set(['export_dir', 'export_dir_fin', 'mail_notification_ssl_enabled'])
 
 // A plain value for each preference the demo's version would report. The list loads only when
@@ -221,6 +222,8 @@ class DemoClient implements ApiClient {
   private torrents = demoTorrents()
   private prefs: Record<string, unknown> | null = null
   private banned: string[] = []
+  // Bans in the order they were made, as the peer log keeps them after an unban.
+  private banLog: string[] = []
   private cookies: Cookie[] = []
   private altSpeed = false
   private limits = { down: 0, up: 0 }
@@ -348,7 +351,11 @@ class DemoClient implements ApiClient {
   async setGlobalUploadLimit(limit: number) { this.limits.up = Math.max(limit, 0) }
   async pauseSession() { this.sessionPaused = true }
   async resumeSession() { this.sessionPaused = false }
-  async banPeers(peers: string[]) { this.banned = [...new Set([...this.banned, ...peers.map(p => p.replace(/:\d+$/, '').replace(/^\[|\]$/g, ''))])] }
+  async banPeers(peers: string[]) {
+    const ips = peers.map(p => p.replace(/:\d+$/, '').replace(/^\[|\]$/g, ''))
+    this.banLog.push(...ips.filter(ip => !this.banned.includes(ip)))
+    this.banned = [...new Set([...this.banned, ...ips])]
+  }
 
   async addTorrents(params: Record<string, string>, files: File[]) {
     const names = [...(params.urls ?? '').split('\n').filter(Boolean).map(url => url.split('/').pop() || url), ...files.map(f => f.name.replace(/\.torrent$/, ''))]
@@ -375,6 +382,9 @@ class DemoClient implements ApiClient {
 
   // Like a magnet link finding peers: only the hash for the first ~2 seconds, then the file list.
   private metadataAsked = new Map<string, number>()
+  async cancelFetchMetadata(source: string) { this.metadataAsked.delete(source) }
+  // Not a real .torrent: just enough to show the file being saved.
+  async saveMetadata(source: string) { return new Blob([`d4:infod4:name${fakeHash(source).length}:${fakeHash(source)}ee`], { type: 'application/x-bittorrent' }) }
   async fetchMetadata(source: string) {
     const first = this.metadataAsked.get(source) ?? Date.now()
     this.metadataAsked.set(source, first)
@@ -510,14 +520,36 @@ class DemoClient implements ApiClient {
   async editWebSeed() {}
   async removeWebSeeds() {}
 
+  // Categories made or changed in the demo, over the ones its torrents have.
+  private categories = new Map<string, TorrentCategory>()
   async getCategories(): Promise<Record<string, TorrentCategory>> {
-    const names = [...new Set(this.torrents.map(t => t.category).filter(Boolean))]
-    return Object.fromEntries(names.map(name => [name, { name, savePath: `/downloads/${name.toLowerCase()}` }]))
+    const names = [...new Set([...this.torrents.map(t => t.category).filter(Boolean), ...this.categories.keys()])]
+    const limits = isApiAtLeast(DEMO_WEB_API, [2, 16, 2]) ? { ratio_limit: -2, seeding_time_limit: -2, inactive_seeding_time_limit: -2, share_limit_action: 'Default', share_limits_mode: 'Default' } : {}
+    return Object.fromEntries(names.map(name => [name, this.categories.get(name) ?? { name, savePath: `/downloads/${name.toLowerCase()}`, download_path: null, ...limits }]))
   }
 
-  async createCategory() {}
-  async editCategory() {}
-  async removeCategories() {}
+  private keepCategory(name: string, savePath: string, extras?: CategoryExtras) {
+    const params = extras ? categoryParams(extras) : {}
+    const number = (value: unknown) => (value === undefined ? -2 : Number(value))
+    this.categories.set(name, {
+      name,
+      savePath,
+      download_path: params.downloadPathEnabled === '' || !extras ? null : extras.incomplete === 'own' ? extras.downloadPath : false,
+      ...(extras?.limits && {
+        ratio_limit: number(params.ratioLimit),
+        seeding_time_limit: number(params.seedingTimeLimit),
+        inactive_seeding_time_limit: number(params.inactiveSeedingTimeLimit),
+        share_limit_action: String(params.shareLimitAction),
+        share_limits_mode: String(params.shareLimitsMode),
+      }),
+    })
+  }
+  async createCategory(name: string, savePath: string, extras?: CategoryExtras) { this.keepCategory(name, savePath, extras) }
+  async editCategory(name: string, savePath: string, extras?: CategoryExtras) { this.keepCategory(name, savePath, extras) }
+  async removeCategories(names: string[]) {
+    names.forEach(name => this.categories.delete(name))
+    this.torrents.forEach(t => { if (names.includes(t.category)) t.category = '' })
+  }
   async setCategory(hashes: string[], category: string) { this.each(hashes, t => { t.category = category }) }
   async getTags() { return [...new Set(this.torrents.flatMap(t => t.tags.split(',').map(tag => tag.trim()).filter(Boolean)))] }
   async createTags() {}
@@ -586,7 +618,7 @@ class DemoClient implements ApiClient {
   async enableSearchPlugin(names: string[], enable: boolean) { this.plugins = this.plugins.map(p => (names.includes(p.name) ? { ...p, enabled: enable } : p)) }
   async updateSearchPlugins() {}
 
-  async getLogs(levels: LogLevels): Promise<LogEntry[]> {
+  async getLogs(levels: LogLevels, lastKnownId = -1): Promise<LogEntry[]> {
     // The language set at a moment: the one it started in until the first change.
     const startedIn = this.startedIn ?? (this.prefs?.locale as string | undefined) ?? this.startLocale()
     const localeAt = (time: number) => this.locales.findLast(change => change.at <= time)?.locale ?? startedIn
@@ -606,18 +638,20 @@ class DemoClient implements ApiClient {
     // Each change of language is logged when it's made, in the new language, as qBittorrent does.
     this.locales.forEach(({ at, locale }, i) => all.push({ id: 1_000_000 + i, timestamp: Math.floor(at), type: 1, message: line(at, ['Load qBittorrent translation successful. Locale: %1.', locale]) }))
     all.sort((a, b) => a.timestamp - b.timestamp || a.id - b.id)
+    // Numbered in time order, as qBittorrent does, so asking for what's newer than an id works.
+    all.forEach((entry, i) => { entry.id = i })
     const wanted = { 1: levels.normal, 2: levels.info, 4: levels.warning, 8: levels.critical } as Record<number, boolean>
-    return all.filter(entry => wanted[entry.type])
+    return all.filter(entry => wanted[entry.type] && entry.id > lastKnownId)
   }
 
-  async getPeerLog(): Promise<PeerLogEntry[]> {
+  async getPeerLog(lastKnownId = -1): Promise<PeerLogEntry[]> {
     // A few addresses the IP filter turned away, then any banned here.
     const blocked: PeerLogEntry[] = [
       { id: 0, timestamp: NOW - 420, ip: '198.51.100.23', blocked: true, reason: 'IP filter' },
       { id: 1, timestamp: NOW - 260, ip: '203.0.113.88', blocked: true, reason: 'IP filter' },
       { id: 2, timestamp: NOW - 90, ip: '192.0.2.140', blocked: false, reason: 'Too many failed hash checks' },
     ]
-    return [...blocked, ...this.banned.map((ip, i) => ({ id: blocked.length + i, timestamp: NOW, ip, blocked: false, reason: 'Banned manually' }))]
+    return [...blocked, ...this.banLog.map((ip, i) => ({ id: blocked.length + i, timestamp: NOW, ip, blocked: false, reason: 'Banned manually' }))].filter(entry => entry.id > lastKnownId)
   }
 }
 

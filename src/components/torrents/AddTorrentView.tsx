@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from 'react'
-import { ChevronDown, ChevronRight, ListChecks, Loader2, Plus, RefreshCw, Upload, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, FileDown, ListChecks, Loader2, Plus, RefreshCw, Upload, X } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { FIT_PAGE } from '@/lib/pageScroll'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PageHeader } from '@/components/PageHeader'
 import { FreeSpaceHint } from './FreeSpaceHint'
@@ -118,6 +119,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const fetchRun = useRef(0)
   const { data: webApiVersion } = useWebApiVersion()
   const metadataSupported = supportsFeature(webApiVersion, 'metadata')
+  const canCancelLookup = supportsFeature(webApiVersion, 'cancelMetadata')
 
   const linkList = parseLinks(links)
   const sourceCount = linkList.length + files.length
@@ -143,6 +145,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     setPriorities([])
     setOptions(prev => ({ ...prev, rename: '' }))
     if (fileInputRef.current) fileInputRef.current.value = ''
+    // Cleared at once too: the dialog closes after adding, before the effect above would run.
+    draft = { ...draft, links: '', files: [], options: { ...draft.options, rename: '' }, metadata: null, metadataSource: null, priorities: [] }
   }
 
   const set = <K extends keyof AddTorrentOptions>(key: K, value: AddTorrentOptions[K]) => setOptions(prev => ({ ...prev, [key]: value }))
@@ -172,10 +176,28 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     addFiles(e.dataTransfer.files)
   }
 
+  // qBittorrent keeps looking for a magnet link's file list on its own until it's told to stop.
+  const cancelLookup = (source: string | File | null) => {
+    if (typeof source === 'string' && canCancelLookup) void qbitClient.cancelFetchMetadata(source).catch(() => undefined)
+  }
   const stopFetching = () => {
     fetchRun.current++
     setFetchingMetadata(false)
     setMetadataError(t('Stopped'))
+    cancelLookup(singleSource)
+  }
+  const saveTorrentFile = async () => {
+    if (typeof singleSource !== 'string' || !activeMetadata) return
+    try {
+      const url = URL.createObjectURL(await qbitClient.saveMetadata(singleSource))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${activeMetadata.name.replace(/[\\/:*?"<>|]/g, '_') || activeMetadata.hash || 'torrent'}.torrent`
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (error) {
+      toast.error(t('Couldn\'t save the .torrent file'), { description: error instanceof Error ? error.message : undefined })
+    }
   }
 
   const fetchFileList = async () => {
@@ -218,6 +240,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
           return
         }
         if (Date.now() - started > METADATA_TIMEOUT_MS) {
+          cancelLookup(source)
           setMetadataError(t('Couldn\'t get the file list in time. A magnet link needs peers to share it. You can still add the torrent without choosing files.'))
           return
         }
@@ -345,7 +368,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const category = categories && !categoryNames.includes(options.category) ? '' : options.category
 
   return (
-          <form onSubmit={submit} className="space-y-4">
+          <form onSubmit={submit} className="flex min-h-0 flex-col gap-4">
             <Field label={t('Magnet or torrent links, one per line')} htmlFor="add-links">
               <div className="relative">
                 {/* Its own × below also clears the chosen files, so the field's is left out. */}
@@ -396,7 +419,10 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
             </div>
 
             {canChooseFiles && (
-              <div className="space-y-2 rounded-md border p-3 text-sm">
+              // The part of the form that gives way so the whole form fits the window. It scrolls as
+              // one, so a long torrent name scrolls away with the files instead of crowding them out;
+              // with the list open it keeps 10rem when the window is short.
+              <div className="relative flex min-h-0 flex-col gap-2 overflow-y-auto rounded-md border p-3 text-sm has-[ul]:min-h-40">
                 {!activeMetadata ? (
                   <div className="flex flex-wrap items-center gap-2" aria-live="polite">
                     {fetchingMetadata ? (
@@ -418,12 +444,18 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                     )}
                   </div>
                 ) : (
-                  <TorrentFilePicker metadata={activeMetadata} priorities={priorities} onChange={setPriorities} />
+                  <>
+                    {/* A magnet link's .torrent, now that qBittorrent has it, to keep or share. */}
+                    {typeof singleSource === 'string' && (
+                      <Button type="button" size="sm" variant="outline" className="self-start" onClick={saveTorrentFile}><FileDown />{t('Save .torrent file')}</Button>
+                    )}
+                    <TorrentFilePicker metadata={activeMetadata} priorities={priorities} onChange={setPriorities} />
+                  </>
                 )}
               </div>
             )}
 
-            <Button type="button" variant="ghost" size="sm" className="-ms-1.5 has-[>svg]:ps-1.5" aria-expanded={showOptions} onClick={() => setShowOptions(!showOptions)}>
+            <Button type="button" variant="ghost" size="sm" className="-ms-1.5 self-start has-[>svg]:ps-1.5" aria-expanded={showOptions} onClick={() => setShowOptions(!showOptions)}>
               {showOptions ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4 rtl:rotate-180" />}
               {t('More options')}
             </Button>
@@ -546,7 +578,7 @@ const SECTIONS = [
 export function AddTorrentView() {
   const [section, setSection] = useState<'add' | 'create'>('add')
   return (
-    <div className="space-y-4">
+    <div className={section === 'add' ? FIT_PAGE : 'space-y-4'}>
       <PageHeader title={t('Add')} />
       <nav aria-label={t('Add sections')} className="flex flex-wrap gap-0.5">
         {SECTIONS.map(item => (
@@ -556,8 +588,9 @@ export function AddTorrentView() {
         ))}
       </nav>
       {section === 'add' ? (
-        <Card>
-          <CardContent>
+        // Held to the window, so an opened file list scrolls inside the form instead of the page.
+        <Card className="min-h-0">
+          <CardContent className="flex min-h-0 flex-col overflow-y-auto">
             <AddTorrentForm />
           </CardContent>
         </Card>
@@ -570,11 +603,14 @@ export function AddTorrentView() {
 export function AddTorrentDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent aria-describedby={undefined} className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
+      <DialogContent aria-describedby={undefined} className="flex max-h-[90dvh] flex-col sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{t('Add torrents')}</DialogTitle>
         </DialogHeader>
-        {open && <AddTorrentForm onAdded={() => onOpenChange(false)} />}
+        {/* As on the page: an opened file list scrolls, the rest of the form stays in sight. */}
+        <div className="-mx-1 flex min-h-0 flex-col overflow-y-auto px-1">
+          {open && <AddTorrentForm onAdded={() => onOpenChange(false)} />}
+        </div>
       </DialogContent>
     </Dialog>
   )
