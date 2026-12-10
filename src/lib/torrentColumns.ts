@@ -10,7 +10,7 @@ import { t } from '@/i18n'
 export const COLUMN_IDS = [
   'priority', 'name', 'size', 'progress', 'state_icon', 'state', 'num_seeds', 'num_leechs', 'dlspeed', 'upspeed', 'eta', 'ratio',
   'popularity', 'category', 'tags', 'added_on', 'completion_on', 'tracker', 'downloaded', 'uploaded', 'amount_left',
-  'time_active', 'seeding_time', 'last_activity', 'availability', 'dl_limit', 'up_limit', 'save_path',
+  'time_active', 'seeding_time', 'last_activity', 'availability', 'dl_limit', 'up_limit', 'ratio_limit', 'save_path',
 ] as const
 export type ColumnId = typeof COLUMN_IDS[number]
 
@@ -67,6 +67,7 @@ export const COLUMNS: ColumnDef[] = [
   col('availability', () => t('Availability'), 96, false, { numeric: true }),
   col('dl_limit', () => t('Down limit'), 100, false, { numeric: true }),
   col('up_limit', () => t('Up limit'), 100, false, { numeric: true }),
+  col('ratio_limit', () => t('Ratio limit'), 96, false, { numeric: true }),
   col('save_path', () => t('Save path'), 200, false),
 ]
 
@@ -198,6 +199,13 @@ export function saveColumnLayout(layout: ColumnLayout): void {
 // The tracker column shows hosts, like the tracker filter.
 export const trackerHost = (url: string | undefined): string => (url ? getTrackerHost(url) : '')
 
+// Effective ratio limit: max_ratio resolves global (-2) to qBittorrent's global limit (or -1 for
+// unlimited). Falls back to ratio_limit when max_ratio isn't provided.
+export function effectiveRatioLimit(torrent: Torrent): number | undefined {
+  if (torrent.max_ratio !== undefined) return torrent.max_ratio
+  return torrent.ratio_limit >= -1 ? torrent.ratio_limit : undefined
+}
+
 // What each column sorts by. Text sorts alphabetically, everything else by number.
 function sortValue(torrent: Torrent, id: ColumnId): number | string {
   switch (id) {
@@ -212,6 +220,10 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
     case 'priority': return torrent.priority > 0 ? torrent.priority : Number.MAX_SAFE_INTEGER
     // Infinite popularity (-1) sorts above every number, and none known below.
     case 'popularity': return torrent.popularity === undefined ? -2 : torrent.popularity < 0 ? Number.MAX_SAFE_INTEGER : torrent.popularity
+    case 'ratio_limit': {
+      const value = effectiveRatioLimit(torrent)
+      return value === undefined ? -2 : value < 0 ? Number.MAX_SAFE_INTEGER : value
+    }
     case 'eta': return torrent.eta >= 0 && torrent.eta < 8640000 ? torrent.eta : Number.MAX_SAFE_INTEGER
     default: {
       const value = torrent[id as keyof Torrent]
@@ -233,7 +245,7 @@ const FILTER_KINDS: Record<ColumnId, FilterKind> = {
   dlspeed: 'speed', upspeed: 'speed', eta: 'duration', ratio: 'number', popularity: 'number', category: 'set', tags: 'set',
   added_on: 'date', completion_on: 'date', tracker: 'set', downloaded: 'size', uploaded: 'size', amount_left: 'size',
   time_active: 'duration', seeding_time: 'duration', last_activity: 'date', availability: 'number', dl_limit: 'speed',
-  up_limit: 'speed', save_path: 'text',
+  up_limit: 'speed', ratio_limit: 'number', save_path: 'text',
 }
 
 // The value a column's filter tests. Unknown values are NaN, which no range matches; unlimited and
@@ -249,6 +261,10 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
     case 'availability': return torrent.availability !== undefined && torrent.availability >= 0 ? torrent.availability : NaN
     case 'dl_limit': return torrent.dl_limit > 0 ? torrent.dl_limit : Infinity
     case 'up_limit': return torrent.up_limit > 0 ? torrent.up_limit : Infinity
+    case 'ratio_limit': {
+      const value = effectiveRatioLimit(torrent)
+      return value === undefined ? NaN : value < 0 ? Infinity : value
+    }
     case 'category': return torrent.category ?? ''
     case 'tags': return parseTags(torrent.tags)
     case 'added_on': return date(torrent.added_on)
