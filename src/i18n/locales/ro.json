@@ -1271,7 +1271,6 @@
   "Show only these": "Arată doar acestea",
   "Hide these": "Ascunde acestea",
   "Hold": "Ține apăsat",
-  "Hide these, on touch screens": "Ascunde acestea, pe ecrane tactile",
   "Select every torrent": "Selectează toate torentele",
   "Show or hide the filters": "Arată sau ascunde filtrele",
   "Go to a page, in the menu's order": "Mergi la o pagină, în ordinea meniului",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Sari peste fișierele fără extensie",
   "Start with every transfer paused": "Pornește cu toate transferurile întrerupte",
   "Wait for trackers when quitting (-1 = no limit)": "Așteaptă urmăritorii la închidere (-1 = fără limită)",
-  "Deepest folder level in a .torrent file": "Nivelul maxim de dosare într-un fișier .torrent"
+  "Deepest folder level in a .torrent file": "Nivelul maxim de dosare într-un fișier .torrent",
+  "Click to show only these.": "Fă clic ca să vezi doar acestea.",
+  "Download the new release from GitHub and install it by hand instead.": "Descarcă în schimb noua versiune de pe GitHub și instaleaz-o manual.",
+  "This update can't be installed from here.": "Această actualizare nu poate fi instalată de aici.",
+  "Download it from GitHub": "Descarc-o de pe GitHub",
+  "Its actions, such as editing it or starting its torrents": "Acțiunile sale, cum ar fi editarea sau pornirea torrentelor sale",
+  "Its actions and Hide these, on touch screens": "Acțiunile sale și Ascunde acestea, pe ecrane tactile"
 }

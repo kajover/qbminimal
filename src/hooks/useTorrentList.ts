@@ -143,7 +143,7 @@ export function useTorrentList(torrents: Torrent[], trackerMap: Record<string, s
       setSortShown(true)
       restart()
     },
-    // Back to qBittorrent's queue order, as on first use.
+    // Back to the default, newest first, as on first use.
     resetSort: () => {
       setSort({ field: DEFAULT_LIST_SETTINGS.sortField, direction: DEFAULT_LIST_SETTINGS.sortDirection })
       setSortShown(false)

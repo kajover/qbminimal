@@ -1271,7 +1271,6 @@
   "Show only these": "Nur diese zeigen",
   "Hide these": "Diese ausblenden",
   "Hold": "Halten",
-  "Hide these, on touch screens": "Diese ausblenden, auf Touchscreens",
   "Select every torrent": "Alle Torrents auswählen",
   "Show or hide the filters": "Filter ein- oder ausblenden",
   "Go to a page, in the menu's order": "Zu einer Seite gehen, in der Reihenfolge des Menüs",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Dateien ohne Erweiterung überspringen",
   "Start with every transfer paused": "Mit allen Übertragungen angehalten starten",
   "Wait for trackers when quitting (-1 = no limit)": "Beim Beenden auf Tracker warten (-1 = unbegrenzt)",
-  "Deepest folder level in a .torrent file": "Tiefste Ordnerebene in einer .torrent-Datei"
+  "Deepest folder level in a .torrent file": "Tiefste Ordnerebene in einer .torrent-Datei",
+  "Click to show only these.": "Klicken, um nur diese zu zeigen.",
+  "Download the new release from GitHub and install it by hand instead.": "Lade die neue Version stattdessen von GitHub herunter und installiere sie von Hand.",
+  "This update can't be installed from here.": "Dieses Update lässt sich hier nicht installieren.",
+  "Download it from GitHub": "Von GitHub herunterladen",
+  "Its actions, such as editing it or starting its torrents": "Seine Aktionen, etwa bearbeiten oder seine Torrents starten",
+  "Its actions and Hide these, on touch screens": "Seine Aktionen und Diese ausblenden, auf Touchscreens"
 }

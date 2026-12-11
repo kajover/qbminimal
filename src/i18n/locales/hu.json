@@ -1271,7 +1271,6 @@
   "Show only these": "Csak ezek megjelenítése",
   "Hide these": "Ezek elrejtése",
   "Hold": "Nyomva tartás",
-  "Hide these, on touch screens": "Ezek elrejtése, érintőképernyőn",
   "Select every torrent": "Összes torrent kijelölése",
   "Show or hide the filters": "Szűrők megjelenítése vagy elrejtése",
   "Go to a page, in the menu's order": "Ugrás egy oldalra, a menü sorrendjében",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Kiterjesztés nélküli fájlok kihagyása",
   "Start with every transfer paused": "Indítás minden átvitel szüneteltetésével",
   "Wait for trackers when quitting (-1 = no limit)": "Várakozás a trackerekre kilépéskor (-1 = nincs korlát)",
-  "Deepest folder level in a .torrent file": "Legmélyebb mappaszint egy .torrent fájlban"
+  "Deepest folder level in a .torrent file": "Legmélyebb mappaszint egy .torrent fájlban",
+  "Click to show only these.": "Kattints, hogy csak ezek látszanak.",
+  "Download the new release from GitHub and install it by hand instead.": "Töltsd le inkább az új kiadást a GitHubról, és telepítsd kézzel.",
+  "This update can't be installed from here.": "Ez a frissítés innen nem telepíthető.",
+  "Download it from GitHub": "Letöltés a GitHubról",
+  "Its actions, such as editing it or starting its torrents": "A műveletei, például szerkesztés vagy a torrentjei indítása",
+  "Its actions and Hide these, on touch screens": "A műveletei és az Ezek elrejtése, érintőképernyőn"
 }

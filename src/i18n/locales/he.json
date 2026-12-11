@@ -1271,7 +1271,6 @@
   "Show only these": "הצג רק אלה",
   "Hide these": "הסתר אלה",
   "Hold": "לחיצה ארוכה",
-  "Hide these, on touch screens": "הסתר אלה, במסכי מגע",
   "Select every torrent": "בחירת כל הטורנטים",
   "Show or hide the filters": "הצגה או הסתרה של המסננים",
   "Go to a page, in the menu's order": "מעבר לעמוד, לפי סדר התפריט",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "דלג על קבצים ללא סיומת",
   "Start with every transfer paused": "התחל כשכל ההעברות מושהות",
   "Wait for trackers when quitting (-1 = no limit)": "המתן לעוקבנים בעת היציאה (-1 = ללא הגבלה)",
-  "Deepest folder level in a .torrent file": "עומק התיקיות המרבי בקובץ .torrent"
+  "Deepest folder level in a .torrent file": "עומק התיקיות המרבי בקובץ .torrent",
+  "Click to show only these.": "לחץ כדי להציג רק אלה.",
+  "Download the new release from GitHub and install it by hand instead.": "במקום זאת, הורד את הגרסה החדשה מ-GitHub והתקן אותה ידנית.",
+  "This update can't be installed from here.": "לא ניתן להתקין את העדכון הזה מכאן.",
+  "Download it from GitHub": "הורד אותו מ-GitHub",
+  "Its actions, such as editing it or starting its torrents": "הפעולות שלו, כמו עריכה או הפעלת הטורנטים שלו",
+  "Its actions and Hide these, on touch screens": "הפעולות שלו ו„הסתר אלה”, במסכי מגע"
 }

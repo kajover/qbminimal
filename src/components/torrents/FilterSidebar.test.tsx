@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -83,7 +83,7 @@ describe('the filter sidebar', () => {
   it('deletes a category from its menu and stops filtering by it', async () => {
     const sidebar = await openSidebar()
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Linux' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
     const dialog = await screen.findByRole('dialog')
     expect(dialog).toHaveTextContent('Delete the Linux category?')
@@ -106,7 +106,7 @@ describe('the filter sidebar', () => {
   it('renames a category, moving its torrents and keeping it chosen', async () => {
     const sidebar = await openSidebar()
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Linux' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Edit category' }))
     const dialog = await screen.findByRole('dialog')
     const name = within(dialog).getByRole('textbox', { name: 'Name' })
@@ -120,7 +120,7 @@ describe('the filter sidebar', () => {
 
   it('changes only the save path when the name stays', async () => {
     const sidebar = await openSidebar()
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Video' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Video', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Edit category' }))
     const dialog = await screen.findByRole('dialog')
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Save path (blank = default)' }), '/data/video')
@@ -131,7 +131,7 @@ describe('the filter sidebar', () => {
 
   it('creates a subcategory with a folder of its own for incomplete files', async () => {
     const sidebar = await openSidebar()
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Video' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Video', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'New subcategory' }))
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByRole('textbox', { name: 'New category name' })).toHaveValue('Video/')
@@ -144,7 +144,7 @@ describe('the filter sidebar', () => {
 
   it('renames a tag on every torrent that has it, and refuses a name in use', async () => {
     const sidebar = await openSidebar()
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for iso' }))
+    fireEvent.contextMenu(within(sidebar).getByText('iso', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }))
     const dialog = await screen.findByRole('dialog')
     const name = within(dialog).getByRole('textbox', { name: 'Name' })
@@ -165,7 +165,7 @@ describe('the filter sidebar', () => {
   it('renames a saved view', async () => {
     localStorage.setItem('qbminimal.filterViews', JSON.stringify([{ name: 'Mine', filters: { categories: ['Linux'] } }]))
     const sidebar = await openSidebar()
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Mine' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Mine', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }))
     const dialog = await screen.findByRole('dialog')
     const name = within(dialog).getByRole('textbox', { name: 'Name' })
@@ -241,7 +241,7 @@ describe('the filter sidebar', () => {
   it('asks before deleting a view, and says when there are none', async () => {
     localStorage.setItem('qbminimal.filterViews', JSON.stringify([{ name: 'Mine', filters: { categories: ['Linux'] } }]))
     const sidebar = await openSidebar()
-    await userEvent.click(within(sidebar).getByRole('button', { name: 'More actions for Mine' }))
+    fireEvent.contextMenu(within(sidebar).getByText('Mine', { selector: 'button span' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Remove this view' }))
     const dialog = await screen.findByRole('dialog')
     expect(within(sidebar).getByText('Mine')).toBeInTheDocument()

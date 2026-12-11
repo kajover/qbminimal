@@ -20,12 +20,13 @@ export interface ListSettings {
   view: ListView
 }
 
-// Sorted by queue position (#), as qBittorrent sorts its list until you choose otherwise.
-export const DEFAULT_LIST_SETTINGS: ListSettings = { sortField: 'priority', sortDirection: 'asc', view: 'auto' }
+// Newest first, by when each torrent was added, as qui sorts its table until you choose otherwise.
+export const DEFAULT_LIST_SETTINGS: ListSettings = { sortField: 'added_on', sortDirection: 'desc', view: 'auto' }
 
 const STORAGE_KEY = 'qbminimal.torrentList'
 // Settings saved before version 2 kept the old default sort by name, so that one is left behind.
-const SETTINGS_VERSION = 3
+// Versions 2 and 3 saved the old default, the queue order, even unchosen: that one moves on too.
+const SETTINGS_VERSION = 4
 
 // Anything unreadable or out of date falls back to the defaults, one value at a time.
 export function parseListSettings(raw: string | null): ListSettings {
@@ -36,10 +37,11 @@ export function parseListSettings(raw: string | null): ListSettings {
   } catch {
     return DEFAULT_LIST_SETTINGS
   }
-  const current = saved.version === SETTINGS_VERSION || saved.version === 2
+  const oldDefault = saved.version !== SETTINGS_VERSION && saved.sortField === 'priority' && saved.sortDirection !== 'desc'
+  const kept = (saved.version === SETTINGS_VERSION || saved.version === 2 || saved.version === 3) && !oldDefault && COLUMN_IDS.includes(saved.sortField as SortField)
   return {
-    sortField: current && COLUMN_IDS.includes(saved.sortField as SortField) ? saved.sortField as SortField : DEFAULT_LIST_SETTINGS.sortField,
-    sortDirection: current && saved.sortDirection === 'desc' ? 'desc' : 'asc',
+    sortField: kept ? saved.sortField as SortField : DEFAULT_LIST_SETTINGS.sortField,
+    sortDirection: kept ? (saved.sortDirection === 'desc' ? 'desc' : 'asc') : DEFAULT_LIST_SETTINGS.sortDirection,
     view: isShownView(saved.view) ? saved.view : 'auto',
   }
 }

@@ -1271,7 +1271,6 @@
   "Show only these": "แสดงเฉพาะรายการนี้",
   "Hide these": "ซ่อนรายการนี้",
   "Hold": "กดค้าง",
-  "Hide these, on touch screens": "ซ่อนรายการนี้ บนหน้าจอสัมผัส",
   "Select every torrent": "เลือกทอร์เรนต์ทั้งหมด",
   "Show or hide the filters": "แสดงหรือซ่อนตัวกรอง",
   "Go to a page, in the menu's order": "ไปยังหน้าหนึ่ง ตามลำดับของเมนู",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "ข้ามไฟล์ที่ไม่มีนามสกุล",
   "Start with every transfer paused": "เริ่มโดยหยุดการถ่ายโอนทั้งหมดไว้ชั่วคราว",
   "Wait for trackers when quitting (-1 = no limit)": "รอแทรกเกอร์เมื่อปิดโปรแกรม (-1 = ไม่จำกัด)",
-  "Deepest folder level in a .torrent file": "ระดับโฟลเดอร์ที่ลึกที่สุดในไฟล์ .torrent"
+  "Deepest folder level in a .torrent file": "ระดับโฟลเดอร์ที่ลึกที่สุดในไฟล์ .torrent",
+  "Click to show only these.": "คลิกเพื่อแสดงเฉพาะรายการนี้",
+  "Download the new release from GitHub and install it by hand instead.": "ให้ดาวน์โหลดรุ่นใหม่จาก GitHub แล้วติดตั้งเองแทน",
+  "This update can't be installed from here.": "ติดตั้งอัปเดตนี้จากที่นี่ไม่ได้",
+  "Download it from GitHub": "ดาวน์โหลดจาก GitHub",
+  "Its actions, such as editing it or starting its torrents": "การทำงานของรายการนี้ เช่น แก้ไขหรือเริ่มทอร์เรนต์ของรายการนี้",
+  "Its actions and Hide these, on touch screens": "การทำงานและซ่อนรายการนี้ บนหน้าจอสัมผัส"
 }

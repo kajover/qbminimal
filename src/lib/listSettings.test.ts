@@ -11,10 +11,14 @@ describe('parseListSettings', () => {
     expect(parseListSettings(JSON.stringify({ status: 'seeding', category: 'Linux', version: 2 }))).toEqual(DEFAULT_LIST_SETTINGS)
   })
 
-  it('sorts by queue position, as qBittorrent does, unless chosen otherwise since', () => {
-    expect(DEFAULT_LIST_SETTINGS.sortField).toBe('priority')
+  it('sorts newest first, as qui does, unless chosen otherwise since', () => {
+    expect(DEFAULT_LIST_SETTINGS).toMatchObject({ sortField: 'added_on', sortDirection: 'desc' })
     const older = parseListSettings(JSON.stringify({ sortField: 'name', sortDirection: 'desc', view: 'cards' }))
-    expect(older).toMatchObject({ sortField: 'priority', sortDirection: 'asc', view: 'cards' })
+    expect(older).toMatchObject({ sortField: 'added_on', sortDirection: 'desc', view: 'cards' })
+    // The old default, the queue order, was saved without being chosen.
+    expect(parseListSettings(JSON.stringify({ sortField: 'priority', sortDirection: 'asc', version: 3 }))).toMatchObject({ sortField: 'added_on', sortDirection: 'desc' })
+    expect(parseListSettings(JSON.stringify({ sortField: 'size', sortDirection: 'asc', version: 3 }))).toMatchObject({ sortField: 'size', sortDirection: 'asc' })
+    expect(parseListSettings(JSON.stringify({ sortField: 'priority', sortDirection: 'asc', version: 4 }))).toMatchObject({ sortField: 'priority', sortDirection: 'asc' })
   })
 
   it('uses defaults for missing, broken, or unknown values', () => {

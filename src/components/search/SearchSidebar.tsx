@@ -184,7 +184,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
                 count={search.total}
                 checked={activeId === search.id}
                 onToggle={() => onOpen(search.id, search.status === 'Running')}
-                menu={(
+                trailing={(
                   <>
                     {/* Runs it again, and while that runs, the same button stops it. */}
                     {live ? (
@@ -224,7 +224,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
       )}
 
       <Section
-        id="plugins" title={t('Plugins')} icon={Puzzle} chosen={pluginFilter.length} onClear={() => onFilterChange('engineName', null)} folded={folded.includes('plugins')} onFold={fold} {...searchProps('plugins')}
+        id="plugins" hint={t('Click to show only these.')} title={t('Plugins')} icon={Puzzle} chosen={pluginFilter.length} onClear={() => onFilterChange('engineName', null)} folded={folded.includes('plugins')} onFold={fold} {...searchProps('plugins')}
         action={(
           <Button type="button" variant="ghost" size="icon" className="size-7" aria-label={t('Manage plugins')} title={t('Manage plugins')} onClick={onManagePlugins}>
             <Settings className="size-4" />
@@ -250,7 +250,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
 
       {/* qBittorrent searches one category at a time, so picking one searches again. Results don't
           say their category, so it can't narrow results already found. */}
-      {categories.length > 1 && <Section id="categories" title={t('Categories')} icon={Shapes} chosen={category === 'all' ? 0 : 1} onClear={() => onCategoryChange('all')} folded={folded.includes('categories')} onFold={fold} {...searchProps('categories')}>
+      {categories.length > 1 && <Section id="categories" hint={t('Click to show only these.')} title={t('Categories')} icon={Shapes} chosen={category === 'all' ? 0 : 1} onClear={() => onCategoryChange('all')} folded={folded.includes('categories')} onFold={fold} {...searchProps('categories')}>
         {shownCategories.length === 0 ? nothing : shownCategories.map(([value, label, icon]) => (
           <FilterItem key={value} icon={icon} label={t(label)} muted={value === 'all'} checked={category === value} onToggle={() => onCategoryChange(category === value ? 'all' : value)} />
         ))}

@@ -1271,7 +1271,6 @@
   "Show only these": "عرض هذه فقط",
   "Hide these": "إخفاء هذه",
   "Hold": "اضغط مطولًا",
-  "Hide these, on touch screens": "إخفاء هذه، على شاشات اللمس",
   "Select every torrent": "تحديد كل التورنتات",
   "Show or hide the filters": "إظهار عوامل التصفية أو إخفاؤها",
   "Go to a page, in the menu's order": "الانتقال إلى صفحة، بترتيب القائمة",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "تخطي الملفات بلا امتداد",
   "Start with every transfer paused": "البدء مع إيقاف كل عمليات النقل مؤقتًا",
   "Wait for trackers when quitting (-1 = no limit)": "انتظار المتتبعات عند الإنهاء (-1 = بلا حد)",
-  "Deepest folder level in a .torrent file": "أعمق مستوى مجلدات في ملف .torrent"
+  "Deepest folder level in a .torrent file": "أعمق مستوى مجلدات في ملف .torrent",
+  "Click to show only these.": "انقر لعرض هذه فقط.",
+  "Download the new release from GitHub and install it by hand instead.": "نزّل الإصدار الجديد من GitHub وثبّته يدويًا بدلًا من ذلك.",
+  "This update can't be installed from here.": "لا يمكن تثبيت هذا التحديث من هنا.",
+  "Download it from GitHub": "نزّله من GitHub",
+  "Its actions, such as editing it or starting its torrents": "إجراءاته، مثل تعديله أو بدء تورنتاته",
+  "Its actions and Hide these, on touch screens": "إجراءاته و«إخفاء هذه»، على شاشات اللمس"
 }

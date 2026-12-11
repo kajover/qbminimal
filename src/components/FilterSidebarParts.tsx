@@ -1,8 +1,8 @@
-import { useLayoutEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { Check, ChevronDown, ChevronRight, Minus, MoreHorizontal, Plus, X, type LucideIcon } from 'lucide-react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { Check, ChevronDown, ChevronRight, Eye, EyeOff, Minus, Plus, X, type LucideIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SearchInput } from '@/components/SearchInput'
 import { useLongPress } from '@/hooks/useLongPress'
 import { cn } from '@/lib/utils'
@@ -17,10 +17,15 @@ import { t } from '@/i18n'
 // What a section shows when its search matches nothing.
 export const NothingMatches = () => <li className="px-2 py-1 text-sm text-muted-foreground">{t('Nothing matches')}</li>
 
-// One choice: a tick box, its name and how many torrents it has, and for categories and tags a menu
-// to change or delete it. The menu shows on hover with a mouse, and always on touch screens.
-export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded, onToggle, onExclude, muted, menu, single }: {
-  label: string; icon: LucideIcon; count?: number; checked: boolean; onToggle: (event: MouseEvent) => void; muted?: boolean; menu?: ReactNode
+// One choice: a tick box, its name and how many torrents it has, at the far end. Its actions, such
+// as editing a category or starting its torrents, are in a menu that opens where it's right-clicked,
+// or held on a touch screen, as in qui; there it starts with Hide these, which a hold does otherwise.
+export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded, onToggle, onExclude, muted, menu, trailing, single }: {
+  label: string; icon: LucideIcon; count?: number; checked: boolean; onToggle: (event: MouseEvent) => void; muted?: boolean
+  // The menu's items.
+  menu?: ReactNode
+  // Buttons after the row, such as a saved search's Stop and Delete.
+  trailing?: ReactNode
   // Some of the torrents have it, not all: a dash, left as it is.
   mixed?: boolean
   // Hidden: the torrents it matches are left out. Set with Ctrl or Cmd and a click, or a long press.
@@ -29,15 +34,35 @@ export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded,
   // A saved view is one choice at a time: no tick box, just marked while it's in force.
   single?: boolean
 }) {
-  // A finger held on the choice excludes it; the click that ends the hold does nothing more.
-  const press = useLongPress(onExclude)
+  const row = useRef<HTMLLIElement>(null)
+  // Where the menu opens, from the row's corner, while it's open.
+  const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null)
+  const point = useRef({ x: 0, y: 0 })
+  const openMenu = (x: number, y: number) => {
+    const box = row.current?.getBoundingClientRect()
+    if (box) setMenuAt({ x: x - box.left, y: y - box.top })
+  }
+  // A finger held on the choice opens its menu, or without one excludes it; the click that ends the
+  // hold does nothing more.
+  const press = useLongPress(menu ? () => openMenu(point.current.x, point.current.y) : onExclude)
   return (
-    <li className={cn('group flex items-center rounded-md hover:bg-accent/60', single && checked && 'bg-secondary')}>
+    <li
+      ref={row}
+      className={cn('group relative flex items-center rounded-md hover:bg-accent/60', single && checked && 'bg-secondary', menuAt && 'bg-accent/60')}
+      onContextMenu={menu ? (e) => {
+        e.preventDefault()
+        // The keyboard's menu key gives no pointer, so the menu opens below the row instead.
+        const box = e.currentTarget.getBoundingClientRect()
+        if (e.clientX || e.clientY) openMenu(e.clientX, e.clientY)
+        else openMenu(box.left + 8, box.bottom)
+      } : undefined}
+    >
       <button
         type="button" role={single ? undefined : 'checkbox'} aria-checked={single ? undefined : mixed ? 'mixed' : checked} aria-pressed={single ? checked : undefined}
-        title={onExclude ? t('Click to show only these. Ctrl or ⌘ and click, or hold, to hide them.') : undefined}
         onClick={(e) => { if (!press.wasHeld()) onToggle(e) }}
         {...press.handlers}
+        onPointerDown={(e) => { point.current = { x: e.clientX, y: e.clientY }; press.handlers.onPointerDown(e) }}
+        onContextMenu={(e) => { if (!menu) press.handlers.onContextMenu(e) }}
         className="flex min-w-0 flex-1 touch-manipulation items-center gap-2 rounded-md px-2 py-1 text-start text-sm outline-hidden select-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {!single && (
@@ -47,26 +72,31 @@ export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded,
           </span>
         )}
         <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-        <span className={cn('min-w-0 flex-1 truncate', muted && 'text-muted-foreground', excluded && 'text-muted-foreground line-through')} title={label}>{label}</span>
+        {/* The whole name on hover only where it's cut short; how choices work is on the section's title. */}
+        <span className={cn('min-w-0 flex-1 truncate', muted && 'text-muted-foreground', excluded && 'text-muted-foreground line-through')} onPointerEnter={(e) => { const el = e.currentTarget; el.title = el.scrollWidth > el.clientWidth ? label : '' }}>{label}</span>
         {excluded && <span className="sr-only">{t('Hidden')}</span>}
-        {count !== undefined && <span className="text-xs text-muted-foreground tabular-nums">{count}</span>}
+        {count !== undefined && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{count}</span>}
       </button>
-      {/* Rows without a menu keep its room, so every count lines up. */}
-      {menu ?? <span aria-hidden className="size-7 shrink-0" />}
+      {trailing}
+      {menu && (
+        <DropdownMenu open={!!menuAt} onOpenChange={(open) => { if (!open) setMenuAt(null) }}>
+          {/* A point where the menu was asked for, for it to open from. */}
+          <DropdownMenuTrigger asChild>
+            <span aria-hidden tabIndex={-1} className="pointer-events-none absolute size-0" style={{ left: menuAt?.x ?? 0, top: menuAt?.y ?? 0 }} />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" aria-label={t('More actions for {name}', { name: label })}>
+            {onExclude && (
+              <>
+                {/* With a mouse Ctrl or ⌘ and a click does this; a touch screen's hold opens this menu. */}
+                <DropdownMenuItem className="pointer-fine:hidden" onClick={onExclude}>{excluded ? <><Eye />{t('Show again')}</> : <><EyeOff />{t('Hide these')}</>}</DropdownMenuItem>
+                <DropdownMenuSeparator className="pointer-fine:hidden" />
+              </>
+            )}
+            {menu}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </li>
-  )
-}
-
-export function ItemMenu({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="size-7 shrink-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100" aria-label={t('More actions for {name}', { name })}>
-          <MoreHorizontal className="size-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">{children}</DropdownMenuContent>
-    </DropdownMenu>
   )
 }
 
@@ -107,7 +137,7 @@ export function SidebarHeader({ title, filterButton, sidebarFiltered, columnFilt
   )
 }
 
-export function Section({ id, title, icon: Icon, chosen, onClear, folded, onFold, onAdd, addLabel, action, search, onSearch, children }: {
+export function Section({ id, title, icon: Icon, chosen, onClear, folded, onFold, onAdd, addLabel, action, search, onSearch, hint, children }: {
   id: string; title: string; icon: LucideIcon; chosen: number; folded: boolean; onFold: (id: string) => void; onAdd?: () => void; addLabel?: string
   // Clears this section's choices only, from its count, which shows an x under the pointer.
   onClear?: () => void
@@ -116,12 +146,14 @@ export function Section({ id, title, icon: Icon, chosen, onClear, folded, onFold
   // A field that narrows the section's choices by name.
   search?: string
   onSearch?: (text: string) => void
+  // How its choices work, shown while the title is hovered.
+  hint?: string
   children: ReactNode
 }) {
   return (
     <section className="space-y-1">
       <div className="flex items-center gap-1">
-        <button type="button" aria-expanded={!folded} onClick={() => onFold(id)} className={cn('flex min-w-0 items-center gap-1 rounded-md py-1 text-xs font-medium tracking-wide text-muted-foreground uppercase hover:text-foreground', !(chosen > 0 && onClear) && 'flex-1')}>
+        <button type="button" aria-expanded={!folded} onClick={() => onFold(id)} title={hint} className={cn('flex min-w-0 items-center gap-1 rounded-md py-1 text-xs font-medium tracking-wide text-muted-foreground uppercase hover:text-foreground', !(chosen > 0 && onClear) && 'flex-1')}>
           <ChevronRight className={cn('size-3.5 shrink-0 transition-transform', !folded && 'rotate-90')} />
           <Icon aria-hidden className="size-3.5 shrink-0" />
           <span className="truncate">{title}</span>

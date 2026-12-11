@@ -1271,7 +1271,6 @@
   "Show only these": "Visa bara dessa",
   "Hide these": "Dölj dessa",
   "Hold": "Håll nere",
-  "Hide these, on touch screens": "Dölj dessa, på pekskärmar",
   "Select every torrent": "Markera alla torrenter",
   "Show or hide the filters": "Visa eller dölj filtren",
   "Go to a page, in the menu's order": "Gå till en sida, i menyns ordning",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Hoppa över filer utan filändelse",
   "Start with every transfer paused": "Starta med alla överföringar pausade",
   "Wait for trackers when quitting (-1 = no limit)": "Vänta på spårare vid avslut (-1 = ingen gräns)",
-  "Deepest folder level in a .torrent file": "Djupaste mappnivå i en .torrent-fil"
+  "Deepest folder level in a .torrent file": "Djupaste mappnivå i en .torrent-fil",
+  "Click to show only these.": "Klicka för att bara visa dessa.",
+  "Download the new release from GitHub and install it by hand instead.": "Ladda i stället ner den nya versionen från GitHub och installera den för hand.",
+  "This update can't be installed from here.": "Den här uppdateringen kan inte installeras härifrån.",
+  "Download it from GitHub": "Ladda ner den från GitHub",
+  "Its actions, such as editing it or starting its torrents": "Dess åtgärder, som att redigera den eller starta dess torrenter",
+  "Its actions and Hide these, on touch screens": "Dess åtgärder och Dölj dessa, på pekskärmar"
 }

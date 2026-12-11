@@ -25,9 +25,10 @@ interface TorrentCardsProps {
 // fact sits in a slot as wide as its placeholder, a typical largest value: the value follows its
 // icon closely, and the slot's fixed width keeps the gaps between facts even and stops a changing
 // value from moving what follows.
-function Fact({ icon: Icon, label, placeholder, className, children }: { icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>; label: string; placeholder: string; className?: string; children: ReactNode }) {
+// `end` puts a value at its slot's end: the last fact's, so it ends where the name and the % do.
+function Fact({ icon: Icon, label, placeholder, className, end, children }: { icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>; label: string; placeholder: string; className?: string; end?: boolean; children: ReactNode }) {
   const row = (content: ReactNode, hidden?: boolean) => (
-    <span className={cn('col-start-1 row-start-1 flex items-center gap-0.5', hidden && 'invisible')} aria-hidden>
+    <span className={cn('col-start-1 row-start-1 flex items-center gap-0.5', end && 'justify-end', hidden && 'invisible')} aria-hidden>
       {Icon && <Icon className="size-3 shrink-0" aria-hidden />}
       <span>{content}</span>
     </span>
@@ -98,8 +99,6 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
             {getStateLabel(torrent.state, torrent.completion_on)}
           </span>
         </div>
-        {/* One line, clipped; hovering or the details give the whole name. */}
-        <p className="truncate text-sm" title={torrent.name}>{torrent.name}</p>
         {/* One line of facts, each with an icon. Hovering or a screen reader gives the words. */}
         {/* One line, packed from the start with one even gap: 12px where there's room, down to 2px.
             Every fact sits in a slot sized for a typical largest value (about 20rem for the five),
@@ -108,6 +107,9 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         {/* The facts and the progress bar share one box, as wide as the facts need (up to the card's
             width), so the bar starts with the first fact and its percentage ends with the last. */}
         <div className="w-fit max-w-full">
+        {/* One line, clipped where the facts and the % end; hovering or the details give the whole
+            name. It takes the box's width without widening it. */}
+        <p className="w-0 min-w-full truncate text-sm" title={torrent.name}>{torrent.name}</p>
         <div className="mt-0.5 flex items-center gap-x-[clamp(0.125rem,calc((100cqw-20rem)/4),0.75rem)] gap-y-0.5 text-xs whitespace-nowrap @max-[20.5rem]:flex-wrap [:root[data-text-size]_&]:flex-wrap text-muted-foreground tabular-nums">
           <Fact icon={HardDrive} label={t('Size')} placeholder="999.9 MB">{formatBytes(torrent.size)}</Fact>
           <Speed icon={ArrowDown} bytes={torrent.dlspeed} color={DOWN_SPEED_COLOR} label={t('Down speed')} />
@@ -119,7 +121,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           )}
           {/* Connected seeds and peers; the title adds how many are in the swarm. Its slot fits two-
               and one-digit counts, so the row, and the bar below it, has the same length on most cards. */}
-          <Fact icon={Users} label={t('Seeds {seeds} · Peers {peers}', { seeds: pair(torrent.num_seeds, torrent.num_complete), peers: pair(torrent.num_leechs, torrent.num_incomplete) })} placeholder="99/9">
+          <Fact icon={Users} label={t('Seeds {seeds} · Peers {peers}', { seeds: pair(torrent.num_seeds, torrent.num_complete), peers: pair(torrent.num_leechs, torrent.num_incomplete) })} placeholder="99/9" end>
             {Math.max(torrent.num_seeds, 0)}/{Math.max(torrent.num_leechs, 0)}
           </Fact>
         </div>

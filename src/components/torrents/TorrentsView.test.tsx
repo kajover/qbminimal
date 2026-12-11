@@ -9,7 +9,8 @@ const torrent = (hash: string, name: string): Partial<Torrent> => ({
   hash, name, state: 'uploading', progress: 1, size: 1000, total_size: 1000, amount_left: 0, completed: 1000,
   dlspeed: 0, upspeed: 0, uploaded: 0, ratio: 1, eta: 8640000, num_seeds: 1, num_complete: 1, num_leechs: 0, num_incomplete: 0,
   category: '', tags: '', tracker: '', trackers_count: 0, magnet_uri: '', force_start: false, auto_tmm: false, priority: 0,
-  added_on: 1, completion_on: 2, save_path: '/data',
+  // Older down the alphabet, so the default order, newest first, is alphabetical.
+  added_on: 1000 - name.charCodeAt(0), completion_on: 2, save_path: '/data',
 })
 
 const api = vi.hoisted(() => ({

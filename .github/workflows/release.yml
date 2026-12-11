@@ -55,6 +55,11 @@ jobs:
           rm -rf "${branch:?}/$version"
           mkdir "$branch/$version"
           cp -R ".pkg/qbminimal-$version" "$branch/$version/"
+          # Only the newest fifty versions stay: updates always install the latest release, so older
+          # folders are never read again. History keeps them, so old commits' web seeds still work.
+          ls -d "$branch"/[0-9]*/ | xargs -n1 basename | sort -V | head -n -50 | while read -r old; do
+            rm -rf "${branch:?}/$old"
+          done
           git -C "$branch" config user.name "github-actions[bot]"
           git -C "$branch" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$branch" add -A

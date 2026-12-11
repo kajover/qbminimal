@@ -1271,7 +1271,6 @@
   "Show only these": "Показати лише ці",
   "Hide these": "Сховати ці",
   "Hold": "Утримуйте",
-  "Hide these, on touch screens": "Сховати ці, на сенсорних екранах",
   "Select every torrent": "Вибрати всі торенти",
   "Show or hide the filters": "Показати або сховати фільтри",
   "Go to a page, in the menu's order": "Перейти на сторінку, у порядку меню",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Пропускати файли без розширення",
   "Start with every transfer paused": "Запускати з призупиненими передаваннями",
   "Wait for trackers when quitting (-1 = no limit)": "Чекати на трекери під час виходу (-1 = без обмежень)",
-  "Deepest folder level in a .torrent file": "Найглибший рівень папок у .torrent-файлі"
+  "Deepest folder level in a .torrent file": "Найглибший рівень папок у .torrent-файлі",
+  "Click to show only these.": "Натисніть, щоб показати лише ці.",
+  "Download the new release from GitHub and install it by hand instead.": "Натомість завантажте новий випуск із GitHub і встановіть його вручну.",
+  "This update can't be installed from here.": "Це оновлення не можна встановити звідси.",
+  "Download it from GitHub": "Завантажити з GitHub",
+  "Its actions, such as editing it or starting its torrents": "Його дії, як-от редагування чи запуск його торентів",
+  "Its actions and Hide these, on touch screens": "Його дії та «Сховати ці», на сенсорних екранах"
 }

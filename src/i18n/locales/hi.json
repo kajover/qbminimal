@@ -1271,7 +1271,6 @@
   "Show only these": "सिर्फ़ ये दिखाएँ",
   "Hide these": "ये छिपाएँ",
   "Hold": "देर तक दबाएँ",
-  "Hide these, on touch screens": "ये छिपाएँ, टच स्क्रीन पर",
   "Select every torrent": "सभी टोरेंट चुनें",
   "Show or hide the filters": "फ़िल्टर दिखाएँ या छिपाएँ",
   "Go to a page, in the menu's order": "किसी पेज पर जाएँ, मेनू के क्रम में",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "बिना एक्सटेंशन वाली फ़ाइलें छोड़ें",
   "Start with every transfer paused": "सभी ट्रांसफ़र रुके हुए शुरू करें",
   "Wait for trackers when quitting (-1 = no limit)": "बंद करते समय ट्रैकरों का इंतज़ार करें (-1 = कोई सीमा नहीं)",
-  "Deepest folder level in a .torrent file": ".torrent फ़ाइल में फ़ोल्डरों का सबसे गहरा स्तर"
+  "Deepest folder level in a .torrent file": ".torrent फ़ाइल में फ़ोल्डरों का सबसे गहरा स्तर",
+  "Click to show only these.": "सिर्फ़ ये दिखाने के लिए क्लिक करें।",
+  "Download the new release from GitHub and install it by hand instead.": "इसके बजाय नया रिलीज़ GitHub से डाउनलोड करें और ख़ुद इंस्टॉल करें।",
+  "This update can't be installed from here.": "यह अपडेट यहाँ से इंस्टॉल नहीं हो सकता।",
+  "Download it from GitHub": "GitHub से डाउनलोड करें",
+  "Its actions, such as editing it or starting its torrents": "इसकी कार्रवाइयाँ, जैसे इसे बदलना या इसके टोरेंट शुरू करना",
+  "Its actions and Hide these, on touch screens": "इसकी कार्रवाइयाँ और ये छिपाएँ, टच स्क्रीन पर"
 }

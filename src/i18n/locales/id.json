@@ -1271,7 +1271,6 @@
   "Show only these": "Tampilkan hanya ini",
   "Hide these": "Sembunyikan ini",
   "Hold": "Tahan",
-  "Hide these, on touch screens": "Sembunyikan ini, di layar sentuh",
   "Select every torrent": "Pilih semua torrent",
   "Show or hide the filters": "Tampilkan atau sembunyikan filter",
   "Go to a page, in the menu's order": "Buka halaman, sesuai urutan menu",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Lewati berkas tanpa ekstensi",
   "Start with every transfer paused": "Mulai dengan semua transfer dijeda",
   "Wait for trackers when quitting (-1 = no limit)": "Tunggu tracker saat keluar (-1 = tanpa batas)",
-  "Deepest folder level in a .torrent file": "Tingkat folder terdalam dalam berkas .torrent"
+  "Deepest folder level in a .torrent file": "Tingkat folder terdalam dalam berkas .torrent",
+  "Click to show only these.": "Klik untuk menampilkan hanya ini.",
+  "Download the new release from GitHub and install it by hand instead.": "Unduh rilis baru dari GitHub dan pasang secara manual.",
+  "This update can't be installed from here.": "Pembaruan ini tidak bisa dipasang dari sini.",
+  "Download it from GitHub": "Unduh dari GitHub",
+  "Its actions, such as editing it or starting its torrents": "Tindakannya, seperti mengubahnya atau memulai torrent-nya",
+  "Its actions and Hide these, on touch screens": "Tindakannya dan Sembunyikan ini, di layar sentuh"
 }

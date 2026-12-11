@@ -1271,7 +1271,6 @@
   "Show only these": "فقط این‌ها را نشان بده",
   "Hide these": "این‌ها را پنهان کن",
   "Hold": "نگه دار",
-  "Hide these, on touch screens": "این‌ها را پنهان کن، در صفحه‌های لمسی",
   "Select every torrent": "انتخاب همه تورنت‌ها",
   "Show or hide the filters": "نمایش یا پنهان کردن فیلترها",
   "Go to a page, in the menu's order": "رفتن به یک صفحه، به ترتیب منو",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "رد کردن فایل‌های بدون پسوند",
   "Start with every transfer paused": "شروع با توقف همه انتقال‌ها",
   "Wait for trackers when quitting (-1 = no limit)": "انتظار برای ترکرها هنگام خروج (-1 = بدون محدودیت)",
-  "Deepest folder level in a .torrent file": "عمیق‌ترین سطح پوشه در فایل .torrent"
+  "Deepest folder level in a .torrent file": "عمیق‌ترین سطح پوشه در فایل .torrent",
+  "Click to show only these.": "برای نمایش فقط این‌ها کلیک کن.",
+  "Download the new release from GitHub and install it by hand instead.": "به‌جای آن، نسخهٔ جدید را از GitHub دانلود و دستی نصب کن.",
+  "This update can't be installed from here.": "این به‌روزرسانی از اینجا نصب نمی‌شود.",
+  "Download it from GitHub": "از GitHub دانلود کن",
+  "Its actions, such as editing it or starting its torrents": "کارهای آن، مثل ویرایش یا شروع تورنت‌هایش",
+  "Its actions and Hide these, on touch screens": "کارهای آن و «این‌ها را پنهان کن»، در صفحه‌های لمسی"
 }

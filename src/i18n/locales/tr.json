@@ -1271,7 +1271,6 @@
   "Show only these": "Yalnızca bunları göster",
   "Hide these": "Bunları gizle",
   "Hold": "Basılı tut",
-  "Hide these, on touch screens": "Bunları gizle, dokunmatik ekranlarda",
   "Select every torrent": "Tüm torrentleri seç",
   "Show or hide the filters": "Filtreleri göster veya gizle",
   "Go to a page, in the menu's order": "Bir sayfaya git, menü sırasıyla",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Uzantısı olmayan dosyaları atla",
   "Start with every transfer paused": "Tüm aktarımlar duraklatılmış olarak başla",
   "Wait for trackers when quitting (-1 = no limit)": "Kapatırken izleyicileri bekle (-1 = sınırsız)",
-  "Deepest folder level in a .torrent file": "Bir .torrent dosyasındaki en derin klasör düzeyi"
+  "Deepest folder level in a .torrent file": "Bir .torrent dosyasındaki en derin klasör düzeyi",
+  "Click to show only these.": "Yalnızca bunları göstermek için tıkla.",
+  "Download the new release from GitHub and install it by hand instead.": "Bunun yerine yeni sürümü GitHub'dan indirip elle yükle.",
+  "This update can't be installed from here.": "Bu güncelleme buradan yüklenemiyor.",
+  "Download it from GitHub": "GitHub'dan indir",
+  "Its actions, such as editing it or starting its torrents": "Düzenleme ya da torrentlerini başlatma gibi eylemleri",
+  "Its actions and Hide these, on touch screens": "Eylemleri ve Bunları gizle, dokunmatik ekranlarda"
 }

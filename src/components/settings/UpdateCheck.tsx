@@ -61,7 +61,12 @@ export function UpdateCheck() {
       }
       const reason = error instanceof UpdateError ? error.reason : 'add'
       if (reason === 'canceled') toast(messages.canceled)
-      else toast.error(messages[reason])
+      // The release can always be installed by hand, so the way there comes with the error.
+      else toast.error(messages[reason], {
+        description: t('Download the new release from GitHub and install it by hand instead.'),
+        duration: Infinity,
+        action: { label: t('Download'), onClick: () => window.open(QBMINIMAL_RELEASES, '_blank', 'noopener') },
+      })
       setInstallState({ percent: null, step: null })
     }
   }
@@ -128,6 +133,13 @@ export function UpdateCheck() {
               </dd>
             </div>
           ))}
+          {/* Newer, but this setup can't install it here: say so, rather than leave only the link. */}
+          {notice.qbminimalNewer && prefs && !installable && !__DEMO__ && (
+            <p role="alert" className="text-xs text-amber-700 dark:text-amber-400">
+              {t('This update can\'t be installed from here.')}{' '}
+              <a href={QBMINIMAL_RELEASES} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2">{t('Download it from GitHub')}</a>
+            </p>
+          )}
           <p className="text-xs text-muted-foreground">{t('Last checked {time}', { time: new Date(notice.lastChecked).toLocaleString() })}</p>
         </dl>
       )}

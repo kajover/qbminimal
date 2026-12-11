@@ -18,7 +18,9 @@ if (typeof window !== 'undefined') {
   Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true })
   Object.defineProperty(window, 'localStorage', { value: storage, configurable: true })
 
-  window.matchMedia ??= ((query: string) => ({
+  // Always this plain stub, as a desktop with a mouse: jsdom's own (from 31.2) matches nothing, and
+  // its methods sit on a prototype, which tests that copy an answer with `...` would lose.
+  window.matchMedia = ((query: string) => ({
     matches: /min-width:|pointer: fine/.test(query),
     media: query,
     onchange: null,

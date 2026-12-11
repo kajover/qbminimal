@@ -1271,7 +1271,6 @@
   "Show only these": "Zobrazit jen tyto",
   "Hide these": "Skrýt tyto",
   "Hold": "Podržet",
-  "Hide these, on touch screens": "Skrýt tyto, na dotykových displejích",
   "Select every torrent": "Vybrat všechny torrenty",
   "Show or hide the filters": "Zobrazit nebo skrýt filtry",
   "Go to a page, in the menu's order": "Přejít na stránku, v pořadí nabídky",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Přeskočit soubory bez přípony",
   "Start with every transfer paused": "Spustit se všemi přenosy pozastavenými",
   "Wait for trackers when quitting (-1 = no limit)": "Při ukončení čekat na trackery (-1 = bez omezení)",
-  "Deepest folder level in a .torrent file": "Nejhlubší úroveň složek v souboru .torrent"
+  "Deepest folder level in a .torrent file": "Nejhlubší úroveň složek v souboru .torrent",
+  "Click to show only these.": "Kliknutím zobrazíš jen tyto.",
+  "Download the new release from GitHub and install it by hand instead.": "Stáhni novou verzi z GitHubu a nainstaluj ji ručně.",
+  "This update can't be installed from here.": "Tuto aktualizaci odsud nainstalovat nelze.",
+  "Download it from GitHub": "Stáhnout z GitHubu",
+  "Its actions, such as editing it or starting its torrents": "Jeho akce, třeba úprava nebo spuštění jeho torrentů",
+  "Its actions and Hide these, on touch screens": "Jeho akce a Skrýt tyto, na dotykových obrazovkách"
 }

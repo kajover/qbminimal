@@ -1271,7 +1271,6 @@
   "Show only these": "Alleen deze tonen",
   "Hide these": "Deze verbergen",
   "Hold": "Vasthouden",
-  "Hide these, on touch screens": "Deze verbergen, op touchscreens",
   "Select every torrent": "Alle torrents selecteren",
   "Show or hide the filters": "Filters tonen of verbergen",
   "Go to a page, in the menu's order": "Naar een pagina gaan, in de volgorde van het menu",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Bestanden zonder extensie overslaan",
   "Start with every transfer paused": "Starten met alle overdrachten gepauzeerd",
   "Wait for trackers when quitting (-1 = no limit)": "Wachten op trackers bij afsluiten (-1 = geen limiet)",
-  "Deepest folder level in a .torrent file": "Diepste mapniveau in een .torrent-bestand"
+  "Deepest folder level in a .torrent file": "Diepste mapniveau in een .torrent-bestand",
+  "Click to show only these.": "Klik om alleen deze te tonen.",
+  "Download the new release from GitHub and install it by hand instead.": "Download de nieuwe versie liever van GitHub en installeer hem met de hand.",
+  "This update can't be installed from here.": "Deze update kan hier niet worden geïnstalleerd.",
+  "Download it from GitHub": "Download hem van GitHub",
+  "Its actions, such as editing it or starting its torrents": "De acties ervan, zoals bewerken of de torrents starten",
+  "Its actions and Hide these, on touch screens": "De acties en Deze verbergen, op touchscreens"
 }

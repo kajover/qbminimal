@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
-import { FilterItem, ItemMenu, NothingMatches, Section, SidebarHeader } from '@/components/FilterSidebarParts'
+import { FilterItem, NothingMatches, Section, SidebarHeader } from '@/components/FilterSidebarParts'
 import { useSidebarSections } from '@/hooks/useSidebarSections'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -58,6 +58,9 @@ function ChoiceItem({ list, listKey, choice, menu }: { list: TorrentList; listKe
     />
   )
 }
+
+// How the sidebar's tick boxes work, on the titles of the sections that have them.
+const EXCLUDE_HINT = () => t('Click to show only these. Ctrl or ⌘ and click, or hold, to hide them.')
 
 // One list's tick boxes on their own, for the popup of a table column the sidebar covers. Ticking
 // one here ticks it in the sidebar too: it's the same filter.
@@ -319,11 +322,11 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
       const mine = own && !choice.value.startsWith('\u0000') ? own(choice.value) : null
       if (!mine && !choice.count) return undefined
       return (
-        <ItemMenu name={choice.label}>
+        <>
           {mine}
           {mine && choice.count > 0 && <DropdownMenuSeparator />}
           {choice.count > 0 && <GroupItems list={list} listKey={key} value={choice.value} actions={groupActions} />}
-        </ItemMenu>
+        </>
       )
     }
     let choices = choicesFor(key, list, categories, tags)
@@ -396,11 +399,11 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
                 // Picking the view in force again goes back to every torrent.
                 onToggle={() => (active ? list.clearFilters() : list.applyFilters(view.filters))}
                 menu={(
-                  <ItemMenu name={view.name}>
+                  <>
                     <DropdownMenuItem onClick={() => setPrompt({ kind: 'renameView', name: view.name })}><Pencil />{t('Rename')}</DropdownMenuItem>
                     <DropdownMenuItem disabled={active} onClick={() => updateView(view.name)}><RefreshCw />{t('Save the current filters in it')}</DropdownMenuItem>
                     <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteView', name: view.name })}><Trash2 />{t('Remove this view')}</DropdownMenuItem>
-                  </ItemMenu>
+                  </>
                 )}
               />
             )
@@ -415,7 +418,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
       )}
 
       <Section
-        id="status" title={t('Status')} icon={Activity} chosen={chosenCount(filters, 'statuses')} onClear={clearList('statuses')} folded={folded.includes('status')} onFold={fold} {...searchProps('status')}
+        id="status" hint={EXCLUDE_HINT()} title={t('Status')} icon={Activity} chosen={chosenCount(filters, 'statuses')} onClear={clearList('statuses')} folded={folded.includes('status')} onFold={fold} {...searchProps('status')}
         action={(
           <Button type="button" variant="ghost" size="icon" className="size-7" aria-pressed={showEmpty} aria-label={showEmpty ? t('Hide empty statuses') : t('Show empty statuses')} title={showEmpty ? t('Hide empty statuses') : t('Show empty statuses')} onClick={toggleEmpty}>
             {showEmpty ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -425,7 +428,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
         {items('statuses', 'status', () => null)}
       </Section>
 
-      <Section id="categories" title={t('Categories')} icon={Folder} chosen={chosenCount(filters, 'categories')} onClear={clearList('categories')} folded={folded.includes('categories')} onFold={fold} onAdd={() => setPrompt({ kind: 'newCategory' })} addLabel={t('New category')} {...searchProps('categories')}>
+      <Section id="categories" hint={EXCLUDE_HINT()} title={t('Categories')} icon={Folder} chosen={chosenCount(filters, 'categories')} onClear={clearList('categories')} folded={folded.includes('categories')} onFold={fold} onAdd={() => setPrompt({ kind: 'newCategory' })} addLabel={t('New category')} {...searchProps('categories')}>
         {items('categories', 'categories', name => (
           <>
             <DropdownMenuItem onClick={() => setPrompt({ kind: 'editCategory', name, category: categories[name] })}><Pencil />{t('Edit category')}</DropdownMenuItem>
@@ -436,7 +439,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
         ))}
       </Section>
 
-      <Section id="tags" title={t('Tags')} icon={Tags} chosen={chosenCount(filters, 'tags')} onClear={clearList('tags')} folded={folded.includes('tags')} onFold={fold} onAdd={() => setPrompt({ kind: 'newTags' })} addLabel={t('New tags')} {...searchProps('tags')}>
+      <Section id="tags" hint={EXCLUDE_HINT()} title={t('Tags')} icon={Tags} chosen={chosenCount(filters, 'tags')} onClear={clearList('tags')} folded={folded.includes('tags')} onFold={fold} onAdd={() => setPrompt({ kind: 'newTags' })} addLabel={t('New tags')} {...searchProps('tags')}>
         {items('tags', 'tags', name => (
           <>
             <DropdownMenuItem onClick={() => setPrompt({ kind: 'editTag', name })}><Pencil />{t('Rename')}</DropdownMenuItem>
@@ -446,7 +449,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
         ))}
       </Section>
 
-      <Section id="trackers" title={t('Trackers')} icon={Globe} chosen={chosenCount(filters, 'trackers')} onClear={clearList('trackers')} folded={folded.includes('trackers')} onFold={fold} {...searchProps('trackers')}>
+      <Section id="trackers" hint={EXCLUDE_HINT()} title={t('Trackers')} icon={Globe} chosen={chosenCount(filters, 'trackers')} onClear={clearList('trackers')} folded={folded.includes('trackers')} onFold={fold} {...searchProps('trackers')}>
         {items('trackers', 'trackers', host => (
           <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'removeTracker', host, count: list.counts.tracker[host] ?? 0 })}><Trash2 />{t('Remove from every torrent')}</DropdownMenuItem>
         ))}

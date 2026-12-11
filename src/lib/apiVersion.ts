@@ -1,4 +1,4 @@
-// Web API versions that added features this app uses. qBittorrent 5.2.3 reports 2.15.1.
+// Web API versions that added features this app uses. qBittorrent 5.2.3 reports 2.15.1, 5.3.1 2.16.2.
 const API_FEATURES = {
   // torrents/setComment (qBittorrent 5.2); older versions only show a torrent's comment
   setComment: [2, 12, 1],
@@ -13,9 +13,9 @@ const API_FEATURES = {
   creatorIgnoreDotfiles: [2, 16, 0],
   // transfer/pauseSession and transfer/resumeSession
   sessionPause: [2, 16, 2],
-  // torrents/cancelFetchMetadata
+  // torrents/cancelFetchMetadata (after qBittorrent 5.3.1)
   cancelMetadata: [2, 17, 0],
-  // Seeding limits per category
+  // Seeding limits per category (qBittorrent 5.3.1)
   categoryShareLimits: [2, 16, 2],
 } as const
 

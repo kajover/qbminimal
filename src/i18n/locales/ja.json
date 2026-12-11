@@ -1271,7 +1271,6 @@
   "Show only these": "これらだけ表示",
   "Hide these": "これらを非表示",
   "Hold": "長押し",
-  "Hide these, on touch screens": "これらを非表示、タッチ画面の場合",
   "Select every torrent": "すべてのトレントを選択",
   "Show or hide the filters": "フィルターの表示と非表示",
   "Go to a page, in the menu's order": "ページへ移動、メニューの順",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "拡張子のないファイルをスキップ",
   "Start with every transfer paused": "すべての転送を一時停止して起動",
   "Wait for trackers when quitting (-1 = no limit)": "終了時にトラッカーを待つ (-1 = 無制限)",
-  "Deepest folder level in a .torrent file": ".torrent ファイル内のフォルダーの最大階層"
+  "Deepest folder level in a .torrent file": ".torrent ファイル内のフォルダーの最大階層",
+  "Click to show only these.": "クリックでこれらだけを表示します。",
+  "Download the new release from GitHub and install it by hand instead.": "代わりに GitHub から新しいリリースをダウンロードし、手動でインストールしてください。",
+  "This update can't be installed from here.": "このアップデートはここからインストールできません。",
+  "Download it from GitHub": "GitHub からダウンロード",
+  "Its actions, such as editing it or starting its torrents": "編集やトレントの開始などの操作",
+  "Its actions and Hide these, on touch screens": "操作と「これらを非表示」（タッチスクリーン）"
 }

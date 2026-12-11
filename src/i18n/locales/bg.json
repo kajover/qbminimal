@@ -1271,7 +1271,6 @@
   "Show only these": "Само тези",
   "Hide these": "Скриване на тези",
   "Hold": "Задръжте",
-  "Hide these, on touch screens": "Скриване на тези, на сензорни екрани",
   "Select every torrent": "Избиране на всички торенти",
   "Show or hide the filters": "Показване или скриване на филтрите",
   "Go to a page, in the menu's order": "Отиване на страница, в реда на менюто",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Пропускане на файлове без разширение",
   "Start with every transfer paused": "Стартиране с всички трансфери на пауза",
   "Wait for trackers when quitting (-1 = no limit)": "Изчакване на тракерите при изход (-1 = без ограничение)",
-  "Deepest folder level in a .torrent file": "Най-дълбоко ниво на папки в .torrent файл"
+  "Deepest folder level in a .torrent file": "Най-дълбоко ниво на папки в .torrent файл",
+  "Click to show only these.": "Щракнете, за да покажете само тези.",
+  "Download the new release from GitHub and install it by hand instead.": "Изтеглете новата версия от GitHub и я инсталирайте ръчно.",
+  "This update can't be installed from here.": "Тази актуализация не може да се инсталира оттук.",
+  "Download it from GitHub": "Изтеглете я от GitHub",
+  "Its actions, such as editing it or starting its torrents": "Действията му, като редактиране или стартиране на торентите му",
+  "Its actions and Hide these, on touch screens": "Действията му и „Скриване на тези“, на сензорни екрани"
 }

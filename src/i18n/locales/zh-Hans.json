@@ -1271,7 +1271,6 @@
   "Show only these": "只显示这些",
   "Hide these": "隐藏这些",
   "Hold": "长按",
-  "Hide these, on touch screens": "隐藏这些，触屏设备上",
   "Select every torrent": "选择所有种子",
   "Show or hide the filters": "显示或隐藏筛选",
   "Go to a page, in the menu's order": "前往某个页面，按菜单顺序",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "跳过没有扩展名的文件",
   "Start with every transfer paused": "启动时暂停所有传输",
   "Wait for trackers when quitting (-1 = no limit)": "退出时等待 Tracker（-1 = 无限制）",
-  "Deepest folder level in a .torrent file": ".torrent 文件中最深的文件夹层级"
+  "Deepest folder level in a .torrent file": ".torrent 文件中最深的文件夹层级",
+  "Click to show only these.": "点击只显示这些。",
+  "Download the new release from GitHub and install it by hand instead.": "请改为从 GitHub 下载新版本并手动安装。",
+  "This update can't be installed from here.": "无法从这里安装此更新。",
+  "Download it from GitHub": "从 GitHub 下载",
+  "Its actions, such as editing it or starting its torrents": "它的操作，如编辑它或启动它的种子",
+  "Its actions and Hide these, on touch screens": "它的操作和“隐藏这些”，在触摸屏上"
 }

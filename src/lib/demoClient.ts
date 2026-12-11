@@ -102,6 +102,10 @@ const DEMO_COUNT = (() => {
   return Number.isFinite(wanted) ? Math.min(Math.max(wanted, SEED.length), 2000) : 200
 })()
 
+// The extra torrents were added before the hand-made ones, a few hours apart, so the default order,
+// newest first, opens on the hand-made mix of states rather than on copies.
+const olderThanSeeds = (extra: number) => Math.max(...SEED.map(t => t.addedDaysAgo)) + 1 + extra * 0.2
+
 function demoTorrents(): DemoTorrent[] {
   const count = DEMO_COUNT
   return Array.from({ length: count }, (_, i) => {
@@ -111,11 +115,11 @@ function demoTorrents(): DemoTorrent[] {
     if (extra < STAND_INS.length) {
       const [name, mb] = STAND_INS[extra]
       const movie = /\.mkv$|Blender/.test(name)
-      return { ...seed, name, size: mb * MiB, category: movie ? 'Movies' : 'Linux', tags: movie ? 'open-movie' : 'iso' }
+      return { ...seed, name, size: mb * MiB, category: movie ? 'Movies' : 'Linux', tags: movie ? 'open-movie' : 'iso', addedDaysAgo: olderThanSeeds(extra) }
     }
     // Copies that are finished seed without uploading, as most torrents in a long list do, so each
     // refresh changes only the active ones.
-    return { ...seed, name: `${seed.name} (${Math.floor(i / SEED.length) + 1})`, up: seed.progress >= 1 ? 0 : seed.up }
+    return { ...seed, name: `${seed.name} (${Math.floor(i / SEED.length) + 1})`, up: seed.progress >= 1 ? 0 : seed.up, addedDaysAgo: olderThanSeeds(extra) }
   })
 }
 

@@ -1271,7 +1271,6 @@
   "Show only these": "이것만 표시",
   "Hide these": "이것 숨기기",
   "Hold": "길게 누르기",
-  "Hide these, on touch screens": "이것 숨기기, 터치 화면에서",
   "Select every torrent": "모든 토렌트 선택",
   "Show or hide the filters": "필터 표시 또는 숨기기",
   "Go to a page, in the menu's order": "페이지로 이동, 메뉴 순서대로",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "확장자 없는 파일 건너뛰기",
   "Start with every transfer paused": "모든 전송을 일시정지한 상태로 시작",
   "Wait for trackers when quitting (-1 = no limit)": "종료 시 트래커 대기 (-1 = 제한 없음)",
-  "Deepest folder level in a .torrent file": ".torrent 파일 안의 최대 폴더 깊이"
+  "Deepest folder level in a .torrent file": ".torrent 파일 안의 최대 폴더 깊이",
+  "Click to show only these.": "클릭하면 이것만 표시합니다.",
+  "Download the new release from GitHub and install it by hand instead.": "대신 GitHub에서 새 릴리스를 내려받아 직접 설치하세요.",
+  "This update can't be installed from here.": "이 업데이트는 여기서 설치할 수 없습니다.",
+  "Download it from GitHub": "GitHub에서 내려받기",
+  "Its actions, such as editing it or starting its torrents": "편집이나 토렌트 시작 같은 작업",
+  "Its actions and Hide these, on touch screens": "작업과 이것 숨기기 (터치스크린)"
 }

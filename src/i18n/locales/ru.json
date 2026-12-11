@@ -1271,7 +1271,6 @@
   "Show only these": "Показать только эти",
   "Hide these": "Скрыть эти",
   "Hold": "Удерживайте",
-  "Hide these, on touch screens": "Скрыть эти, на сенсорных экранах",
   "Select every torrent": "Выбрать все торренты",
   "Show or hide the filters": "Показать или скрыть фильтры",
   "Go to a page, in the menu's order": "Перейти на страницу, в порядке меню",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Пропускать файлы без расширения",
   "Start with every transfer paused": "При запуске приостанавливать все передачи",
   "Wait for trackers when quitting (-1 = no limit)": "Ждать трекеры при выходе (-1 = без ограничения)",
-  "Deepest folder level in a .torrent file": "Наибольшая глубина папок в файле .torrent"
+  "Deepest folder level in a .torrent file": "Наибольшая глубина папок в файле .torrent",
+  "Click to show only these.": "Нажмите, чтобы показать только эти.",
+  "Download the new release from GitHub and install it by hand instead.": "Вместо этого скачайте новый выпуск с GitHub и установите его вручную.",
+  "This update can't be installed from here.": "Это обновление нельзя установить отсюда.",
+  "Download it from GitHub": "Скачать с GitHub",
+  "Its actions, such as editing it or starting its torrents": "Его действия, например изменить его или запустить его торренты",
+  "Its actions and Hide these, on touch screens": "Его действия и «Скрыть эти», на сенсорных экранах"
 }

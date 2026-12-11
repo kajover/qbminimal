@@ -99,7 +99,7 @@ export function TorrentToolbar({ list, filtersOpen, onToggleFilters, searchOpen,
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            {/* Back to qBittorrent's queue order. */}
+            {/* Back to the default, newest first. */}
             <DropdownMenuItem disabled={defaultSort} onClick={list.resetSort}>
               <RotateCcw className="size-4" />{t('Reset sorting')}
             </DropdownMenuItem>

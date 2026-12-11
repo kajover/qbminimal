@@ -239,7 +239,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
               </Tooltip>
             </th>
             {columns.map(def => {
-              // The default order, by queue position, isn't marked until a sort is picked.
+              // The default order, newest first, isn't marked until a sort is picked.
               const sorted = sortField === def.id && !defaultSort
               const { className: dragClass, ...dragProps } = drag.titleProps(def.id)
               const target = filterTargets.get(def.id)

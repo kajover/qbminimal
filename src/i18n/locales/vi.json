@@ -1271,7 +1271,6 @@
   "Show only these": "Chỉ hiện những mục này",
   "Hide these": "Ẩn những mục này",
   "Hold": "Nhấn giữ",
-  "Hide these, on touch screens": "Ẩn những mục này, trên màn hình cảm ứng",
   "Select every torrent": "Chọn mọi torrent",
   "Show or hide the filters": "Hiện hoặc ẩn bộ lọc",
   "Go to a page, in the menu's order": "Chuyển đến một trang, theo thứ tự menu",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Bỏ qua tệp không có phần mở rộng",
   "Start with every transfer paused": "Khởi động với mọi truyền tải bị tạm dừng",
   "Wait for trackers when quitting (-1 = no limit)": "Chờ máy theo dõi khi thoát (-1 = không giới hạn)",
-  "Deepest folder level in a .torrent file": "Cấp thư mục sâu nhất trong tệp .torrent"
+  "Deepest folder level in a .torrent file": "Cấp thư mục sâu nhất trong tệp .torrent",
+  "Click to show only these.": "Nhấp để chỉ hiện những mục này.",
+  "Download the new release from GitHub and install it by hand instead.": "Thay vào đó, hãy tải bản phát hành mới từ GitHub và tự cài đặt.",
+  "This update can't be installed from here.": "Không thể cài bản cập nhật này từ đây.",
+  "Download it from GitHub": "Tải từ GitHub",
+  "Its actions, such as editing it or starting its torrents": "Các thao tác của mục, như sửa hoặc bắt đầu các torrent của mục",
+  "Its actions and Hide these, on touch screens": "Các thao tác và Ẩn những mục này, trên màn hình cảm ứng"
 }

@@ -1271,7 +1271,6 @@
   "Show only these": "Εμφάνιση μόνο αυτών",
   "Hide these": "Απόκρυψη αυτών",
   "Hold": "Πάτημα παρατεταμένα",
-  "Hide these, on touch screens": "Απόκρυψη αυτών, σε οθόνες αφής",
   "Select every torrent": "Επιλογή όλων των torrents",
   "Show or hide the filters": "Εμφάνιση ή απόκρυψη των φίλτρων",
   "Go to a page, in the menu's order": "Μετάβαση σε σελίδα, με τη σειρά του μενού",
@@ -1479,5 +1478,11 @@
   "Skip files without an extension": "Παράλειψη αρχείων χωρίς επέκταση",
   "Start with every transfer paused": "Εκκίνηση με όλες τις μεταφορές σε παύση",
   "Wait for trackers when quitting (-1 = no limit)": "Αναμονή για τους ιχνηλάτες κατά την έξοδο (-1 = χωρίς όριο)",
-  "Deepest folder level in a .torrent file": "Βαθύτερο επίπεδο φακέλων σε αρχείο .torrent"
+  "Deepest folder level in a .torrent file": "Βαθύτερο επίπεδο φακέλων σε αρχείο .torrent",
+  "Click to show only these.": "Κάνε κλικ για να δεις μόνο αυτά.",
+  "Download the new release from GitHub and install it by hand instead.": "Κατέβασε τη νέα έκδοση από το GitHub και εγκατάστησέ τη χειροκίνητα.",
+  "This update can't be installed from here.": "Αυτή η ενημέρωση δεν μπορεί να εγκατασταθεί από εδώ.",
+  "Download it from GitHub": "Λήψη από το GitHub",
+  "Its actions, such as editing it or starting its torrents": "Οι ενέργειές του, όπως επεξεργασία ή εκκίνηση των torrent του",
+  "Its actions and Hide these, on touch screens": "Οι ενέργειές του και Απόκρυψη αυτών, σε οθόνες αφής"
 }

@@ -19,7 +19,8 @@ const GROUPS = perLanguage((): { title: string; keys: [string[], string][] }[] =
     keys: [
       [[t('Click')], t('Show only these')],
       [[MOD, t('Click')], t('Hide these')],
-      [[t('Hold')], t('Hide these, on touch screens')],
+      [[t('Right-click')], t('Its actions, such as editing it or starting its torrents')],
+      [[t('Hold')], t('Its actions and Hide these, on touch screens')],
     ],
   },
   {
