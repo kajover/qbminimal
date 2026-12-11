@@ -7,7 +7,7 @@ import { Tooltip } from '@/components/ui/tooltip'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { columnWidth, DEFAULT_COLUMN_LAYOUT, effectiveRatioLimit, getColumn, isDefaultLayout, moveColumn, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
+import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, ratioLimitShown, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
 import { DOWN_SPEED_COLOR, formatEta, getStatePill, getStateIconStyle, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import type { SortDirection } from '@/lib/listSettings'
@@ -92,10 +92,10 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     case 'dl_limit': return limit(torrent.dl_limit)
     case 'up_limit': return limit(torrent.up_limit)
     case 'ratio_limit': {
-      const value = effectiveRatioLimit(torrent)
-      if (value === undefined) return torrent.ratio_limit === -2 ? t('Global') : '-'
-      const text = value < 0 ? '∞' : value.toFixed(2)
-      return torrent.ratio_limit === -2 ? <span title={t('Global')}>{text}</span> : text
+      // A limit from the global setting is muted, so a torrent's own limit stands out.
+      const shown = ratioLimitShown(torrent)
+      if (!shown) return '-'
+      return shown.inherited ? <span className="text-muted-foreground" title={t('Global')}>{shown.text}</span> : shown.text
     }
     case 'save_path': return <span title={torrent.save_path}>{torrent.save_path}</span>
     case 'total_size': return formatBytes(torrent.total_size)

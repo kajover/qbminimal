@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, TORRENT_FILTER_COLUMNS, compareTorrents, effectiveRatioLimit, moveColumn, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns } from './torrentColumns'
+import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, TORRENT_FILTER_COLUMNS, compareTorrents, effectiveRatioLimit, moveColumn, ratioLimitShown, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns } from './torrentColumns'
 import type { Torrent } from '@/types'
 
 describe('column layout', () => {
@@ -86,6 +86,14 @@ describe('sorting', () => {
     expect(filter.value(t({ max_ratio: 1.5 }))).toBe(1.5)
     expect(filter.value(t({ max_ratio: -1 }))).toBe(Infinity)
     expect(filter.value(t({ ratio_limit: -2 }))).toBeNaN()
+  })
+
+  it('shows a ratio limit and whether it comes from the global setting', () => {
+    expect(ratioLimitShown(t({ ratio_limit: -2, max_ratio: 1.5 }))).toEqual({ text: '1.50', inherited: true })
+    expect(ratioLimitShown(t({ ratio_limit: 2, max_ratio: 2 }))).toEqual({ text: '2.00', inherited: false })
+    expect(ratioLimitShown(t({ ratio_limit: -1, max_ratio: -1 }))).toEqual({ text: '∞', inherited: false })
+    expect(ratioLimitShown(t({ ratio_limit: -2 }))).toEqual({ text: 'Global', inherited: true })
+    expect(ratioLimitShown(t({ ratio_limit: -3 }))).toBeNull()
   })
 
   it('shows trackers by host', () => {

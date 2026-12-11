@@ -7,6 +7,7 @@ import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { Torrent } from '@/types'
+import { ratioLimitShown } from '@/lib/torrentColumns'
 import { DetailsHeading } from './DetailsHeading'
 import { PieceBar } from './PieceBar'
 import { SpeedChart } from './SpeedChart'
@@ -72,6 +73,13 @@ const limit = (bytes: number | undefined) => (bytes && bytes > 0 ? `${formatByte
 // qBittorrent's -2 means the global setting, -1 no limit.
 const shareLimit = (value: number | undefined, format: (n: number) => string) =>
   value === undefined ? undefined : value === -2 ? t('Global') : value < 0 ? '∞' : format(value)
+
+// The same limit as the table's Ratio limit column, saying where it comes from when that's the
+// global setting.
+const ratioLimitText = (torrent: Torrent) => {
+  const shown = ratioLimitShown(torrent)
+  return shown && (shown.inherited && shown.text !== t('Global') ? `${shown.text} (${t('Global')})` : shown.text)
+}
 
 export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
   const has = (n: number | undefined) => n !== undefined && n >= 0
@@ -139,7 +147,7 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
         <Column title={t('Limits')}>
           <Stat label={t('Down limit')} value={limit(x.dl_limit)} />
           <Stat label={t('Up limit')} value={limit(x.up_limit)} />
-          <Stat label={t('Ratio limit')} value={shareLimit(x.max_ratio, n => n.toFixed(2))} />
+          <Stat label={t('Ratio limit')} value={ratioLimitText(x)} />
           <Stat label={t('Seeding time limit')} value={shareLimit(x.seeding_time_limit, n => formatDuration(n * 60))} />
           <Stat label={t('Category')} value={x.category || '-'} />
           <Stat label={t('Tags')} value={x.tags || '-'} />

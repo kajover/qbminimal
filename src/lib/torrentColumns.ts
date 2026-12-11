@@ -223,6 +223,16 @@ export function effectiveRatioLimit(torrent: Torrent): number | undefined {
   return torrent.ratio_limit >= -1 ? torrent.ratio_limit : undefined
 }
 
+// The ratio limit as the table and the details show it: the limit in force, and whether it comes
+// from the global setting (ratio_limit -2) rather than this torrent's own. Null when it's unknown.
+export function ratioLimitShown(torrent: Torrent): { text: string; inherited: boolean } | null {
+  const inherited = torrent.ratio_limit === -2
+  const value = effectiveRatioLimit(torrent)
+  // Old qBittorrent versions send only "global", not the limit it comes to.
+  if (value === undefined) return inherited ? { text: t('Global'), inherited } : null
+  return { text: value < 0 ? '∞' : value.toFixed(2), inherited }
+}
+
 // What each column sorts by. Text sorts alphabetically, everything else by number.
 function sortValue(torrent: Torrent, id: ColumnId): number | string {
   switch (id) {
