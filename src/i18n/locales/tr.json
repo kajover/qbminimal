@@ -451,12 +451,10 @@
   "Delete this torrent?": "Bu torrent silinsin mi?",
   "Delete with files": "Dosyalarla birlikte sil",
   "Delete {count} torrents?": "{count} torrent silinsin mi?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Yalnızca qBittorrent'teki kayıt kaldırılır. İndirilen dosyalar diskte kalır.",
   "Remember this choice": "Bu seçimi hatırla",
   "Remember this choice for next time": "Bu seçimi bir dahaki sefere hatırla",
   "Remembered for next time. Click to stop remembering.": "Bir dahaki sefer için hatırlandı. Unutmak için tıklayın.",
   "Stop remembering this choice": "Bu seçimi artık hatırlama",
-  "The downloaded files are deleted from disk too. This can't be undone.": "İndirilen dosyalar da diskten silinir. Bu işlem geri alınamaz.",
   "A view with this name exists. Saving replaces it.": "Bu adda bir görünüm var. Kaydetmek onun yerini alır.",
   "All": "Tümü",
   "Choose some filters first": "Önce birkaç süzgeç seçin",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Bu güncelleme buradan yüklenemiyor.",
   "Download it from GitHub": "GitHub'dan indir",
   "Its actions, such as editing it or starting its torrents": "Düzenleme ya da torrentlerini başlatma gibi eylemleri",
-  "Its actions and Hide these, on touch screens": "Eylemleri ve Bunları gizle, dokunmatik ekranlarda"
+  "Its actions and Hide these, on touch screens": "Eylemleri ve Bunları gizle, dokunmatik ekranlarda",
+  "Torrent is deleted; files stay on disk.": "Torrent silinir; dosyalar diskte kalır.",
+  "Torrent is deleted; files are deleted.": "Torrent silinir; dosyalar silinir.",
+  "Total size": "Toplam boyut",
+  "Downloaded this session": "Oturumda indirilen",
+  "Uploaded this session": "Oturumda gönderilen",
+  "Last seen complete": "Tam halinin son görülmesi",
+  "Hash (v1)": "Adresleme (v1)"
 }

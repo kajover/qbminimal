@@ -98,6 +98,18 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
       return torrent.ratio_limit === -2 ? <span title={t('Global')}>{text}</span> : text
     }
     case 'save_path': return <span title={torrent.save_path}>{torrent.save_path}</span>
+    case 'total_size': return formatBytes(torrent.total_size)
+    case 'completed': return formatBytes(torrent.completed ?? 0)
+    // Older qBittorrent versions don't report these: a dash, not a made-up zero.
+    case 'downloaded_session': return torrent.downloaded_session === undefined ? '-' : formatBytes(torrent.downloaded_session)
+    case 'uploaded_session': return torrent.uploaded_session === undefined ? '-' : formatBytes(torrent.uploaded_session)
+    case 'creation_date': return torrent.creation_date && torrent.creation_date > 0 ? formatDateTime(torrent.creation_date) : '-'
+    case 'seen_complete': return torrent.seen_complete && torrent.seen_complete > 0 ? formatDateTime(torrent.seen_complete) : '-'
+    case 'reannounce': return torrent.reannounce === undefined ? '-' : formatDuration(torrent.reannounce)
+    case 'private': return torrent.private === undefined ? '-' : torrent.private ? t('Yes') : t('No')
+    case 'download_path': return torrent.download_path ? <span title={torrent.download_path}>{torrent.download_path}</span> : '-'
+    case 'infohash_v1': return torrent.infohash_v1 ? <span className="font-mono" title={torrent.infohash_v1}>{torrent.infohash_v1}</span> : '-'
+    case 'infohash_v2': return torrent.infohash_v2 ? <span className="font-mono" title={torrent.infohash_v2}>{torrent.infohash_v2}</span> : '-'
   }
 }
 

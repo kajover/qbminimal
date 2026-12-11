@@ -451,12 +451,10 @@
   "Delete this torrent?": "Удалить этот торрент?",
   "Delete with files": "Удалить с файлами",
   "Delete {count} torrents?": "Удалить торренты ({count})?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Удаляется только запись в qBittorrent. Загруженные файлы останутся на диске.",
   "Remember this choice": "Запомнить выбор",
   "Remember this choice for next time": "Запомнить выбор на будущее",
   "Remembered for next time. Click to stop remembering.": "Выбор запомнен. Нажмите, чтобы забыть его.",
   "Stop remembering this choice": "Не запоминать этот выбор",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Загруженные файлы также будут удалены с диска. Это действие нельзя отменить.",
   "A view with this name exists. Saving replaces it.": "Вид с таким именем уже есть. При сохранении он будет заменён.",
   "All": "Все",
   "Choose some filters first": "Сначала выберите фильтры",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Это обновление нельзя установить отсюда.",
   "Download it from GitHub": "Скачать с GitHub",
   "Its actions, such as editing it or starting its torrents": "Его действия, например изменить его или запустить его торренты",
-  "Its actions and Hide these, on touch screens": "Его действия и «Скрыть эти», на сенсорных экранах"
+  "Its actions and Hide these, on touch screens": "Его действия и «Скрыть эти», на сенсорных экранах",
+  "Torrent is deleted; files stay on disk.": "Торрент удаляется, файлы остаются на диске.",
+  "Torrent is deleted; files are deleted.": "Торрент удаляется, файлы удаляются.",
+  "Total size": "Общий размер",
+  "Downloaded this session": "Загружено за сеанс",
+  "Uploaded this session": "Отдано за сеанс",
+  "Last seen complete": "Замечен целиком",
+  "Hash (v1)": "Хеш (v1)"
 }

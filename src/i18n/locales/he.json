@@ -451,12 +451,10 @@
   "Delete this torrent?": "למחוק את הטורנט הזה?",
   "Delete with files": "מחיקה עם הקבצים",
   "Delete {count} torrents?": "למחוק טורנטים: {count}?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "רק הרשומה ב-qBittorrent נמחקת. הקבצים שהורדו נשארים בדיסק.",
   "Remember this choice": "זכור בחירה זו",
   "Remember this choice for next time": "זכור בחירה זו להפעם הבאה",
   "Remembered for next time. Click to stop remembering.": "נשמר להפעם הבאה. לחץ כדי להפסיק לזכור.",
   "Stop remembering this choice": "הפסק לזכור בחירה זו",
-  "The downloaded files are deleted from disk too. This can't be undone.": "הקבצים שהורדו נמחקים גם מהדיסק. לא ניתן לבטל פעולה זו.",
   "A view with this name exists. Saving replaces it.": "קיימת תצוגה בשם זה. השמירה תחליף אותה.",
   "All": "הכול",
   "Choose some filters first": "בחר תחילה כמה מסננים",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "לא ניתן להתקין את העדכון הזה מכאן.",
   "Download it from GitHub": "הורד אותו מ-GitHub",
   "Its actions, such as editing it or starting its torrents": "הפעולות שלו, כמו עריכה או הפעלת הטורנטים שלו",
-  "Its actions and Hide these, on touch screens": "הפעולות שלו ו„הסתר אלה”, במסכי מגע"
+  "Its actions and Hide these, on touch screens": "הפעולות שלו ו„הסתר אלה”, במסכי מגע",
+  "Torrent is deleted; files stay on disk.": "הטורנט נמחק; הקבצים נשארים בדיסק.",
+  "Torrent is deleted; files are deleted.": "הטורנט נמחק; הקבצים נמחקים.",
+  "Total size": "גודל כולל",
+  "Downloaded this session": "ירד בהפעלה זו",
+  "Uploaded this session": "הועלה בהפעלה זו",
+  "Last seen complete": "נראה לאחרונה שלם",
+  "Hash (v1)": "גיבוב (v1)"
 }

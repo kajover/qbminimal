@@ -166,7 +166,8 @@ function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torre
   const downloaded = Math.round(t.size * t.progress)
   return {
     hash: fakeHash(t.name), name: t.name, magnet_uri: `magnet:?xt=urn:btih:${fakeHash(t.name)}`,
-    category: t.category, tags: t.tags, tracker: t.tracker, trackers_count: 1, private: false, has_metadata: true,
+    category: t.category, tags: t.tags, tracker: t.tracker, trackers_count: 1, private: t.category === 'Movies', has_metadata: true,
+    infohash_v1: fakeHash(t.name), infohash_v2: t.category === 'Movies' ? '' : `${fakeHash(t.name)}${fakeHash(`v2 ${t.name}`).slice(0, 24)}`,
     comment: t.comment ?? '', created_by: 'mktorrent 1.1', creation_date: added - 86400,
     state, progress: t.progress, size: t.size, total_size: t.size, amount_left: left, completed: downloaded,
     availability: done ? -1 : 1 + t.progress, pieces_num: 480, pieces_have: Math.round(480 * t.progress), piece_size: Math.ceil(t.size / 480),
@@ -175,7 +176,8 @@ function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torre
     ratio: t.ratio, eta: dlspeed > 0 ? Math.round(left / dlspeed) : 8640000,
     num_seeds: running ? 12 : 0, num_complete: 140, num_leechs: running ? 3 : 0, num_incomplete: 22, connections_count: running ? 15 : 0, connections_limit: 100,
     dl_limit: 0, up_limit: 0, ratio_limit: -2, seeding_time_limit: -2, inactive_seeding_time_limit: -2, share_limit_action: 'Default', share_limits_mode: 'Default',
-    added_on: added, completion_on: done ? added + 3600 : 0, last_activity: running ? NOW : added, time_active: Math.round(t.addedDaysAgo * 86400), seeding_time: done ? Math.round(t.addedDaysAgo * 80000) : 0, reannounce: 1200,
+    added_on: added, completion_on: done ? added + 3600 : 0, last_activity: running ? NOW : added, seen_complete: running || done ? NOW - 300 : added,
+    downloaded_session: running ? Math.round(downloaded * 0.4) : 0, uploaded_session: running ? Math.round(downloaded * t.ratio * 0.4) : 0, time_active: Math.round(t.addedDaysAgo * 86400), seeding_time: done ? Math.round(t.addedDaysAgo * 80000) : 0, reannounce: 1200,
     has_tracker_error: t.trackerIssue === 'error' || t.trackerIssue === 'unregistered', has_tracker_warning: t.trackerIssue === 'warning', has_other_announce_error: t.trackerIssue === 'down',
     save_path: t.savePath ?? `/downloads/${t.category.toLowerCase()}`, download_path: '', content_path: `${t.savePath ?? `/downloads/${t.category.toLowerCase()}`}/${t.name}`,
   }

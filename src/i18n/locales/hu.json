@@ -451,12 +451,10 @@
   "Delete this torrent?": "Törlöd ezt a torrentet?",
   "Delete with files": "Törlés fájlokkal",
   "Delete {count} torrents?": "{count} torrent törlése?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Csak a qBittorrent-bejegyzés törlődik. A letöltött fájlok a lemezen maradnak.",
   "Remember this choice": "Választás megjegyzése",
   "Remember this choice for next time": "Választás megjegyzése legközelebbre",
   "Remembered for next time. Click to stop remembering.": "Megjegyezve legközelebbre. Kattints a megjegyzés megszüntetéséhez.",
   "Stop remembering this choice": "Választás megjegyzésének megszüntetése",
-  "The downloaded files are deleted from disk too. This can't be undone.": "A letöltött fájlok a lemezről is törlődnek. Ez nem vonható vissza.",
   "A view with this name exists. Saving replaces it.": "Már van ilyen nevű nézet. A mentés lecseréli.",
   "All": "Összes",
   "Choose some filters first": "Előbb válassz szűrőket",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Ez a frissítés innen nem telepíthető.",
   "Download it from GitHub": "Letöltés a GitHubról",
   "Its actions, such as editing it or starting its torrents": "A műveletei, például szerkesztés vagy a torrentjei indítása",
-  "Its actions and Hide these, on touch screens": "A műveletei és az Ezek elrejtése, érintőképernyőn"
+  "Its actions and Hide these, on touch screens": "A műveletei és az Ezek elrejtése, érintőképernyőn",
+  "Torrent is deleted; files stay on disk.": "A torrent törlődik, a fájlok a lemezen maradnak.",
+  "Torrent is deleted; files are deleted.": "A torrent törlődik, a fájlok is törlődnek.",
+  "Total size": "Teljes méret",
+  "Downloaded this session": "Munkamenet alatt letöltve",
+  "Uploaded this session": "Munkamenet alatt feltöltve",
+  "Last seen complete": "Legutóbb befejezettként látva",
+  "Hash (v1)": "Hash (v1)"
 }

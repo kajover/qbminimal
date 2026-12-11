@@ -451,12 +451,10 @@
   "Delete this torrent?": "Hapus torrent ini?",
   "Delete with files": "Hapus beserta berkas",
   "Delete {count} torrents?": "Hapus {count} torrent?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Hanya entri di qBittorrent yang dihapus. Berkas yang diunduh tetap ada di disk.",
   "Remember this choice": "Ingat pilihan ini",
   "Remember this choice for next time": "Ingat pilihan ini untuk lain kali",
   "Remembered for next time. Click to stop remembering.": "Diingat untuk lain kali. Klik untuk berhenti mengingat.",
   "Stop remembering this choice": "Berhenti mengingat pilihan ini",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Berkas yang diunduh juga dihapus dari disk. Ini tidak dapat dibatalkan.",
   "A view with this name exists. Saving replaces it.": "Tampilan dengan nama ini sudah ada. Menyimpan akan menggantikannya.",
   "All": "Semua",
   "Choose some filters first": "Pilih beberapa filter dulu",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Pembaruan ini tidak bisa dipasang dari sini.",
   "Download it from GitHub": "Unduh dari GitHub",
   "Its actions, such as editing it or starting its torrents": "Tindakannya, seperti mengubahnya atau memulai torrent-nya",
-  "Its actions and Hide these, on touch screens": "Tindakannya dan Sembunyikan ini, di layar sentuh"
+  "Its actions and Hide these, on touch screens": "Tindakannya dan Sembunyikan ini, di layar sentuh",
+  "Torrent is deleted; files stay on disk.": "Torrent dihapus; berkasnya tetap di disk.",
+  "Torrent is deleted; files are deleted.": "Torrent dihapus; berkasnya dihapus.",
+  "Total size": "Total ukuran",
+  "Downloaded this session": "Terunduh sesi ini",
+  "Uploaded this session": "Terunggah sesi ini",
+  "Last seen complete": "Terakhir terlihat lengkap",
+  "Hash (v1)": "Hash (v1)"
 }

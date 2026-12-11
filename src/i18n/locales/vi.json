@@ -451,12 +451,10 @@
   "Delete this torrent?": "Xóa torrent này?",
   "Delete with files": "Xóa cùng tệp",
   "Delete {count} torrents?": "Xóa {count} torrent?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Chỉ mục trong qBittorrent bị xóa. Các tệp đã tải xuống vẫn còn trên đĩa.",
   "Remember this choice": "Ghi nhớ lựa chọn này",
   "Remember this choice for next time": "Ghi nhớ lựa chọn này cho lần sau",
   "Remembered for next time. Click to stop remembering.": "Đã ghi nhớ cho lần sau. Nhấp để ngừng ghi nhớ.",
   "Stop remembering this choice": "Ngừng ghi nhớ lựa chọn này",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Các tệp đã tải xuống cũng bị xóa khỏi đĩa. Không thể hoàn tác.",
   "A view with this name exists. Saving replaces it.": "Đã có một chế độ xem với tên này. Lưu sẽ thay thế nó.",
   "All": "Tất cả",
   "Choose some filters first": "Hãy chọn một số bộ lọc trước",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Không thể cài bản cập nhật này từ đây.",
   "Download it from GitHub": "Tải từ GitHub",
   "Its actions, such as editing it or starting its torrents": "Các thao tác của mục, như sửa hoặc bắt đầu các torrent của mục",
-  "Its actions and Hide these, on touch screens": "Các thao tác và Ẩn những mục này, trên màn hình cảm ứng"
+  "Its actions and Hide these, on touch screens": "Các thao tác và Ẩn những mục này, trên màn hình cảm ứng",
+  "Torrent is deleted; files stay on disk.": "Torrent bị xóa; các tệp vẫn còn trên đĩa.",
+  "Torrent is deleted; files are deleted.": "Torrent bị xóa; các tệp bị xóa.",
+  "Total size": "Tổng kích thước",
+  "Downloaded this session": "Đã tải xuống trong phiên",
+  "Uploaded this session": "Đã tải lên trong phiên",
+  "Last seen complete": "Lần cuối thấy hoàn tất",
+  "Hash (v1)": "Hash (v1)"
 }

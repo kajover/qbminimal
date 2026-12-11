@@ -451,12 +451,10 @@
   "Delete this torrent?": "이 토렌트를 삭제할까요?",
   "Delete with files": "파일과 함께 삭제",
   "Delete {count} torrents?": "토렌트 {count}개를 삭제할까요?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "qBittorrent의 항목만 삭제됩니다. 다운로드한 파일은 디스크에 남습니다.",
   "Remember this choice": "이 선택 기억",
   "Remember this choice for next time": "다음에도 이 선택 기억",
   "Remembered for next time. Click to stop remembering.": "다음에도 기억됩니다. 클릭하면 기억하지 않습니다.",
   "Stop remembering this choice": "이 선택 기억 안 함",
-  "The downloaded files are deleted from disk too. This can't be undone.": "다운로드한 파일도 디스크에서 삭제됩니다. 되돌릴 수 없습니다.",
   "A view with this name exists. Saving replaces it.": "같은 이름의 보기가 있습니다. 저장하면 대체됩니다.",
   "All": "전체",
   "Choose some filters first": "먼저 필터를 선택하세요",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "이 업데이트는 여기서 설치할 수 없습니다.",
   "Download it from GitHub": "GitHub에서 내려받기",
   "Its actions, such as editing it or starting its torrents": "편집이나 토렌트 시작 같은 작업",
-  "Its actions and Hide these, on touch screens": "작업과 이것 숨기기 (터치스크린)"
+  "Its actions and Hide these, on touch screens": "작업과 이것 숨기기 (터치스크린)",
+  "Torrent is deleted; files stay on disk.": "토렌트는 삭제되고 파일은 디스크에 남습니다.",
+  "Torrent is deleted; files are deleted.": "토렌트가 삭제되고 파일도 삭제됩니다.",
+  "Total size": "전체 크기",
+  "Downloaded this session": "이번 세션 다운로드",
+  "Uploaded this session": "이번 세션 업로드",
+  "Last seen complete": "마지막으로 완전히 확인됨",
+  "Hash (v1)": "해시 (v1)"
 }

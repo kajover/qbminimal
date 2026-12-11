@@ -451,12 +451,10 @@
   "Delete this torrent?": "删除此种子？",
   "Delete with files": "连同文件删除",
   "Delete {count} torrents?": "删除 {count} 个种子？",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "仅移除 qBittorrent 中的条目。已下载的文件保留在磁盘上。",
   "Remember this choice": "记住此选择",
   "Remember this choice for next time": "下次记住此选择",
   "Remembered for next time. Click to stop remembering.": "已记住此选择。点击可取消记住。",
   "Stop remembering this choice": "不再记住此选择",
-  "The downloaded files are deleted from disk too. This can't be undone.": "已下载的文件也将从磁盘删除。此操作无法撤销。",
   "A view with this name exists. Saving replaces it.": "已存在同名视图。保存将替换它。",
   "All": "全部",
   "Choose some filters first": "请先选择筛选条件",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "无法从这里安装此更新。",
   "Download it from GitHub": "从 GitHub 下载",
   "Its actions, such as editing it or starting its torrents": "它的操作，如编辑它或启动它的种子",
-  "Its actions and Hide these, on touch screens": "它的操作和“隐藏这些”，在触摸屏上"
+  "Its actions and Hide these, on touch screens": "它的操作和“隐藏这些”，在触摸屏上",
+  "Torrent is deleted; files stay on disk.": "删除种子；文件保留在磁盘上。",
+  "Torrent is deleted; files are deleted.": "删除种子；删除文件。",
+  "Total size": "总大小",
+  "Downloaded this session": "本次会话已下载",
+  "Uploaded this session": "本次会话已上传",
+  "Last seen complete": "最后完整可见",
+  "Hash (v1)": "哈希值 (v1)"
 }

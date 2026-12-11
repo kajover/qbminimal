@@ -451,12 +451,10 @@
   "Delete this torrent?": "यह टोरेंट डिलीट करें?",
   "Delete with files": "फ़ाइलों समेत डिलीट करें",
   "Delete {count} torrents?": "{count} टोरेंट डिलीट करें?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "केवल qBittorrent की एंट्री हटेगी। डाउनलोड की गई फ़ाइलें डिस्क पर रहेंगी।",
   "Remember this choice": "यह विकल्प याद रखें",
   "Remember this choice for next time": "अगली बार के लिए यह विकल्प याद रखें",
   "Remembered for next time. Click to stop remembering.": "अगली बार के लिए याद रखा गया। भूलने के लिए क्लिक करें।",
   "Stop remembering this choice": "यह विकल्प याद रखना बंद करें",
-  "The downloaded files are deleted from disk too. This can't be undone.": "डाउनलोड की गई फ़ाइलें भी डिस्क से डिलीट हो जाएँगी। इसे वापस नहीं किया जा सकता।",
   "A view with this name exists. Saving replaces it.": "इस नाम का व्यू पहले से मौजूद है। सेव करने पर वह बदल जाएगा।",
   "All": "सभी",
   "Choose some filters first": "पहले कुछ फ़िल्टर चुनें",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "यह अपडेट यहाँ से इंस्टॉल नहीं हो सकता।",
   "Download it from GitHub": "GitHub से डाउनलोड करें",
   "Its actions, such as editing it or starting its torrents": "इसकी कार्रवाइयाँ, जैसे इसे बदलना या इसके टोरेंट शुरू करना",
-  "Its actions and Hide these, on touch screens": "इसकी कार्रवाइयाँ और ये छिपाएँ, टच स्क्रीन पर"
+  "Its actions and Hide these, on touch screens": "इसकी कार्रवाइयाँ और ये छिपाएँ, टच स्क्रीन पर",
+  "Torrent is deleted; files stay on disk.": "टोरेंट डिलीट होगा; फ़ाइलें डिस्क पर रहेंगी।",
+  "Torrent is deleted; files are deleted.": "टोरेंट डिलीट होगा; फ़ाइलें डिलीट होंगी।",
+  "Total size": "कुल आकार",
+  "Downloaded this session": "इस सत्र में डाउनलोड",
+  "Uploaded this session": "इस सत्र में अपलोड",
+  "Last seen complete": "अन्तिम बार पूर्ण देखा गया",
+  "Hash (v1)": "हैश (v1)"
 }

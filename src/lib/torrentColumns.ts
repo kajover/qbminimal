@@ -11,6 +11,8 @@ export const COLUMN_IDS = [
   'priority', 'name', 'size', 'progress', 'state_icon', 'state', 'num_seeds', 'num_leechs', 'dlspeed', 'upspeed', 'eta', 'ratio',
   'popularity', 'category', 'tags', 'added_on', 'completion_on', 'tracker', 'downloaded', 'uploaded', 'amount_left',
   'time_active', 'seeding_time', 'last_activity', 'availability', 'dl_limit', 'up_limit', 'ratio_limit', 'save_path',
+  'total_size', 'completed', 'downloaded_session', 'uploaded_session', 'creation_date', 'seen_complete', 'reannounce',
+  'download_path', 'private', 'infohash_v1', 'infohash_v2',
 ] as const
 export type ColumnId = typeof COLUMN_IDS[number]
 
@@ -40,6 +42,8 @@ export const COLUMNS: ColumnDef[] = [
   col('priority', () => t('Queue'), 44, true, { numeric: true, icon: ListOrdered, minWidth: 36 }),
   col('name', () => t('Name'), 320, true, { minWidth: 120 }),
   col('size', () => t('Size'), 90, true, { numeric: true }),
+  // With the files left out too; Size counts only the ones chosen.
+  col('total_size', () => t('Total size'), 90, false, { numeric: true }),
   col('progress', () => t('Progress'), 140, true, { minWidth: 80 }),
   // The state as an icon, named on hover. Status sorts and filters the same, so it does neither.
   col('state_icon', () => t('Status icon'), 40, true, { icon: CircleDot, minWidth: 36, unsorted: true }),
@@ -57,18 +61,31 @@ export const COLUMNS: ColumnDef[] = [
   // width was saved.
   col('added_on', () => t('Added'), 160, true, { minWidth: 152 }),
   col('completion_on', () => t('Completed on'), 160, false, { minWidth: 152 }),
+  // When the .torrent file was made.
+  col('creation_date', () => t('Created on'), 160, false, { minWidth: 152 }),
   col('tracker', () => t('Tracker'), 150, false),
+  col('private', () => t('Private'), 72, false),
   col('downloaded', () => t('Downloaded'), 100, false, { numeric: true }),
   col('uploaded', () => t('Uploaded'), 100, false, { numeric: true }),
+  col('downloaded_session', () => t('Downloaded this session'), 100, false, { numeric: true }),
+  col('uploaded_session', () => t('Uploaded this session'), 100, false, { numeric: true }),
   col('amount_left', () => t('Remaining'), 100, false, { numeric: true }),
+  // How much of the chosen files is there, as qBittorrent's Completed column.
+  col('completed', () => t('Completed'), 100, false, { numeric: true }),
   col('time_active', () => t('Time active'), 100, false, { numeric: true }),
   col('seeding_time', () => t('Seeding time'), 104, false, { numeric: true }),
   col('last_activity', () => t('Last activity'), 160, false, { minWidth: 152 }),
+  // When a peer last had the whole torrent.
+  col('seen_complete', () => t('Last seen complete'), 160, false, { minWidth: 152 }),
+  col('reannounce', () => t('Next announce'), 100, false, { numeric: true }),
   col('availability', () => t('Availability'), 96, false, { numeric: true }),
   col('dl_limit', () => t('Down limit'), 100, false, { numeric: true }),
   col('up_limit', () => t('Up limit'), 100, false, { numeric: true }),
   col('ratio_limit', () => t('Ratio limit'), 96, false, { numeric: true }),
   col('save_path', () => t('Save path'), 200, false),
+  col('download_path', () => t('Incomplete files'), 200, false),
+  col('infohash_v1', () => t('Hash (v1)'), 200, false),
+  col('infohash_v2', () => t('Hash (v2)'), 200, false),
 ]
 
 const BY_ID = new Map(COLUMNS.map(def => [def.id, def]))
@@ -215,6 +232,10 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
     case 'tags': return torrent.tags ?? ''
     case 'tracker': return trackerHost(torrent.tracker)
     case 'save_path': return torrent.save_path ?? ''
+    case 'download_path': return torrent.download_path ?? ''
+    case 'infohash_v1': return torrent.infohash_v1 ?? ''
+    case 'infohash_v2': return torrent.infohash_v2 ?? ''
+    case 'private': return torrent.private === undefined ? -1 : torrent.private ? 1 : 0
     case 'downloaded': return torrent.downloaded ?? torrent.total_downloaded ?? 0
     // Unknown queue positions and limits (-1 or 0) sort after real ones.
     case 'priority': return torrent.priority > 0 ? torrent.priority : Number.MAX_SAFE_INTEGER
@@ -245,7 +266,9 @@ const FILTER_KINDS: Record<ColumnId, FilterKind> = {
   dlspeed: 'speed', upspeed: 'speed', eta: 'duration', ratio: 'number', popularity: 'number', category: 'set', tags: 'set',
   added_on: 'date', completion_on: 'date', tracker: 'set', downloaded: 'size', uploaded: 'size', amount_left: 'size',
   time_active: 'duration', seeding_time: 'duration', last_activity: 'date', availability: 'number', dl_limit: 'speed',
-  up_limit: 'speed', ratio_limit: 'number', save_path: 'text',
+  up_limit: 'speed', ratio_limit: 'number', save_path: 'text', total_size: 'size', completed: 'size', downloaded_session: 'size',
+  uploaded_session: 'size', creation_date: 'date', seen_complete: 'date', reannounce: 'duration', download_path: 'text', private: 'set',
+  infohash_v1: 'text', infohash_v2: 'text',
 }
 
 // The value a column's filter tests. Unknown values are NaN, which no range matches; unlimited and
@@ -270,6 +293,12 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
     case 'added_on': return date(torrent.added_on)
     case 'completion_on': return date(torrent.completion_on)
     case 'last_activity': return date(torrent.last_activity)
+    case 'creation_date': return date(torrent.creation_date)
+    case 'seen_complete': return date(torrent.seen_complete)
+    case 'downloaded_session': return torrent.downloaded_session ?? NaN
+    case 'uploaded_session': return torrent.uploaded_session ?? NaN
+    case 'reannounce': return torrent.reannounce ?? NaN
+    case 'private': return torrent.private === undefined ? '' : torrent.private ? t('Yes') : t('No')
     default: return sortValue(torrent, id)
   }
 }

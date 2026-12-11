@@ -46,8 +46,8 @@ export function DeleteTorrentsDialog({ torrents, open, onOpenChange, onConfirm }
           <DialogTitle>{count === 1 ? t('Delete this torrent?') : t('Delete {count} torrents?', { count })}</DialogTitle>
           <DialogDescription>
             {withFiles
-              ? t('The downloaded files are deleted from disk too. This can\'t be undone.')
-              : t('Only the entry in qBittorrent goes. The downloaded files stay on disk.')}
+              ? t('Torrent is deleted; files are deleted.')
+              : t('Torrent is deleted; files stay on disk.')}
           </DialogDescription>
         </DialogHeader>
         <ul className="max-h-40 space-y-1 overflow-y-auto text-sm">

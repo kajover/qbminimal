@@ -451,12 +451,10 @@
   "Delete this torrent?": "Ta bort den här torrenten?",
   "Delete with files": "Ta bort med filer",
   "Delete {count} torrents?": "Ta bort {count} torrenter?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Bara posten i qBittorrent tas bort. De nedladdade filerna finns kvar på disken.",
   "Remember this choice": "Kom ihåg det här valet",
   "Remember this choice for next time": "Kom ihåg det här valet till nästa gång",
   "Remembered for next time. Click to stop remembering.": "Sparat till nästa gång. Klicka för att sluta komma ihåg.",
   "Stop remembering this choice": "Sluta komma ihåg det här valet",
-  "The downloaded files are deleted from disk too. This can't be undone.": "De nedladdade filerna tas också bort från disken. Det går inte att ångra.",
   "A view with this name exists. Saving replaces it.": "Det finns en vy med det namnet. Sparar du ersätts den.",
   "All": "Alla",
   "Choose some filters first": "Välj några filter först",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Den här uppdateringen kan inte installeras härifrån.",
   "Download it from GitHub": "Ladda ner den från GitHub",
   "Its actions, such as editing it or starting its torrents": "Dess åtgärder, som att redigera den eller starta dess torrenter",
-  "Its actions and Hide these, on touch screens": "Dess åtgärder och Dölj dessa, på pekskärmar"
+  "Its actions and Hide these, on touch screens": "Dess åtgärder och Dölj dessa, på pekskärmar",
+  "Torrent is deleted; files stay on disk.": "Torrenten tas bort; filerna finns kvar på disken.",
+  "Torrent is deleted; files are deleted.": "Torrenten tas bort; filerna tas bort.",
+  "Total size": "Total storlek",
+  "Downloaded this session": "Hämtat denna session",
+  "Uploaded this session": "Skickat denna session",
+  "Last seen complete": "Senast sedd fullständig",
+  "Hash (v1)": "Hash (v1)"
 }

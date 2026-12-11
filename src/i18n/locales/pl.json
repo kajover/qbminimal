@@ -451,12 +451,10 @@
   "Delete this torrent?": "Usunąć ten torrent?",
   "Delete with files": "Usuń wraz z plikami",
   "Delete {count} torrents?": "Usunąć torrenty: {count}?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Zniknie tylko wpis w qBittorrent. Pobrane pliki pozostaną na dysku.",
   "Remember this choice": "Zapamiętaj ten wybór",
   "Remember this choice for next time": "Zapamiętaj ten wybór na przyszłość",
   "Remembered for next time. Click to stop remembering.": "Zapamiętano na przyszłość. Kliknij, aby przestać pamiętać.",
   "Stop remembering this choice": "Przestań pamiętać ten wybór",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Pobrane pliki zostaną także usunięte z dysku. Tej operacji nie można cofnąć.",
   "A view with this name exists. Saving replaces it.": "Widok o tej nazwie już istnieje. Zapisanie go zastąpi.",
   "All": "Wszystkie",
   "Choose some filters first": "Najpierw wybierz jakieś filtry",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Tej aktualizacji nie można zainstalować stąd.",
   "Download it from GitHub": "Pobierz z GitHuba",
   "Its actions, such as editing it or starting its torrents": "Jego działania, np. edycja lub uruchomienie jego torrentów",
-  "Its actions and Hide these, on touch screens": "Jego działania i Ukryj te, na ekranach dotykowych"
+  "Its actions and Hide these, on touch screens": "Jego działania i Ukryj te, na ekranach dotykowych",
+  "Torrent is deleted; files stay on disk.": "Torrent zostanie usunięty; pliki pozostaną na dysku.",
+  "Torrent is deleted; files are deleted.": "Torrent zostanie usunięty; pliki zostaną usunięte.",
+  "Total size": "Całkowity rozmiar",
+  "Downloaded this session": "Pobrano w tej sesji",
+  "Uploaded this session": "Wysłano w tej sesji",
+  "Last seen complete": "Ostatni raz widziany kompletny",
+  "Hash (v1)": "Hash (v1)"
 }

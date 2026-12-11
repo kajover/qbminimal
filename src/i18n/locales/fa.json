@@ -451,12 +451,10 @@
   "Delete this torrent?": "این تورنت حذف شود؟",
   "Delete with files": "حذف همراه فایل‌ها",
   "Delete {count} torrents?": "{count} تورنت حذف شود؟",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "فقط مورد در qBittorrent حذف می‌شود. فایل‌های دانلودشده روی دیسک می‌مانند.",
   "Remember this choice": "این انتخاب به خاطر سپرده شود",
   "Remember this choice for next time": "این انتخاب برای دفعه بعد به خاطر سپرده شود",
   "Remembered for next time. Click to stop remembering.": "برای دفعه بعد به خاطر سپرده شد. برای لغو کلیک کنید.",
   "Stop remembering this choice": "به خاطر نسپردن این انتخاب",
-  "The downloaded files are deleted from disk too. This can't be undone.": "فایل‌های دانلودشده نیز از دیسک حذف می‌شوند. این کار قابل بازگشت نیست.",
   "A view with this name exists. Saving replaces it.": "نمایی با این نام وجود دارد. ذخیره آن را جایگزین می‌کند.",
   "All": "همه",
   "Choose some filters first": "ابتدا چند فیلتر انتخاب کنید",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "این به‌روزرسانی از اینجا نصب نمی‌شود.",
   "Download it from GitHub": "از GitHub دانلود کن",
   "Its actions, such as editing it or starting its torrents": "کارهای آن، مثل ویرایش یا شروع تورنت‌هایش",
-  "Its actions and Hide these, on touch screens": "کارهای آن و «این‌ها را پنهان کن»، در صفحه‌های لمسی"
+  "Its actions and Hide these, on touch screens": "کارهای آن و «این‌ها را پنهان کن»، در صفحه‌های لمسی",
+  "Torrent is deleted; files stay on disk.": "تورنت حذف می‌شود؛ فایل‌ها روی دیسک می‌مانند.",
+  "Torrent is deleted; files are deleted.": "تورنت حذف می‌شود؛ فایل‌ها حذف می‌شوند.",
+  "Total size": "حجم کل",
+  "Downloaded this session": "بارگیری شده در این نشست",
+  "Uploaded this session": "بارگذاری شده در این نشست",
+  "Last seen complete": "آخرین بار کامل دیده شده",
+  "Hash (v1)": "هش (v1)"
 }

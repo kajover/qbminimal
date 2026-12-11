@@ -451,12 +451,10 @@
   "Delete this torrent?": "Smazat tento torrent?",
   "Delete with files": "Smazat se soubory",
   "Delete {count} torrents?": "Smazat vybrané torrenty ({count})?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Odstraní se pouze záznam v qBittorrentu. Stažené soubory zůstanou na disku.",
   "Remember this choice": "Zapamatovat si tuto volbu",
   "Remember this choice for next time": "Zapamatovat si tuto volbu pro příště",
   "Remembered for next time. Click to stop remembering.": "Zapamatováno pro příště. Kliknutím zapamatování zrušíte.",
   "Stop remembering this choice": "Přestat si tuto volbu pamatovat",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Stažené soubory se z disku také smažou. Tuto akci nelze vrátit.",
   "A view with this name exists. Saving replaces it.": "Pohled s tímto názvem již existuje. Uložením se nahradí.",
   "All": "Vše",
   "Choose some filters first": "Nejprve vyberte nějaké filtry",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Tuto aktualizaci odsud nainstalovat nelze.",
   "Download it from GitHub": "Stáhnout z GitHubu",
   "Its actions, such as editing it or starting its torrents": "Jeho akce, třeba úprava nebo spuštění jeho torrentů",
-  "Its actions and Hide these, on touch screens": "Jeho akce a Skrýt tyto, na dotykových obrazovkách"
+  "Its actions and Hide these, on touch screens": "Jeho akce a Skrýt tyto, na dotykových obrazovkách",
+  "Torrent is deleted; files stay on disk.": "Torrent se smaže; soubory zůstanou na disku.",
+  "Torrent is deleted; files are deleted.": "Torrent se smaže; soubory se smažou.",
+  "Total size": "Celková velikost",
+  "Downloaded this session": "Staženo v rámci relace",
+  "Uploaded this session": "Nahráno v rámci relace",
+  "Last seen complete": "Naposledy viděn kompletní",
+  "Hash (v1)": "Hash (v1)"
 }

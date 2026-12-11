@@ -451,12 +451,10 @@
   "Delete this torrent?": "要刪除此種子嗎？",
   "Delete with files": "連同檔案刪除",
   "Delete {count} torrents?": "要刪除 {count} 個種子嗎？",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "只會移除 qBittorrent 中的項目。已下載的檔案會保留在磁碟上。",
   "Remember this choice": "記住此選擇",
   "Remember this choice for next time": "下次記住此選擇",
   "Remembered for next time. Click to stop remembering.": "下次會沿用。點按即可取消記憶。",
   "Stop remembering this choice": "不再記住此選擇",
-  "The downloaded files are deleted from disk too. This can't be undone.": "已下載的檔案也會從磁碟刪除。此動作無法復原。",
   "A view with this name exists. Saving replaces it.": "已有同名的檢視。儲存將會取代它。",
   "All": "所有",
   "Choose some filters first": "請先選擇篩選條件",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "無法從這裡安裝此更新。",
   "Download it from GitHub": "從 GitHub 下載",
   "Its actions, such as editing it or starting its torrents": "它的操作，如編輯它或啟動它的種子",
-  "Its actions and Hide these, on touch screens": "它的操作和「隱藏這些」，在觸控螢幕上"
+  "Its actions and Hide these, on touch screens": "它的操作和「隱藏這些」，在觸控螢幕上",
+  "Torrent is deleted; files stay on disk.": "刪除種子；檔案會保留在磁碟上。",
+  "Torrent is deleted; files are deleted.": "刪除種子；刪除檔案。",
+  "Total size": "總大小",
+  "Downloaded this session": "本次工作階段已下載",
+  "Uploaded this session": "本次工作階段已上傳",
+  "Last seen complete": "最後完整可見",
+  "Hash (v1)": "雜湊值（v1）"
 }

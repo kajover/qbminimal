@@ -451,12 +451,10 @@
   "Delete this torrent?": "Ștergi acest torent?",
   "Delete with files": "Șterge cu fișiere",
   "Delete {count} torrents?": "Ștergi {count} torente?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Dispare doar intrarea din qBittorrent. Fișierele descărcate rămân pe disc.",
   "Remember this choice": "Reține această alegere",
   "Remember this choice for next time": "Reține această alegere pentru data viitoare",
   "Remembered for next time. Click to stop remembering.": "Reținut pentru data viitoare. Apasă pentru a nu mai reține.",
   "Stop remembering this choice": "Nu mai reține această alegere",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Fișierele descărcate sunt șterse și de pe disc. Această acțiune nu poate fi anulată.",
   "A view with this name exists. Saving replaces it.": "Există deja o vizualizare cu acest nume. Salvarea o înlocuiește.",
   "All": "Toate",
   "Choose some filters first": "Alege mai întâi niște filtre",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Această actualizare nu poate fi instalată de aici.",
   "Download it from GitHub": "Descarc-o de pe GitHub",
   "Its actions, such as editing it or starting its torrents": "Acțiunile sale, cum ar fi editarea sau pornirea torrentelor sale",
-  "Its actions and Hide these, on touch screens": "Acțiunile sale și Ascunde acestea, pe ecrane tactile"
+  "Its actions and Hide these, on touch screens": "Acțiunile sale și Ascunde acestea, pe ecrane tactile",
+  "Torrent is deleted; files stay on disk.": "Torrentul e șters; fișierele rămân pe disc.",
+  "Torrent is deleted; files are deleted.": "Torrentul e șters; fișierele sunt șterse.",
+  "Total size": "Dimensiune totală",
+  "Downloaded this session": "Descărcat în această sesiune",
+  "Uploaded this session": "Încărcat în această sesiune",
+  "Last seen complete": "Văzut complet ultima dată",
+  "Hash (v1)": "Hash (v1)"
 }

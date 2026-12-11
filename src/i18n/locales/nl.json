@@ -451,12 +451,10 @@
   "Delete this torrent?": "Deze torrent verwijderen?",
   "Delete with files": "Met bestanden verwijderen",
   "Delete {count} torrents?": "{count} torrents verwijderen?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Alleen het item in qBittorrent verdwijnt. De gedownloade bestanden blijven op de schijf.",
   "Remember this choice": "Deze keuze onthouden",
   "Remember this choice for next time": "Deze keuze onthouden voor de volgende keer",
   "Remembered for next time. Click to stop remembering.": "Onthouden voor de volgende keer. Klik om het te vergeten.",
   "Stop remembering this choice": "Deze keuze niet meer onthouden",
-  "The downloaded files are deleted from disk too. This can't be undone.": "De gedownloade bestanden worden ook van de schijf verwijderd. Dit kan niet ongedaan worden gemaakt.",
   "A view with this name exists. Saving replaces it.": "Er bestaat al een weergave met deze naam. Opslaan vervangt hem.",
   "All": "Alle",
   "Choose some filters first": "Kies eerst een paar filters",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Deze update kan hier niet worden geïnstalleerd.",
   "Download it from GitHub": "Download hem van GitHub",
   "Its actions, such as editing it or starting its torrents": "De acties ervan, zoals bewerken of de torrents starten",
-  "Its actions and Hide these, on touch screens": "De acties en Deze verbergen, op touchscreens"
+  "Its actions and Hide these, on touch screens": "De acties en Deze verbergen, op touchscreens",
+  "Torrent is deleted; files stay on disk.": "Torrent wordt verwijderd; bestanden blijven op de schijf.",
+  "Torrent is deleted; files are deleted.": "Torrent wordt verwijderd; bestanden worden verwijderd.",
+  "Total size": "Totale grootte",
+  "Downloaded this session": "Gedownload deze sessie",
+  "Uploaded this session": "Geüpload deze sessie",
+  "Last seen complete": "Laatst volledig gezien",
+  "Hash (v1)": "Hash (v1)"
 }

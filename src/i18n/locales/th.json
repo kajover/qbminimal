@@ -451,12 +451,10 @@
   "Delete this torrent?": "ลบทอร์เรนต์นี้หรือไม่?",
   "Delete with files": "ลบพร้อมไฟล์",
   "Delete {count} torrents?": "ลบ {count} ทอร์เรนต์หรือไม่?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "จะลบเฉพาะรายการใน qBittorrent ไฟล์ที่ดาวน์โหลดยังอยู่ในดิสก์",
   "Remember this choice": "จำตัวเลือกนี้",
   "Remember this choice for next time": "จำตัวเลือกนี้ไว้ใช้ครั้งหน้า",
   "Remembered for next time. Click to stop remembering.": "จำไว้ใช้ครั้งหน้าแล้ว คลิกเพื่อเลิกจำ",
   "Stop remembering this choice": "เลิกจำตัวเลือกนี้",
-  "The downloaded files are deleted from disk too. This can't be undone.": "ไฟล์ที่ดาวน์โหลดจะถูกลบจากดิสก์ด้วย ไม่สามารถเลิกทำได้",
   "A view with this name exists. Saving replaces it.": "มีมุมมองที่ใช้ชื่อนี้อยู่แล้ว การบันทึกจะแทนที่มุมมองนั้น",
   "All": "ทั้งหมด",
   "Choose some filters first": "เลือกตัวกรองก่อน",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "ติดตั้งอัปเดตนี้จากที่นี่ไม่ได้",
   "Download it from GitHub": "ดาวน์โหลดจาก GitHub",
   "Its actions, such as editing it or starting its torrents": "การทำงานของรายการนี้ เช่น แก้ไขหรือเริ่มทอร์เรนต์ของรายการนี้",
-  "Its actions and Hide these, on touch screens": "การทำงานและซ่อนรายการนี้ บนหน้าจอสัมผัส"
+  "Its actions and Hide these, on touch screens": "การทำงานและซ่อนรายการนี้ บนหน้าจอสัมผัส",
+  "Torrent is deleted; files stay on disk.": "ลบทอร์เรนต์ แต่ไฟล์ยังอยู่ในดิสก์",
+  "Torrent is deleted; files are deleted.": "ลบทอร์เรนต์ และลบไฟล์ด้วย",
+  "Total size": "ขนาดทั้งหมด",
+  "Downloaded this session": "ดาวน์โหลดในเซสชันนี้",
+  "Uploaded this session": "อัปโหลดในเซสชันนี้",
+  "Last seen complete": "เห็นครบล่าสุด",
+  "Hash (v1)": "แฮช (v1)"
 }

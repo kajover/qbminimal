@@ -451,12 +451,10 @@
   "Delete this torrent?": "Да се изтрие ли този торент?",
   "Delete with files": "Изтриване с файловете",
   "Delete {count} torrents?": "Да се изтрият ли торентите ({count})?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Изчезва само записът в qBittorrent. Изтеглените файлове остават на диска.",
   "Remember this choice": "Запомняне на избора",
   "Remember this choice for next time": "Запомняне на избора за следващия път",
   "Remembered for next time. Click to stop remembering.": "Запомнено за следващия път. Щракнете, за да спрете запомнянето.",
   "Stop remembering this choice": "Спиране на запомнянето на избора",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Изтеглените файлове също се изтриват от диска. Това не може да бъде отменено.",
   "A view with this name exists. Saving replaces it.": "Изглед с това име вече съществува. Запазването го заменя.",
   "All": "Всички",
   "Choose some filters first": "Първо изберете някакви филтри",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Тази актуализация не може да се инсталира оттук.",
   "Download it from GitHub": "Изтеглете я от GitHub",
   "Its actions, such as editing it or starting its torrents": "Действията му, като редактиране или стартиране на торентите му",
-  "Its actions and Hide these, on touch screens": "Действията му и „Скриване на тези“, на сензорни екрани"
+  "Its actions and Hide these, on touch screens": "Действията му и „Скриване на тези“, на сензорни екрани",
+  "Torrent is deleted; files stay on disk.": "Торентът се изтрива; файловете остават на диска.",
+  "Torrent is deleted; files are deleted.": "Торентът се изтрива; файловете се изтриват.",
+  "Total size": "Общ размер",
+  "Downloaded this session": "Свалени в тази сесия",
+  "Uploaded this session": "Качени в тази сесия",
+  "Last seen complete": "Последно видян завършен",
+  "Hash (v1)": "Хеш (v1)"
 }

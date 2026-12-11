@@ -451,12 +451,10 @@
   "Delete this torrent?": "حذف هذا التورنت؟",
   "Delete with files": "الحذف مع الملفات",
   "Delete {count} torrents?": "حذف {count} تورنت؟",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "يُحذف الإدخال في qBittorrent فقط. تبقى الملفات المنزّلة على القرص.",
   "Remember this choice": "تذكّر هذا الاختيار",
   "Remember this choice for next time": "تذكّر هذا الاختيار للمرة القادمة",
   "Remembered for next time. Click to stop remembering.": "محفوظ للمرة القادمة. انقر لإيقاف التذكّر.",
   "Stop remembering this choice": "إيقاف تذكّر هذا الاختيار",
-  "The downloaded files are deleted from disk too. This can't be undone.": "ستُحذف الملفات المنزّلة من القرص أيضًا. لا يمكن التراجع عن ذلك.",
   "A view with this name exists. Saving replaces it.": "يوجد عرض بهذا الاسم. الحفظ سيستبدله.",
   "All": "الكل",
   "Choose some filters first": "اختر بعض عوامل التصفية أولًا",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "لا يمكن تثبيت هذا التحديث من هنا.",
   "Download it from GitHub": "نزّله من GitHub",
   "Its actions, such as editing it or starting its torrents": "إجراءاته، مثل تعديله أو بدء تورنتاته",
-  "Its actions and Hide these, on touch screens": "إجراءاته و«إخفاء هذه»، على شاشات اللمس"
+  "Its actions and Hide these, on touch screens": "إجراءاته و«إخفاء هذه»، على شاشات اللمس",
+  "Torrent is deleted; files stay on disk.": "يُحذف التورنت؛ وتبقى الملفات على القرص.",
+  "Torrent is deleted; files are deleted.": "يُحذف التورنت؛ وتُحذف الملفات.",
+  "Total size": "إجمالي الحجم",
+  "Downloaded this session": "تم تنزيله في هذه الجلسة",
+  "Uploaded this session": "تم رفعه في هذه الجلسة",
+  "Last seen complete": "آخر مرة شوهد كاملًا",
+  "Hash (v1)": "التجزئة (v1)"
 }

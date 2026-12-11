@@ -451,12 +451,10 @@
   "Delete this torrent?": "Видалити цей торент?",
   "Delete with files": "Видалити разом з файлами",
   "Delete {count} torrents?": "Видалити торентів: {count}?",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Видаляється лише запис у qBittorrent. Завантажені файли залишаються на диску.",
   "Remember this choice": "Запам'ятати цей вибір",
   "Remember this choice for next time": "Запам'ятати цей вибір на майбутнє",
   "Remembered for next time. Click to stop remembering.": "Запам'ятано на майбутнє. Натисніть, щоб більше не запам'ятовувати.",
   "Stop remembering this choice": "Більше не запам'ятовувати цей вибір",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Завантажені файли також буде видалено з диска. Це не можна скасувати.",
   "A view with this name exists. Saving replaces it.": "Подання з такою назвою вже існує. Збереження замінить його.",
   "All": "Всі",
   "Choose some filters first": "Спершу виберіть фільтри",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Це оновлення не можна встановити звідси.",
   "Download it from GitHub": "Завантажити з GitHub",
   "Its actions, such as editing it or starting its torrents": "Його дії, як-от редагування чи запуск його торентів",
-  "Its actions and Hide these, on touch screens": "Його дії та «Сховати ці», на сенсорних екранах"
+  "Its actions and Hide these, on touch screens": "Його дії та «Сховати ці», на сенсорних екранах",
+  "Torrent is deleted; files stay on disk.": "Торент видаляється; файли залишаються на диску.",
+  "Torrent is deleted; files are deleted.": "Торент видаляється; файли видаляються.",
+  "Total size": "Загальний розмір",
+  "Downloaded this session": "Завантажено за сеанс",
+  "Uploaded this session": "Відвантажено за сеанс",
+  "Last seen complete": "Востаннє бачено повним",
+  "Hash (v1)": "Хеш (v1)"
 }

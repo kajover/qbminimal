@@ -451,12 +451,10 @@
   "Delete this torrent?": "このトレントを削除しますか？",
   "Delete with files": "ファイルごと削除",
   "Delete {count} torrents?": "{count} 個のトレントを削除しますか？",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "qBittorrent の項目だけが削除されます。ダウンロードしたファイルはディスクに残ります。",
   "Remember this choice": "この選択を記憶",
   "Remember this choice for next time": "この選択を次回のために記憶",
   "Remembered for next time. Click to stop remembering.": "次回のために記憶しました。クリックすると記憶を解除します。",
   "Stop remembering this choice": "この選択の記憶を解除",
-  "The downloaded files are deleted from disk too. This can't be undone.": "ダウンロードしたファイルもディスクから削除されます。この操作は元に戻せません。",
   "A view with this name exists. Saving replaces it.": "この名前のビューはすでにあります。保存すると置き換えられます。",
   "All": "すべて",
   "Choose some filters first": "先にフィルターを選んでください",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "このアップデートはここからインストールできません。",
   "Download it from GitHub": "GitHub からダウンロード",
   "Its actions, such as editing it or starting its torrents": "編集やトレントの開始などの操作",
-  "Its actions and Hide these, on touch screens": "操作と「これらを非表示」（タッチスクリーン）"
+  "Its actions and Hide these, on touch screens": "操作と「これらを非表示」（タッチスクリーン）",
+  "Torrent is deleted; files stay on disk.": "トレントを削除し、ファイルはディスクに残します。",
+  "Torrent is deleted; files are deleted.": "トレントを削除し、ファイルも削除します。",
+  "Total size": "合計サイズ",
+  "Downloaded this session": "このセッションのダウンロード量",
+  "Uploaded this session": "このセッションのアップロード量",
+  "Last seen complete": "最後に完全な状態を確認",
+  "Hash (v1)": "ハッシュ (v1)"
 }

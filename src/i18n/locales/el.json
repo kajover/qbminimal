@@ -451,12 +451,10 @@
   "Delete this torrent?": "Διαγραφή αυτού του torrent;",
   "Delete with files": "Διαγραφή με τα αρχεία",
   "Delete {count} torrents?": "Διαγραφή {count} torrents;",
-  "Only the entry in qBittorrent goes. The downloaded files stay on disk.": "Αφαιρείται μόνο η καταχώριση στο qBittorrent. Τα ληφθέντα αρχεία παραμένουν στον δίσκο.",
   "Remember this choice": "Απομνημόνευση αυτής της επιλογής",
   "Remember this choice for next time": "Απομνημόνευση αυτής της επιλογής για την επόμενη φορά",
   "Remembered for next time. Click to stop remembering.": "Αποθηκεύτηκε για την επόμενη φορά. Πατήστε για να μην αποθηκεύεται.",
   "Stop remembering this choice": "Διακοπή απομνημόνευσης αυτής της επιλογής",
-  "The downloaded files are deleted from disk too. This can't be undone.": "Τα ληφθέντα αρχεία διαγράφονται και από τον δίσκο. Αυτό δεν μπορεί να αναιρεθεί.",
   "A view with this name exists. Saving replaces it.": "Υπάρχει ήδη προβολή με αυτό το όνομα. Η αποθήκευση την αντικαθιστά.",
   "All": "Όλα",
   "Choose some filters first": "Επιλέξτε πρώτα κάποια φίλτρα",
@@ -1484,5 +1482,12 @@
   "This update can't be installed from here.": "Αυτή η ενημέρωση δεν μπορεί να εγκατασταθεί από εδώ.",
   "Download it from GitHub": "Λήψη από το GitHub",
   "Its actions, such as editing it or starting its torrents": "Οι ενέργειές του, όπως επεξεργασία ή εκκίνηση των torrent του",
-  "Its actions and Hide these, on touch screens": "Οι ενέργειές του και Απόκρυψη αυτών, σε οθόνες αφής"
+  "Its actions and Hide these, on touch screens": "Οι ενέργειές του και Απόκρυψη αυτών, σε οθόνες αφής",
+  "Torrent is deleted; files stay on disk.": "Το torrent διαγράφεται· τα αρχεία μένουν στον δίσκο.",
+  "Torrent is deleted; files are deleted.": "Το torrent διαγράφεται· τα αρχεία διαγράφονται.",
+  "Total size": "Συνολικό μέγεθος",
+  "Downloaded this session": "Ληφθέντα σε αυτή τη συνεδρία",
+  "Uploaded this session": "Απεσταλμένα σε αυτή τη συνεδρία",
+  "Last seen complete": "Τελευταία φορά πλήρες",
+  "Hash (v1)": "Hash (v1)"
 }
