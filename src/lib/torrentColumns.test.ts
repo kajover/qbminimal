@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, compareTorrents, moveColumn, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns } from './torrentColumns'
+import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, TORRENT_FILTER_COLUMNS, compareTorrents, effectiveRatioLimit, moveColumn, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns } from './torrentColumns'
 import type { Torrent } from '@/types'
 
 describe('column layout', () => {
@@ -70,6 +70,22 @@ describe('sorting', () => {
   it('ranks infinite popularity highest and unknown lowest', () => {
     expect(compareTorrents(t({ popularity: -1 }), t({ popularity: 40 }), 'popularity')).toBeGreaterThan(0)
     expect(compareTorrents(t({}), t({ popularity: 0 }), 'popularity')).toBeLessThan(0)
+  })
+
+  it('resolves, sorts, and filters ratio limits', () => {
+    expect(effectiveRatioLimit(t({ ratio_limit: -2, max_ratio: 1.5 }))).toBe(1.5)
+    expect(effectiveRatioLimit(t({ ratio_limit: -1 }))).toBe(-1)
+    expect(effectiveRatioLimit(t({ ratio_limit: -2 }))).toBeUndefined()
+
+    expect(compareTorrents(t({ max_ratio: 2 }), t({ max_ratio: 1 }), 'ratio_limit')).toBeGreaterThan(0)
+    expect(compareTorrents(t({ max_ratio: -1 }), t({ max_ratio: 10 }), 'ratio_limit')).toBeGreaterThan(0)
+    expect(compareTorrents(t({ ratio_limit: -2 }), t({ max_ratio: 0 }), 'ratio_limit')).toBeLessThan(0)
+
+    const filter = TORRENT_FILTER_COLUMNS.find(col => col.id === 'ratio_limit')!
+    expect(filter.kind).toBe('number')
+    expect(filter.value(t({ max_ratio: 1.5 }))).toBe(1.5)
+    expect(filter.value(t({ max_ratio: -1 }))).toBe(Infinity)
+    expect(filter.value(t({ ratio_limit: -2 }))).toBeNaN()
   })
 
   it('shows trackers by host', () => {
