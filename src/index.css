@@ -637,6 +637,26 @@ select:not([multiple]):not([size]) {
   visibility: hidden;
 }
 
+/* Phone details scroll vertically in the sheet or, when maximized, in the window.
+   Clip only the horizontal axis so the pinned tabs still follow the window. */
+[data-details-sheet],
+[data-details-sheet] [role='tabpanel'],
+[data-details-sheet] [role='tabpanel'] .overflow-y-auto {
+  min-width: 0;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* A translated toggle in Actions can be wider than the sheet. Let its label wrap. */
+[data-details-sheet] [role='tabpanel'] button[aria-pressed] {
+  max-width: 100%;
+  min-height: 1.75rem;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* The medium phone sheet carries its card colour on 6rem past its bottom edge (a box-shadow, as
    its overflow is hidden; not a shadow to see). Safari in an iPad window grows the window
    downward when its toolbar hides, while the fixed sheet keeps its place: without this, the
