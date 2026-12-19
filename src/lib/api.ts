@@ -84,6 +84,21 @@ export interface LogLevels {
   critical: boolean
 }
 
+// WebKit can send an empty request for a file picked from Files or dropped on the page.
+// Read the bytes into a new Blob first (https://bugs.webkit.org/show_bug.cgi?id=319985).
+async function appendTorrents(form: FormData, files: File[]) {
+  // Bound the copies to qBittorrent's 64 MiB request limit.
+  let remaining = 64 * 1024 * 1024
+  for (const file of files) {
+    const type = 'application/x-bittorrent'
+    const content = file.size <= remaining
+      ? new Blob([await file.arrayBuffer()], { type })
+      : file.slice(0, file.size, type)
+    remaining -= file.size
+    form.append('torrents', content, file.name)
+  }
+}
+
 // The browser keeps qBittorrent's session in an HttpOnly cookie, so the app never stores a password.
 class QbitClient {
   private sessionEnded: (() => void) | null = null
@@ -185,10 +200,10 @@ class QbitClient {
   // --- Torrents ---
 
   // `params` comes from buildAddParams. Links and files can go together.
-  addTorrents(params: Record<string, string>, files: File[], filePriorities?: number[]): Promise<unknown> {
+  async addTorrents(params: Record<string, string>, files: File[], filePriorities?: number[]): Promise<unknown> {
     const form = new FormData()
     for (const [key, value] of Object.entries(params)) form.append(key, value)
-    for (const file of files) form.append('torrents', file, file.name)
+    if (files.length) await appendTorrents(form, files)
     if (filePriorities?.length) form.append('filePriorities', filePriorities.join(','))
     return this.upload('torrents/add', form)
   }
@@ -202,9 +217,9 @@ class QbitClient {
   getTorrentsInfo = () => this.get<Torrent[]>('torrents/info')
 
   // Reads .torrent files without adding them. qBittorrent keeps the result, so they can then be added by hash.
-  parseMetadata(files: File[]): Promise<unknown[]> {
+  async parseMetadata(files: File[]): Promise<unknown[]> {
     const form = new FormData()
-    for (const file of files) form.append('torrents', file, file.name)
+    if (files.length) await appendTorrents(form, files)
     return this.upload('torrents/parseMetadata', form)
   }
 
