@@ -65,7 +65,7 @@ describe('install update', () => {
     await run(client, { onProgress: percent => percents.push(percent), onAdded })
     expect(onAdded).toHaveBeenCalledOnce()
     expect(client.addTorrents).toHaveBeenCalledWith(expect.objectContaining({
-      urls: 'https://example.org/qbminimal-update.torrent', savepath: '/opt', autoTMM: 'false', contentLayout: 'Original', stopped: 'false',
+      urls: 'https://example.org/qbminimal-update.torrent', savepath: '/opt', autoTMM: 'false', contentLayout: 'Original', useDownloadPath: 'false', stopped: 'false',
     }), [])
     expect(client.addTorrents.mock.calls[0]).not.toHaveProperty('0.tags')
     expect(percents).toEqual([0, 40, 100])
@@ -104,6 +104,38 @@ describe('install update', () => {
     setTimeout(() => control.abort(), 10)
     await expect(done).rejects.toMatchObject({ reason: 'canceled' })
     expect(client.deleteTorrents).toHaveBeenCalledWith(['abc'], true)
+  })
+
+  it('waits for files that are still moving into place', async () => {
+    const client = fakeClient([1])
+    let looks = 0
+    const getDirectoryContent = vi.fn(async (path: string) => {
+      if (path === '/opt') return ['/opt/qbminimal']
+      if (++looks < 3) throw new Error('404')
+      return ['/opt/qbminimal-1.2.3/public/index.html']
+    })
+    await run({ ...client, getDirectoryContent })
+    expect(getDirectoryContent).toHaveBeenLastCalledWith('/opt/qbminimal-1.2.3/public', 'all')
+    expect(looks).toBe(3)
+    expect(client.setPreferences).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the version in use when the new files are not where they should be', async () => {
+    const client = fakeClient([1])
+    const getDirectoryContent = async (path: string) => {
+      if (path === '/opt') return ['/opt/qbminimal']
+      throw new Error('404')
+    }
+    await expect(run({ ...client, getDirectoryContent }, { currentVersion: '1.2.2' })).rejects.toMatchObject({ reason: 'switch' })
+    expect(client.setPreferences).not.toHaveBeenCalled()
+    expect(client.addTorrents).toHaveBeenCalledOnce()
+    expect(client.deleteTorrents).toHaveBeenCalledWith(['abc'], true)
+  })
+
+  it('goes on where qBittorrent can\'t list folders', async () => {
+    const client = fakeClient([1])
+    await run({ ...client, getDirectoryContent: async () => { throw new Error('404') } })
+    expect(client.setPreferences).toHaveBeenCalledOnce()
   })
 
   it('does not add the torrent twice after an earlier try', async () => {
@@ -156,7 +188,7 @@ describe('removing the previous version', () => {
     expect(await removeOldVersion(client, '1.6.9', '/opt/qbminimal', 1)).toBe(true)
     expect(client.addTorrents).toHaveBeenCalledWith(expect.objectContaining({
       urls: 'https://github.com/kajover/qbminimal/releases/download/v1.6.9/qbminimal-update.torrent',
-      savepath: '/opt/qbminimal', contentLayout: 'NoSubfolder', skip_checking: 'true', stopped: 'true',
+      savepath: '/opt/qbminimal', contentLayout: 'NoSubfolder', useDownloadPath: 'false', skip_checking: 'true', stopped: 'true',
     }), [])
     // No tag, which would show in the filters.
     expect(client.addTorrents.mock.calls[0][0]).not.toHaveProperty('tags')

@@ -141,8 +141,10 @@ if (downloads && downloadsHere && updateTorrent) {
   if (ready) {
     const name = `qbminimal-${releaseVersion}`
     const findUpdate = async () => (await request('torrents/info')).body?.find?.(item => item.name === name && item.save_path.replace(/\/+$/, '') === downloads.replace(/\/+$/, ''))
+    // With incomplete torrents kept elsewhere, which the update has to pass by.
+    await request('app/setPreferences', { method: 'POST', form: { json: JSON.stringify({ temp_path_enabled: true, temp_path: `${downloads}/incomplete` }) } })
     // As the update adds it: into a folder of its own, beside the current one.
-    await addTorrentFile(updateTorrent, { savepath: downloads, autoTMM: 'false', contentLayout: 'Original' })
+    await addTorrentFile(updateTorrent, { savepath: downloads, autoTMM: 'false', contentLayout: 'Original', useDownloadPath: 'false' })
     let update
     for (let attempt = 0; attempt < 120; attempt++) {
       update = await findUpdate()
@@ -152,12 +154,15 @@ if (downloads && downloadsHere && updateTorrent) {
     check(update?.progress === 1, `qBittorrent downloads ${name} from GitHub (${Math.round((update?.progress ?? 0) * 100)}%)`)
     const folder = path.join(downloadsHere, name)
     check(fs.existsSync(path.join(folder, 'LICENSE')), `the files are in ${name}`)
+    // How the update makes sure of it before it switches.
+    const listed = await request(`app/getDirectoryContent?${new URLSearchParams({ dirPath: `${downloads}/${name}/public`, mode: 'all' })}`)
+    check(Array.isArray(listed.body) && listed.body.some(item => item.endsWith('/index.html')), 'app/getDirectoryContent lists the new page')
     if (update) await request('torrents/delete', { method: 'POST', form: { hashes: update.hash, deleteFiles: 'false' } })
     await sleep(1000)
     check(fs.existsSync(path.join(folder, 'LICENSE')), 'removing the torrent keeps the files')
 
     // As the next update removes it: added again over its folder, unchecked, and deleted with its files.
-    await addTorrentFile(updateTorrent, { savepath: downloads, autoTMM: 'false', contentLayout: 'Original', paused: 'true', stopped: 'true', skip_checking: 'true' })
+    await addTorrentFile(updateTorrent, { savepath: downloads, autoTMM: 'false', contentLayout: 'Original', useDownloadPath: 'false', paused: 'true', stopped: 'true', skip_checking: 'true' })
     let again
     for (let attempt = 0; attempt < 30 && !again; attempt++) {
       again = await findUpdate()

@@ -3,6 +3,7 @@
 // web seed on GitHub, so it is added next to the current Web UI folder, and the Web UI path is then
 // pointed at the new folder.
 import type { Torrent } from '@/types'
+import { nameOf } from './filePaths'
 import type { InstallStep } from './updateInstall'
 import { isNewer, parseVersion, UPDATE_TORRENT_ASSET } from './updates'
 
@@ -65,6 +66,7 @@ export interface UpdateClient {
   setPreferences(changes: Record<string, unknown>): Promise<unknown>
   deleteTorrents(hashes: string[], deleteFiles?: boolean): Promise<unknown>
   setForceStart?(hashes: string[], value: boolean): Promise<unknown>
+  getDirectoryContent?(dirPath: string, mode: 'dirs' | 'all'): Promise<string[]>
 }
 
 export interface InstallOptions {
@@ -107,7 +109,7 @@ export async function removeOldVersion(client: UpdateClient, version: string, fo
   try {
     await client.addTorrents({
       urls: url, savepath: savePath, autoTMM: 'false', contentLayout: whole ? 'Original' : 'NoSubfolder',
-      paused: 'true', stopped: 'true', skip_checking: 'true',
+      useDownloadPath: 'false', paused: 'true', stopped: 'true', skip_checking: 'true',
     }, [])
     // qBittorrent downloads the .torrent first, which takes a moment.
     for (let tries = 0; tries < 30; tries++) {
@@ -121,6 +123,27 @@ export async function removeOldVersion(client: UpdateClient, version: string, fo
     }
   } catch {
     // The update itself worked; the old folder just stays.
+  }
+  return false
+}
+
+// How often to look for the new version's page before giving up on it.
+const PLACE_TRIES = 30
+
+// Whether the new version's page is where the Web UI path will point. A torrent an earlier try left
+// may still be moving there, so it looks for a while. Where qBittorrent can't list the folder (before
+// 5.0, or without the rights to read it), it can't be told, and the install goes on.
+async function isInPlace(client: UpdateClient, target: { savePath: string; webUiPath: string }, currentPath: string, pollMs: number, signal?: AbortSignal): Promise<boolean> {
+  const list = client.getDirectoryContent?.bind(client)
+  if (!list) return true
+  // The folder in use is surely there, so a list without it says nothing.
+  const beside = await list(target.savePath, 'dirs').catch(() => [])
+  if (!beside.some(path => nameOf(path) === nameOf(currentPath.trim()))) return true
+  const separator = target.webUiPath.includes('/') ? '/' : '\\'
+  for (let tries = 0; tries < PLACE_TRIES && !signal?.aborted; tries++) {
+    const files = await list(`${target.webUiPath}${separator}public`, 'all').catch(() => [])
+    if (files.some(path => nameOf(path) === 'index.html')) return true
+    await sleep(pollMs, signal)
   }
   return false
 }
@@ -157,7 +180,9 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
     if (!(await mine()).length) {
       const result = await client.addTorrents({
         urls: torrentUrl, savepath: target.savePath, autoTMM: 'false', contentLayout: 'Original',
-        paused: 'false', stopped: 'false',
+        // Straight into its place: from a separate folder for incomplete torrents, it would still have
+        // to move once it's complete, and removing the torrent stops that.
+        useDownloadPath: 'false', paused: 'false', stopped: 'false',
       }, []) as { failure_count?: number; success_count?: number; pending_count?: number } | undefined
       if (result?.failure_count && !result.success_count && !result.pending_count) throw new Error('refused')
       onAdded?.()
@@ -203,6 +228,12 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
       throw new UpdateError('stalled')
     }
     await sleep(pollMs, signal)
+  }
+
+  // Checked before anything changes, so a failure leaves the version in use as it is.
+  if (!(await isInPlace(client, target, currentPath, pollMs, signal))) {
+    await removeAll(true)
+    throw new UpdateError(signal?.aborted ? 'canceled' : 'switch')
   }
 
   onStep?.('switching')
