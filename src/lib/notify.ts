@@ -1,3 +1,4 @@
+import { keepAppFiles } from './appFiles'
 import { isIOS } from './platform'
 import { readStored, writeStored } from './storage'
 
@@ -11,11 +12,13 @@ export const needsHomeScreen = isIOS
 
 export const finishNoticesOn = () => readStored(KEY) === 'on'
 
-// Phones only show notifications through a service worker, so the page registers one (it caches nothing).
+// Phones only show notifications through a service worker, so the page registers one. It also
+// answers with the app's files the page has kept (appFiles.ts).
 export function registerServiceWorker() {
   if (__DEMO__ || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
   // A relative address keeps it working when the app is served from a folder.
   navigator.serviceWorker.register('sw.js').catch(() => {})
+  keepAppFiles()
 }
 
 // Turning them on asks the browser for permission to show notifications outside the page.
