@@ -3,7 +3,7 @@ import { Popover as PopoverPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// A small panel that opens from a button, styled like the menus.
+// A small panel that opens from a button, styled like the menus. Like them, it opens and closes at once.
 const Popover = PopoverPrimitive.Root
 const PopoverTrigger = PopoverPrimitive.Trigger
 
@@ -15,7 +15,7 @@ function PopoverContent({ className, align = "start", sideOffset = 4, ...props }
         sideOffset={sideOffset}
         collisionPadding={8}
         className={cn(
-          "bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 max-h-(--radix-popover-content-available-height) w-72 max-w-[calc(100vw-1rem)] origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-md border p-3 outline-hidden",
+          "bg-popover text-popover-foreground z-50 max-h-(--radix-popover-content-available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-md border p-3 outline-hidden",
           className,
         )}
         {...props}
