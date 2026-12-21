@@ -14,7 +14,8 @@ import { textWidth } from '@/components/TableColumns'
 import { useLogs, usePeerLog, useTorrents } from '@/hooks/useApi'
 import { disguiseText, useIncognito } from '@/lib/incognito'
 import { t } from '@/i18n'
-import { parseLogMessage } from '@/lib/logDetails'
+import { parseLogMessage, type ParsedLogMessage } from '@/lib/logDetails'
+import type { LogEntry } from '@/types'
 import { buildLogText, formatLogTime, logFileName } from '@/lib/logExport'
 import { FILL_BOTTOM, pageScroller } from '@/lib/pageScroll'
 import { readStored, writeStored } from '@/lib/storage'
@@ -49,6 +50,14 @@ const ALL_LEVELS = { normal: true, info: true, warning: true, critical: true }
 
 // Newest first, and only this many, so a long session stays quick to show.
 const MAX_ROWS = 500
+
+// What each entry's message says, read once: the log only grows, and the entries held stay the same.
+const parsedLogs = new WeakMap<LogEntry, ParsedLogMessage>()
+function parsed(log: LogEntry): ParsedLogMessage {
+  let result = parsedLogs.get(log)
+  if (!result) parsedLogs.set(log, result = parseLogMessage(log.message))
+  return result
+}
 
 const AUTO_SCROLL_KEY = 'qbminimal.logsAutoScroll'
 const HIDDEN_KEY = 'qbminimal.logsHidden'
@@ -289,17 +298,18 @@ export function LogsView() {
     setHidden(list)
   }
 
-  // Each general entry read once, as the log only grows.
   // In incognito mode torrent names in the messages show as their stand-ins; reading the torrents
   // gives each one its stand-in first.
   const incognito = useIncognito()
   const { data: torrents } = useTorrents()
+  // Only incognito mode needs the torrents, which come anew every two seconds.
+  const stoodIn = incognito ? torrents : undefined
   const mainRows = useMemo<LogRow[]>(() => (main.data ?? []).map(log => {
     const level = LEVELS.find(l => l.type === log.type) ?? LEVELS[0]
-    const text = incognito && torrents ? disguiseText(log.message) : log.message
-    const { summary, fields } = parseLogMessage(text)
+    const text = stoodIn ? disguiseText(log.message) : log.message
+    const { summary, fields } = text === log.message ? parsed(log) : parseLogMessage(text)
     return { key: `m${log.id}`, id: log.id, timestamp: log.timestamp, label: level.label, level: level.key, badge: level.badge, message: text, summary, fields, hideKey: summary || text }
-  }), [main.data, incognito, torrents])
+  }), [main.data, stoodIn])
 
   // Both logs in one list, newest first. The peer log is searched by address and reason.
   const rows = useMemo<LogRow[]>(() => {
