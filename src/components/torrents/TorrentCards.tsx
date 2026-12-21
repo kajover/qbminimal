@@ -104,14 +104,14 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         {/* One line, packed from the start with one even gap: 12px where there's room, down to 2px.
             Every fact sits in a slot sized for a typical largest value (about 20rem for the five),
             so nothing moves when values change and every card's row is as long. Too narrow even
-            for 2px gaps (small phones, larger text), it wraps rather than run past the card. */}
-        {/* The facts and the progress bar share one box, as wide as the facts need (up to the card's
-            width), so the bar starts with the first fact and its percentage ends with the last. */}
-        <div className="w-fit max-w-full">
-        {/* One line, cut where the facts and the % end; hovering or the details give the whole
-            name. It takes the box's width without widening it. */}
+            for 2px gaps (small phones, larger text), it wraps rather than run past the card.
+            What's left over goes between the facts, so the last one ends at the card's edge. */}
+        {/* The name, the facts and the progress bar all reach across the card, so the space at its
+            right edge is the same as at its left. */}
+        <div>
+        {/* One line, cut where the facts and the % end; hovering or the details give the whole name. */}
         <CardName torrent={torrent} />
-        <div className="mt-0.5 flex items-center gap-x-[clamp(0.125rem,calc((100cqw-20rem)/4),0.75rem)] gap-y-0.5 text-xs whitespace-nowrap @max-[20.5rem]:flex-wrap [:root[data-text-size]_&]:flex-wrap text-muted-foreground tabular-nums">
+        <div className="mt-0.5 flex items-center justify-between gap-x-[clamp(0.125rem,calc((100cqw-20rem)/4),0.75rem)] gap-y-0.5 text-xs whitespace-nowrap @max-[20.5rem]:flex-wrap @max-[20.5rem]:justify-start [:root[data-text-size]_&]:flex-wrap [:root[data-text-size]_&]:justify-start text-muted-foreground tabular-nums">
           <Fact icon={HardDrive} label={t('Size')} placeholder="999.9 MB">{formatBytes(torrent.size)}</Fact>
           <Speed icon={ArrowDown} bytes={torrent.dlspeed} color={DOWN_SPEED_COLOR} label={t('Down speed')} />
           <Speed icon={ArrowUp} bytes={torrent.upspeed} color={UP_SPEED_COLOR} label={t('Up speed')} />
