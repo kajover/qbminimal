@@ -1,0 +1,1 @@
+import{Un as e}from"./App-Dq5-bR9i.js";import{t}from"./index-Dsy9QlVi.js";var n=t();function r({className:t,onCheckedChange:r,...i}){return n.jsx(`input`,{type:`checkbox`,role:`switch`,switch:``,className:e(`switch`,t),onChange:e=>r?.(e.target.checked),...i})}export{r as t};
