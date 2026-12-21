@@ -15,12 +15,10 @@ export function formatBytes(bytes: number): string {
   return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)} ${BYTE_UNITS[unit]}`
 }
 
-// qBittorrent uses 8640000 seconds (100 days) to mean "infinite" for ETA-like values.
-const INFINITE_SECONDS = 8640000
-
-// Two units at most, such as "2d 3h" or "5m 10s".
+// Two units at most, such as "2d 3h" or "5m 10s". No upper limit: time active and seeding time
+// pass qBittorrent's 100-day "infinite" ETA value (8640000) and must still show. ETAs use formatEta.
 export function formatDuration(seconds: number | undefined): string {
-  if (seconds === undefined || !Number.isFinite(seconds) || seconds < 0 || seconds >= INFINITE_SECONDS) return '-'
+  if (seconds === undefined || !Number.isFinite(seconds) || seconds < 0) return '-'
   const units: [number, string][] = [[86400, 'd'], [3600, 'h'], [60, 'm'], [1, 's']]
   const parts: string[] = []
   let rest = Math.floor(seconds)
