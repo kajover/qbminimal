@@ -1,3 +1,4 @@
+import { isIOS } from './platform'
 import { readStored, writeStored } from './storage'
 
 // Whether to say when a torrent finishes while the page is open. Off until turned on in Settings.
@@ -6,8 +7,7 @@ const KEY = 'qbminimal.notifyFinished'
 export const notificationsSupported = () => typeof window !== 'undefined' && 'Notification' in window
 
 // iPhones and iPads only have notifications in a Home Screen web app, not in a Safari tab.
-export const needsHomeScreen = () =>
-  typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+export const needsHomeScreen = isIOS
 
 export const finishNoticesOn = () => readStored(KEY) === 'on'
 

@@ -27,6 +27,7 @@ import {
   type TorrentMetadata,
 } from '@/lib/addTorrent'
 import { onIncoming, takeIncoming } from '@/lib/incoming'
+import { isIOS } from '@/lib/platform'
 import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
 import { t } from '@/i18n'
@@ -403,7 +404,20 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   {t('Choose .torrent files')}
                 </Button>
                 <span className="text-xs text-muted-foreground">{t('or drop them here')}</span>
-                <input ref={fileInputRef} type="file" accept=".torrent,application/x-bittorrent" multiple className="hidden" aria-label={t('Torrent files')} onChange={(e) => addFiles(e.target.files)} />
+                {/* iOS Files can grey out every torrent with an accept filter. addFiles checks the extension. */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={isIOS() ? undefined : '.torrent,application/x-bittorrent'}
+                  multiple
+                  className="hidden"
+                  aria-label={t('Torrent files')}
+                  onChange={(e) => {
+                    addFiles(e.currentTarget.files)
+                    // Let the same file be picked again after removing it.
+                    e.currentTarget.value = ''
+                  }}
+                />
               </div>
               {files.length > 0 && (
                 <ul className="space-y-1">
