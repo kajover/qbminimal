@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_ADD_OPTIONS, buildAddParams, describeAddResult, magnetHash, parseLinks, readMetadata, selectedSize } from './addTorrent'
+import { DEFAULT_ADD_OPTIONS, buildAddParams, defaultSavePath, describeAddResult, magnetHash, parseLinks, readMetadata, selectedSize } from './addTorrent'
 
 describe('parseLinks', () => {
   it('keeps one link per non-blank line', () => {
@@ -104,5 +104,28 @@ describe('magnetHash', () => {
   it('gives null for links without one', () => {
     expect(magnetHash('https://example.com/a.torrent')).toBeNull()
     expect(magnetHash('magnet:?xt=urn:btmh:1220abcd')).toBeNull()
+  })
+})
+
+describe('the folder of a torrent added without a save path', () => {
+  const prefs = { save_path: '/downloads/', auto_tmm_enabled: false, use_category_paths_in_manual_mode: false }
+
+  it('is the default folder in manual mode, whatever the category', () => {
+    expect(defaultSavePath(prefs, '', undefined, '')).toBe('/downloads/')
+    expect(defaultSavePath(prefs, 'films', '/media/films', '')).toBe('/downloads/')
+    expect(defaultSavePath({ ...prefs, auto_tmm_enabled: true }, 'films', '/media/films', 'false')).toBe('/downloads/')
+  })
+
+  it('is the category\'s with automatic management or category paths in manual mode', () => {
+    expect(defaultSavePath(prefs, 'films', '/media/films', 'true')).toBe('/media/films')
+    expect(defaultSavePath({ ...prefs, use_category_paths_in_manual_mode: true }, 'films', '/media/films', '')).toBe('/media/films')
+    expect(defaultSavePath(prefs, 'films', 'my films', 'true')).toBe('/downloads/my films')
+    expect(defaultSavePath(prefs, 'films', '', 'true')).toBe('/downloads/films')
+    expect(defaultSavePath({ save_path: 'D:\\Downloads' }, 'films', '', 'true')).toBe('D:\\Downloads\\films')
+  })
+
+  it('is left open when it can\'t be told', () => {
+    expect(defaultSavePath(undefined, '', undefined, '')).toBe('')
+    expect(defaultSavePath(prefs, 'films/old', '', 'true')).toBe('')
   })
 })

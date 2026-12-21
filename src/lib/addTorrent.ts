@@ -52,6 +52,21 @@ export function parseLinks(text: string): string[] {
   return text.split('\n').map(link => link.trim()).filter(Boolean)
 }
 
+const isAbsolutePath = (path: string) => /^([/\\]|[A-Za-z]:)/.test(path)
+
+// Where qBittorrent puts a torrent added without a save path: its default folder, or the category's
+// with automatic management or when category paths count in manual mode too. "" when it can't be
+// told, as for a subcategory without a path of its own, which depends on the ones above it.
+export function defaultSavePath(prefs: Record<string, unknown> | undefined, category: string, categoryPath: string | undefined, autoTMM: TriState): string {
+  const base = typeof prefs?.save_path === 'string' ? prefs.save_path : ''
+  const automatic = autoTMM ? autoTMM === 'true' : prefs?.auto_tmm_enabled === true
+  if (!category || !(automatic || prefs?.use_category_paths_in_manual_mode === true)) return base
+  if (categoryPath && isAbsolutePath(categoryPath)) return categoryPath
+  if (!base || (!categoryPath && category.includes('/'))) return ''
+  const separator = base.includes('\\') ? '\\' : '/'
+  return `${base.replace(/[/\\]+$/, '')}${separator}${categoryPath || category}`
+}
+
 // Builds torrents/add's text fields. Returns a message instead when an option can't be used.
 export function buildAddParams(options: AddTorrentOptions, links: string[], sourceCount: number): Record<string, string> | string {
   const params: Record<string, string> = {}

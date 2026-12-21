@@ -8,17 +8,19 @@ import { FIT_PAGE } from '@/lib/pageScroll'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PageHeader } from '@/components/PageHeader'
 import { FreeSpaceHint } from './FreeSpaceHint'
+import { PathInput } from './PathInput'
 import { Checkbox } from '@/components/ui/checkbox'
 import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useCategories, useFindTorrent, useTags, useWebApiVersion } from '@/hooks/useApi'
+import { useCategories, useFindTorrent, usePreferences, useTags, useWebApiVersion } from '@/hooks/useApi'
 import { supportsFeature } from '@/lib/apiVersion'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import {
   DEFAULT_ADD_OPTIONS,
   buildAddParams,
+  defaultSavePath,
   describeAddResult,
   magnetHash,
   parseLinks,
@@ -26,6 +28,7 @@ import {
   type AddTorrentOptions,
   type TorrentMetadata,
 } from '@/lib/addTorrent'
+import { recentPaths, rememberPath } from '@/lib/recentPaths'
 import { onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
 import { readStored, writeStored } from '@/lib/storage'
@@ -75,6 +78,20 @@ function CheckField({ id, label, checked, onChange }: { id: string; label: strin
   )
 }
 
+// The save path, suggesting the last ones used and the categories' folders. Empty, it shows where
+// qBittorrent puts the torrent by itself.
+function SavePathField({ value, onChange, category, autoTMM }: { value: string; onChange: (value: string) => void; category: string; autoTMM: AddTorrentOptions['autoTMM'] }) {
+  const { data: prefs } = usePreferences()
+  const { data: categories } = useCategories()
+  const defaultPath = defaultSavePath(prefs, category, categories?.[category]?.savePath, autoTMM)
+  const known = [...recentPaths(), defaultPath, ...Object.values(categories ?? {}).map(({ savePath }) => savePath ?? '').sort()]
+  return (
+    <Field label={t('Save path (blank = default)')} htmlFor="add-save-path" aside={<FreeSpaceHint path={value.trim() || defaultPath} />}>
+      <PathInput id="add-save-path" value={value} onChange={onChange} placeholder={defaultPath} known={known} />
+    </Field>
+  )
+}
+
 // The save path and category of the last torrents added, kept on this device, so the next ones
 // go to the same place.
 const LAST_PLACE_KEY = 'qbminimal.addPlace'
@@ -104,6 +121,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const findTorrent = useFindTorrent()
   const { data: categories } = useCategories()
   const { data: tags } = useTags()
+  const { data: prefs } = usePreferences()
   const [links, setLinks] = useState(draft.links)
   const [files, setFiles] = useState<File[]>(draft.files)
   const [options, setOptions] = useState<AddTorrentOptions>(draft.options)
@@ -341,6 +359,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       if (ok) {
         toast.success(message)
         rememberPlace({ ...options, category })
+        rememberPath(options.savePath)
         clearEntry()
         onAdded?.()
       } else {
@@ -490,9 +509,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   </Field>
                 </div>
 
-                <Field label={t('Save path (blank = default)')} htmlFor="add-save-path" aside={<FreeSpaceHint path={options.savePath} />}>
-                  <Input id="add-save-path" value={options.savePath} onChange={(e) => set('savePath', e.target.value)} className="h-9" />
-                </Field>
+                <SavePathField value={options.savePath} onChange={(value) => set('savePath', value)} category={category} autoTMM={options.autoTMM} />
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Field label={t('When added')} htmlFor="add-start">
@@ -526,7 +543,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
 
                 {options.useDownloadPath === 'true' && (
                   <Field label={t('Folder for incomplete files (blank = default)')} htmlFor="add-download-path">
-                    <Input id="add-download-path" value={options.downloadPath} onChange={(e) => set('downloadPath', e.target.value)} className="h-9" />
+                    <PathInput id="add-download-path" value={options.downloadPath} onChange={(value) => set('downloadPath', value)} placeholder={typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''} known={[]} />
                   </Field>
                 )}
 
