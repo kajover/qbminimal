@@ -140,5 +140,9 @@ describe('searchMatcher', () => {
     expect(matches('*(2008)*', 'Big Buck Bunny (2008) [4K]')).toBe(true)
     expect(matches('a+b*', 'aab')).toBe(false)
   })
+  it('finds a name by itself when it has wildcard characters', () => {
+    for (const name of ['What Is This? [1080p]', '[Group] Is It? - 01 [1080p].mkv', 'M*A*S*H [z-a]']) expect(matches(name, name)).toBe(true)
+    expect(matches('What Is This? [1080p]', 'What Is That? [1080p]')).toBe(false)
+  })
   it('matches nothing for an empty search', () => expect(searchMatcher('  ')).toBeNull())
 })

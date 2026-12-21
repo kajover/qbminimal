@@ -258,7 +258,9 @@ export function searchMatcher(search: string): ((value: string) => boolean) | nu
   if (!text) return null
   if (/[*?]/.test(text)) {
     const pattern = globToRegExp(text)
-    return pattern ? value => pattern.test(value) : () => false
+    // Also what holds the text as it is, so a pasted name with a ? or [ ] of its own is found.
+    const plain = text.toLowerCase()
+    return value => !!pattern?.test(value) || value.toLowerCase().includes(plain)
   }
   const wanted = words(text)
   return value => {
