@@ -46,7 +46,7 @@ If you'd rather not edit a file, [open a translation issue](https://github.com/k
 1. Copy any language file in `src/i18n/locales`, name the copy with your language code (`fi.json` for Finnish, for example), and translate the right-hand side.
 2. Add the language to `LANGUAGES` in [`src/i18n/index.ts`](src/i18n/index.ts), written in the language itself: `{ code: 'fi', name: 'Suomi' }`.
 3. For a language written right to left, also add its code to `RIGHT_TO_LEFT` in the same file.
-4. Add a row to the language list in the README.
+4. Add the language to the list in the README.
 
 If that's more than you'd like to do, open an issue offering the language and we'll set up the file for you.
 
@@ -84,5 +84,24 @@ Before a pull request, run `npm run check`. It runs the type check, lint, tests,
 - **Wide and narrow screens**: use the `wide:` and `narrow:` variants (see `src/index.css`) and `WIDE` in `src/lib/pageScroll.ts`, not Tailwind's `md:`, so every part switches layout at the same point.
 - **Right to left**: start and end classes (`ps-2`, `text-end`), never left and right, so the page mirrors for Arabic, Hebrew and Persian.
 - **Shared parts first**: tables reuse `TableColumns.tsx`, sidebars `FilterSidebarParts.tsx`, long-press `useLongPress`, the bar for selected items `torrents/SelectionBar.tsx`. Extend them rather than copying them.
-- **The demo** (`npm run demo`) uses `src/lib/demoClient.ts` in place of qBittorrent. A feature that calls a new API method needs it there too, so the demo and the screenshots keep working.
+- **The demo** (`npm run demo`) uses `src/lib/demoClient.ts` in place of qBittorrent. A feature that calls a new API method needs it there too, so the demo and the screenshots keep working. The demo acts as the newest qBittorrent; set `VITE_DEMO_WEB_API` to an older Web API version, such as `2.11.2` for qBittorrent 5.0, to see what the app does there.
 - **Comments** say why, in plain, short sentences.
+
+## Building a release
+
+```bash
+npm run package
+```
+
+This builds into `release/public` and packs it as `qbminimal-release.zip`, the same layout the install steps in the README describe.
+
+Pushing a tag like `v1.1.0` that matches the version in `package.json` runs the same build on GitHub and publishes the zip, its SHA-256 checksum, and `qbminimal-update.torrent` as a release. That torrent has no trackers: its files come from a web seed on the `updates` branch, which is what **Install update** downloads. `scripts/make-update-torrent.mjs` writes it.
+
+`scripts/deploy.sh` copies a release to a server over SSH with `rsync`, then checks that the server is serving it. Put your settings in `.deploy.env`, which git ignores:
+
+```bash
+DEPLOY_TARGET=user@host:/path/to/qbminimal
+DEPLOY_URL=https://example.com/qbittorrent/
+```
+
+Then run `npm run deploy` for the latest release, or `scripts/deploy.sh --zip qbminimal-release.zip` for a local build.
