@@ -8,7 +8,7 @@ import { supportsFeature, type ApiFeature } from '@/lib/apiVersion'
 import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
 import { findFinished } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
-import { applyMainDataUpdate, totalSpeeds, type MainData } from '@/lib/mainData'
+import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from '@/lib/mainData'
 import { finishNoticesOn, notifyInBackground } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
 import { isErrored } from '@/lib/statusNotes'
@@ -112,7 +112,8 @@ function useMainData<T>(select: (data: MainData) => T) {
       // Merged into the list as it is now, which may hold actions predicted meanwhile.
       const previous = queryClient.getQueryData<MainData>(MAIN_DATA) ?? null
       const merged = applyMainDataUpdate(previous, update)
-      const next = { ...merged, torrents: keepPredictions(merged.torrents, askedAt, update.full_update ? merged.torrents : update.torrents ?? {}) }
+      // After the predictions: a torrent just deleted here can still be sent, without its name.
+      const next = dropIncomplete({ ...merged, torrents: keepPredictions(merged.torrents, askedAt, update.full_update ? merged.torrents : update.torrents ?? {}) }, update)
       const now = Date.now()
       recordSpeeds({ time: now, ...totalSpeeds(next.torrents) })
       recordTorrentSpeeds(now, next.torrents)

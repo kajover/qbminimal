@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyMainDataUpdate, totalSpeeds, type MainData } from './mainData'
+import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from './mainData'
 
 const first = applyMainDataUpdate(null, {
   rid: 1,
@@ -38,6 +38,18 @@ describe('applyMainDataUpdate', () => {
     expect(withTrackers.trackers).toEqual({ 'udp://t.test': ['a'], 'udp://u.test': ['a', 'b'] })
     const next = applyMainDataUpdate(withTrackers, { rid: 3, trackers: { 'udp://u.test': ['b'] }, trackers_removed: ['udp://t.test'] })
     expect(next.trackers).toEqual({ 'udp://u.test': ['b'] })
+  })
+
+  it('leaves out a torrent sent without its details and asks for everything next', () => {
+    const update = { rid: 2, torrents: { a: { progress: 0.7 }, c: {} } }
+    const next = dropIncomplete(applyMainDataUpdate(first, update), update)
+    expect(Object.keys(next.torrents).sort()).toEqual(['a', 'b'])
+    expect(next.torrents.a.progress).toBe(0.7)
+    expect(next.rid).toBe(0)
+    const full = { rid: 3, full_update: true, torrents: { a: { name: 'A' }, c: { name: 'C' } } }
+    const after = applyMainDataUpdate(next, full)
+    expect(dropIncomplete(after, full)).toBe(after)
+    expect(after.torrents.c.name).toBe('C')
   })
 
   it('does not change the previous state', () => {

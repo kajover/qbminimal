@@ -75,6 +75,17 @@ export function applyMainDataUpdate(previous: MainData | null, update: MainDataU
   }
 }
 
+// qBittorrent before 5.3 can name a new torrent without its details when an answer got lost on the way,
+// and then sends only what changes. The list, search and filters need the details, so such a torrent
+// is left out, and rid 0 has the next refresh ask for everything. `update` is the one just applied.
+export function dropIncomplete(data: MainData, update: MainDataUpdate): MainData {
+  const incomplete = Object.keys(update.torrents ?? {}).filter(hash => data.torrents[hash] && data.torrents[hash].name === undefined)
+  if (!incomplete.length) return data
+  const torrents = { ...data.torrents }
+  for (const hash of incomplete) delete torrents[hash]
+  return { ...data, rid: 0, torrents }
+}
+
 // The sum of the torrents' own speeds. qBittorrent measures its global speeds separately, at another
 // moment and over another span, so they rarely match the list; this sum always does.
 export function totalSpeeds(torrents: Record<string, Torrent>): { down: number; up: number } {
