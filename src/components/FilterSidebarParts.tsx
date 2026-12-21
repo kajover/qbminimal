@@ -230,12 +230,13 @@ export function FilterLayout({ sideBySide, open, sheetOpen = open, onSheetOpenCh
   sidebar: ReactNode
   children: ReactNode
 }) {
+  // On a small tablet held sideways the sidebar is a little narrower, which leaves room for two cards.
   return (
     <div className={cn('frame:flex frame:min-h-0 frame:flex-1', open && sideBySide && 'flex items-start gap-4 frame:items-stretch')}>
       {!sideBySide && <FilterSheet open={sheetOpen} onOpenChange={onSheetOpenChange} list={column}>{sidebar}</FilterSheet>}
       {children}
       {open && sideBySide && (
-        <aside aria-label={t('Filters')} className="sticky top-0 max-h-[calc(100dvh-var(--header-height,3rem)-2rem)] w-72 shrink-0 overflow-y-auto rounded-xl border bg-card p-3 window-scroll:top-[calc(var(--header-height,3rem)+1rem)] window-scroll:max-h-[calc(100dvh-var(--header-height,3rem)-var(--bottom-nav-height,0px)-2rem)]">
+        <aside aria-label={t('Filters')} className="sticky top-0 max-h-[calc(100dvh-var(--header-height,3rem)-2rem)] w-66 shrink-0 min-[1048px]:w-72 overflow-y-auto rounded-xl border bg-card p-3 window-scroll:top-[calc(var(--header-height,3rem)+1rem)] window-scroll:max-h-[calc(100dvh-var(--header-height,3rem)-var(--bottom-nav-height,0px)-2rem)]">
           {/* Sticks at the top of the scrolling area, whose own padding already leaves the gap; an
               offset would add to it and push the sidebar below what's beside it. Where the window
               scrolls, it sticks below the header, which lies over the page. */}
