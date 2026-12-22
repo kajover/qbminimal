@@ -1555,5 +1555,7 @@
   "Couldn't load files": "โหลดไฟล์ไม่ได้",
   "Couldn't load cookies": "โหลดคุกกี้ไม่ได้",
   "Torrents in it will have no category. No files are deleted.": "ทอร์เรนต์ในนั้นจะไม่มีหมวดหมู่ ไม่มีการลบไฟล์",
-  "Torrents in it move to the {name} category. No files are deleted.": "ทอร์เรนต์ในนั้นจะย้ายไปหมวดหมู่ {name} ไม่มีการลบไฟล์"
+  "Torrents in it move to the {name} category. No files are deleted.": "ทอร์เรนต์ในนั้นจะย้ายไปหมวดหมู่ {name} ไม่มีการลบไฟล์",
+  "Couldn't load the results": "โหลดผลลัพธ์ไม่ได้",
+  "Couldn't load RSS": "โหลด RSS ไม่ได้"
 }

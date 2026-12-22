@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Soubory se nepodařilo načíst",
   "Couldn't load cookies": "Cookies se nepodařilo načíst",
   "Torrents in it will have no category. No files are deleted.": "Torrenty v ní zůstanou bez kategorie. Žádné soubory se nesmažou.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Torrenty v ní se přesunou do kategorie {name}. Žádné soubory se nesmažou."
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrenty v ní se přesunou do kategorie {name}. Žádné soubory se nesmažou.",
+  "Couldn't load the results": "Výsledky se nepodařilo načíst",
+  "Couldn't load RSS": "RSS se nepodařilo načíst"
 }

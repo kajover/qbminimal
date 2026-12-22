@@ -77,6 +77,13 @@ describe('sorting', () => {
     expect(TORRENT_FILTER_COLUMNS.find(col => col.id === 'ratio')!.value(t({ ratio: -1 }))).toBe(Infinity)
   })
 
+  it('does not take a torrent still waiting for its details as public', () => {
+    // qBittorrent sends null until a magnet link's details arrive.
+    expect(compareTorrents(t({ private: null }), t({ private: false }), 'private')).toBeLessThan(0)
+    const column = TORRENT_FILTER_COLUMNS.find(({ id }) => id === 'private')!
+    expect([null, undefined, false, true].map(value => column.value(t({ private: value })))).toEqual(['', '', 'no', 'yes'])
+  })
+
   it('ranks infinite popularity highest and unknown lowest', () => {
     expect(compareTorrents(t({ popularity: -1 }), t({ popularity: 40 }), 'popularity')).toBeGreaterThan(0)
     expect(compareTorrents(t({}), t({ popularity: 0 }), 'popularity')).toBeLessThan(0)

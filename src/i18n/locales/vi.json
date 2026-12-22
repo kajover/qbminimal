@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Không thể tải tệp",
   "Couldn't load cookies": "Không thể tải cookie",
   "Torrents in it will have no category. No files are deleted.": "Các torrent trong đó sẽ không có danh mục. Không tệp nào bị xóa.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Các torrent trong đó chuyển sang danh mục {name}. Không tệp nào bị xóa."
+  "Torrents in it move to the {name} category. No files are deleted.": "Các torrent trong đó chuyển sang danh mục {name}. Không tệp nào bị xóa.",
+  "Couldn't load the results": "Không thể tải kết quả",
+  "Couldn't load RSS": "Không thể tải RSS"
 }

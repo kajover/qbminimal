@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Kunde inte läsa in filer",
   "Couldn't load cookies": "Kunde inte läsa in cookies",
   "Torrents in it will have no category. No files are deleted.": "Torrenter i den får ingen kategori. Inga filer tas bort.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Torrenter i den flyttas till kategorin {name}. Inga filer tas bort."
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrenter i den flyttas till kategorin {name}. Inga filer tas bort.",
+  "Couldn't load the results": "Kunde inte läsa in resultaten",
+  "Couldn't load RSS": "Kunde inte läsa in RSS"
 }

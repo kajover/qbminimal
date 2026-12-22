@@ -15,7 +15,8 @@ export interface Torrent {
   tags: string
   tracker: string
   trackers_count: number
-  private?: boolean
+  // null for a magnet link still waiting for its details.
+  private?: boolean | null
   has_metadata?: boolean
   comment?: string
   created_by?: string

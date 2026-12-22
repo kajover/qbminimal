@@ -1555,5 +1555,7 @@
   "Couldn't load files": "A fájlok nem tölthetők be",
   "Couldn't load cookies": "A sütik nem tölthetők be",
   "Torrents in it will have no category. No files are deleted.": "Az ide tartozó torrentek kategória nélkül maradnak. Egyetlen fájl sem törlődik.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Az ide tartozó torrentek a(z) {name} kategóriába kerülnek. Egyetlen fájl sem törlődik."
+  "Torrents in it move to the {name} category. No files are deleted.": "Az ide tartozó torrentek a(z) {name} kategóriába kerülnek. Egyetlen fájl sem törlődik.",
+  "Couldn't load the results": "A találatok nem tölthetők be",
+  "Couldn't load RSS": "Az RSS nem tölthető be"
 }

@@ -1555,5 +1555,7 @@
   "Couldn't load files": "ファイルを読み込めませんでした",
   "Couldn't load cookies": "Cookie を読み込めませんでした",
   "Torrents in it will have no category. No files are deleted.": "このカテゴリのトレントはカテゴリなしになります。ファイルは削除されません。",
-  "Torrents in it move to the {name} category. No files are deleted.": "このカテゴリのトレントは {name} カテゴリに移ります。ファイルは削除されません。"
+  "Torrents in it move to the {name} category. No files are deleted.": "このカテゴリのトレントは {name} カテゴリに移ります。ファイルは削除されません。",
+  "Couldn't load the results": "結果を読み込めませんでした",
+  "Couldn't load RSS": "RSSを読み込めませんでした"
 }

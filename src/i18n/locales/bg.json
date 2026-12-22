@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Файловете не можаха да се заредят",
   "Couldn't load cookies": "Бисквитките не можаха да се заредят",
   "Torrents in it will have no category. No files are deleted.": "Торентите в нея ще останат без категория. Не се изтриват файлове.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Торентите в нея се преместват в категорията {name}. Не се изтриват файлове."
+  "Torrents in it move to the {name} category. No files are deleted.": "Торентите в нея се преместват в категорията {name}. Не се изтриват файлове.",
+  "Couldn't load the results": "Резултатите не можаха да се заредят",
+  "Couldn't load RSS": "RSS не можа да се зареди"
 }

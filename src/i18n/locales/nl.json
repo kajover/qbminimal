@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Kan bestanden niet laden",
   "Couldn't load cookies": "Kan cookies niet laden",
   "Torrents in it will have no category. No files are deleted.": "Torrents erin hebben dan geen categorie. Er worden geen bestanden verwijderd.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Torrents erin gaan naar de categorie {name}. Er worden geen bestanden verwijderd."
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrents erin gaan naar de categorie {name}. Er worden geen bestanden verwijderd.",
+  "Couldn't load the results": "Kan resultaten niet laden",
+  "Couldn't load RSS": "Kan RSS niet laden"
 }

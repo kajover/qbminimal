@@ -1555,5 +1555,7 @@
   "Couldn't load files": "No se pudieron cargar los archivos",
   "Couldn't load cookies": "No se pudieron cargar las cookies",
   "Torrents in it will have no category. No files are deleted.": "Sus torrents se quedarán sin categoría. No se elimina ningún archivo.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Sus torrents pasan a la categoría {name}. No se elimina ningún archivo."
+  "Torrents in it move to the {name} category. No files are deleted.": "Sus torrents pasan a la categoría {name}. No se elimina ningún archivo.",
+  "Couldn't load the results": "No se pudieron cargar los resultados",
+  "Couldn't load RSS": "No se pudo cargar RSS"
 }

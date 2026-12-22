@@ -1555,5 +1555,7 @@
   "Couldn't load files": "לא ניתן לטעון את הקבצים",
   "Couldn't load cookies": "לא ניתן לטעון את העוגיות",
   "Torrents in it will have no category. No files are deleted.": "הטורנטים שבה יישארו ללא קטגוריה. שום קובץ לא יימחק.",
-  "Torrents in it move to the {name} category. No files are deleted.": "הטורנטים שבה יעברו לקטגוריה {name}. שום קובץ לא יימחק."
+  "Torrents in it move to the {name} category. No files are deleted.": "הטורנטים שבה יעברו לקטגוריה {name}. שום קובץ לא יימחק.",
+  "Couldn't load the results": "לא ניתן לטעון את התוצאות",
+  "Couldn't load RSS": "לא ניתן לטעון את RSS"
 }

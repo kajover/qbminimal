@@ -235,7 +235,7 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
     case 'download_path': return torrent.download_path ?? ''
     case 'infohash_v1': return torrent.infohash_v1 ?? ''
     case 'infohash_v2': return torrent.infohash_v2 ?? ''
-    case 'private': return torrent.private === undefined ? -1 : torrent.private ? 1 : 0
+    case 'private': return torrent.private == null ? -1 : torrent.private ? 1 : 0
     case 'downloaded': return torrent.downloaded ?? torrent.total_downloaded ?? 0
     // Unknown queue positions and limits (-1 or 0) sort after real ones.
     case 'priority': return torrent.priority > 0 ? torrent.priority : Number.MAX_SAFE_INTEGER
@@ -312,7 +312,7 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
     case 'uploaded_session': return torrent.uploaded_session ?? NaN
     case 'reannounce': return torrent.reannounce ?? NaN
     // Words of no language: a saved filter must still match after the language changes.
-    case 'private': return torrent.private === undefined ? '' : torrent.private ? 'yes' : 'no'
+    case 'private': return torrent.private == null ? '' : torrent.private ? 'yes' : 'no'
     default: return sortValue(torrent, id)
   }
 }

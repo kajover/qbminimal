@@ -90,6 +90,7 @@ export function RSSView() {
               </div>
               <div className={RSS_LIST}>
                 {feedsQuery.isLoading ? note(t('Loading feeds...'))
+                  : !feedsQuery.data ? note(t('Couldn\'t load RSS'))
                   : !feed ? note(t('No feeds yet. Add one with +.'))
                   : articlesQuery.isLoading ? note(t('Loading articles...'))
                   : articles.length === 0 ? note(needle ? t('No matching entries') : t('No articles'))
@@ -108,7 +109,7 @@ export function RSSView() {
                 </div>
               </div>
               <div className={RSS_LIST}>
-                {feedsQuery.isLoading ? note(t('Loading feeds...')) : (
+                {feedsQuery.isLoading ? note(t('Loading feeds...')) : !feedsQuery.data ? note(t('Couldn\'t load RSS')) : (
                   // Picking a feed shows its articles.
                   <FeedTree feeds={feeds} folders={folders} search={feedSearch} selected={feed?.uid ?? null} onSelect={(uid) => { setChosenFeed(uid); setSection('articles') }} onRefresh={refresh} onMarkRead={setReadAll} onPrompt={setPrompt} />
                 )}

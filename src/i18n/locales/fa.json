@@ -1555,5 +1555,7 @@
   "Couldn't load files": "بارگذاری فایل‌ها ممکن نبود",
   "Couldn't load cookies": "بارگذاری کوکی‌ها ممکن نبود",
   "Torrents in it will have no category. No files are deleted.": "تورنت‌های داخل آن بدون دسته می‌شوند. هیچ فایلی حذف نمی‌شود.",
-  "Torrents in it move to the {name} category. No files are deleted.": "تورنت‌های داخل آن به دستهٔ {name} منتقل می‌شوند. هیچ فایلی حذف نمی‌شود."
+  "Torrents in it move to the {name} category. No files are deleted.": "تورنت‌های داخل آن به دستهٔ {name} منتقل می‌شوند. هیچ فایلی حذف نمی‌شود.",
+  "Couldn't load the results": "بارگذاری نتایج ممکن نبود",
+  "Couldn't load RSS": "بارگذاری RSS ممکن نبود"
 }

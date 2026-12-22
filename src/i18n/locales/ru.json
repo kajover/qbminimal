@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Не удалось загрузить файлы",
   "Couldn't load cookies": "Не удалось загрузить cookie",
   "Torrents in it will have no category. No files are deleted.": "Торренты в ней останутся без категории. Файлы не удаляются.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Торренты в ней перейдут в категорию {name}. Файлы не удаляются."
+  "Torrents in it move to the {name} category. No files are deleted.": "Торренты в ней перейдут в категорию {name}. Файлы не удаляются.",
+  "Couldn't load the results": "Не удалось загрузить результаты",
+  "Couldn't load RSS": "Не удалось загрузить RSS"
 }

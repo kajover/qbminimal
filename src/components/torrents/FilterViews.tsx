@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import type { TorrentList } from '@/hooks/useTorrentList'
-import { saveFilterViews, upsertView, type FilterView } from '@/lib/filterViews'
+import { loadFilterViews, saveFilterViews, upsertView, type FilterView } from '@/lib/filterViews'
 import { t } from '@/i18n'
 
 interface FilterViewsProps {
@@ -22,7 +22,8 @@ export function SaveViewButton({ list, views, onViewsChange }: FilterViewsProps)
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!name.trim()) return
-    const next = upsertView(views, { name: name.trim(), filters: { ...list.filters, name: list.filters.name.trim() } })
+    // From the stored views: another tab may have saved some since this one opened.
+    const next = upsertView(loadFilterViews(), { name: name.trim(), filters: { ...list.filters, name: list.filters.name.trim() } })
     saveFilterViews(next)
     onViewsChange(next)
     setOpen(false)

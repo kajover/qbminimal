@@ -149,6 +149,9 @@ export function useSearchJob() {
     running: !!job?.running,
     searched: !!job,
     results: results.data ?? [],
+    // Whether its results have arrived, or couldn't be loaded.
+    loaded: !!results.data && !results.isPlaceholderData,
+    failed: results.isError && !results.data,
     start,
     cancel,
     open,

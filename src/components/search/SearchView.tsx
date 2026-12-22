@@ -72,7 +72,12 @@ export function SearchView() {
     setSelectedFor(search.jobId ?? null)
     if (selection.selected.size) selection.clear()
   }
-  const selectedResults = useMemo(() => search.results.filter(result => selection.selected.has(resultKey(result))), [search.results, selection.selected])
+  // Only the ticked ones a filter still shows, as on the torrent list: the others stay ticked for when
+  // they show again, but aren't counted or added meanwhile.
+  const selectedResults = useMemo(() => {
+    const shown = new Set(shownKeys)
+    return search.results.filter(result => selection.selected.has(resultKey(result)) && shown.has(resultKey(result)))
+  }, [search.results, selection.selected, shownKeys])
   const resultSelection = useMemo(() => ({
     selected: selection.selected,
     toggle: (key: string, range: boolean) => (range ? selection.extendTo(key) : selection.toggle(key)),
@@ -149,11 +154,12 @@ export function SearchView() {
     if (added) toast.success(results.length === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
     if (failed) toast.error(results.length === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
     if (!failed) {
-      setAdding(null)
+      // Unless it was closed while qBittorrent answered, and asks about another result by now.
+      setAdding(current => (current === results ? null : current))
       if (results.length > 1) selection.clear()
     } else if (added) {
       // The dialog stays for another try with only those that failed: the others are in already.
-      setAdding(refused)
+      setAdding(current => (current === results || !current ? refused : current))
       selection.replace(refused.map(resultKey))
     }
   }
@@ -247,7 +253,7 @@ export function SearchView() {
       <FilterLayout sideBySide={sideBySide} open={sidebarOpen} sheetOpen={sheetOpen} onSheetOpenChange={setSheetOpen} column={resultsColumn} sidebar={sidebar}>
         <div ref={setResultsColumn} className="flex min-w-0 flex-1 flex-col gap-4 frame:min-h-0">
           <SearchResults searchId={search.jobId ?? null} results={search.results} onAdd={(result) => setAdding([result])} onSearchText={(text) => { setPattern(text); document.getElementById('search-pattern')?.focus() }} toolbarSlot={toolbarSlot} filters={filters} onFilterChange={setFilter} selection={resultSelection} onShown={onShown} />
-          {search.results.length === 0 && search.searched && !search.running && <p className="py-8 text-center text-sm text-muted-foreground">{t('Nothing found')}</p>}
+          {search.results.length === 0 && search.searched && !search.running && <p className="py-8 text-center text-sm text-muted-foreground">{search.failed ? t('Couldn\'t load the results') : search.loaded ? t('Nothing found') : t('Loading...')}</p>}
           {/* Before the first search: what it does, or what it still needs. */}
           {!search.searched && plugins && (
             <div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-sm text-muted-foreground">

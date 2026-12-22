@@ -291,4 +291,16 @@ describe('the filter sidebar', () => {
     expect(within(sidebar).queryByRole('button', { name: 'Mine' })).toBeNull()
     expect(within(sidebar).getByText(/No saved views yet/)).toBeInTheDocument()
   })
+
+  it('keeps a view saved in another tab when one is saved here', async () => {
+    localStorage.removeItem('qbminimal.filterViews')
+    const sidebar = await openSidebar()
+    // The other tab, meanwhile.
+    localStorage.setItem('qbminimal.filterViews', JSON.stringify([{ name: 'Elsewhere', filters: { categories: ['Video'] } }]))
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
+    await userEvent.click(within(sidebar).getByRole('button', { name: 'Save as view' }))
+    await userEvent.type(screen.getByRole('textbox', { name: 'View name' }), 'Here{Enter}')
+    expect(parseFilterViews(localStorage.getItem('qbminimal.filterViews')).map(view => view.name)).toEqual(['Elsewhere', 'Here'])
+    localStorage.removeItem('qbminimal.filterViews')
+  })
 })

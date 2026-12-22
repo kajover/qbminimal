@@ -1555,5 +1555,7 @@
   "Couldn't load files": "फ़ाइलें लोड नहीं हो सकीं",
   "Couldn't load cookies": "कुकी लोड नहीं हो सकीं",
   "Torrents in it will have no category. No files are deleted.": "इसके टोरेंट की कोई श्रेणी नहीं रहेगी। कोई फ़ाइल नहीं हटाई जाएगी।",
-  "Torrents in it move to the {name} category. No files are deleted.": "इसके टोरेंट {name} श्रेणी में चले जाएँगे। कोई फ़ाइल नहीं हटाई जाएगी।"
+  "Torrents in it move to the {name} category. No files are deleted.": "इसके टोरेंट {name} श्रेणी में चले जाएँगे। कोई फ़ाइल नहीं हटाई जाएगी।",
+  "Couldn't load the results": "परिणाम लोड नहीं हो सके",
+  "Couldn't load RSS": "RSS लोड नहीं हो सका"
 }

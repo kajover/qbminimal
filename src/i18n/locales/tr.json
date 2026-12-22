@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Dosyalar yüklenemedi",
   "Couldn't load cookies": "Çerezler yüklenemedi",
   "Torrents in it will have no category. No files are deleted.": "İçindeki torrentlerin kategorisi olmayacak. Hiçbir dosya silinmez.",
-  "Torrents in it move to the {name} category. No files are deleted.": "İçindeki torrentler {name} kategorisine geçer. Hiçbir dosya silinmez."
+  "Torrents in it move to the {name} category. No files are deleted.": "İçindeki torrentler {name} kategorisine geçer. Hiçbir dosya silinmez.",
+  "Couldn't load the results": "Sonuçlar yüklenemedi",
+  "Couldn't load RSS": "RSS yüklenemedi"
 }

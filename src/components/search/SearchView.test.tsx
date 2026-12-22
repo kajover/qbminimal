@@ -347,4 +347,49 @@ describe('search', () => {
       localStorage.removeItem('qbminimal.searchView')
     }
   })
+
+  it('counts and adds only the ticked results a filter still shows', async () => {
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    for (const name of ['ubuntu-desktop.iso', 'ubuntu-server.iso']) await userEvent.click(within(screen.getAllByRole('table').at(-1)!).getByRole('checkbox', { name: `Select ${name}` }))
+    const bar = await screen.findByRole('toolbar', { name: 'Selected results' })
+    expect(bar).toHaveTextContent('2/2 selected')
+    // The server result has 9 seeds, the desktop one 10.
+    await userEvent.click(within(screen.getAllByRole('table')[0]).getByRole('button', { name: 'Filter Seeds' }))
+    await userEvent.type(await screen.findByLabelText('From'), '10')
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }))
+    await waitFor(() => expect(within(screen.getAllByRole('table').at(-1)!).queryByText('ubuntu-server.iso')).toBeNull())
+    await waitFor(() => expect(screen.getByRole('toolbar', { name: 'Selected results' })).toHaveTextContent('1/1 selected'))
+  })
+
+  it('does not say nothing was found while a saved search loads, or when it could not be loaded', async () => {
+    localStorage.setItem('qbminimal.keepSearches', 'on')
+    api.state.searches = [{ id: 7, status: 'Stopped', total: 2 }]
+    let answer = (_ok: boolean) => {}
+    api.getSearchResults.mockImplementationOnce(() => new Promise((resolve, reject) => { answer = ok => (ok ? resolve({ results: [], status: 'Stopped' } as never) : reject(new Error('offline'))) }))
+    renderView()
+    await userEvent.click(await screen.findByRole('button', { name: /^Search 7/ }))
+    await waitFor(() => expect(api.getSearchResults).toHaveBeenCalledWith(7))
+    expect(screen.queryByText('Nothing found')).toBeNull()
+    answer(false)
+    expect(await screen.findByText('Couldn\'t load the results')).toBeInTheDocument()
+    expect(screen.queryByText('Nothing found')).toBeNull()
+  })
+
+  it('leaves the next result\'s question open when the one before is answered late', async () => {
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    let answer = () => {}
+    api.downloadSearchTorrent.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(undefined) }))
+    const table = () => within(screen.getAllByRole('table').at(-1)!)
+    await userEvent.click(table().getByRole('button', { name: 'Add ubuntu-desktop.iso' }))
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Add' }))
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
+    await userEvent.click(table().getByRole('button', { name: 'Add ubuntu-server.iso' }))
+    answer()
+    await waitFor(() => expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Add' })).toBeEnabled())
+    expect(screen.getByRole('dialog')).toHaveTextContent('ubuntu-server.iso')
+  })
 })

@@ -36,7 +36,7 @@ function lastMatchText(lastMatch: string | undefined) {
 }
 
 export function RSSRules() {
-  const { data: rules } = useRSSRules()
+  const { data: rules, isLoading } = useRSSRules()
   const { data: feedsData } = useRSSFeeds()
   const { data: categories } = useCategories()
   const setRule = useSetRSSRule()
@@ -99,15 +99,16 @@ export function RSSRules() {
     if (!editing) return
     const name = editing.name.trim()
     if (!name) return
-    if (editing.isNew && rules?.[name]) {
-      toast.error(t('A rule with this name already exists'))
-      return
-    }
     const def = withRuleAdding(editing.rule, editing.adding)
     try {
       // The rule may have added torrents since the page read it. What it noted about them stays, or
       // it would add the same episodes again.
-      const now = editing.isNew ? undefined : (await qbitClient.getRSSRules())[name]
+      const now = (await qbitClient.getRSSRules())[name]
+      // Asked now, as the rule may have been made elsewhere, or the page's list never loaded.
+      if (editing.isNew && now) {
+        toast.error(t('A rule with this name already exists'))
+        return
+      }
       if (now) Object.assign(def, { lastMatch: now.lastMatch, previouslyMatchedEpisodes: now.previouslyMatchedEpisodes })
       await setRule.mutateAsync({ name, rule: def })
       toast.success(t('Rule saved'))
@@ -151,7 +152,9 @@ export function RSSRules() {
       </div>
 
       <div className={RSS_LIST}>
-      {Object.keys(rules ?? {}).length === 0 ? (
+      {!rules ? (
+        <p className="py-8 text-center text-sm text-muted-foreground">{isLoading ? t('Loading...') : t('Couldn\'t load RSS')}</p>
+      ) : Object.keys(rules).length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{t('No rules configured. Add one with +')}</p>
       ) : shownRules.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{t('No matching entries')}</p>

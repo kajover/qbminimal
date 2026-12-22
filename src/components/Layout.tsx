@@ -294,6 +294,9 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
     if (__DEMO__) return
     checkForUpdatesIfDue()
     sendPendingCounts()
+    // A page can stay open for days, so it looks again whether a check is due.
+    const timer = setInterval(() => checkForUpdatesIfDue(), 60 * 60 * 1000)
+    return () => clearInterval(timer)
   }, [])
   const wide = useMediaQuery(WIDE)
   const [statsOpen, setStatsOpen] = useState(false)

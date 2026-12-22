@@ -18,7 +18,7 @@ import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STAT
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
-import { saveFilterViews, sameFilters, upsertView, type FilterView } from '@/lib/filterViews'
+import { loadFilterViews, saveFilterViews, sameFilters, upsertView, type FilterView } from '@/lib/filterViews'
 import type { Torrent, TorrentCategory } from '@/types'
 import { SaveViewButton } from './FilterViews'
 import { selectClass, ShareLimitDetails, ShareModeOptions } from './ShareLimitsForm'
@@ -179,8 +179,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       onDeleteView(prompt.name)
       onClose()
     } else if (prompt.kind === 'deleteCategory') {
-      // qBittorrent deletes its subcategories too, so none of them stays picked either.
-      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', [prompt.name, ...taken.categories.filter(other => other.startsWith(`${prompt.name}/`))]))
+      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', [prompt.name]))
     } else if (prompt.kind === 'deleteUnusedCategories') {
       void run(() => qbitClient.removeCategories(prompt.names), t('Failed to delete category'), t('Unused categories deleted'), () => onDeleted('categories', prompt.names))
     } else if (prompt.kind === 'deleteUnusedTags') {
@@ -354,7 +353,9 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   // The quick search narrows the views by name too.
   const query = list.query.trim().toLowerCase()
   const shownViews = matching('views', query ? views.filter(view => view.name.toLowerCase().includes(query)) : views, view => view.name)
-  const changeViews = (next: FilterView[]) => {
+  // From the stored views: another tab may have changed them since this one opened.
+  const changeViews = (change: (views: FilterView[]) => FilterView[]) => {
+    const next = change(loadFilterViews())
     saveFilterViews(next)
     onViewsChange(next)
   }
@@ -362,18 +363,17 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   const renamed = (key: FilterList, from: string, to: string) => {
     const next = renameChoice(filters, key, from, to)
     if (next !== filters) list.applyFilters(next)
-    const nextViews = views.map(view => {
+    changeViews(views => views.map(view => {
       const changed = renameChoice(view.filters, key, from, to)
       return changed === view.filters ? view : { ...view, filters: changed }
-    })
-    if (nextViews.some((view, i) => view !== views[i])) changeViews(nextViews)
+    }))
   }
-  const renameView = (from: string, to: string) => changeViews(views.map(view => (view.name === from ? { ...view, name: to } : view)))
+  const renameView = (from: string, to: string) => changeViews(views => views.map(view => (view.name === from ? { ...view, name: to } : view)))
   const updateView = (name: string) => {
-    changeViews(upsertView(views, { name, filters: { ...filters, name: filters.name.trim() } }))
+    changeViews(views => upsertView(views, { name, filters: { ...filters, name: filters.name.trim() } }))
     toast.success(t('View updated'))
   }
-  const removeView = (name: string) => changeViews(views.filter(view => view.name !== name))
+  const removeView = (name: string) => changeViews(views => views.filter(view => view.name !== name))
   const categoryNames = Object.keys(categories).sort((a, b) => a.localeCompare(b))
   const tagNames = [...tags].sort((a, b) => a.localeCompare(b))
   // Categories and tags no torrent has, for "Delete unused".

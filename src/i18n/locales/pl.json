@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Nie udało się wczytać plików",
   "Couldn't load cookies": "Nie udało się wczytać plików cookie",
   "Torrents in it will have no category. No files are deleted.": "Torrenty w niej nie będą miały kategorii. Żadne pliki nie zostaną usunięte.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Torrenty w niej przejdą do kategorii {name}. Żadne pliki nie zostaną usunięte."
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrenty w niej przejdą do kategorii {name}. Żadne pliki nie zostaną usunięte.",
+  "Couldn't load the results": "Nie udało się wczytać wyników",
+  "Couldn't load RSS": "Nie udało się wczytać RSS"
 }

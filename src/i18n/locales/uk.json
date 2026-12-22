@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Не вдалося завантажити файли",
   "Couldn't load cookies": "Не вдалося завантажити cookie",
   "Torrents in it will have no category. No files are deleted.": "Торенти в ній залишаться без категорії. Файли не видаляються.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Торенти в ній перейдуть до категорії {name}. Файли не видаляються."
+  "Torrents in it move to the {name} category. No files are deleted.": "Торенти в ній перейдуть до категорії {name}. Файли не видаляються.",
+  "Couldn't load the results": "Не вдалося завантажити результати",
+  "Couldn't load RSS": "Не вдалося завантажити RSS"
 }

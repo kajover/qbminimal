@@ -1555,5 +1555,7 @@
   "Couldn't load files": "无法加载文件",
   "Couldn't load cookies": "无法加载 Cookie",
   "Torrents in it will have no category. No files are deleted.": "其中的种子将没有分类。不会删除任何文件。",
-  "Torrents in it move to the {name} category. No files are deleted.": "其中的种子将移至分类“{name}”。不会删除任何文件。"
+  "Torrents in it move to the {name} category. No files are deleted.": "其中的种子将移至分类“{name}”。不会删除任何文件。",
+  "Couldn't load the results": "无法加载结果",
+  "Couldn't load RSS": "无法加载 RSS"
 }

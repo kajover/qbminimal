@@ -151,7 +151,7 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
           <Stat label={t('Seeding time limit')} value={shareLimit(x.seeding_time_limit, n => formatDuration(n * 60))} />
           <Stat label={t('Category')} value={x.category || '-'} />
           <Stat label={t('Tags')} value={x.tags || '-'} />
-          <Stat label={t('Private')} value={x.private !== undefined && (x.private ? t('Yes') : t('No'))} />
+          <Stat label={t('Private')} value={x.private != null && (x.private ? t('Yes') : t('No'))} />
           <Stat label={t('Created by')} value={x.created_by} />
         </Column>
       </div>

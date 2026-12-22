@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Tidak dapat memuat berkas",
   "Couldn't load cookies": "Tidak dapat memuat cookie",
   "Torrents in it will have no category. No files are deleted.": "Torrent di dalamnya tidak akan memiliki kategori. Tidak ada berkas yang dihapus.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Torrent di dalamnya pindah ke kategori {name}. Tidak ada berkas yang dihapus."
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrent di dalamnya pindah ke kategori {name}. Tidak ada berkas yang dihapus.",
+  "Couldn't load the results": "Tidak dapat memuat hasil",
+  "Couldn't load RSS": "Tidak dapat memuat RSS"
 }

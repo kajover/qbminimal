@@ -75,10 +75,13 @@ export function checkForUpdates(): Promise<void> {
 
 // How often the app checks by itself, in the background after signing in.
 const CHECK_EVERY = 12 * 60 * 60 * 1000
+// Sooner after one that failed, as when the computer had just woken up without a connection.
+const RETRY_EVERY = 60 * 60 * 1000
 
 // Checks unless the last check is recent enough. Returns whether it started one.
 export function checkForUpdatesIfDue(now = Date.now()): boolean {
-  if (now - state.lastChecked < CHECK_EVERY) return false
+  const failed = state.latest?.qbminimal === 'failed' || state.latest?.qbittorrent === 'failed'
+  if (now - state.lastChecked < (failed ? RETRY_EVERY : CHECK_EVERY)) return false
   void checkForUpdates()
   return true
 }

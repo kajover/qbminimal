@@ -1555,5 +1555,7 @@
   "Couldn't load files": "파일을 불러오지 못했습니다",
   "Couldn't load cookies": "쿠키를 불러오지 못했습니다",
   "Torrents in it will have no category. No files are deleted.": "이 범주의 토렌트는 범주가 없게 됩니다. 파일은 삭제되지 않습니다.",
-  "Torrents in it move to the {name} category. No files are deleted.": "이 범주의 토렌트는 {name} 범주로 옮겨집니다. 파일은 삭제되지 않습니다."
+  "Torrents in it move to the {name} category. No files are deleted.": "이 범주의 토렌트는 {name} 범주로 옮겨집니다. 파일은 삭제되지 않습니다.",
+  "Couldn't load the results": "결과를 불러오지 못했습니다",
+  "Couldn't load RSS": "RSS를 불러오지 못했습니다"
 }

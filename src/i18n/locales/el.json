@@ -1555,5 +1555,7 @@
   "Couldn't load files": "Αδυναμία φόρτωσης αρχείων",
   "Couldn't load cookies": "Αδυναμία φόρτωσης cookies",
   "Torrents in it will have no category. No files are deleted.": "Τα torrents σε αυτήν θα μείνουν χωρίς κατηγορία. Δεν διαγράφονται αρχεία.",
-  "Torrents in it move to the {name} category. No files are deleted.": "Τα torrents σε αυτήν μεταφέρονται στην κατηγορία {name}. Δεν διαγράφονται αρχεία."
+  "Torrents in it move to the {name} category. No files are deleted.": "Τα torrents σε αυτήν μεταφέρονται στην κατηγορία {name}. Δεν διαγράφονται αρχεία.",
+  "Couldn't load the results": "Αδυναμία φόρτωσης αποτελεσμάτων",
+  "Couldn't load RSS": "Αδυναμία φόρτωσης RSS"
 }
