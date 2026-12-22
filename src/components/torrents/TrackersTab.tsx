@@ -22,8 +22,12 @@ const STATUS = perLanguage((): Record<number, [label: string, className: string]
   2: [t('Working'), 'tint text-green-600 dark:text-green-400'],
   3: [t('Updating'), 'tint text-blue-600 dark:text-blue-400'],
   4: [t('Not working'), 'tint text-red-600 dark:text-red-400'],
+  5: [t('Tracker error'), 'tint text-red-600 dark:text-red-400'],
+  6: [t('Unreachable'), 'tint text-red-600 dark:text-red-400'],
 }))
-const statusOf = (tracker: TorrentTracker) => STATUS()[tracker.status] ?? [String(tracker.status), 'text-muted-foreground']
+// Newer qBittorrent says apart from the state that a tracker is being asked.
+const statusCode = (tracker: TorrentTracker) => (tracker.updating ? 3 : tracker.status)
+const statusOf = (tracker: TorrentTracker) => STATUS()[statusCode(tracker)] ?? [String(tracker.status), 'text-muted-foreground']
 const count = (value: number | undefined) => Math.max(value ?? 0, 0)
 
 // The same plain icon for every tracker, as in the sidebar: fetching each tracker's own icon would
@@ -44,7 +48,7 @@ const SORT_FIELDS = perLanguage((): [SortField, string][] => [
 const sortValue = (tracker: TorrentTracker, field: SortField): number | string => {
   switch (field) {
     case 'url': return tracker.url
-    case 'status': return tracker.status
+    case 'status': return statusCode(tracker)
     case 'tier': return Number(tracker.tier) || 0
     case 'seeds': return count(tracker.num_seeds)
     case 'peers': return count(tracker.num_leeches)

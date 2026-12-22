@@ -20,5 +20,6 @@ describe('torrentOverview', () => {
 
   it('has no ratio or time left with nothing downloaded or nothing moving', () => {
     expect(torrentOverview([torrent({ downloaded: 0, progress: 0.5, amount_left: 50 })], 0)).toMatchObject({ ratio: null, eta: null })
+    expect(torrentOverview([torrent({ downloaded: 0, uploaded: 5 })], 0).ratio).toBe(Infinity)
   })
 })

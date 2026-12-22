@@ -6,12 +6,16 @@ import { t } from '@/i18n'
 // Older qBittorrent leaves out the plugin and date, and plugins send -1 for a date they don't know.
 export const published = (r: SearchResult) => (r.pubDate && r.pubDate > 0 ? r.pubDate : 0)
 
+// Plugins send -1 for seeds and leeches their site doesn't say.
+const known = (count: number) => (count >= 0 ? count : NaN)
+export const countText = (count: number) => (count >= 0 ? String(count) : '-')
+
 // Each column can be filtered like the torrent table's: a text match, a range, or a choice of sites.
 export const SEARCH_FILTER_COLUMNS: FilterColumn<SearchResult>[] = [
   { id: 'fileName', get label() { return t('Name') }, kind: 'text', value: r => r.fileName },
   { id: 'fileSize', get label() { return t('Size') }, kind: 'size', value: r => (r.fileSize >= 0 ? r.fileSize : NaN) },
-  { id: 'nbSeeders', get label() { return t('Seeds') }, kind: 'number', value: r => r.nbSeeders },
-  { id: 'nbLeechers', get label() { return t('Leeches') }, kind: 'number', value: r => r.nbLeechers },
+  { id: 'nbSeeders', get label() { return t('Seeds') }, kind: 'number', value: r => known(r.nbSeeders) },
+  { id: 'nbLeechers', get label() { return t('Leeches') }, kind: 'number', value: r => known(r.nbLeechers) },
   { id: 'engineName', get label() { return t('Plugin') }, kind: 'set', value: r => r.engineName ?? '' },
   { id: 'pubDate', get label() { return t('Published') }, kind: 'date', value: r => published(r) || NaN },
 ]

@@ -72,6 +72,11 @@ describe('sorting', () => {
     expect(compareTorrents(t({ up_limit: -1 }), t({ up_limit: 1024 }), 'up_limit')).toBeGreaterThan(0)
   })
 
+  it('ranks an infinite ratio (-1) highest, and only a lower bound finds it', () => {
+    expect(compareTorrents(t({ ratio: -1 }), t({ ratio: 40 }), 'ratio')).toBeGreaterThan(0)
+    expect(TORRENT_FILTER_COLUMNS.find(col => col.id === 'ratio')!.value(t({ ratio: -1 }))).toBe(Infinity)
+  })
+
   it('ranks infinite popularity highest and unknown lowest', () => {
     expect(compareTorrents(t({ popularity: -1 }), t({ popularity: 40 }), 'popularity')).toBeGreaterThan(0)
     expect(compareTorrents(t({}), t({ popularity: 0 }), 'popularity')).toBeLessThan(0)

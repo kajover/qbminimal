@@ -444,7 +444,6 @@
   "Tag deleted": "Η ετικέτα διαγράφηκε",
   "Tags": "Ετικέτες",
   "Tags created": "Οι ετικέτες δημιουργήθηκαν",
-  "Torrents in it will have no category. Their files stay where they are.": "Τα torrents σε αυτήν θα μείνουν χωρίς κατηγορία. Τα αρχεία τους παραμένουν εκεί που είναι.",
   "Also delete the downloaded files": "Διαγραφή και των ληφθέντων αρχείων",
   "Delete this torrent?": "Διαγραφή αυτού του torrent;",
   "Delete with files": "Διαγραφή με τα αρχεία",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "Το -1 επιλέγει αυτόματα.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, διαχωρισμένα με κόμμα. Αν μείνει κενό, χρησιμοποιούνται τα προεπιλεγμένα.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Λάβετε ειδοποίηση όταν ολοκληρωθεί η λήψη ενός torrent, εφόσον αυτή η σελίδα είναι ανοιχτή σε καρτέλα.",
-  "Needs a secure (https) address. Not available in Safari.": "Απαιτεί ασφαλή διεύθυνση (https). Δεν διατίθεται στο Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Απαιτεί ασφαλή διεύθυνση (https). Δεν διατίθεται στο Safari.",
+  "Unreachable": "Απρόσιτος",
+  "Couldn't load files": "Αδυναμία φόρτωσης αρχείων",
+  "Couldn't load cookies": "Αδυναμία φόρτωσης cookies",
+  "Torrents in it will have no category. No files are deleted.": "Τα torrents σε αυτήν θα μείνουν χωρίς κατηγορία. Δεν διαγράφονται αρχεία.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Τα torrents σε αυτήν μεταφέρονται στην κατηγορία {name}. Δεν διαγράφονται αρχεία."
 }

@@ -171,7 +171,7 @@ function Statistics() {
           [t('Time left at this speed'), overview.eta === null ? '∞' : formatDuration(overview.eta)],
           [t('Downloaded by these torrents'), formatBytes(overview.downloaded)],
           [t('Uploaded by these torrents'), formatBytes(overview.uploaded)],
-          [t('Their ratio'), overview.ratio === null ? '∞' : overview.ratio.toFixed(2)],
+          [t('Their ratio'), overview.ratio === null ? '-' : overview.ratio === Infinity ? '∞' : overview.ratio.toFixed(2)],
         ] as [string, string][],
       },
     ] : []),

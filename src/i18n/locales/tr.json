@@ -444,7 +444,6 @@
   "Tag deleted": "Etiket silindi",
   "Tags": "Etiketler",
   "Tags created": "Etiketler oluşturuldu",
-  "Torrents in it will have no category. Their files stay where they are.": "İçindeki torrentlerin kategorisi olmayacak. Dosyaları oldukları yerde kalır.",
   "Also delete the downloaded files": "İndirilen dosyaları da sil",
   "Delete this torrent?": "Bu torrent silinsin mi?",
   "Delete with files": "Dosyalarla birlikte sil",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 otomatik seçer.",
   "host:port, separated by commas. Blank uses the defaults.": "anamakine:b.noktası, virgülle ayrılır. Boş bırakılırsa varsayılanlar kullanılır.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Bir torrent indirmesi bittiğinde bildirim alın; bu sayfa bir sekmede açık olduğu sürece geçerlidir.",
-  "Needs a secure (https) address. Not available in Safari.": "Güvenli (https) bir adres gerekir. Safari'de kullanılamaz."
+  "Needs a secure (https) address. Not available in Safari.": "Güvenli (https) bir adres gerekir. Safari'de kullanılamaz.",
+  "Unreachable": "Ulaşılamıyor",
+  "Couldn't load files": "Dosyalar yüklenemedi",
+  "Couldn't load cookies": "Çerezler yüklenemedi",
+  "Torrents in it will have no category. No files are deleted.": "İçindeki torrentlerin kategorisi olmayacak. Hiçbir dosya silinmez.",
+  "Torrents in it move to the {name} category. No files are deleted.": "İçindeki torrentler {name} kategorisine geçer. Hiçbir dosya silinmez."
 }

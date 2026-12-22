@@ -19,7 +19,7 @@ export interface TorrentOverview {
   eta: number | null
   downloaded: number
   uploaded: number
-  // Uploaded over downloaded, or null before anything was downloaded.
+  // Uploaded over downloaded: Infinity with nothing downloaded, null with nothing uploaded either.
   ratio: number | null
   trackers: number
 }
@@ -44,7 +44,7 @@ export function torrentOverview(torrents: Torrent[], downloadSpeed: number): Tor
     eta: remaining > 0 && downloadSpeed > 0 ? Math.round(remaining / downloadSpeed) : null,
     downloaded,
     uploaded,
-    ratio: downloaded > 0 ? uploaded / downloaded : null,
+    ratio: downloaded > 0 || uploaded > 0 ? uploaded / downloaded : null,
     trackers: trackers.size,
   }
 }

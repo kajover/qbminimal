@@ -95,7 +95,7 @@ function RenameRow({ path, depth, onSave, onCancel }: { path: string; depth: num
 // downloads it or not, a folder's box everything inside it, and the priority sets how soon. Tapping
 // a folder's row opens or closes it.
 export function TorrentContentTab({ hash, savePath, finished = false }: { hash: string; savePath?: string; finished?: boolean }) {
-  const { data: files, isLoading } = useTorrentFiles(hash, finished)
+  const { data: files, isLoading, isError } = useTorrentFiles(hash, finished)
   const setPriority = useSetFilePriority()
   const action = useTorrentAction()
   const canServe = useApiFeature('fileDownload')
@@ -333,6 +333,7 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
       </div>
       <div className="flex-1 overflow-y-auto pb-[calc(0.25rem+var(--details-end,0px))]">
         {isLoading ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Loading files...')}</p>
+          : isError && !files ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Couldn\'t load files')}</p>
           : fullTree.length === 0 ? <p className="py-8 text-center text-xs text-muted-foreground">{t('No files yet')}</p>
           : tree.length === 0 ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Nothing matches')}</p>
           : <WindowedRows rows={rows} render={render} />}

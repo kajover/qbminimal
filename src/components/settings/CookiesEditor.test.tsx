@@ -6,6 +6,12 @@ import { Toaster } from '@/components/ui/sonner'
 import { qbitClient } from '@/lib/api'
 import { CookiesEditor } from './CustomFields'
 
+it('says when the cookies can\'t be loaded, rather than loading forever', async () => {
+  vi.spyOn(qbitClient, 'getCookies').mockRejectedValue(new Error('gone'))
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><CookiesEditor /></QueryClientProvider>)
+  expect(await screen.findByText('Couldn\'t load cookies')).toBeInTheDocument()
+})
+
 it('asks for a missing domain instead of dropping the cookie and saying it was saved', async () => {
   vi.spyOn(qbitClient, 'getCookies').mockResolvedValue([])
   const setCookies = vi.spyOn(qbitClient, 'setCookies').mockResolvedValue(undefined)

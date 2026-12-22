@@ -37,7 +37,7 @@ export function TorrentCreator() {
   const [picking, setPicking] = useState<'source' | 'output' | null>(null)
   const [creating, setCreating] = useState(false)
   const { data: build } = useQuery({ queryKey: ['app', 'buildInfo'], queryFn: () => qbitClient.getBuildInfo() })
-  const { data: tasks, isError } = useQuery({
+  const { data: tasks, error } = useQuery({
     queryKey: ['torrentCreator', 'tasks'],
     queryFn: () => qbitClient.getTorrentCreatorTasks(),
     refetchInterval: (query) => (query.state.data?.some(task => task.status === 'Queued' || task.status === 'Running') ? 1000 : 10000),
@@ -150,7 +150,8 @@ export function TorrentCreator() {
           </Button>
         </form>
 
-        {isError ? (
+        {/* Only a missing API means an older version; after a lost connection the list stays. */}
+        {hasStatus(error, 404) ? (
           <p className="text-xs text-muted-foreground">{t('Torrent creation needs qBittorrent 5.0 or newer.')}</p>
         ) : !!tasks?.length && (
           <section className="space-y-2 border-t pt-3">

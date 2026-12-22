@@ -134,7 +134,7 @@ export function PieceBar({ hash, torrentComplete }: { hash: string; torrentCompl
   }, [states])
 
   if (isLoading) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Loading pieces...')}</p>
-  if (isError) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Couldn\'t load this torrent\'s pieces.')}</p>
+  if (isError && !states) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Couldn\'t load this torrent\'s pieces.')}</p>
   if (!states?.length) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Piece information isn\'t available yet.')}</p>
 
   const { total, done, downloading } = countPieces(states)

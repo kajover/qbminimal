@@ -575,8 +575,12 @@ class DemoClient implements ApiClient {
   async createCategory(name: string, savePath: string, extras?: CategoryExtras) { this.keepCategory(name, savePath, extras) }
   async editCategory(name: string, savePath: string, extras?: CategoryExtras) { this.keepCategory(name, savePath, extras) }
   async removeCategories(names: string[]) {
-    names.forEach(name => this.categories.delete(name))
-    this.torrents.forEach(t => { if (names.includes(t.category)) t.category = '' })
+    // Its subcategories go with it, and the torrents move to the category above, as in qBittorrent.
+    for (const name of names) {
+      const within = (category: string) => category === name || category.startsWith(`${name}/`)
+      for (const category of this.categories.keys()) if (within(category)) this.categories.delete(category)
+      this.torrents.forEach(t => { if (within(t.category)) t.category = name.slice(0, Math.max(name.lastIndexOf('/'), 0)) })
+    }
   }
   async setCategory(hashes: string[], category: string) { this.each(hashes, t => { t.category = category }) }
   async getTags() { return [...new Set(this.torrents.flatMap(t => parseTags(t.tags)))] }

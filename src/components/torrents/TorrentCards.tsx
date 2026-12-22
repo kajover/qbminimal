@@ -3,7 +3,7 @@ import { CardName } from './CardName'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Clock, HardDrive, Users } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
-import { formatBytes } from '@/lib/format'
+import { formatBytes, formatRatio } from '@/lib/format'
 import { getStateIcon } from '@/lib/stateIcons'
 import { DOWN_SPEED_COLOR, formatEta, getStateIconStyle, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
@@ -115,7 +115,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           {torrent.progress < 1 ? (
             <Fact icon={Clock} label={t('ETA {eta}', { eta: formatEta(torrent.eta) })} placeholder="99.99">{formatEta(torrent.eta)}</Fact>
           ) : (
-            <Fact icon={ArrowUpDown} label={t('Ratio {value}', { value: torrent.ratio.toFixed(2) })} placeholder="99.99">{torrent.ratio.toFixed(2)}</Fact>
+            <Fact icon={ArrowUpDown} label={t('Ratio {value}', { value: formatRatio(torrent.ratio) })} placeholder="99.99">{formatRatio(torrent.ratio)}</Fact>
           )}
           {/* Connected seeds and peers; the title adds how many are in the swarm. Its slot fits two-
               and one-digit counts, so the row, and the bar below it, has the same length on most cards. */}

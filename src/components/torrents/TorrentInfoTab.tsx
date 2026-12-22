@@ -3,7 +3,7 @@ import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/CopyButton'
 import { getTorrentExportUrl } from '@/lib/api'
-import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
+import { formatBytes, formatDateTime, formatDuration, formatRatio } from '@/lib/format'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { Torrent } from '@/types'
@@ -123,7 +123,7 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
           <Stat label={t('Downloaded')} value={formatBytes(x.downloaded ?? x.total_downloaded ?? 0)} />
           <Stat label={t('Uploaded')} value={formatBytes(x.uploaded)} />
           {/* The phone sheet, dragged up, grows until this row shows; further, it maximizes. */}
-          <Stat label={t('Ratio')} value={x.ratio.toFixed(2)} mark={{ 'data-details-grow': '' }} />
+          <Stat label={t('Ratio')} value={formatRatio(x.ratio)} mark={{ 'data-details-grow': '' }} />
           <Stat label={t('Wasted')} value={has(x.total_wasted) && formatBytes(x.total_wasted!)} />
           <Stat label={t('Queue position')} value={x.priority > 0 ? x.priority : t('Not queued')} />
         </Column>

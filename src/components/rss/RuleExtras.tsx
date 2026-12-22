@@ -55,7 +55,8 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
     if (existing.includes(next)) return toast.error(t('A rule with this name already exists'))
     setSaving(true)
     try {
-      if (clone) await qbitClient.setRSSRule(next, { ...clone, lastMatch: '', previouslyMatchedEpisodes: [] })
+      // As the rule is now: it may have been changed elsewhere since the page read it.
+      if (clone) await qbitClient.setRSSRule(next, { ...((await qbitClient.getRSSRules())[name] ?? clone), lastMatch: '', previouslyMatchedEpisodes: [] })
       else await qbitClient.renameRSSRule(name, next)
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(clone ? t('Rule copied') : t('Rule renamed'))
@@ -92,7 +93,9 @@ function ClearEpisodesDialog({ name, rule, onClose }: { name: string; rule: RSSR
   const clear = async () => {
     setSaving(true)
     try {
-      await qbitClient.setRSSRule(name, { ...rule, previouslyMatchedEpisodes: [] })
+      // As the rule is now, or a change made elsewhere would be undone, and a deleted rule come back.
+      const now = (await qbitClient.getRSSRules())[name]
+      if (now) await qbitClient.setRSSRule(name, { ...now, previouslyMatchedEpisodes: [] })
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(t('Downloaded episodes cleared'))
       onClose()

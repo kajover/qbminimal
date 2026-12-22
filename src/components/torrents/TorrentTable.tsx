@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { formatBytes, formatDateTime, formatDuration } from '@/lib/format'
+import { formatBytes, formatDateTime, formatDuration, formatRatio } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, ratioLimitShown, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
@@ -79,7 +79,7 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     case 'dlspeed': return speed(torrent.dlspeed, DOWN_SPEED_COLOR)
     case 'upspeed': return speed(torrent.upspeed, UP_SPEED_COLOR)
     case 'eta': return formatEta(torrent.eta)
-    case 'ratio': return torrent.ratio.toFixed(2)
+    case 'ratio': return formatRatio(torrent.ratio)
     case 'category': return <span title={torrent.category}>{torrent.category}</span>
     case 'tags': return <span title={torrent.tags}>{torrent.tags}</span>
     case 'added_on': return formatDateTime(torrent.added_on)

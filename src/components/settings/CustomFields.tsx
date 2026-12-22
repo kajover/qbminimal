@@ -221,13 +221,14 @@ const emptyCookie = (): Cookie => ({ name: '', domain: '', path: '/', value: '',
 
 // Saved straight away with its own button, since qBittorrent keeps cookies apart from the other settings.
 export function CookiesEditor() {
-  const { data, refetch, isLoading } = useQuery({ queryKey: ['app', 'cookies'], queryFn: () => qbitClient.getCookies() })
+  const { data, refetch, isError } = useQuery({ queryKey: ['app', 'cookies'], queryFn: () => qbitClient.getCookies() })
   // Edits start from what qBittorrent has, until the first change makes them our own.
   const [edited, setRows] = useState<Cookie[] | null>(null)
   const [saving, setSaving] = useState(false)
   const rows = edited ?? data ?? null
 
-  if (isLoading || !rows) return <p className="text-xs text-muted-foreground">{t('Loading cookies...')}</p>
+  if (isError && !rows) return <p className="text-xs text-muted-foreground">{t('Couldn\'t load cookies')}</p>
+  if (!rows) return <p className="text-xs text-muted-foreground">{t('Loading cookies...')}</p>
 
   const update = (i: number, changes: Partial<Cookie>) => setRows(rows.map((row, j) => (j === i ? { ...row, ...changes } : row)))
 

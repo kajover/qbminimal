@@ -444,7 +444,6 @@
   "Tag deleted": "ลบแท็กแล้ว",
   "Tags": "แท็ก",
   "Tags created": "สร้างแท็กแล้ว",
-  "Torrents in it will have no category. Their files stay where they are.": "ทอร์เรนต์ในนั้นจะไม่มีหมวดหมู่ ไฟล์ของทอร์เรนต์ยังอยู่ที่เดิม",
   "Also delete the downloaded files": "ลบไฟล์ที่ดาวน์โหลดด้วย",
   "Delete this torrent?": "ลบทอร์เรนต์นี้หรือไม่?",
   "Delete with files": "ลบพร้อมไฟล์",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 เลือกอัตโนมัติ",
   "host:port, separated by commas. Blank uses the defaults.": "host:port คั่นด้วยเครื่องหมายจุลภาค เว้นว่างเพื่อใช้ค่าเริ่มต้น",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "รับการแจ้งเตือนเมื่อทอร์เรนต์ดาวน์โหลดเสร็จ ตราบเท่าที่หน้านี้เปิดอยู่ในแท็บ",
-  "Needs a secure (https) address. Not available in Safari.": "ต้องใช้ที่อยู่ที่ปลอดภัย (https) ใช้ไม่ได้ใน Safari"
+  "Needs a secure (https) address. Not available in Safari.": "ต้องใช้ที่อยู่ที่ปลอดภัย (https) ใช้ไม่ได้ใน Safari",
+  "Unreachable": "เข้าถึงไม่ได้",
+  "Couldn't load files": "โหลดไฟล์ไม่ได้",
+  "Couldn't load cookies": "โหลดคุกกี้ไม่ได้",
+  "Torrents in it will have no category. No files are deleted.": "ทอร์เรนต์ในนั้นจะไม่มีหมวดหมู่ ไม่มีการลบไฟล์",
+  "Torrents in it move to the {name} category. No files are deleted.": "ทอร์เรนต์ในนั้นจะย้ายไปหมวดหมู่ {name} ไม่มีการลบไฟล์"
 }

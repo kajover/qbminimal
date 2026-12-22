@@ -1,3 +1,4 @@
+import { ratioValue } from './format'
 import { CircleDot, ListOrdered, type LucideIcon } from 'lucide-react'
 import { readStored, writeStored } from '@/lib/storage'
 import { compareText } from '@/lib/collate'
@@ -239,6 +240,7 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
     // Unknown queue positions and limits (-1 or 0) sort after real ones.
     case 'priority': return torrent.priority > 0 ? torrent.priority : Number.MAX_SAFE_INTEGER
     case 'dl_limit': case 'up_limit': return torrent[id] > 0 ? torrent[id] : Number.MAX_SAFE_INTEGER
+    case 'ratio': return Math.min(ratioValue(torrent.ratio), Number.MAX_SAFE_INTEGER)
     // Infinite popularity (-1) sorts above every number, and none known below.
     case 'popularity': return torrent.popularity === undefined ? -2 : torrent.popularity < 0 ? Number.MAX_SAFE_INTEGER : torrent.popularity
     case 'ratio_limit': {
@@ -290,6 +292,7 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
     case 'progress': return torrent.progress * 100
     case 'state': case 'state_icon': return getStateLabel(torrent.state, torrent.completion_on)
     case 'eta': return torrent.eta >= 0 && torrent.eta < 8640000 ? torrent.eta : Infinity
+    case 'ratio': return ratioValue(torrent.ratio)
     case 'popularity': return torrent.popularity === undefined ? NaN : torrent.popularity < 0 ? Infinity : torrent.popularity
     case 'availability': return torrent.availability !== undefined && torrent.availability >= 0 ? torrent.availability : NaN
     case 'dl_limit': return torrent.dl_limit > 0 ? torrent.dl_limit : Infinity

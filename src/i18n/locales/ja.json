@@ -444,7 +444,6 @@
   "Tag deleted": "タグを削除しました",
   "Tags": "タグ",
   "Tags created": "タグを作成しました",
-  "Torrents in it will have no category. Their files stay where they are.": "このカテゴリのトレントはカテゴリなしになります。ファイルはそのままの場所に残ります。",
   "Also delete the downloaded files": "ダウンロードしたファイルも削除",
   "Delete this torrent?": "このトレントを削除しますか？",
   "Delete with files": "ファイルごと削除",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 にすると自動で選びます。",
   "host:port, separated by commas. Blank uses the defaults.": "host:port をカンマで区切ります。空欄にするとデフォルトを使用します。",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "トレントのダウンロードが完了すると通知します。このページがタブで開いている間のみ有効です。",
-  "Needs a secure (https) address. Not available in Safari.": "安全な (https) アドレスが必要です。Safari では利用できません。"
+  "Needs a secure (https) address. Not available in Safari.": "安全な (https) アドレスが必要です。Safari では利用できません。",
+  "Unreachable": "到達できません",
+  "Couldn't load files": "ファイルを読み込めませんでした",
+  "Couldn't load cookies": "Cookie を読み込めませんでした",
+  "Torrents in it will have no category. No files are deleted.": "このカテゴリのトレントはカテゴリなしになります。ファイルは削除されません。",
+  "Torrents in it move to the {name} category. No files are deleted.": "このカテゴリのトレントは {name} カテゴリに移ります。ファイルは削除されません。"
 }

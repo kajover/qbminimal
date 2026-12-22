@@ -444,7 +444,6 @@
   "Tag deleted": "برچسب حذف شد",
   "Tags": "برچسب‌ها",
   "Tags created": "برچسب‌ها ایجاد شدند",
-  "Torrents in it will have no category. Their files stay where they are.": "تورنت‌های داخل آن بدون دسته می‌شوند. فایل‌هایشان همان‌جا که هستند می‌مانند.",
   "Also delete the downloaded files": "فایل‌های دانلودشده نیز حذف شوند",
   "Delete this torrent?": "این تورنت حذف شود؟",
   "Delete with files": "حذف همراه فایل‌ها",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "‎-1 خودکار انتخاب می‌کند.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port، جداشده با ویرگول. خالی از پیش‌فرض‌ها استفاده می‌کند.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "وقتی دانلود یک تورنت تمام شد، تا زمانی که این صفحه در یک زبانه باز است، اعلان بگیرید.",
-  "Needs a secure (https) address. Not available in Safari.": "به نشانی امن (https) نیاز دارد. در Safari در دسترس نیست."
+  "Needs a secure (https) address. Not available in Safari.": "به نشانی امن (https) نیاز دارد. در Safari در دسترس نیست.",
+  "Unreachable": "دست‌نیافتنی",
+  "Couldn't load files": "بارگذاری فایل‌ها ممکن نبود",
+  "Couldn't load cookies": "بارگذاری کوکی‌ها ممکن نبود",
+  "Torrents in it will have no category. No files are deleted.": "تورنت‌های داخل آن بدون دسته می‌شوند. هیچ فایلی حذف نمی‌شود.",
+  "Torrents in it move to the {name} category. No files are deleted.": "تورنت‌های داخل آن به دستهٔ {name} منتقل می‌شوند. هیچ فایلی حذف نمی‌شود."
 }

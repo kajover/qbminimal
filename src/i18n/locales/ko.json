@@ -444,7 +444,6 @@
   "Tag deleted": "태그 삭제됨",
   "Tags": "태그",
   "Tags created": "태그 생성됨",
-  "Torrents in it will have no category. Their files stay where they are.": "이 범주의 토렌트는 범주가 없게 됩니다. 파일은 그대로 유지됩니다.",
   "Also delete the downloaded files": "다운로드한 파일도 삭제",
   "Delete this torrent?": "이 토렌트를 삭제할까요?",
   "Delete with files": "파일과 함께 삭제",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1이면 자동으로 고릅니다.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, 쉼표로 구분합니다. 비우면 기본값을 사용합니다.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "토렌트 다운로드가 완료되면 알림을 받습니다. 이 페이지가 탭에 열려 있는 동안에만 동작합니다.",
-  "Needs a secure (https) address. Not available in Safari.": "보안(https) 주소가 필요합니다. Safari에서는 사용할 수 없습니다."
+  "Needs a secure (https) address. Not available in Safari.": "보안(https) 주소가 필요합니다. Safari에서는 사용할 수 없습니다.",
+  "Unreachable": "연결할 수 없음",
+  "Couldn't load files": "파일을 불러오지 못했습니다",
+  "Couldn't load cookies": "쿠키를 불러오지 못했습니다",
+  "Torrents in it will have no category. No files are deleted.": "이 범주의 토렌트는 범주가 없게 됩니다. 파일은 삭제되지 않습니다.",
+  "Torrents in it move to the {name} category. No files are deleted.": "이 범주의 토렌트는 {name} 범주로 옮겨집니다. 파일은 삭제되지 않습니다."
 }

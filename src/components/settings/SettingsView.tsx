@@ -289,12 +289,13 @@ const EDITS_KEY = 'settings.edits'
 
 // Edits live in SettingsView, so they survive switching sections and are all saved together.
 function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string; edits: Record<string, unknown>; setEdits: (update: (prev: Record<string, unknown>) => Record<string, unknown>) => void }) {
-  const { data: original, isLoading, isError } = usePreferences()
+  const { data: original, isLoading } = usePreferences()
   const save = useSavePreferences()
   const section = PREFERENCE_SECTIONS.find(s => s.id === sectionId)
 
   if (isLoading) return <p className="py-8 text-center text-sm text-muted-foreground">{t('Loading settings...')}</p>
-  if (isError || !original || !section) return <p className="py-8 text-center text-sm text-muted-foreground">{t('Couldn\'t load qBittorrent\'s settings')}</p>
+  // A failed refresh keeps the form, with what was typed in it.
+  if (!original || !section) return <p className="py-8 text-center text-sm text-muted-foreground">{t('Couldn\'t load qBittorrent\'s settings')}</p>
 
   const valueFor = (def: PrefDef) => (def.key in edits ? edits[def.key] : toFormValue(def, original[def.key]))
   const getValue = (key: string) => (key in edits ? edits[key] : original[key])

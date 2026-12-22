@@ -1,4 +1,5 @@
 import type { Torrent } from '@/types'
+import { ratioValue } from '@/lib/format'
 import { readStored, writeStored } from '@/lib/storage'
 import { NO_LIMIT, parseShareLimits, type ShareLimits } from '@/lib/shareLimits'
 
@@ -67,7 +68,7 @@ export function currentLimitGroups(torrents: readonly (LimitFields & Pick<Torren
 // Whether a torrent is already past the terms, so qBittorrent deletes it at its next check.
 export function isPastSchedule(torrent: Pick<Torrent, 'ratio' | 'seeding_time' | 'progress'>, schedule: DeleteSchedule): boolean {
   if (torrent.progress < 1) return false
-  return (schedule.ratio !== null && torrent.ratio >= schedule.ratio)
+  return (schedule.ratio !== null && ratioValue(torrent.ratio) >= schedule.ratio)
     || (schedule.seedingMinutes !== null && torrent.seeding_time / 60 >= schedule.seedingMinutes)
 }
 

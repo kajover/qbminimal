@@ -444,7 +444,6 @@
   "Tag deleted": "Štítek smazán",
   "Tags": "Štítky",
   "Tags created": "Štítky vytvořeny",
-  "Torrents in it will have no category. Their files stay where they are.": "Torrenty v ní zůstanou bez kategorie. Jejich soubory zůstanou na místě.",
   "Also delete the downloaded files": "Smazat také stažené soubory",
   "Delete this torrent?": "Smazat tento torrent?",
   "Delete with files": "Smazat se soubory",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 zvolí automaticky.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, oddělené čárkami. Prázdné použije výchozí.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Oznámení po dokončení stahování torrentu, dokud je tato stránka otevřená v záložce.",
-  "Needs a secure (https) address. Not available in Safari.": "Vyžaduje zabezpečenou adresu (https). V Safari není k dispozici."
+  "Needs a secure (https) address. Not available in Safari.": "Vyžaduje zabezpečenou adresu (https). V Safari není k dispozici.",
+  "Unreachable": "Nedosažitelné",
+  "Couldn't load files": "Soubory se nepodařilo načíst",
+  "Couldn't load cookies": "Cookies se nepodařilo načíst",
+  "Torrents in it will have no category. No files are deleted.": "Torrenty v ní zůstanou bez kategorie. Žádné soubory se nesmažou.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrenty v ní se přesunou do kategorie {name}. Žádné soubory se nesmažou."
 }

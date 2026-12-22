@@ -179,7 +179,8 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       onDeleteView(prompt.name)
       onClose()
     } else if (prompt.kind === 'deleteCategory') {
-      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', [prompt.name]))
+      // qBittorrent deletes its subcategories too, so none of them stays picked either.
+      void run(() => qbitClient.removeCategories([prompt.name]), t('Failed to delete category'), t('Category deleted'), () => onDeleted('categories', [prompt.name, ...taken.categories.filter(other => other.startsWith(`${prompt.name}/`))]))
     } else if (prompt.kind === 'deleteUnusedCategories') {
       void run(() => qbitClient.removeCategories(prompt.names), t('Failed to delete category'), t('Unused categories deleted'), () => onDeleted('categories', prompt.names))
     } else if (prompt.kind === 'deleteUnusedTags') {
@@ -195,6 +196,9 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       void run(() => qbitClient.deleteTags([prompt.name]), t('Failed to delete tag'), t('Tag deleted'), () => onDeleted('tags', [prompt.name]))
     }
   }
+
+  const movesUp = useApiFeature('categoryParent')
+  const parent = movesUp && prompt?.kind === 'deleteCategory' ? prompt.name.slice(0, Math.max(prompt.name.lastIndexOf('/'), 0)) : ''
 
   const deleting = prompt?.kind === 'deleteCategory' || prompt?.kind === 'deleteTag' || prompt?.kind === 'deleteView'
     || prompt?.kind === 'deleteUnusedCategories' || prompt?.kind === 'deleteUnusedTags' || prompt?.kind === 'removeTracker'
@@ -217,7 +221,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription className={cn(!deleting && prompt?.kind !== 'editTag' && 'sr-only', 'break-words')}>
-              {prompt?.kind === 'deleteCategory' ? t('Torrents in it will have no category. Their files stay where they are.')
+              {prompt?.kind === 'deleteCategory' ? parent ? t('Torrents in it move to the {name} category. No files are deleted.', { name: parent }) : t('Torrents in it will have no category. No files are deleted.')
                 : prompt?.kind === 'deleteTag' ? t('It will be removed from every torrent.')
                 : prompt?.kind === 'deleteView' ? t('Only the saved filters go. Torrents stay as they are.')
                 : prompt?.kind === 'editTag' ? t('Every torrent with this tag gets the new name.')

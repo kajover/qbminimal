@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { nameOf } from '@/lib/filePaths'
 import { NO_AUTOFILL } from '@/lib/noAutofill'
 import { ArrowRight, ChevronUp, File, Folder, FolderCheck } from 'lucide-react'
@@ -36,10 +36,13 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
   const [entries, setEntries] = useState<{ path: string; isDir: boolean }[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  // The first path may be a file picked before, or a folder not made yet: then it opens where that is.
+  const first = useRef(true)
 
   useEffect(() => {
     if (!open) return
     let cancelled = false
+    const goUp = first.current && parentOf(dir) !== dir
     const load = async () => {
       setLoading(true)
       setError(null)
@@ -49,11 +52,18 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
           mode !== 'dirs' ? qbitClient.getDirectoryContent(dir, 'all') : Promise.resolve([] as string[]),
         ])
         if (cancelled) return
+        first.current = false
         const dirSet = new Set(dirs)
         const files = all.filter(path => !dirSet.has(path))
         setEntries([...dirs.sort().map(path => ({ path, isDir: true })), ...files.sort().map(path => ({ path, isDir: false }))])
       } catch (e) {
         if (cancelled) return
+        first.current = false
+        if (goUp && hasStatus(e, 404)) {
+          cancelled = true
+          setDir(parentOf(dir))
+          return
+        }
         setEntries([])
         setError(hasStatus(e, 404) ? t('This folder doesn\'t exist.') : t('Couldn\'t open this folder.'))
       } finally {

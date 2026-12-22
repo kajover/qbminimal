@@ -1,0 +1,19 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
+import { ApiError, qbitClient } from '@/lib/api'
+import { FolderPicker } from './FolderPicker'
+
+it('opens where a file picked before is, but says so when a typed folder doesn\'t exist', async () => {
+  // As qBittorrent answers: 404 for a file as for a folder that isn't there.
+  vi.spyOn(qbitClient, 'getDirectoryContent').mockImplementation(async (path: string) => {
+    if (path !== '/data') throw new ApiError(404, 'Not Found')
+    return ['/data/film.mkv']
+  })
+  render(<FolderPicker open onOpenChange={() => undefined} start="/data/film.mkv" mode="any" onPick={() => undefined} />)
+  expect(await screen.findByText('film.mkv')).toBeInTheDocument()
+  expect(screen.getByLabelText('Folder path')).toHaveValue('/data')
+  fireEvent.change(screen.getByLabelText('Folder path'), { target: { value: '/data/nope' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Go' }))
+  await waitFor(() => expect(screen.getByText('This folder doesn\'t exist.')).toBeInTheDocument())
+})

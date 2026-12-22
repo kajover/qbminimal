@@ -23,9 +23,9 @@ const api = vi.hoisted(() => ({
     },
     server_state: { dl_info_speed: 0, up_info_speed: 0 },
   }),
-  getCategories: async () => ({ Linux: { name: 'Linux', savePath: '/data/linux' }, Video: { name: 'Video', savePath: '' } }),
+  getCategories: vi.fn(async (): Promise<Record<string, { name: string; savePath: string }>> => ({})),
   getTags: async () => ['iso', 'hd'],
-  getWebApiVersion: async () => '2.11.3',
+  getWebApiVersion: vi.fn(async () => '2.11.3'),
   createCategory: vi.fn(async () => undefined),
   editCategory: vi.fn(async () => undefined),
   setCategory: vi.fn(async () => undefined),
@@ -49,15 +49,19 @@ async function openSidebar() {
   await screen.findByText('alpha')
   await userEvent.click(screen.getByRole('button', { name: /^Search and filter/ }))
   const sidebar = screen.getByRole('complementary', { name: 'Filters' })
-  await within(sidebar).findByRole('checkbox', { name: /Linux/ })
+  await within(sidebar).findByRole('checkbox', { name: /Video/ })
   return sidebar
 }
 
 const shown = () => ['alpha', 'bravo', 'charlie'].filter(name => within(screen.getAllByRole('table').at(-1)!).queryByText(name))
 
+const CATEGORIES = { Linux: { name: 'Linux', savePath: '/data/linux' }, Video: { name: 'Video', savePath: '' } }
+
 describe('the filter sidebar', () => {
   beforeEach(() => {
     for (const mock of [api.createCategory, api.editCategory, api.setCategory, api.removeCategories, api.createTags, api.addTags, api.removeTags, api.deleteTags]) mock.mockClear()
+    api.getCategories.mockResolvedValue(CATEGORIES)
+    api.getWebApiVersion.mockResolvedValue('2.11.3')
   })
 
   it('shows torrents in any of the chosen categories, and those without one', async () => {
@@ -92,6 +96,26 @@ describe('the filter sidebar', () => {
 
     expect(api.removeCategories).toHaveBeenCalledWith(['Linux'])
     await waitFor(() => expect(shown()).toEqual(['alpha', 'bravo', 'charlie']))
+  })
+
+  it('stops filtering by the subcategories deleted along with a category', async () => {
+    api.getCategories.mockResolvedValue({ ...CATEGORIES, 'Linux/Old': { name: 'Linux/Old', savePath: '' } })
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux\/Old/ }))
+    expect(screen.getByText('No torrents match these filters')).toBeInTheDocument()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
+    await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Delete' }))
+    await waitFor(() => expect(shown()).toEqual(['alpha', 'bravo', 'charlie']))
+  })
+
+  it.each([['2.11.3', 'will have no category'], ['2.15.1', 'move to the Linux category']])('says where a deleted subcategory\'s torrents go in Web API %s', async (version, text) => {
+    api.getWebApiVersion.mockResolvedValue(version)
+    api.getCategories.mockResolvedValue({ ...CATEGORIES, 'Linux/Old': { name: 'Linux/Old', savePath: '' } })
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux/Old', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent(text)
   })
 
   it('creates a category with its save path', async () => {

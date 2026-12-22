@@ -115,8 +115,10 @@ export interface TorrentFile {
 
 export interface TorrentTracker {
   url: string
-  // 0 disabled, 1 not contacted yet, 2 working, 3 updating, 4 not working.
+  // 0 disabled, 1 not contacted yet, 2 working, 3 updating (older versions), 4 not working,
+  // 5 tracker error, 6 unreachable.
   status: number
+  updating?: boolean
   tier: number | string
   num_peers: number
   num_seeds: number

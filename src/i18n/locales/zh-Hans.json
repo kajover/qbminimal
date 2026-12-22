@@ -444,7 +444,6 @@
   "Tag deleted": "已删除标签",
   "Tags": "标签",
   "Tags created": "已创建标签",
-  "Torrents in it will have no category. Their files stay where they are.": "其中的种子将没有分类。文件保持原位不动。",
   "Also delete the downloaded files": "同时删除已下载的文件",
   "Delete this torrent?": "删除此种子？",
   "Delete with files": "连同文件删除",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 表示自动选择。",
   "host:port, separated by commas. Blank uses the defaults.": "host:port，用逗号分隔。留空则使用默认值。",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "种子下载完成时发出通知，前提是此页面在标签页中保持打开。",
-  "Needs a secure (https) address. Not available in Safari.": "需要安全的 (https) 地址。Safari 中不可用。"
+  "Needs a secure (https) address. Not available in Safari.": "需要安全的 (https) 地址。Safari 中不可用。",
+  "Unreachable": "无法连接",
+  "Couldn't load files": "无法加载文件",
+  "Couldn't load cookies": "无法加载 Cookie",
+  "Torrents in it will have no category. No files are deleted.": "其中的种子将没有分类。不会删除任何文件。",
+  "Torrents in it move to the {name} category. No files are deleted.": "其中的种子将移至分类“{name}”。不会删除任何文件。"
 }

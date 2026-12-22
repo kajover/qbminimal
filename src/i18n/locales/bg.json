@@ -444,7 +444,6 @@
   "Tag deleted": "Етикетът е изтрит",
   "Tags": "Етикети",
   "Tags created": "Етикетите са създадени",
-  "Torrents in it will have no category. Their files stay where they are.": "Торентите в нея ще останат без категория. Файловете им остават където са.",
   "Also delete the downloaded files": "Изтриване и на изтеглените файлове",
   "Delete this torrent?": "Да се изтрие ли този торент?",
   "Delete with files": "Изтриване с файловете",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 избира автоматично.",
   "host:port, separated by commas. Blank uses the defaults.": "хост:порт, разделени със запетаи. Ако е празно, се използват стандартните.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Получавайте известие, когато торент завърши изтеглянето, докато тази страница е отворена в раздел.",
-  "Needs a secure (https) address. Not available in Safari.": "Нужен е защитен адрес (https). Не е налично в Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Нужен е защитен адрес (https). Не е налично в Safari.",
+  "Unreachable": "Недостъпен",
+  "Couldn't load files": "Файловете не можаха да се заредят",
+  "Couldn't load cookies": "Бисквитките не можаха да се заредят",
+  "Torrents in it will have no category. No files are deleted.": "Торентите в нея ще останат без категория. Не се изтриват файлове.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Торентите в нея се преместват в категорията {name}. Не се изтриват файлове."
 }

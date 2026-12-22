@@ -22,7 +22,7 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import { DEFAULT_SEARCH_HIDDEN, DEFAULT_SEARCH_SORT, FALLBACK_SEARCH_WIDTHS, loadSearchHidden, loadSearchOrder, loadSearchView, saveSearchOrder, SEARCH_SORT_KEYS, saveSearchView, loadSearchWidths, MIN_SEARCH_WIDTH, saveSearchHidden, saveSearchWidths, type ResizableSearchColumn as ResizableKey, type SearchSort, type SearchSortKey as SortKey, type SearchWidths } from '@/lib/searchSettings'
 import { applyColumnFilters, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
-import { published, resultKey, SEARCH_FILTER_COLUMNS } from '@/lib/searchFilters'
+import { countText, published, resultKey, SEARCH_FILTER_COLUMNS } from '@/lib/searchFilters'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useAddedMatcher } from '@/hooks/useApi'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -38,8 +38,8 @@ import { t } from '@/i18n'
 const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode }[] = [
   { key: 'fileName', get label() { return t('Name') }, className: 'truncate', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => formatBytes(r.fileSize) },
-  { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => r.nbSeeders },
-  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-red-600', cell: r => r.nbLeechers },
+  { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
+  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-red-600', cell: r => countText(r.nbLeechers) },
   { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate text-muted-foreground', cell: r => r.engineName || '-' },
   { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate text-muted-foreground', cell: r => formatDateTime(published(r)) },
 ]
@@ -122,7 +122,7 @@ function ResultCard({ result, size, source, isSelected, ticking, added, links, o
       </div>
       <div className="flex items-center gap-2">
         <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
-          <span className="block truncate">{[size, t('{seeds} seeds · {leeches} leeches', { seeds: result.nbSeeders, leeches: result.nbLeechers })].filter(Boolean).join(' · ')}</span>
+          <span className="block truncate">{[size, t('{seeds} seeds · {leeches} leeches', { seeds: countText(result.nbSeeders), leeches: countText(result.nbLeechers) })].filter(Boolean).join(' · ')}</span>
           {source && <span className="block truncate">{source}</span>}
         </button>
         <span className="-me-1.5 shrink-0">{links}</span>

@@ -444,7 +444,6 @@
   "Tag deleted": "Etichetta eliminata",
   "Tags": "Etichette",
   "Tags created": "Etichette create",
-  "Torrents in it will have no category. Their files stay where they are.": "I torrent al suo interno resteranno senza categoria. I loro file restano dove sono.",
   "Also delete the downloaded files": "Elimina anche i file scaricati",
   "Delete this torrent?": "Eliminare questo torrent?",
   "Delete with files": "Elimina con i file",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 sceglie automaticamente.",
   "host:port, separated by commas. Blank uses the defaults.": "host:porta, separati da virgole. Vuoto usa i predefiniti.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Ricevi una notifica quando un torrent termina il download, finché questa pagina è aperta in una scheda.",
-  "Needs a secure (https) address. Not available in Safari.": "Serve un indirizzo sicuro (https). Non disponibile in Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Serve un indirizzo sicuro (https). Non disponibile in Safari.",
+  "Unreachable": "Non raggiungibile",
+  "Couldn't load files": "Impossibile caricare i file",
+  "Couldn't load cookies": "Impossibile caricare i cookie",
+  "Torrents in it will have no category. No files are deleted.": "I torrent al suo interno resteranno senza categoria. Nessun file viene eliminato.",
+  "Torrents in it move to the {name} category. No files are deleted.": "I torrent al suo interno passano alla categoria {name}. Nessun file viene eliminato."
 }

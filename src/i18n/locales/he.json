@@ -444,7 +444,6 @@
   "Tag deleted": "התגית נמחקה",
   "Tags": "תגיות",
   "Tags created": "התגיות נוצרו",
-  "Torrents in it will have no category. Their files stay where they are.": "הטורנטים שבה יישארו ללא קטגוריה. הקבצים שלהם יישארו במקומם.",
   "Also delete the downloaded files": "למחוק גם את הקבצים שהורדו",
   "Delete this torrent?": "למחוק את הטורנט הזה?",
   "Delete with files": "מחיקה עם הקבצים",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "‎-1 בוחר אוטומטית.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, מופרדים בפסיקים. ריק משתמש בברירות המחדל.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "קבלת התראה כשהורדת טורנט מסתיימת, כל עוד עמוד זה פתוח בלשונית.",
-  "Needs a secure (https) address. Not available in Safari.": "נדרשת כתובת מאובטחת (https). לא זמין ב-Safari."
+  "Needs a secure (https) address. Not available in Safari.": "נדרשת כתובת מאובטחת (https). לא זמין ב-Safari.",
+  "Unreachable": "לא ניתן להשגה",
+  "Couldn't load files": "לא ניתן לטעון את הקבצים",
+  "Couldn't load cookies": "לא ניתן לטעון את העוגיות",
+  "Torrents in it will have no category. No files are deleted.": "הטורנטים שבה יישארו ללא קטגוריה. שום קובץ לא יימחק.",
+  "Torrents in it move to the {name} category. No files are deleted.": "הטורנטים שבה יעברו לקטגוריה {name}. שום קובץ לא יימחק."
 }

@@ -444,7 +444,6 @@
   "Tag deleted": "टैग डिलीट किया गया",
   "Tags": "उपनाम",
   "Tags created": "टैग बनाए गए",
-  "Torrents in it will have no category. Their files stay where they are.": "इसके टोरेंट की कोई श्रेणी नहीं रहेगी। उनकी फ़ाइलें जहाँ हैं वहीं रहेंगी।",
   "Also delete the downloaded files": "डाउनलोड की गई फ़ाइलें भी डिलीट करें",
   "Delete this torrent?": "यह टोरेंट डिलीट करें?",
   "Delete with files": "फ़ाइलों समेत डिलीट करें",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 अपने आप चुनता है।",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, अल्पविराम से अलग किए हुए। खाली छोड़ने पर डिफ़ॉल्ट उपयोग होते हैं।",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "टोरेंट का डाउनलोड पूरा होने पर नोटिफ़िकेशन पाएँ, जब तक यह पेज किसी टैब में खुला है।",
-  "Needs a secure (https) address. Not available in Safari.": "सुरक्षित (https) पता चाहिए। Safari में उपलब्ध नहीं।"
+  "Needs a secure (https) address. Not available in Safari.": "सुरक्षित (https) पता चाहिए। Safari में उपलब्ध नहीं।",
+  "Unreachable": "पहुँच से बाहर",
+  "Couldn't load files": "फ़ाइलें लोड नहीं हो सकीं",
+  "Couldn't load cookies": "कुकी लोड नहीं हो सकीं",
+  "Torrents in it will have no category. No files are deleted.": "इसके टोरेंट की कोई श्रेणी नहीं रहेगी। कोई फ़ाइल नहीं हटाई जाएगी।",
+  "Torrents in it move to the {name} category. No files are deleted.": "इसके टोरेंट {name} श्रेणी में चले जाएँगे। कोई फ़ाइल नहीं हटाई जाएगी।"
 }

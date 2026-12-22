@@ -6,6 +6,8 @@ const API_FEATURES = {
   clientData: [2, 13, 1],
   // torrents/parseMetadata and torrents/fetchMetadata (qBittorrent 5.2)
   metadata: [2, 15, 0],
+  // Deleting a category gives its torrents the one above it, rather than none (qBittorrent 5.2)
+  categoryParent: [2, 15, 1],
   // app/getFreeSpaceAtPath
   freeSpaceAtPath: [2, 15, 2],
   // shareLimitsMode on torrents and in torrents/setShareLimits

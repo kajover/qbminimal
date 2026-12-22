@@ -444,7 +444,6 @@
   "Tag deleted": "Label verwijderd",
   "Tags": "Labels",
   "Tags created": "Labels gemaakt",
-  "Torrents in it will have no category. Their files stay where they are.": "Torrents erin hebben dan geen categorie. Hun bestanden blijven waar ze zijn.",
   "Also delete the downloaded files": "Ook de gedownloade bestanden verwijderen",
   "Delete this torrent?": "Deze torrent verwijderen?",
   "Delete with files": "Met bestanden verwijderen",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 kiest automatisch.",
   "host:port, separated by commas. Blank uses the defaults.": "host:poort, gescheiden door komma's. Leeg gebruikt de standaardwaarden.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Een melding krijgen wanneer een torrent klaar is met downloaden, zolang deze pagina in een tabblad open is.",
-  "Needs a secure (https) address. Not available in Safari.": "Vereist een beveiligd (https-)adres. Niet beschikbaar in Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Vereist een beveiligd (https-)adres. Niet beschikbaar in Safari.",
+  "Unreachable": "Niet bereikbaar",
+  "Couldn't load files": "Kan bestanden niet laden",
+  "Couldn't load cookies": "Kan cookies niet laden",
+  "Torrents in it will have no category. No files are deleted.": "Torrents erin hebben dan geen categorie. Er worden geen bestanden verwijderd.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrents erin gaan naar de categorie {name}. Er worden geen bestanden verwijderd."
 }

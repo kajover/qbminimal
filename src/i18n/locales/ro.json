@@ -444,7 +444,6 @@
   "Tag deleted": "Etichetă ștearsă",
   "Tags": "Marcaje",
   "Tags created": "Etichete create",
-  "Torrents in it will have no category. Their files stay where they are.": "Torentele din ea vor rămâne fără categorie. Fișierele lor rămân unde sunt.",
   "Also delete the downloaded files": "Șterge și fișierele descărcate",
   "Delete this torrent?": "Ștergi acest torent?",
   "Delete with files": "Șterge cu fișiere",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 alege automat.",
   "host:port, separated by commas. Blank uses the defaults.": "gazdă:port, separate prin virgule. Gol folosește valorile implicite.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Primești o notificare când un torent s-a descărcat, cât timp această pagină este deschisă într-o filă.",
-  "Needs a secure (https) address. Not available in Safari.": "Necesită o adresă securizată (https). Nu este disponibil în Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Necesită o adresă securizată (https). Nu este disponibil în Safari.",
+  "Unreachable": "Inaccesibil",
+  "Couldn't load files": "Fișierele nu au putut fi încărcate",
+  "Couldn't load cookies": "Cookie-urile nu au putut fi încărcate",
+  "Torrents in it will have no category. No files are deleted.": "Torentele din ea vor rămâne fără categorie. Niciun fișier nu este șters.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Torentele din ea trec în categoria {name}. Niciun fișier nu este șters."
 }

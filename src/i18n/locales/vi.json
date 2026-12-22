@@ -444,7 +444,6 @@
   "Tag deleted": "Đã xóa thẻ",
   "Tags": "Thẻ",
   "Tags created": "Đã tạo thẻ",
-  "Torrents in it will have no category. Their files stay where they are.": "Các torrent trong đó sẽ không có danh mục. Tệp của chúng vẫn giữ nguyên chỗ cũ.",
   "Also delete the downloaded files": "Xóa cả các tệp đã tải xuống",
   "Delete this torrent?": "Xóa torrent này?",
   "Delete with files": "Xóa cùng tệp",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 tự động chọn.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, phân tách bằng dấu phẩy. Để trống để dùng mặc định.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Nhận thông báo khi torrent tải xong, miễn là trang này đang mở trong một thẻ.",
-  "Needs a secure (https) address. Not available in Safari.": "Cần địa chỉ bảo mật (https). Không có trong Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Cần địa chỉ bảo mật (https). Không có trong Safari.",
+  "Unreachable": "Không thể truy cập",
+  "Couldn't load files": "Không thể tải tệp",
+  "Couldn't load cookies": "Không thể tải cookie",
+  "Torrents in it will have no category. No files are deleted.": "Các torrent trong đó sẽ không có danh mục. Không tệp nào bị xóa.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Các torrent trong đó chuyển sang danh mục {name}. Không tệp nào bị xóa."
 }

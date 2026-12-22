@@ -25,7 +25,7 @@ import { t } from '@/i18n'
 // Relative, so the app also works when qBittorrent sits under a sub-path behind a reverse proxy.
 const API_ROOT = 'api/v2'
 
-class ApiError extends Error {
+export class ApiError extends Error {
   readonly status: number
 
   constructor(status: number, message: string) {

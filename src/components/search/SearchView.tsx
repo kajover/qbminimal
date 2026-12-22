@@ -23,7 +23,7 @@ import { readStored, writeStored } from '@/lib/storage'
 import type { SearchResult } from '@/types'
 import { SearchPluginsDialog } from './SearchPluginsDialog'
 import { SearchResults } from './SearchResults'
-import { resultKey } from '@/lib/searchFilters'
+import { countText, resultKey } from '@/lib/searchFilters'
 import { SearchSidebar } from './SearchSidebar'
 import { t } from '@/i18n'
 import { withKeys } from '@/lib/shortcutKeys'
@@ -273,7 +273,7 @@ export function SearchView() {
             // min-w-0, so the dialog's grid lets the line shrink below the name's width.
             <div className="min-w-0 space-y-1 text-sm">
               <p className="truncate font-medium" title={adding[0].fileName}>{adding[0].fileName}</p>
-              <p className="text-muted-foreground">{formatBytes(adding[0].fileSize)} · {t('{seeds} seeds · {leeches} leeches', { seeds: adding[0].nbSeeders, leeches: adding[0].nbLeechers })}</p>
+              <p className="text-muted-foreground">{formatBytes(adding[0].fileSize)} · {t('{seeds} seeds · {leeches} leeches', { seeds: countText(adding[0].nbSeeders), leeches: countText(adding[0].nbLeechers) })}</p>
             </div>
           )}
           {adding && adding.length > 1 && (

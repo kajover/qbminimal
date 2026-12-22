@@ -444,7 +444,6 @@
   "Tag deleted": "Címke törölve",
   "Tags": "Címkék",
   "Tags created": "Címkék létrehozva",
-  "Torrents in it will have no category. Their files stay where they are.": "Az ide tartozó torrentek kategória nélkül maradnak. A fájljaik a helyükön maradnak.",
   "Also delete the downloaded files": "A letöltött fájlok törlése is",
   "Delete this torrent?": "Törlöd ezt a torrentet?",
   "Delete with files": "Törlés fájlokkal",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "A -1 automatikusan választ.",
   "host:port, separated by commas. Blank uses the defaults.": "kiszolgáló:port, vesszővel elválasztva. Üresen az alapértelmezetteket használja.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Értesítést kapsz, amikor egy torrent letöltése befejeződik, amíg az oldal nyitva van egy lapon.",
-  "Needs a secure (https) address. Not available in Safari.": "Biztonságos (https) cím kell hozzá. Safariban nem érhető el."
+  "Needs a secure (https) address. Not available in Safari.": "Biztonságos (https) cím kell hozzá. Safariban nem érhető el.",
+  "Unreachable": "Elérhetetlen",
+  "Couldn't load files": "A fájlok nem tölthetők be",
+  "Couldn't load cookies": "A sütik nem tölthetők be",
+  "Torrents in it will have no category. No files are deleted.": "Az ide tartozó torrentek kategória nélkül maradnak. Egyetlen fájl sem törlődik.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Az ide tartozó torrentek a(z) {name} kategóriába kerülnek. Egyetlen fájl sem törlődik."
 }

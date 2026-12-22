@@ -444,7 +444,6 @@
   "Tag deleted": "تم حذف الوسم",
   "Tags": "الوسوم",
   "Tags created": "تم إنشاء الوسوم",
-  "Torrents in it will have no category. Their files stay where they are.": "ستصبح التورنتات التي فيها بدون تصنيف. تبقى ملفاتها في مكانها.",
   "Also delete the downloaded files": "حذف الملفات المنزّلة أيضًا",
   "Delete this torrent?": "حذف هذا التورنت؟",
   "Delete with files": "الحذف مع الملفات",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "يختار ‎-1 تلقائيًا.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port، مفصولة بفواصل. إذا تُرك فارغًا تُستخدم القيم الافتراضية.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "تلقّي إشعار عند انتهاء تنزيل تورنت ما دامت هذه الصفحة مفتوحة في علامة تبويب.",
-  "Needs a secure (https) address. Not available in Safari.": "يتطلب عنوانًا آمنًا (https). غير متاح في Safari."
+  "Needs a secure (https) address. Not available in Safari.": "يتطلب عنوانًا آمنًا (https). غير متاح في Safari.",
+  "Unreachable": "لا يمكن الوصول إليه",
+  "Couldn't load files": "تعذر تحميل الملفات",
+  "Couldn't load cookies": "تعذر تحميل ملفات تعريف الارتباط",
+  "Torrents in it will have no category. No files are deleted.": "ستصبح التورنتات التي فيها بدون تصنيف. لن تُحذف أي ملفات.",
+  "Torrents in it move to the {name} category. No files are deleted.": "ستنتقل التورنتات التي فيها إلى التصنيف {name}. لن تُحذف أي ملفات."
 }

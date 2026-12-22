@@ -444,7 +444,6 @@
   "Tag deleted": "已刪除標籤",
   "Tags": "標籤",
   "Tags created": "已建立標籤",
-  "Torrents in it will have no category. Their files stay where they are.": "其中的種子將沒有分類。檔案會保留在原處。",
   "Also delete the downloaded files": "同時刪除已下載的檔案",
   "Delete this torrent?": "要刪除此種子嗎？",
   "Delete with files": "連同檔案刪除",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 表示自動選擇。",
   "host:port, separated by commas. Blank uses the defaults.": "host:port，以逗號分隔。留空則使用預設值。",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "種子下載完成時發出通知，前提是此頁面在分頁中保持開啟。",
-  "Needs a secure (https) address. Not available in Safari.": "需要安全的（https）網址。Safari 中無法使用。"
+  "Needs a secure (https) address. Not available in Safari.": "需要安全的（https）網址。Safari 中無法使用。",
+  "Unreachable": "無法連結",
+  "Couldn't load files": "無法載入檔案",
+  "Couldn't load cookies": "無法載入 Cookie",
+  "Torrents in it will have no category. No files are deleted.": "其中的種子將沒有分類。不會刪除任何檔案。",
+  "Torrents in it move to the {name} category. No files are deleted.": "其中的種子將移至分類「{name}」。不會刪除任何檔案。"
 }

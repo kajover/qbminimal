@@ -444,7 +444,6 @@
   "Tag deleted": "Мітку видалено",
   "Tags": "Мітки",
   "Tags created": "Мітки створено",
-  "Torrents in it will have no category. Their files stay where they are.": "Торенти в ній залишаться без категорії. Їхні файли залишаться на місці.",
   "Also delete the downloaded files": "Також видалити завантажені файли",
   "Delete this torrent?": "Видалити цей торент?",
   "Delete with files": "Видалити разом з файлами",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 вибирає автоматично.",
   "host:port, separated by commas. Blank uses the defaults.": "хост:порт через кому. Якщо порожньо, використовуються типові.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Отримуйте сповіщення, коли торент завершить завантаження, поки ця сторінка відкрита у вкладці.",
-  "Needs a secure (https) address. Not available in Safari.": "Потрібна захищена адреса (https). Недоступно в Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Потрібна захищена адреса (https). Недоступно в Safari.",
+  "Unreachable": "Недосяжний",
+  "Couldn't load files": "Не вдалося завантажити файли",
+  "Couldn't load cookies": "Не вдалося завантажити cookie",
+  "Torrents in it will have no category. No files are deleted.": "Торенти в ній залишаться без категорії. Файли не видаляються.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Торенти в ній перейдуть до категорії {name}. Файли не видаляються."
 }

@@ -30,6 +30,8 @@ describe('scheduled delete', () => {
     expect(isPastSchedule({ ratio: 1.2, seeding_time: 0, progress: 1 }, schedule)).toBe(true)
     expect(isPastSchedule({ ratio: 0, seeding_time: 3600, progress: 1 }, schedule)).toBe(true)
     expect(isPastSchedule({ ratio: 5, seeding_time: 0, progress: 0.5 }, schedule)).toBe(false)
+    // -1: nothing downloaded, so past any ratio, and deleted right away.
+    expect(isPastSchedule({ ratio: -1, seeding_time: 0, progress: 1 }, schedule)).toBe(true)
   })
 
   it('groups the limits to put back for Undo', () => {

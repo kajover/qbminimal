@@ -444,7 +444,6 @@
   "Tag deleted": "Метка удалена",
   "Tags": "Метки",
   "Tags created": "Метки созданы",
-  "Torrents in it will have no category. Their files stay where they are.": "Торренты в ней останутся без категории. Их файлы останутся на месте.",
   "Also delete the downloaded files": "Также удалить загруженные файлы",
   "Delete this torrent?": "Удалить этот торрент?",
   "Delete with files": "Удалить с файлами",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 выбирает автоматически.",
   "host:port, separated by commas. Blank uses the defaults.": "хост:порт через запятую. Если пусто, используются стандартные.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Показывать уведомление, когда торрент завершил загрузку, пока эта страница открыта во вкладке.",
-  "Needs a secure (https) address. Not available in Safari.": "Нужен защищённый адрес (https). Недоступно в Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Нужен защищённый адрес (https). Недоступно в Safari.",
+  "Unreachable": "Нет доступа",
+  "Couldn't load files": "Не удалось загрузить файлы",
+  "Couldn't load cookies": "Не удалось загрузить cookie",
+  "Torrents in it will have no category. No files are deleted.": "Торренты в ней останутся без категории. Файлы не удаляются.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Торренты в ней перейдут в категорию {name}. Файлы не удаляются."
 }

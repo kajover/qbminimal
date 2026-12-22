@@ -444,7 +444,6 @@
   "Tag deleted": "Tagg borttagen",
   "Tags": "Taggar",
   "Tags created": "Taggar skapade",
-  "Torrents in it will have no category. Their files stay where they are.": "Torrenter i den får ingen kategori. Deras filer ligger kvar.",
   "Also delete the downloaded files": "Ta även bort de nedladdade filerna",
   "Delete this torrent?": "Ta bort den här torrenten?",
   "Delete with files": "Ta bort med filer",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 väljer automatiskt.",
   "host:port, separated by commas. Blank uses the defaults.": "värd:port, åtskilda med kommatecken. Tomt använder standardvärdena.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Få en avisering när en torrent har laddats ner, så länge den här sidan är öppen i en flik.",
-  "Needs a secure (https) address. Not available in Safari.": "Kräver en säker (https) adress. Inte tillgängligt i Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Kräver en säker (https) adress. Inte tillgängligt i Safari.",
+  "Unreachable": "Onåbar",
+  "Couldn't load files": "Kunde inte läsa in filer",
+  "Couldn't load cookies": "Kunde inte läsa in cookies",
+  "Torrents in it will have no category. No files are deleted.": "Torrenter i den får ingen kategori. Inga filer tas bort.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrenter i den flyttas till kategorin {name}. Inga filer tas bort."
 }

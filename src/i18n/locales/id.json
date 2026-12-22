@@ -444,7 +444,6 @@
   "Tag deleted": "Tag dihapus",
   "Tags": "Tag",
   "Tags created": "Tag dibuat",
-  "Torrents in it will have no category. Their files stay where they are.": "Torrent di dalamnya tidak akan memiliki kategori. Berkasnya tetap di tempatnya.",
   "Also delete the downloaded files": "Hapus juga berkas yang diunduh",
   "Delete this torrent?": "Hapus torrent ini?",
   "Delete with files": "Hapus beserta berkas",
@@ -1551,5 +1550,10 @@
   "-1 picks automatically.": "-1 memilih secara otomatis.",
   "host:port, separated by commas. Blank uses the defaults.": "host:port, dipisahkan dengan koma. Jika kosong, memakai bawaan.",
   "Get a notification when a torrent finishes downloading, as long as this page is open in a tab.": "Dapatkan notifikasi saat torrent selesai diunduh, selama halaman ini terbuka di tab.",
-  "Needs a secure (https) address. Not available in Safari.": "Perlu alamat aman (https). Tidak tersedia di Safari."
+  "Needs a secure (https) address. Not available in Safari.": "Perlu alamat aman (https). Tidak tersedia di Safari.",
+  "Unreachable": "Tidak terjangkau",
+  "Couldn't load files": "Tidak dapat memuat berkas",
+  "Couldn't load cookies": "Tidak dapat memuat cookie",
+  "Torrents in it will have no category. No files are deleted.": "Torrent di dalamnya tidak akan memiliki kategori. Tidak ada berkas yang dihapus.",
+  "Torrents in it move to the {name} category. No files are deleted.": "Torrent di dalamnya pindah ke kategori {name}. Tidak ada berkas yang dihapus."
 }

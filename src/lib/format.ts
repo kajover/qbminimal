@@ -55,3 +55,7 @@ export function formatAgo(seconds: number, now = Date.now() / 1000): string {
   if (!format) agoFormats.set(language, format = new Intl.RelativeTimeFormat(language))
   return minutes < 60 ? format.format(-Math.max(minutes, 1), 'minute') : format.format(-Math.floor(minutes / 60), 'hour')
 }
+
+// qBittorrent sends -1 for a ratio without end: something uploaded, nothing downloaded.
+export const ratioValue = (ratio: number) => (ratio < 0 ? Infinity : ratio)
+export const formatRatio = (ratio: number) => (ratioValue(ratio) === Infinity ? '∞' : ratio.toFixed(2))
