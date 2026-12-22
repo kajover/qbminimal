@@ -5,7 +5,7 @@ import { ArrowRight, ChevronUp, File, Folder, FolderCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { qbitClient } from '@/lib/api'
+import { hasStatus, qbitClient } from '@/lib/api'
 import { t } from '@/i18n'
 
 interface FolderPickerProps {
@@ -55,7 +55,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
       } catch (e) {
         if (cancelled) return
         setEntries([])
-        setError(e instanceof Error && e.message.includes('404') ? t('This folder doesn\'t exist.') : t('Couldn\'t open this folder.'))
+        setError(hasStatus(e, 404) ? t('This folder doesn\'t exist.') : t('Couldn\'t open this folder.'))
       } finally {
         if (!cancelled) setLoading(false)
       }

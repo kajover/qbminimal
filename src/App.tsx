@@ -101,7 +101,7 @@ export default function App() {
   const language = useLanguage()
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
+      <Toaster containerAriaLabel={t('Notifications')} position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
       <HoverLabels />
       <SessionProvider>
         <Screens key={language} onSettings={pickedLanguage()} />

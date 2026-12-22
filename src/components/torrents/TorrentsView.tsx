@@ -200,13 +200,12 @@ export function TorrentsView() {
     const n = matchingLength
     announce(n === 0 ? t('No torrents match these filters') : n === 1 ? t('1 torrent') : t('{count} torrents', { count: n }))
   })
-  const { name: filterName, statuses: filterStatuses, categories: filterCategories, tags: filterTags, trackers: filterTrackers } = list.filters
   const filtersMounted = useRef(false)
   useEffect(() => {
     if (!filtersMounted.current) { filtersMounted.current = true; return }
     const timer = setTimeout(announceMatches, 800)
     return () => clearTimeout(timer)
-  }, [filterName, filterStatuses, filterCategories, filterTags, filterTrackers])
+  }, [list.filters, list.query])
 
   const changeColumns = (layout: ColumnLayout) => {
     setColumns(layout)
@@ -447,6 +446,7 @@ export function TorrentsView() {
         {header}
         <p className="py-8 text-center text-sm text-muted-foreground">{notice}</p>
         {addDialog}
+        <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
       </div>
     )
   }

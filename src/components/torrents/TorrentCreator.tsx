@@ -11,7 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast, reportFailure } from '@/hooks/use-toast'
-import { getCreatedTorrentUrl, qbitClient } from '@/lib/api'
+import { getCreatedTorrentUrl, hasStatus, qbitClient } from '@/lib/api'
 import { DEFAULT_CREATOR_FORM, PIECE_SIZES, buildCreatorParams, isLibtorrentV2, type CreatorForm } from '@/lib/torrentCreator'
 import { formatBytes } from '@/lib/format'
 import { t } from '@/i18n'
@@ -62,7 +62,7 @@ export function TorrentCreator() {
     } catch (err) {
       const message = err instanceof Error ? err.message : ''
       toast.error(t('Couldn\'t start creating the torrent'), {
-        description: message.includes('404') ? t('This needs qBittorrent 5.0 or newer.') : message || undefined,
+        description: hasStatus(err, 404) ? t('This needs qBittorrent 5.0 or newer.') : message || undefined,
       })
     } finally {
       setCreating(false)

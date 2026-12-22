@@ -74,7 +74,7 @@ export function BrowserSettings() {
         <Row icon={<Bell className="size-4" />} title={t('Finished downloads')} description={notificationsSupported()
             ? needsHomeScreen()
               ? t('Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.')
-              : t('Get a notification when a torrent finishes downloading, as long as this page is open in a tab. The browser asks for permission first.')
+              : t('Get a notification when a torrent finishes downloading, as long as this page is open in a tab.')
             : needsHomeScreen()
               ? t('On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.')
               : t('This browser can\'t show notifications, so finished downloads show on this page while it is open.')}>
@@ -85,7 +85,7 @@ export function BrowserSettings() {
           title={t('Magnet links')}
           description={canHandleMagnets()
             ? t('Magnet links you click on other websites open here, on the Add page.')
-            : t('This browser can\'t open magnet links with a web page. It needs a secure (https) address, and Safari doesn\'t offer it.')}
+            : t('Needs a secure (https) address. Not available in Safari.')}
         >
           <Button variant="outline" size="sm" disabled={!canHandleMagnets()} onClick={registerMagnets}><Magnet />{t('Open them here')}</Button>
         </Row>

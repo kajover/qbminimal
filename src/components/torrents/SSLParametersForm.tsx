@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
-import { qbitClient } from '@/lib/api'
+import { hasStatus, qbitClient } from '@/lib/api'
 import { t } from '@/i18n'
 import { Textarea } from '@/components/ui/input'
 
@@ -25,7 +25,7 @@ export function SSLParametersForm({ hash }: { hash: string }) {
       setValues({ certificate: params.ssl_certificate ?? '', privateKey: params.ssl_private_key ?? '', dhParams: params.ssl_dh_params ?? '' })
     } catch (e) {
       const message = e instanceof Error ? e.message : ''
-      toast.error(t('Couldn\'t load the SSL settings'), { description: message.includes('404') ? t('This needs qBittorrent 5.1 or newer.') : message || undefined })
+      toast.error(t('Couldn\'t load the SSL settings'), { description: hasStatus(e, 404) ? t('This needs qBittorrent 5.1 or newer.') : message || undefined })
       setOpen(false)
     } finally {
       setLoading(false)

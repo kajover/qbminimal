@@ -131,9 +131,13 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       setPosition(String(torrent.priority))
       return
     }
-    setSent(target)
+    // Past the end means last, and the field says so.
+    const place = Math.min(target, Math.max(length, torrent.priority))
+    setPosition(String(place))
+    if (place === torrent.priority) return
+    setSent(place)
     // A failed move can be tried again with the same number.
-    void action.mutateAsync({ work: () => moveToQueuePosition(hashes, planQueueMoves(torrent.priority, target, 1, length)), failed: t('Failed to change queue order') })
+    void action.mutateAsync({ work: () => moveToQueuePosition(hashes, planQueueMoves(torrent.priority, place, 1, length)), failed: t('Failed to change queue order') })
       .then(() => { toast.success(t('Queue order changed')) }, () => setSent(null))
   }
 

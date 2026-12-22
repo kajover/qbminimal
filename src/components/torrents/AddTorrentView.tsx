@@ -241,7 +241,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       } catch (error) {
         if (fetchRun.current !== run) return
         const message = error instanceof Error ? error.message : ''
-        setMetadataError(message.includes('404') ? t('This needs qBittorrent 5.2 or newer.') : message || t('Couldn\'t read the .torrent file'))
+        setMetadataError(hasStatus(error, 404) ? t('This needs qBittorrent 5.2 or newer.') : message || t('Couldn\'t read the .torrent file'))
       } finally {
         if (fetchRun.current === run) setFetchingMetadata(false)
       }
@@ -270,7 +270,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     } catch (error) {
       if (fetchRun.current !== run) return
       const message = error instanceof Error ? error.message : ''
-      setMetadataError(message.includes('404') ? t('This needs qBittorrent 5.2 or newer.') : message || t('Couldn\'t get the file list'))
+      setMetadataError(hasStatus(error, 404) ? t('This needs qBittorrent 5.2 or newer.') : message || t('Couldn\'t get the file list'))
     } finally {
       if (fetchRun.current === run) setFetchingMetadata(false)
     }
@@ -309,6 +309,16 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       // Treated as not read; the add's own error is shown.
     }
     return false
+  }
+
+  // The hashes of the .torrent files, to name the ones already in the list. Older versions can't tell.
+  const fileHashes = async () => {
+    if (!files.length || !metadataSupported) return []
+    try {
+      return (await qbitClient.parseMetadata(files)).flatMap(parsed => (parsed as { hash?: string } | null)?.hash ?? [])
+    } catch {
+      return []
+    }
   }
 
   const submit = async (e: FormEvent) => {
@@ -372,7 +382,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       // Still refused after reading the list again: qBittorrent keeps none for a torrent it already has.
       if (isForgottenFileList(error)) setMetadata(null)
       // 409 means qBittorrent added none of them, mostly because it already has them.
-      const known = hasStatus(error, 409) ? sourceHashes.flatMap(hash => findTorrent(hash) ?? []) : []
+      const refused = hasStatus(error, 409) ? [...sourceHashes, ...await fileHashes()] : []
+      const known = [...new Set(refused)].flatMap(hash => findTorrent(hash) ?? [])
       if (known.length) {
         toast.error(t('Already in your list'), { description: known.join(', ') })
         return
@@ -514,7 +525,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Field label={t('When added')} htmlFor="add-start">
-                    <TriSelect id="add-start" value={options.start} onChange={(value) => set('start', value)} labels={["qBittorrent's default", 'Start', "Don't start"]} />
+                    <TriSelect id="add-start" value={options.start} onChange={(value) => set('start', value)} labels={[t('qBittorrent\'s default'), t('Start'), t('Don\'t start')]} />
                   </Field>
                   <Field label={t('Stop when')} htmlFor="add-stop-condition">
                     <select id="add-stop-condition" value={options.stopCondition} disabled={options.start === 'false'} onChange={(e) => set('stopCondition', e.target.value as AddTorrentOptions['stopCondition'])} className={selectClass}>
@@ -532,13 +543,13 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                     </select>
                   </Field>
                   <Field label={t('Automatic management')} htmlFor="add-auto-tmm">
-                    <TriSelect id="add-auto-tmm" value={options.autoTMM} onChange={(value) => set('autoTMM', value)} labels={["qBittorrent's default", 'On', 'Off']} />
+                    <TriSelect id="add-auto-tmm" value={options.autoTMM} onChange={(value) => set('autoTMM', value)} labels={[t('qBittorrent\'s default'), t('On'), t('Off')]} />
                   </Field>
                   <Field label={t('Add to top of queue')} htmlFor="add-queue-top">
-                    <TriSelect id="add-queue-top" value={options.addToTopOfQueue} onChange={(value) => set('addToTopOfQueue', value)} labels={["qBittorrent's default", 'Yes', 'No']} />
+                    <TriSelect id="add-queue-top" value={options.addToTopOfQueue} onChange={(value) => set('addToTopOfQueue', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                   <Field label={t('Separate folder for incomplete files')} htmlFor="add-use-download-path">
-                    <TriSelect id="add-use-download-path" value={options.useDownloadPath} onChange={(value) => set('useDownloadPath', value)} labels={["qBittorrent's default", 'Yes', 'No']} />
+                    <TriSelect id="add-use-download-path" value={options.useDownloadPath} onChange={(value) => set('useDownloadPath', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                 </div>
 

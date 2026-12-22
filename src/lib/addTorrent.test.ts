@@ -101,6 +101,12 @@ describe('magnetHash', () => {
     // 32 base32 characters of "A" are 160 zero bits; "7" is 11111.
     expect(magnetHash('magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7')).toBe('000000000000000000000000000000000000001f')
   })
+  it('gives a v2-only torrent the first 40 digits, as qBittorrent does', () => {
+    const v2 = 'CAF1E1C30E81CB361B9EE167C4AA64228A7FA4FA9F6105232B28AD099F3A302E'
+    expect(magnetHash(`magnet:?xt=urn:btmh:1220${v2}&dn=x`)).toBe('caf1e1c30e81cb361b9ee167c4aa64228a7fa4fa')
+    // A hybrid torrent goes by its v1 hash.
+    expect(magnetHash(`magnet:?xt=urn:btmh:1220${v2}&xt=urn:btih:aa3156d6d0c719a83429d3dba9918579360c217e`)).toBe('aa3156d6d0c719a83429d3dba9918579360c217e')
+  })
   it('gives null for links without one', () => {
     expect(magnetHash('https://example.com/a.torrent')).toBeNull()
     expect(magnetHash('magnet:?xt=urn:btmh:1220abcd')).toBeNull()

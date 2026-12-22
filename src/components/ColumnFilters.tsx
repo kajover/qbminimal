@@ -64,7 +64,8 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
     }
     let low = read(min, false)
     let high = read(max, true)
-    if (low !== undefined && high !== undefined && low > high) [low, high] = [high, low]
+    // Typed the wrong way round. Read again, as a day counts from its start as From and to its end as To.
+    if (low !== undefined && high !== undefined && low > high) [low, high] = [read(max, false), read(min, true)]
     onApply({ type: 'range', ...(low !== undefined && { min: low }), ...(high !== undefined && { max: high }) })
   }
 

@@ -269,4 +269,25 @@ describe('the torrent list', () => {
     expect(screen.getAllByRole('button', { name: /^Filter / }).length).toBeGreaterThan(3)
     expect(screen.queryByRole('button', { name: 'Filter Queue' })).toBeNull()
   })
+
+  it('tells screen readers how many match after a quick search', async () => {
+    await renderView()
+    const region = () => screen.getAllByRole('status').map(element => element.textContent).join()
+    fireEvent.change(document.getElementById('torrent-search')!, { target: { value: 'alpha' } })
+    await waitFor(() => expect(region()).toContain('1 torrent'), { timeout: 3000 })
+  })
+
+  it('shows the shortcuts with ? while there are no torrents', async () => {
+    const full = api.getMainData
+    api.getMainData = async () => ({ ...await full(), torrents: {} })
+    try {
+      const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      render(<QueryClientProvider client={client}><TorrentsView /></QueryClientProvider>)
+      await screen.findByText(/No torrents yet/)
+      fireEvent.keyDown(document.body, { key: '?' })
+      expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    } finally {
+      api.getMainData = full
+    }
+  })
 })

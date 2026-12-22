@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
+import { qbitClient } from '@/lib/api'
 import { setIncognito } from '@/lib/incognito'
 import type { Torrent } from '@/types'
 import { TorrentActions } from './TorrentActions'
@@ -25,4 +26,25 @@ it('changes neither in incognito mode, where both are stand-ins', () => {
   renderActions()
   expect(screen.getByLabelText('Name')).toBeDisabled()
   expect(screen.queryByLabelText(/^Comment/)).toBeNull()
+})
+
+it('sends a queue position past the end as the last place, and can send it again', async () => {
+  const moveInQueue = vi.spyOn(qbitClient, 'moveInQueue').mockResolvedValue(undefined)
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  const queued = { ...torrent, priority: 2 }
+  client.setQueryData(['torrents', 'maindata'], { rid: 1, trackers: {}, serverState: {}, torrents: { a: { ...torrent, hash: 'a', priority: 1 }, h: queued, c: { ...torrent, hash: 'c', priority: 3 } } })
+  const view = (shown: Torrent) => <QueryClientProvider client={client}><TorrentActions torrent={shown} /></QueryClientProvider>
+  const { rerender } = render(view(queued))
+  const field = () => screen.getByRole('spinbutton', { name: 'Queue position' })
+  fireEvent.change(field(), { target: { value: '99' } })
+  fireEvent.blur(field())
+  await waitFor(() => expect(moveInQueue).toHaveBeenCalledTimes(1))
+  expect(field()).toHaveValue(3)
+  // Already last: nothing to do, and the field says where it is.
+  rerender(view({ ...queued, priority: 3 }))
+  await waitFor(() => expect(field()).toBeEnabled())
+  fireEvent.change(field(), { target: { value: '99' } })
+  fireEvent.blur(field())
+  expect(field()).toHaveValue(3)
+  expect(moveInQueue).toHaveBeenCalledTimes(1)
 })

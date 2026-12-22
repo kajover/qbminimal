@@ -20,6 +20,7 @@ import { categoryParams, type CategoryExtras } from './categoryOptions'
 import { encodeUrls } from './trackers'
 import { applyPeersUpdate, type PeersUpdate } from './peersSync'
 import { demoClient } from './demoClient'
+import { t } from '@/i18n'
 
 // Relative, so the app also works when qBittorrent sits under a sub-path behind a reverse proxy.
 const API_ROOT = 'api/v2'
@@ -113,9 +114,9 @@ class QbitClient {
     // the session only when the session itself is gone.
     if (response.status === 401 || (response.status === 403 && await this.signedOut())) {
       this.sessionEnded?.()
-      throw new ApiError(response.status, 'Your session has ended. Sign in again.')
+      throw new ApiError(response.status, t('Your session has ended. Sign in again.'))
     }
-    if (!response.ok) throw new ApiError(response.status, text.trim() || `qBittorrent answered with status ${response.status}`)
+    if (!response.ok) throw new ApiError(response.status, text.trim() || t('qBittorrent answered with status {status}', { status: response.status }))
     if (!text) return undefined as T
     try {
       return JSON.parse(text) as T
@@ -260,7 +261,7 @@ class QbitClient {
   // The .torrent file of a magnet link whose file list qBittorrent has fetched.
   async saveMetadata(source: string): Promise<Blob> {
     const response = await fetch(`${API_ROOT}/torrents/saveMetadata`, { method: 'POST', credentials: 'same-origin', body: encode({ source }) })
-    if (!response.ok) throw new ApiError(response.status, (await response.text()).trim() || `qBittorrent answered with status ${response.status}`)
+    if (!response.ok) throw new ApiError(response.status, (await response.text()).trim() || t('qBittorrent answered with status {status}', { status: response.status }))
     return response.blob()
   }
 

@@ -1,4 +1,4 @@
-import { createElement, memo, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
+import { createElement, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import { textScale } from '@/lib/textSize'
 import { useRowWindow } from '@/hooks/useRowWindow'
 import { ArrowDown, ArrowUp } from 'lucide-react'
@@ -263,6 +263,12 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   // Only once the rows are known to scroll: Chrome's page crashed when the timeline came with a new
   // table while some text was selected.
   const linked = LINKED_SCROLL && scrollRange > 0
+  // Text selected on the page before stays selected across the new one, and pressing a title just
+  // after the table opened then crashed Chrome's page too, so it's let go. Not while typing: the
+  // table also comes back when a search finds something again, and the field would lose its cursor.
+  useLayoutEffect(() => {
+    if (LINKED_SCROLL && !document.activeElement?.matches('input, textarea')) getSelection()?.removeAllRanges()
+  }, [])
   useEffect(() => {
     const body = scroller.current
     if (!LINKED_SCROLL || !body) return

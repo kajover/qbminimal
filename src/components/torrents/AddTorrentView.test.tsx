@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Toaster } from '@/components/ui/sonner'
+import { setCatalogForTests } from '@/i18n'
 import { AddTorrentDialog } from './AddTorrentView'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -28,4 +30,47 @@ it('keeps a typed new name in sight when a second link is added, so it can be ta
   expect(screen.getByLabelText(/^Rename torrent/)).toHaveValue('New')
   fireEvent.change(screen.getByLabelText(/^Rename torrent/), { target: { value: '' } })
   expect(screen.queryByLabelText(/^Rename torrent/)).toBeNull()
+})
+
+describe('with qBittorrent 5.2', () => {
+  const answer = (body: unknown, status = 200) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
+  const open = (routes: Record<string, () => Response>) => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const path = String(url).replace('api/v2/', '').split('?')[0]
+      return routes[path]?.() ?? answer([])
+    }))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    client.setQueryData(['app', 'webApiVersion'], '2.15.0')
+    client.setQueryData(['torrents', 'maindata'], { rid: 1, trackers: {}, serverState: {}, torrents: { abc: { hash: 'abc', name: 'Ubuntu' }, def: { hash: 'def', name: 'Debian' } } })
+    render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /><Toaster /></QueryClientProvider>)
+  }
+  const choose = (...names: string[]) => fireEvent.change(screen.getByLabelText('Torrent files'), { target: { files: names.map(name => new File(['d'], name)) } })
+
+  it('names the torrents already in the list when several files are refused', async () => {
+    open({ 'torrents/add': () => answer('Conflict', 409), 'torrents/parseMetadata': () => answer([{ hash: 'abc' }, { hash: 'def' }]) })
+    choose('a.torrent', 'b.torrent')
+    fireEvent.click(screen.getByRole('button', { name: /^Add/ }))
+    expect(await screen.findByText('Already in your list')).toBeInTheDocument()
+    expect(screen.getByText('Ubuntu, Debian')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
+  it('says which version the file list needs when qBittorrent has none', async () => {
+    open({ 'torrents/parseMetadata': () => answer('Not Found', 404) })
+    choose('a.torrent')
+    expect(await screen.findByText('This needs qBittorrent 5.2 or newer.', undefined, { timeout: 3000 })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
+  it('shows its choices in the chosen language', () => {
+    setCatalogForTests({ Start: 'Starten', "Don't start": 'Nicht starten', 'More options': 'Mehr' })
+    try {
+      open({})
+      if (!screen.queryByText('Nicht starten')) fireEvent.click(screen.getByText('Mehr'))
+      expect(screen.getByText('Starten')).toBeInTheDocument()
+      expect(screen.getByText('Nicht starten')).toBeInTheDocument()
+    } finally {
+      setCatalogForTests({}, 'en')
+    }
+  })
 })

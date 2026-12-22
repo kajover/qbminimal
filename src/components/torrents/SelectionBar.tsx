@@ -11,8 +11,9 @@ import { t } from '@/i18n'
 // sit at the end, Delete last. No margin from the page's spacing, which would lift it off the tab
 // bar. In the header where it fits, as always on wide screens, in the middle of the window, so the
 // list below doesn't move when a torrent is selected.
-// A pinned action's button; the bar's gap comes on top.
-const PINNED_BUTTON = 32
+// A pinned action's button (size-8), in rem: the chosen text size changes its pixels. The bar's gap
+// comes on top.
+const PINNED_BUTTON = 2
 
 export function SelectionBar({ label, count, total, pinned = [], inHeader, centered = true, onWidth, onPlace, leading, trailing }: {
   // What the bar acts on, for screen readers.
@@ -47,19 +48,24 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
     const box = bar.current
     if (!box) return
     const measure = () => {
+      // Hidden with the list behind a phone's maximized details, everything is 0 wide: it seemed to
+      // fit in the header, didn't there, and went back, forever. The observer measures it once it shows.
+      if (!box.getBoundingClientRect().width) return
       const style = getComputedStyle(box)
       const items = [...box.children] as HTMLElement[]
-      const gaps = (parseFloat(style.columnGap) || 0) * Math.max(items.length - 1, 0)
-      const drawn = Math.ceil(items.reduce((sum, item) => sum + item.offsetWidth, 0) + gaps + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight))
+      const gap = parseFloat(style.columnGap) || 0
+      const drawn = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * Math.max(items.length - 1, 0) + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
       // What it needs with every pinned action, whether shown or not, so where it goes doesn't
-      // depend on how many fit there.
-      const perAction = PINNED_BUTTON + (parseFloat(style.columnGap) || 0)
+      // depend on how many fit there. The button's real size matters: with a wrong one the sum
+      // changed with the number shown, and the bar went back and forth between its places forever.
+      const perAction = PINNED_BUTTON * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) + gap
       const base = drawn - visible.length * perAction
-      const needed = base + withIcons.length * perAction
+      // The hundredth is for rounding, which could tip the sum either way.
+      const needed = Math.ceil(base + withIcons.length * perAction - 0.01)
       onWidth(needed)
       // In the header it may take the room between the title and the buttons; at the bottom, its own width.
       const room = inHeader ? box.parentElement?.clientWidth ?? 0 : box.clientWidth
-      const fit = Math.max(0, Math.min(withIcons.length, Math.floor((room - base) / perAction)))
+      const fit = Math.max(0, Math.min(withIcons.length, Math.floor((room - base + 0.01) / perAction)))
       if (fit !== shown) setShown(fit)
     }
     const observer = new ResizeObserver(measure)
