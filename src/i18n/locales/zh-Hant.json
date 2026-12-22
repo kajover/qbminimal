@@ -1522,5 +1522,7 @@
   "Failed to undo": "無法復原",
   "Failed to cancel the scheduled delete": "無法取消排程刪除",
   "Scheduled delete cancelled for {name}": "已取消 {name} 的排程刪除",
-  "Scheduled deletes cancelled: {count}": "已取消排程刪除：{count}"
+  "Scheduled deletes cancelled: {count}": "已取消排程刪除：{count}",
+  "Share settings between browsers": "在瀏覽器之間共用設定",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "將主題、語言、欄位、檢視和版面配置儲存在 qBittorrent 中。手機之間共用設定，電腦與平板之間互相共用。"
 }

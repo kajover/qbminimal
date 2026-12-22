@@ -1522,5 +1522,7 @@
   "Failed to undo": "A visszavonás sikertelen",
   "Failed to cancel the scheduled delete": "Az ütemezett törlés megszüntetése sikertelen",
   "Scheduled delete cancelled for {name}": "Ütemezett törlés megszüntetve: {name}",
-  "Scheduled deletes cancelled: {count}": "Megszüntetett ütemezett törlések: {count}"
+  "Scheduled deletes cancelled: {count}": "Megszüntetett ütemezett törlések: {count}",
+  "Share settings between browsers": "Beállítások megosztása a böngészők között",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "A témát, a nyelvet, az oszlopokat, a nézeteket és az elrendezést a qBittorrentben tárolja. A telefonok a telefonokkal, a számítógépek és táblagépek egymással osztják meg."
 }

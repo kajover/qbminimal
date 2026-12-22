@@ -55,7 +55,7 @@ export function parseFilterViews(raw: string | null): FilterView[] {
 }
 
 export const loadFilterViews = () => parseFilterViews(readStored(STORAGE_KEY))
-export const saveFilterViews = (views: FilterView[]) => writeStored(STORAGE_KEY, JSON.stringify(views))
+export const saveFilterViews = (views: FilterView[]) => writeStored(STORAGE_KEY, views.length ? JSON.stringify(views) : null)
 
 // The same choices in any order.
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(item => b.includes(item))

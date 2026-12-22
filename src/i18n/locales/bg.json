@@ -1522,5 +1522,7 @@
   "Failed to undo": "Отмяната не успя",
   "Failed to cancel the scheduled delete": "Отказването на насроченото изтриване не успя",
   "Scheduled delete cancelled for {name}": "Насроченото изтриване е отказано за {name}",
-  "Scheduled deletes cancelled: {count}": "Отказани насрочени изтривания: {count}"
+  "Scheduled deletes cancelled: {count}": "Отказани насрочени изтривания: {count}",
+  "Share settings between browsers": "Споделяне на настройките между браузъри",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Пази темата, езика, колоните, изгледите и подредбата в qBittorrent. Телефоните споделят своите с телефони, а компютрите и таблетите – помежду си."
 }

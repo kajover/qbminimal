@@ -94,8 +94,8 @@ function RenameRow({ path, depth, onSave, onCancel }: { path: string; depth: num
 // The torrent's files as folders and files, like qBittorrent's own list: the box beside each one
 // downloads it or not, a folder's box everything inside it, and the priority sets how soon. Tapping
 // a folder's row opens or closes it.
-export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?: string }) {
-  const { data: files, isLoading } = useTorrentFiles(hash)
+export function TorrentContentTab({ hash, savePath, finished = false }: { hash: string; savePath?: string; finished?: boolean }) {
+  const { data: files, isLoading } = useTorrentFiles(hash, finished)
   const setPriority = useSetFilePriority()
   const action = useTorrentAction()
   const canServe = useApiFeature('fileDownload')

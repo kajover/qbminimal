@@ -1522,5 +1522,7 @@
   "Failed to undo": "실행 취소하지 못했습니다",
   "Failed to cancel the scheduled delete": "예약된 삭제를 취소하지 못했습니다",
   "Scheduled delete cancelled for {name}": "{name}의 예약된 삭제를 취소했습니다",
-  "Scheduled deletes cancelled: {count}": "예약된 삭제를 취소한 토렌트: {count}"
+  "Scheduled deletes cancelled: {count}": "예약된 삭제를 취소한 토렌트: {count}",
+  "Share settings between browsers": "브라우저 간 설정 공유",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "테마, 언어, 열, 보기, 레이아웃을 qBittorrent에 저장합니다. 휴대폰은 휴대폰끼리, 컴퓨터와 태블릿은 서로 공유합니다."
 }

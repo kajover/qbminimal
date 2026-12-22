@@ -116,6 +116,18 @@ export async function setLanguage(choice: LanguageChoice) {
   changes.notify()
 }
 
+// Takes up a language chosen in another browser, before any page shows.
+export async function refreshLanguage() {
+  const before = current
+  await loadLanguage()
+  if (current === before) return
+  version++
+  changes.notify()
+}
+
+// Whether the language was just picked in Settings, where the pages then open again.
+export const pickedLanguage = () => focusLanguageField
+
 // Changes with every new language, so whatever depends on it is drawn again.
 export function useLanguage(): number {
   return useSyncExternalStore(changes.subscribe, () => version)

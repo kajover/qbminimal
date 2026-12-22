@@ -1522,5 +1522,7 @@
   "Failed to undo": "Ongedaan maken mislukt",
   "Failed to cancel the scheduled delete": "Geplande verwijdering annuleren mislukt",
   "Scheduled delete cancelled for {name}": "Geplande verwijdering geannuleerd voor {name}",
-  "Scheduled deletes cancelled: {count}": "Geplande verwijderingen geannuleerd: {count}"
+  "Scheduled deletes cancelled: {count}": "Geplande verwijderingen geannuleerd: {count}",
+  "Share settings between browsers": "Instellingen delen tussen browsers",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Bewaart het thema, de taal, kolommen, weergaven en indeling in qBittorrent. Telefoons delen die met telefoons, computers en tablets met elkaar."
 }

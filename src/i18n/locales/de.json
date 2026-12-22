@@ -1522,5 +1522,7 @@
   "Failed to undo": "Rückgängig machen fehlgeschlagen",
   "Failed to cancel the scheduled delete": "Geplantes Löschen konnte nicht abgebrochen werden",
   "Scheduled delete cancelled for {name}": "Geplantes Löschen abgebrochen für {name}",
-  "Scheduled deletes cancelled: {count}": "Geplante Löschvorgänge abgebrochen: {count}"
+  "Scheduled deletes cancelled: {count}": "Geplante Löschvorgänge abgebrochen: {count}",
+  "Share settings between browsers": "Einstellungen zwischen Browsern teilen",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Speichert Design, Sprache, Spalten, Ansichten und Anordnung in qBittorrent. Handys teilen ihre mit Handys, Computer und Tablets untereinander."
 }

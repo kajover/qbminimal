@@ -1522,5 +1522,7 @@
   "Failed to undo": "Det gick inte att ångra",
   "Failed to cancel the scheduled delete": "Det gick inte att avbryta den schemalagda borttagningen",
   "Scheduled delete cancelled for {name}": "Schemalagd borttagning avbruten för {name}",
-  "Scheduled deletes cancelled: {count}": "Schemalagda borttagningar avbrutna: {count}"
+  "Scheduled deletes cancelled: {count}": "Schemalagda borttagningar avbrutna: {count}",
+  "Share settings between browsers": "Dela inställningar mellan webbläsare",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Sparar tema, språk, kolumner, vyer och layout i qBittorrent. Telefoner delar sina med telefoner, datorer och surfplattor med varandra."
 }

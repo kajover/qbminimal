@@ -1,5 +1,7 @@
+import { useSyncExternalStore } from 'react'
 import { keepAppFiles } from './appFiles'
 import { isIOS } from './platform'
+import { createSignal } from './signal'
 import { readStored, writeStored } from './storage'
 
 // Whether to say when a torrent finishes while the page is open. Off until turned on in Settings.
@@ -11,6 +13,8 @@ export const notificationsSupported = () => typeof window !== 'undefined' && 'No
 export const needsHomeScreen = isIOS
 
 export const finishNoticesOn = () => readStored(KEY) === 'on'
+const changes = createSignal()
+export const useFinishNotices = () => useSyncExternalStore(changes.subscribe, finishNoticesOn)
 
 // Phones only show notifications through a service worker, so the page registers one. It also
 // answers with the app's files the page has kept (appFiles.ts).
@@ -26,10 +30,12 @@ export function registerServiceWorker() {
 export function setFinishNotices(on: boolean): Promise<boolean> {
   if (!on) {
     writeStored(KEY, null)
+    changes.notify()
     return Promise.resolve(false)
   }
   const done = () => {
     writeStored(KEY, 'on')
+    changes.notify()
     return true
   }
   if (!notificationsSupported() || Notification.permission !== 'default') return Promise.resolve(done())

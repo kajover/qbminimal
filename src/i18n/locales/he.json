@@ -1522,5 +1522,7 @@
   "Failed to undo": "ביטול הפעולה נכשל",
   "Failed to cancel the scheduled delete": "ביטול המחיקה המתוזמנת נכשל",
   "Scheduled delete cancelled for {name}": "המחיקה המתוזמנת בוטלה עבור {name}",
-  "Scheduled deletes cancelled: {count}": "מחיקות מתוזמנות שבוטלו: {count}"
+  "Scheduled deletes cancelled: {count}": "מחיקות מתוזמנות שבוטלו: {count}",
+  "Share settings between browsers": "שיתוף הגדרות בין דפדפנים",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "שומר את ערכת הנושא, השפה, העמודות, התצוגות והפריסה ב-qBittorrent. טלפונים משתפים את שלהם עם טלפונים, ומחשבים וטאבלטים זה עם זה."
 }

@@ -8,6 +8,8 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { parsePeerAddresses } from '@/lib/peers'
 import { formatBytes } from '@/lib/format'
+import { useIncognito } from '@/lib/incognito'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import type { TorrentPeer } from '@/types'
@@ -78,7 +80,9 @@ function PeerFacts({ peer }: { peer: TorrentPeer }) {
     [t('Relevance'), percent(peer.relevance)],
     [t('Peer ID client'), peer.peer_id_client || '-', undefined, true],
   ]
-  const files = (peer.files ?? '').split('\n').filter(Boolean)
+  // These are the files' real names, so incognito mode leaves them out.
+  const incognito = useIncognito()
+  const files = incognito ? [] : (peer.files ?? '').split('\n').filter(Boolean)
   return (
     <dl className="grid grid-cols-1 gap-x-6 gap-y-0.5 text-xs min-[400px]:grid-cols-2">
       {facts.map(([label, value, title, wide]) => (
@@ -230,6 +234,9 @@ export function PeersTab({ hash }: { hash: string }) {
   const noSort = { field: '' as SortField, descending: false }
   const sortBy = (field: SortField) => setPicked(nextSort(picked ?? noSort, field))
 
+  // Hundreds of peers can be connected, so only the list that shows is drawn (Tailwind's sm).
+  const roomy = useMediaQuery('(min-width: 40rem)')
+
   const status = (text: string) => <p className="py-6 text-center text-xs text-muted-foreground">{text}</p>
   const headCell = 'truncate px-2 py-1 text-start text-xs font-medium tracking-wide whitespace-nowrap text-muted-foreground uppercase'
 
@@ -272,10 +279,13 @@ export function PeersTab({ hash }: { hash: string }) {
                 <span className="shrink-0">{t('Speed')}</span>
                 <span aria-hidden className="w-[3.25rem] shrink-0" />
               </div>
-              <ul className="sm:hidden">
+              {!roomy && (
+              <ul>
                 {entries.map(([id, peer]) => <PeerCard key={id} id={id} peer={peer}>{banButton(id, peer)}</PeerCard>)}
               </ul>
-              <div className="overflow-x-auto max-sm:hidden">
+              )}
+              {roomy && (
+              <div className="overflow-x-auto">
                 {/* Widths are set on the titles, so a column hidden on phones takes no room. */}
                 <table className="w-full table-fixed text-xs">
                   <thead>
@@ -295,6 +305,7 @@ export function PeersTab({ hash }: { hash: string }) {
                   </tbody>
                 </table>
               </div>
+              )}
             </>
           )}
       </section>

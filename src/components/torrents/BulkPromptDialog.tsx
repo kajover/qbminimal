@@ -191,8 +191,9 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         if (!value.trim()) return toast.error(t('Enter a folder'))
         return apply(() => qbitClient.setLocation(hashes, value.trim()), t('Move started'), t('Failed to move'))
       case 'limits': {
-        const dl = value.trim() === '' ? null : Number(value)
-        const up = second.trim() === '' ? null : Number(second)
+        // A box left as it was sends nothing: it shows whole KiB, which would round the limit.
+        const dl = value.trim() === '' || value === sharedKiB(torrents, t => t.dl_limit) ? null : Number(value)
+        const up = second.trim() === '' || second === sharedKiB(torrents, t => t.up_limit) ? null : Number(second)
         if ((dl !== null && !(dl >= 0)) || (up !== null && !(up >= 0))) return toast.error(t('Enter 0 or a higher number'))
         if (dl === null && up === null) return onClose()
         return apply(async () => {

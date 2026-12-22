@@ -93,8 +93,9 @@ export function parseScheduleFields(fields: ScheduleFields, withFiles: boolean):
   return { seedingMinutes: days === null ? null : Math.round(days * 1440), ratio, withFiles }
 }
 
+// Four decimals, so the minutes come back the same.
 export const fieldsOf = (schedule: DeleteSchedule): ScheduleFields => ({
-  days: schedule.seedingMinutes === null ? '' : String(Math.round((schedule.seedingMinutes / 1440) * 100) / 100),
+  days: schedule.seedingMinutes === null ? '' : String(Number((schedule.seedingMinutes / 1440).toFixed(4))),
   ratio: schedule.ratio === null ? '' : String(schedule.ratio),
 })
 

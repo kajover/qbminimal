@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Torrent } from '@/types'
+import { WIDE } from '@/lib/pageScroll'
 
 const torrent = (hash: string, name: string): Partial<Torrent> => ({
   hash, name, state: 'uploading', progress: 1, size: 1000, total_size: 1000, amount_left: 0, completed: 1000,
@@ -191,7 +192,7 @@ describe('the torrent list', () => {
   it('on a phone starts selecting on a long press and toggles with taps after that', async () => {
     // Below the wide layout.
     const wide = window.matchMedia
-    const narrow = vi.spyOn(window, 'matchMedia').mockImplementation(query => ({ ...wide(query), matches: wide(query).matches && !query.includes('min-height: 840px') }))
+    const narrow = vi.spyOn(window, 'matchMedia').mockImplementation(query => ({ ...wide(query), matches: wide(query).matches && query !== WIDE }))
     await renderView()
     const touch = { pointerType: 'touch', clientX: 10, clientY: 10 }
     fireEvent.pointerDown(row('bravo'), touch)

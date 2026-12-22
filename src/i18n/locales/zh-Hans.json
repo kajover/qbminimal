@@ -1522,5 +1522,7 @@
   "Failed to undo": "撤销失败",
   "Failed to cancel the scheduled delete": "取消计划删除失败",
   "Scheduled delete cancelled for {name}": "已取消 {name} 的计划删除",
-  "Scheduled deletes cancelled: {count}": "已取消计划删除：{count}"
+  "Scheduled deletes cancelled: {count}": "已取消计划删除：{count}",
+  "Share settings between browsers": "在浏览器之间共享设置",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "将主题、语言、列、视图和布局保存在 qBittorrent 中。手机之间共享各自的设置，电脑和平板之间互相共享。"
 }

@@ -1522,5 +1522,7 @@
   "Failed to undo": "No se pudo deshacer",
   "Failed to cancel the scheduled delete": "No se pudo cancelar la eliminación programada",
   "Scheduled delete cancelled for {name}": "Eliminación programada cancelada para {name}",
-  "Scheduled deletes cancelled: {count}": "Eliminaciones programadas canceladas: {count}"
+  "Scheduled deletes cancelled: {count}": "Eliminaciones programadas canceladas: {count}",
+  "Share settings between browsers": "Compartir ajustes entre navegadores",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Guarda el tema, el idioma, las columnas, las vistas y el diseño en qBittorrent. Los teléfonos comparten los suyos entre sí, y los ordenadores y tabletas también."
 }

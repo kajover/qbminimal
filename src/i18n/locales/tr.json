@@ -1522,5 +1522,7 @@
   "Failed to undo": "Geri alınamadı",
   "Failed to cancel the scheduled delete": "Zamanlanmış silme iptal edilemedi",
   "Scheduled delete cancelled for {name}": "{name} için zamanlanmış silme iptal edildi",
-  "Scheduled deletes cancelled: {count}": "İptal edilen zamanlanmış silmeler: {count}"
+  "Scheduled deletes cancelled: {count}": "İptal edilen zamanlanmış silmeler: {count}",
+  "Share settings between browsers": "Ayarları tarayıcılar arasında paylaş",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Temayı, dili, sütunları, görünümleri ve yerleşimi qBittorrent'te tutar. Telefonlar kendi ayarlarını telefonlarla, bilgisayarlar ve tabletler birbirleriyle paylaşır."
 }

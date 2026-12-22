@@ -37,7 +37,10 @@ export function useSearchJob() {
   }
   const endedAt = useRef(0)
 
+  // Not when another search is shown by now, or none: an answer still on its way mustn't bring this
+  // one back.
   const finish = (current: Job) => {
+    if (shown?.job.id !== current.id) return
     endedAt.current = Date.now()
     setJob({ ...current, running: false })
     void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
@@ -58,7 +61,7 @@ export function useSearchJob() {
           finish(current)
         } else if (Date.now() - current.startedAt > TIME_LIMIT_MS) {
           await qbitClient.stopSearch(current.id).catch(() => undefined)
-          toast.warning(t('The search ran for a minute, so it was stopped. These are the results so far.'))
+          if (shown?.job.id === current.id) toast.warning(t('The search ran for a minute, so it was stopped. These are the results so far.'))
           finish(current)
         }
       }

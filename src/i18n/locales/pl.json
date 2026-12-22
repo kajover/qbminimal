@@ -1522,5 +1522,7 @@
   "Failed to undo": "Nie udało się cofnąć",
   "Failed to cancel the scheduled delete": "Nie udało się anulować zaplanowanego usunięcia",
   "Scheduled delete cancelled for {name}": "Anulowano zaplanowane usunięcie: {name}",
-  "Scheduled deletes cancelled: {count}": "Anulowane zaplanowane usunięcia: {count}"
+  "Scheduled deletes cancelled: {count}": "Anulowane zaplanowane usunięcia: {count}",
+  "Share settings between browsers": "Udostępniaj ustawienia między przeglądarkami",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Przechowuje motyw, język, kolumny, widoki i układ w qBittorrencie. Telefony współdzielą swoje z telefonami, a komputery i tablety ze sobą nawzajem."
 }

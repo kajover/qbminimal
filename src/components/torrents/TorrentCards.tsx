@@ -177,12 +177,8 @@ export function TorrentCards({ torrents, selected, showCheckboxes, onToggle, ope
     }
     return handlers
   }
-  return wrapList(
-    // One column that may shrink, so a card with its checkbox stays within a phone's width.
-    // As many cards as fit side by side, sharing the whole width, so the space beside them is the
-    // same left and right. At least 21.875rem each, which the row of facts needs, so a tablet shows two
-    // of them, as a desktop does: upright (744px), and sideways (1024px) beside the filters. Narrower screens show one, as wide as the screen.
-    <ul data-list-edge className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21.875rem),1fr))] items-start gap-2 max-sm:-mx-2">
+  return <div className="max-sm:-mx-2">{wrapList(
+    <ul data-list-edge className="card-grid">
       {torrents.map(torrent => (
         <TorrentCard
           key={torrent.hash}
@@ -195,5 +191,5 @@ export function TorrentCards({ torrents, selected, showCheckboxes, onToggle, ope
         />
       ))}
     </ul>,
-  )
+  )}</div>
 }

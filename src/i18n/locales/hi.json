@@ -1522,5 +1522,7 @@
   "Failed to undo": "पूर्ववत नहीं हो सका",
   "Failed to cancel the scheduled delete": "शेड्यूल किया डिलीट रद्द नहीं हो सका",
   "Scheduled delete cancelled for {name}": "{name} के लिए शेड्यूल किया डिलीट रद्द किया गया",
-  "Scheduled deletes cancelled: {count}": "रद्द किए गए शेड्यूल्ड डिलीट: {count}"
+  "Scheduled deletes cancelled: {count}": "रद्द किए गए शेड्यूल्ड डिलीट: {count}",
+  "Share settings between browsers": "ब्राउज़रों के बीच सेटिंग साझा करें",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "थीम, भाषा, कॉलम, दृश्य और लेआउट को qBittorrent में रखता है। फ़ोन अपनी सेटिंग फ़ोनों के साथ, और कंप्यूटर व टैबलेट एक-दूसरे के साथ साझा करते हैं।"
 }

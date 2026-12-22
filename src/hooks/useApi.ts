@@ -9,7 +9,7 @@ import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
 import { findFinished } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
 import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from '@/lib/mainData'
-import { finishNoticesOn, notifyInBackground } from '@/lib/notify'
+import { finishNoticesOn, notifyInBackground, useFinishNotices } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
 import { isErrored } from '@/lib/statusNotes'
 import { recordSpeeds, recordTorrentSpeeds } from '@/lib/speedHistory'
@@ -21,16 +21,29 @@ import { t } from '@/i18n'
 
 const FAST = 2000
 const NORMAL = 5000
+// In a tab in the background, where only the notice of a finished torrent waits for the answer.
+const BACKGROUND = 10_000
+
+// When this browser last changed something on the server.
+let lastChange = 0
 
 // A change on the server, followed by refreshing whatever it affects. When it fails, `failed`
 // (a title, or one picked from the change itself) is shown as a notification. Leave it out to
 // handle errors where the change is made.
 function useServerChange<Vars>(run: (vars: Vars) => Promise<unknown>, affects: QueryKey[], failed?: string | ((vars: Vars) => string)) {
   const queryClient = useQueryClient()
+  const refresh = () => {
+    lastChange = Date.now()
+    return Promise.all(affects.map(queryKey => queryClient.invalidateQueries({ queryKey })))
+  }
   return useMutation({
     mutationFn: run,
-    onSuccess: () => Promise.all(affects.map(queryKey => queryClient.invalidateQueries({ queryKey }))),
-    onError: failed ? (error, vars) => reportFailure(typeof failed === 'function' ? failed(vars) : failed, error) : undefined,
+    onSuccess: refresh,
+    onError: (error, vars) => {
+      if (failed) reportFailure(typeof failed === 'function' ? failed(vars) : failed, error)
+      // Part of it may have been done, as when one of many renames is refused.
+      void refresh()
+    },
   })
 }
 
@@ -101,6 +114,7 @@ export function installPredictions(queryClient: QueryClient) {
 
 function useMainData<T>(select: (data: MainData) => T) {
   const queryClient = useQueryClient()
+  const notices = useFinishNotices()
   return useQuery({
     queryKey: MAIN_DATA,
     queryFn: async ({ signal }) => {
@@ -111,6 +125,8 @@ function useMainData<T>(select: (data: MainData) => T) {
       if (signal.aborted) throw signal.reason
       // Merged into the list as it is now, which may hold actions predicted meanwhile.
       const previous = queryClient.getQueryData<MainData>(MAIN_DATA) ?? null
+      // The whole list again means qBittorrent restarted, maybe as a newer version.
+      if (previous?.rid && update.full_update) void queryClient.invalidateQueries({ queryKey: ['app'] })
       const merged = applyMainDataUpdate(previous, update)
       // After the predictions: a torrent just deleted here can still be sent, without its name.
       const next = dropIncomplete({ ...merged, torrents: keepPredictions(merged.torrents, askedAt, update.full_update ? merged.torrents : update.torrents ?? {}) }, update)
@@ -121,7 +137,10 @@ function useMainData<T>(select: (data: MainData) => T) {
       return next
     },
     select,
-    refetchInterval: FAST,
+    refetchInterval: () => (document.visibilityState === 'hidden' ? BACKGROUND : FAST),
+    // A hidden tab stops asking, except to say when a torrent finishes. Shown again, it asks at once.
+    refetchIntervalInBackground: notices,
+    refetchOnWindowFocus: 'always',
   })
 }
 
@@ -166,7 +185,14 @@ export const useTrackerMap = () => useMainData(pickTrackers)
 const perTorrent = <T>(hash: string, part: string, load: () => Promise<T>, refetchInterval: number | false = NORMAL) =>
   ({ queryKey: ['torrent', hash, part], queryFn: load, enabled: !!hash, refetchInterval })
 
-export const useTorrentFiles = (hash: string) => useQuery(perTorrent(hash, 'files', () => qbitClient.getTorrentFiles(hash)))
+// A finished torrent's files stay as they are, and thousands of them are a lot to ask for every few
+// seconds, so that stops until the torrent is unfinished again, as during a recheck. For a while
+// after a change it goes on: qBittorrent answers a rename before the files have their new names.
+const AFTER_CHANGE = 30_000
+export const useTorrentFiles = (hash: string, finished: boolean) => useQuery({
+  ...perTorrent(hash, 'files', () => qbitClient.getTorrentFiles(hash)),
+  refetchInterval: (query) => (finished && Date.now() - lastChange > AFTER_CHANGE && query.state.data?.every(file => file.progress >= 1 || file.priority === 0) ? false : NORMAL),
+})
 export const useTorrentTrackers = (hash: string) => useQuery(perTorrent(hash, 'trackers', () => qbitClient.getTorrentTrackers(hash)))
 // Each refresh sends back the list it has, so only the peers that changed come again.
 const peersQuery = (client: QueryClient, hash: string) =>
@@ -232,7 +258,10 @@ export function useSetFilePriority() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ hash, id, priority }: { hash: string; id: string; priority: number }) => qbitClient.setFilePriority(hash, id, priority),
-    onSuccess: (_result, { hash }) => queryClient.invalidateQueries({ queryKey: ['torrent', hash, 'files'] }),
+    onSuccess: (_result, { hash }) => {
+      lastChange = Date.now()
+      return queryClient.invalidateQueries({ queryKey: ['torrent', hash, 'files'] })
+    },
   })
 }
 

@@ -1522,5 +1522,7 @@
   "Failed to undo": "Αποτυχία αναίρεσης",
   "Failed to cancel the scheduled delete": "Αποτυχία ακύρωσης της προγραμματισμένης διαγραφής",
   "Scheduled delete cancelled for {name}": "Ακυρώθηκε η προγραμματισμένη διαγραφή για το {name}",
-  "Scheduled deletes cancelled: {count}": "Ακυρωμένες προγραμματισμένες διαγραφές: {count}"
+  "Scheduled deletes cancelled: {count}": "Ακυρωμένες προγραμματισμένες διαγραφές: {count}",
+  "Share settings between browsers": "Κοινή χρήση ρυθμίσεων μεταξύ προγραμμάτων περιήγησης",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Κρατά το θέμα, τη γλώσσα, τις στήλες, τις προβολές και τη διάταξη στο qBittorrent. Τα τηλέφωνα μοιράζονται τις δικές τους μεταξύ τους, και οι υπολογιστές και τα tablet επίσης."
 }

@@ -15,7 +15,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { hasIncoming, onIncoming } from '@/lib/incoming'
 import { registerServiceWorker } from '@/lib/notify'
 import { pageScroller, WIDE } from '@/lib/pageScroll'
-import { t, useLanguage } from '@/i18n'
+import { pickedLanguage, t, useLanguage } from '@/i18n'
 
 // The torrent list and the Add page (whose form the list's + button opens too) ship in the main
 // script. The other pages load in the background once signed in, so they open at once later.
@@ -99,13 +99,12 @@ export default function App() {
   // A new language draws the pages again, without signing in again; they open on Settings, where
   // it was changed.
   const language = useLanguage()
-  const [firstLanguage] = useState(language)
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
       <HoverLabels />
       <SessionProvider>
-        <Screens key={language} onSettings={language !== firstLanguage} />
+        <Screens key={language} onSettings={pickedLanguage()} />
       </SessionProvider>
     </QueryClientProvider>
   )

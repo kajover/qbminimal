@@ -48,4 +48,7 @@ export function parseListSettings(raw: string | null): ListSettings {
 }
 
 export const loadListSettings = (): ListSettings => parseListSettings(readStored(STORAGE_KEY))
-export const saveListSettings = (settings: ListSettings) => writeStored(STORAGE_KEY, JSON.stringify({ ...settings, version: SETTINGS_VERSION }))
+export function saveListSettings(settings: ListSettings) {
+  const chosen = (Object.keys(DEFAULT_LIST_SETTINGS) as (keyof ListSettings)[]).some(key => settings[key] !== DEFAULT_LIST_SETTINGS[key])
+  writeStored(STORAGE_KEY, chosen ? JSON.stringify({ ...settings, version: SETTINGS_VERSION }) : null)
+}

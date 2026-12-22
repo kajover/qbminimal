@@ -1522,5 +1522,7 @@
   "Failed to undo": "Gagal mengurungkan",
   "Failed to cancel the scheduled delete": "Gagal membatalkan penghapusan terjadwal",
   "Scheduled delete cancelled for {name}": "Penghapusan terjadwal dibatalkan untuk {name}",
-  "Scheduled deletes cancelled: {count}": "Penghapusan terjadwal dibatalkan: {count}"
+  "Scheduled deletes cancelled: {count}": "Penghapusan terjadwal dibatalkan: {count}",
+  "Share settings between browsers": "Bagikan pengaturan antar browser",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Menyimpan tema, bahasa, kolom, tampilan, dan tata letak di qBittorrent. Ponsel berbagi dengan sesama ponsel, komputer dan tablet berbagi satu sama lain."
 }

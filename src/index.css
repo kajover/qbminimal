@@ -716,3 +716,17 @@ select:not([multiple]):not([size]) {
 :root {
   --open-line: var(--primary);
 }
+
+/* The cards of Torrents and Search: as many side by side as fit, sharing the width. At least
+   21.875rem each, which a torrent's row of facts needs, so a tablet shows two, as a desktop does.
+   At most 25.667rem, their width in a 1280x800 window: the list is then no wider than its cards
+   need, and centered, so the space left over is the same on both sides. round() gives the number
+   of cards times 22.375rem (a card and its gap), scaled here to the widest card and its gap. */
+@utility card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21.875rem), 1fr));
+  align-items: start;
+  gap: 0.5rem;
+  margin-inline: auto;
+  max-width: calc(max(22.375rem, round(down, 100% + 0.5rem, 22.375rem)) * 26.167 / 22.375 - 0.5rem);
+}

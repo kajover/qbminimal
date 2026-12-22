@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react'
-import { Bell, Keyboard, Magnet } from 'lucide-react'
+import { Bell, Keyboard, Magnet, MonitorSmartphone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast, reportFailure } from '@/hooks/use-toast'
+import { useApiFeature } from '@/hooks/useApi'
+import { setSharing, sharingOn } from '@/lib/sharedSettings'
 import { magnetHandlerUrl } from '@/lib/incoming'
 import { finishNoticesOn, needsHomeScreen, notificationsSupported, setFinishNotices } from '@/lib/notify'
 import { ShortcutsDialog } from '@/components/torrents/ShortcutsDialog'
@@ -31,6 +33,14 @@ function Row({ icon, title, description, children }: { icon: ReactNode; title: s
 // Choices that belong to this browser rather than to qBittorrent.
 export function BrowserSettings() {
   const [notices, setNotices] = useState(finishNoticesOn)
+  const canShare = useApiFeature('clientData')
+  const [sharing, setSharingState] = useState(sharingOn)
+  const share = (on: boolean) => {
+    setSharing(on)
+    setSharingState(on)
+    // Opened again, to take up what the other browsers use.
+    if (on) window.location.reload()
+  }
 
   const toggleNotices = async () => {
     const on = await setFinishNotices(!notices)
@@ -56,6 +66,11 @@ export function BrowserSettings() {
         <CardTitle>{t('This browser')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        {canShare && (
+          <Row icon={<MonitorSmartphone className="size-4" />} title={t('Share settings between browsers')} description={t('Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.')}>
+            <Switch aria-label={t('Share settings between browsers')} checked={sharing} onCheckedChange={share} />
+          </Row>
+        )}
         <Row icon={<Bell className="size-4" />} title={t('Finished downloads')} description={notificationsSupported()
             ? needsHomeScreen()
               ? t('Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.')

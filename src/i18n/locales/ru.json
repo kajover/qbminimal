@@ -1522,5 +1522,7 @@
   "Failed to undo": "Не удалось отменить",
   "Failed to cancel the scheduled delete": "Не удалось отменить запланированное удаление",
   "Scheduled delete cancelled for {name}": "Запланированное удаление отменено: {name}",
-  "Scheduled deletes cancelled: {count}": "Отменено запланированных удалений: {count}"
+  "Scheduled deletes cancelled: {count}": "Отменено запланированных удалений: {count}",
+  "Share settings between browsers": "Общие настройки для браузеров",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Хранит тему, язык, столбцы, виды и расположение в qBittorrent. У телефонов общие настройки между собой, у компьютеров и планшетов — между собой."
 }

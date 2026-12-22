@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { SortMenu } from '@/components/torrents/DetailsSort'
 import { compareText } from '@/lib/collate'
 import { useRemembered } from '@/hooks/useRemembered'
-import { pageScroller, ROOM_FOR_TABLE, WIDE } from '@/lib/pageScroll'
+import { pageScroller, WIDE } from '@/lib/pageScroll'
+import { useDefaultView } from '@/hooks/useDefaultView'
 import { useGrowingList } from '@/hooks/useGrowingList'
 import { useRowWindow } from '@/hooks/useRowWindow'
 import { createPortal } from 'react-dom'
@@ -168,11 +169,11 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
 
   // Like the torrent list: the table where it fits and cards on phones, unless one is picked.
   const wide = useMediaQuery(WIDE)
-  const roomy = useMediaQuery(ROOM_FOR_TABLE)
+  const defaultView = useDefaultView()
   // In the frame (wide), only the list scrolls; elsewhere the window does.
   const framed = wide
   const [view, setViewState] = useState(loadSearchView)
-  const shown = view ?? (roomy ? 'table' : 'cards')
+  const shown = view ?? defaultView
   const showTable = shown !== 'cards'
   const compact = shown === 'compact'
   // Outside the frame the table scrolls on its own, so the page starts at its top: the cards'
@@ -183,9 +184,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
   // The cards then start again from the first few, which draw at once (see the torrent list).
   const switchView = () => {
     setViewState(current => {
-      const fallback = roomy ? 'table' : 'cards'
-      const next = NEXT_VIEW[current ?? fallback]
-      return next === fallback ? null : next
+      const next = NEXT_VIEW[current ?? defaultView]
+      return next === defaultView ? null : next
     })
     restart()
   }
@@ -462,11 +462,12 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
         </div>
       </div>
 
-      {/* Laid out like the torrent cards: a grid on wide screens. */}
+      {/* Laid out like the torrent cards. */}
       {/* Scrolled on their own in the frame, with room for a card's focus ring. Placed, so hidden
           labels in the cards are placed in it, not in the page, which they'd make scroll. */}
       <div className={cn('relative mb-[var(--toolbar-room,0px)] frame:-m-1 frame:min-h-0 frame:overflow-y-auto frame:p-1 frame:pb-2 frame:[clip-path:inset(0_0_4px_0)]', showTable && 'hidden')}>
-      <ul data-list-edge className="grid grid-cols-1 items-start gap-2 max-sm:-mx-2 lg:grid-cols-2 2xl:grid-cols-3">
+      <div className="max-sm:-mx-2">
+      <ul data-list-edge className="card-grid">
         {(showTable ? [] : growing.shown).map(result => (
           <ResultCard
             key={resultKey(result)}
@@ -480,6 +481,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
           />
         ))}
       </ul>
+      </div>
       {!showTable && growing.endMarker}
       </div>
 

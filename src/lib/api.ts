@@ -150,6 +150,28 @@ class QbitClient {
     }
   }
 
+  // Data a web UI keeps in qBittorrent (5.2 and newer): null when it can't, or not signed in. Asked
+  // before it's known whether there is a session, so a refusal here ends nothing.
+  async loadClientData(keys: string[]): Promise<Record<string, unknown> | null> {
+    try {
+      const response = await fetch(`${API_ROOT}/clientdata/load?${encode({ keys: JSON.stringify(keys) })}`, { credentials: 'same-origin' })
+      const data: unknown = response.ok ? await response.json() : null
+      return data && typeof data === 'object' ? data as Record<string, unknown> : null
+    } catch {
+      return null
+    }
+  }
+  async storeClientData(data: Record<string, unknown>): Promise<boolean> {
+    try {
+      const body = encode({ data: JSON.stringify(data) })
+      // Sent even as the page closes, which browsers allow for up to 64 KB.
+      const response = await fetch(`${API_ROOT}/clientdata/store`, { method: 'POST', credentials: 'same-origin', body, keepalive: body.toString().length < 60_000 })
+      return response.ok
+    } catch {
+      return false
+    }
+  }
+
   // Whether qBittorrent refuses that too. No answer at all, as when it can't be reached, isn't one.
   private async signedOut(): Promise<boolean> {
     try {

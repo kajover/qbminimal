@@ -116,6 +116,20 @@ await sleep(500)
 const after = await request('torrents/info')
 check(Array.isArray(after.body) && !after.body.some(item => item.hash === hash), 'torrents/delete removes it')
 
+// --- Settings shared between browsers (qBittorrent 5.2 and newer) ---
+if (major > 5 || (major === 5 && minor >= 2)) {
+  const key = 'qbminimal.desktop.smoke'
+  const load = async () => (await request(`clientdata/load?${new URLSearchParams({ keys: JSON.stringify([key, 'qbminimal.none']) })}`)).body
+  const save = value => request('clientdata/store', { method: 'POST', form: { data: JSON.stringify({ [key]: value }) } })
+  const saved = await save('{"view":"cards"}')
+  const loaded = await load()
+  check(saved.status < 300 && loaded?.[key] === '{"view":"cards"}' && !('qbminimal.none' in loaded), 'clientdata keeps a setting as it was sent')
+  await save(false)
+  check((await load())?.[key] === false, 'clientdata keeps a setting put back to its default')
+  await save(null)
+  check(!(key in ((await load()) ?? {})), 'clientdata lets a setting go')
+}
+
 // --- The Logs page and its export ---
 const log = await request('log/main?normal=true&info=true&warning=true&critical=true&last_known_id=-1')
 check(log.status === 200 && Array.isArray(log.body) && log.body.length > 0 && hasKeys(log.body[0], ['id', 'message', 'timestamp', 'type']).length === 0, 'log/main lists entries with id, message, timestamp and type')

@@ -1522,5 +1522,7 @@
   "Failed to undo": "Vrácení se nezdařilo",
   "Failed to cancel the scheduled delete": "Zrušení plánovaného smazání se nezdařilo",
   "Scheduled delete cancelled for {name}": "Plánované smazání zrušeno: {name}",
-  "Scheduled deletes cancelled: {count}": "Zrušená plánovaná smazání: {count}"
+  "Scheduled deletes cancelled: {count}": "Zrušená plánovaná smazání: {count}",
+  "Share settings between browsers": "Sdílet nastavení mezi prohlížeči",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Uchovává motiv, jazyk, sloupce, pohledy a rozložení v qBittorrentu. Telefony sdílejí svá nastavení s telefony, počítače a tablety mezi sebou."
 }

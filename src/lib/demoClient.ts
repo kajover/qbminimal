@@ -283,6 +283,10 @@ class DemoClient implements ApiClient {
     try { sessionStorage.removeItem(DEMO_SESSION_KEY) } catch { /* nothing kept */ }
   }
 
+  // The demo keeps its settings in the browser only.
+  async loadClientData(_keys: string[]): Promise<Record<string, unknown> | null> { return null }
+  async storeClientData(_data: Record<string, unknown>) { return false }
+
   async getAppVersion() { return DEMO_QBITTORRENT }
   async getWebApiVersion() { return DEMO_WEB_API }
   async getBuildInfo() { return { qt: '6.8.2', libtorrent: '2.0.11.0', boost: '1.86.0', openssl: '3.4.1', zlib: '1.3.1', bitness: 64, platform: 'linux' } }

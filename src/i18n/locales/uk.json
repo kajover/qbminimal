@@ -1522,5 +1522,7 @@
   "Failed to undo": "Не вдалося повернути",
   "Failed to cancel the scheduled delete": "Не вдалося скасувати заплановане видалення",
   "Scheduled delete cancelled for {name}": "Заплановане видалення скасовано для {name}",
-  "Scheduled deletes cancelled: {count}": "Скасовано запланованих видалень: {count}"
+  "Scheduled deletes cancelled: {count}": "Скасовано запланованих видалень: {count}",
+  "Share settings between browsers": "Спільні налаштування для браузерів",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Зберігає тему, мову, стовпці, вигляди та розташування в qBittorrent. Телефони мають спільні налаштування між собою, комп’ютери та планшети — між собою."
 }

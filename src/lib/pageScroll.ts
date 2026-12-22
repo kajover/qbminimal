@@ -25,6 +25,6 @@ export const FIT_PAGE = `flex flex-col gap-4 frame:max-h-full window-scroll:max-
 // iPhone Duo), and upright from 660px wide and 840px tall (an upright tablet or open iPhone Duo).
 // The same as the `wide` variant in index.css.
 export const WIDE = '(min-width: 1200px), (min-width: 900px) and (min-height: 540px) and (orientation: landscape), (min-width: 660px) and (min-height: 840px)'
-export const ROOM_FOR_TABLE = '(min-width: 768px)'
+export const ROOM_FOR_TABLE = '(min-width: 768px), (min-width: 660px) and (min-height: 840px)'
 export const ROOM_FOR_SIDEBAR = '(min-width: 900px)'
 export const ROOM_FOR_HEADER_SEARCH = '(min-width: 768px)'

@@ -1522,5 +1522,7 @@
   "Failed to undo": "Anularea a eșuat",
   "Failed to cancel the scheduled delete": "Renunțarea la ștergerea programată a eșuat",
   "Scheduled delete cancelled for {name}": "Ștergere programată anulată pentru {name}",
-  "Scheduled deletes cancelled: {count}": "Ștergeri programate anulate: {count}"
+  "Scheduled deletes cancelled: {count}": "Ștergeri programate anulate: {count}",
+  "Share settings between browsers": "Partajează configurările între browsere",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Păstrează tema, limba, coloanele, vizualizările și aspectul în qBittorrent. Telefoanele le partajează între ele, la fel și calculatoarele și tabletele."
 }

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRemembered } from '@/hooks/useRemembered'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
-import { ROOM_FOR_TABLE } from '@/lib/pageScroll'
+import { useDefaultView } from '@/hooks/useDefaultView'
 import { DEFAULT_LIST_SETTINGS, loadListSettings, NEXT_VIEW, saveListSettings, type ListView, type SortDirection, type SortField } from '@/lib/listSettings'
 import { sortTorrents, TORRENT_FILTER_COLUMNS } from '@/lib/torrentColumns'
 import { activeCount, applyColumnFilters, loadColumnFilters, saveColumnFilters, withFilter, type ColumnFilter } from '@/lib/columnFilters'
@@ -28,7 +27,7 @@ export function useTorrentList(torrents: Torrent[], trackerMap: Record<string, s
   // Counts each new filter, search or sort, so a long list of cards starts again from its top.
   const [restarts, setRestarts] = useState(0)
   const restart = () => setRestarts(n => n + 1)
-  const roomy = useMediaQuery(ROOM_FOR_TABLE)
+  const fallback = useDefaultView()
   const search = useCallback((text: string) => {
     setQuery(text)
     setRestarts(n => n + 1)
@@ -42,14 +41,13 @@ export function useTorrentList(torrents: Torrent[], trackerMap: Record<string, s
   const hosts = useMemo(() => groupTrackersByHost(trackerMap ?? {}), [trackerMap])
   const counts = useMemo(() => countFilterOptions(torrents, hosts), [torrents, hosts])
 
-  const shown = view === 'auto' ? (roomy ? 'table' : 'cards') : view
+  const shown = view === 'auto' ? fallback : view
   // The next view after the one in effect, so two quick clicks go two steps. Back to following the
   // screen ('auto') when the next one is what the screen would show anyway.
   // The cards then start again from the first few, which draw at once, so they show before the
   // next click even in a long list (drawing them all made quick clicks seem to skip them).
   const switchView = () => {
     setView(current => {
-      const fallback = roomy ? 'table' : 'cards'
       const next = NEXT_VIEW[current === 'auto' ? fallback : current]
       return next === fallback ? 'auto' : next
     })

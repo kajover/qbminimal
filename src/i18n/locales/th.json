@@ -1522,5 +1522,7 @@
   "Failed to undo": "เลิกทำไม่สำเร็จ",
   "Failed to cancel the scheduled delete": "ยกเลิกการลบตามกำหนดไม่สำเร็จ",
   "Scheduled delete cancelled for {name}": "ยกเลิกการลบตามกำหนดของ {name} แล้ว",
-  "Scheduled deletes cancelled: {count}": "ทอร์เรนต์ที่ยกเลิกการลบตามกำหนด: {count}"
+  "Scheduled deletes cancelled: {count}": "ทอร์เรนต์ที่ยกเลิกการลบตามกำหนด: {count}",
+  "Share settings between browsers": "แชร์การตั้งค่าระหว่างเบราว์เซอร์",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "เก็บธีม ภาษา คอลัมน์ มุมมอง และเค้าโครงไว้ใน qBittorrent โทรศัพท์แชร์กับโทรศัพท์ด้วยกัน ส่วนคอมพิวเตอร์และแท็บเล็ตแชร์กันเอง"
 }

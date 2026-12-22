@@ -200,7 +200,7 @@ export function resizeColumn(layout: ColumnLayout, id: ColumnId, width: number):
 const STORAGE_KEY = 'qbminimal.torrentColumns'
 
 export const loadColumnLayout = (): ColumnLayout => parseColumnLayout(readStored(STORAGE_KEY))
-export const saveColumnLayout = (layout: ColumnLayout) => writeStored(STORAGE_KEY, JSON.stringify({ ...layout, version: LAYOUT_VERSION }))
+export const saveColumnLayout = (layout: ColumnLayout) => writeStored(STORAGE_KEY, isDefaultLayout(layout) ? null : JSON.stringify({ ...layout, version: LAYOUT_VERSION }))
 
 // The tracker column shows hosts, like the tracker filter.
 export const trackerHost = (url: string | undefined): string => (url ? getTrackerHost(url) : '')

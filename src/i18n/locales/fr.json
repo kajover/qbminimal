@@ -1522,5 +1522,7 @@
   "Failed to undo": "Échec de l'annulation",
   "Failed to cancel the scheduled delete": "Échec de l'annulation de la suppression planifiée",
   "Scheduled delete cancelled for {name}": "Suppression planifiée annulée pour {name}",
-  "Scheduled deletes cancelled: {count}": "Suppressions planifiées annulées : {count}"
+  "Scheduled deletes cancelled: {count}": "Suppressions planifiées annulées : {count}",
+  "Share settings between browsers": "Partager les paramètres entre navigateurs",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Conserve le thème, la langue, les colonnes, les vues et la disposition dans qBittorrent. Les téléphones partagent les leurs entre eux, les ordinateurs et les tablettes aussi."
 }

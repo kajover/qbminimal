@@ -1522,5 +1522,7 @@
   "Failed to undo": "元に戻せませんでした",
   "Failed to cancel the scheduled delete": "削除予約をキャンセルできませんでした",
   "Scheduled delete cancelled for {name}": "{name} の削除予約をキャンセルしました",
-  "Scheduled deletes cancelled: {count}": "削除予約をキャンセルしたトレント: {count}"
+  "Scheduled deletes cancelled: {count}": "削除予約をキャンセルしたトレント: {count}",
+  "Share settings between browsers": "ブラウザー間で設定を共有",
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "テーマ、言語、列、ビュー、レイアウトを qBittorrent に保存します。スマートフォンはスマートフォン同士、パソコンとタブレットは互いに共有します。"
 }

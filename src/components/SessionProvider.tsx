@@ -5,7 +5,28 @@ import { qbitClient } from '@/lib/api'
 import { forgetShownSearch } from '@/hooks/useSearchJob'
 import { forgetPages } from '@/hooks/useRemembered'
 import { forgetPredictions } from '@/lib/predictedChanges'
-import { t } from '@/i18n'
+import { applyDisplayOptions } from '@/lib/displayOptions'
+import { loadSharedSettings } from '@/lib/sharedSettings'
+import { applyTextSize } from '@/lib/textSize'
+import { applyTheme } from '@/lib/theme'
+import { refreshLanguage, t } from '@/i18n'
+
+// How long the pages wait for the settings kept in qBittorrent, which usually come with the answer
+// about the session. After that they open with this browser's own.
+const SETTINGS_WAIT = 1500
+
+async function takeSharedSettings() {
+  let late = false
+  const loaded = loadSharedSettings(qbitClient, () => !late).then(async (changed) => {
+    if (!changed) return
+    applyTheme()
+    applyTextSize()
+    applyDisplayOptions()
+    await refreshLanguage()
+  })
+  await Promise.race([loaded, new Promise(resolve => setTimeout(resolve, SETTINGS_WAIT))])
+  late = true
+}
 
 // Knows whether the browser holds a qBittorrent session, and signs in and out.
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -28,7 +49,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       forgetAll()
       setStatus('signedOut')
     })
-    qbitClient.checkSession().then(ok => {
+    // Asked together, so the settings cost no extra wait.
+    const settings = takeSharedSettings()
+    void qbitClient.checkSession().then(async (ok) => {
+      if (ok) await settings
       if (active) setStatus(ok ? 'signedIn' : 'signedOut')
     })
     return () => {
@@ -39,6 +63,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async (username: string, password: string) => {
     if (!(await qbitClient.login(username, password))) throw new Error(t('qBittorrent didn\'t accept that username and password.'))
+    await takeSharedSettings()
     setStatus('signedIn')
   }, [])
 
