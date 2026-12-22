@@ -1,0 +1,1 @@
+import{Zn as e}from"./App-CLiS7_ae.js";import{t}from"./index-C_GGyBec.js";var n=t();function r({className:t,onCheckedChange:r,...i}){return n.jsx(`input`,{type:`checkbox`,role:`switch`,switch:``,className:e(`switch`,t),onChange:e=>r?.(e.target.checked),...i})}export{r as t};
