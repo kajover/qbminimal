@@ -35,6 +35,9 @@ const LINKED_SCROLL = typeof CSS !== 'undefined' && typeof CSS.supports === 'fun
 // Columns of words, which follow the language's direction; all others are numbers or paths.
 const WORD_COLUMNS: ReadonlySet<ColumnId> = new Set(['name', 'state', 'state_icon', 'category', 'tags'])
 
+// The two columns headed by an icon, centered under it.
+const CENTERED_COLUMNS: ReadonlySet<ColumnId> = new Set(['priority', 'state_icon'])
+
 const PINNED_LEFT = 'sticky start-0 z-10 bg-card group-hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]'
 const PINNED_SELECTED = 'bg-muted group-hover:bg-muted'
 
@@ -153,7 +156,7 @@ const TorrentRow = memo(function TorrentRow({ torrent, columnIds, isSelected, is
         />
       </td>
       {columnIds.split(',').map(id => (
-        <td key={id} className={cn('truncate px-2 py-1.5 whitespace-nowrap', id === 'state_icon' && 'text-center')}>
+        <td key={id} className={cn('truncate px-2 py-1.5 whitespace-nowrap', CENTERED_COLUMNS.has(id as ColumnId) && 'text-center')}>
           {/* Numbers, sizes, dates and paths read left to right, also in a right-to-left language. */}
           {WORD_COLUMNS.has(id as ColumnId) ? <Cell torrent={torrent} id={id as ColumnId} /> : <span dir="ltr"><Cell torrent={torrent} id={id as ColumnId} /></span>}
         </td>
@@ -216,17 +219,21 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   // No column is narrower than its title needs, with room for the sort arrow and the filter button,
   // in any language and text size.
   const columnKey = columns.map(def => def.id).join()
+  const queueDigits = String(torrents.reduce((most, torrent) => Math.max(most, torrent.priority), 0)).length
   const titleWidths = useMemo(() => Object.fromEntries(columns.map(def =>
     // The title's own width, plus its padding (16px), the arrow (14px and its gap), the filter button (20px and its gap), and a margin.
-    // A column that neither sorts nor filters needs no room for those.
+    // A column that neither sorts nor filters needs no room for those, nor does the queue, whose
+    // arrow sits in the free space beside its icon.
     [def.id, Math.max(
-      Math.ceil((def.icon ? 16 : textWidth(def.header ?? def.label, 12 * scale)) + 16 + (def.unsorted ? 0 : def.id === 'priority' ? 18 : 18 + 22) + 4),
+      Math.ceil((def.icon ? 16 : textWidth(def.header ?? def.label, 12 * scale)) + 16 + (def.unsorted || def.id === 'priority' ? 0 : 18 + 22) + 4),
       // The status column also fits its longest label in this language: 12px text, the badge's
       // padding (12px), the cell's (16px), and a margin.
-      def.id === 'state' ? Math.ceil(Math.max(...stateLabels().map(label => textWidth(label, 12 * textScale()))) + 12 + 16 + 4) : 0,
+      def.id === 'state' ? Math.ceil(Math.max(...stateLabels().map(label => textWidth(label, 12 * textScale()))) + 12 + 16 + 4)
+        // A long queue's positions show whole.
+        : def.id === 'priority' ? Math.ceil(textWidth('0'.repeat(queueDigits), 12 * scale)) + 16 + 2 : 0,
     )])) as Partial<Record<ColumnId, number>>,
   // oxlint-disable-next-line react/exhaustive-deps -- the ids stand for the columns
-  [columnKey, scale])
+  [columnKey, scale, queueDigits])
   const minWidthOf = (id: ColumnId) => Math.max(getColumn(id).minWidth * scale, titleWidths[id] ?? 0)
   const resize = useColumnResize<ColumnId>({
     widthOf: id => Math.max(columnWidth(layout, id) * scale, minWidthOf(id)),
@@ -329,10 +336,11 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
                       onKeyDown={(e) => drag.onTitleKey(e, def.id)}
                       title={def.unsorted ? t('{label}. Drag to move, or press Alt and an arrow key.', { label: def.label }) : t('Sort by {label}. Drag to move, or press Alt and an arrow key.', { label: def.label })}
                       aria-label={def.header || def.icon ? def.label : undefined}
-                      className={cn('flex min-w-0 flex-1 cursor-grab items-center gap-1 hover:text-foreground active:cursor-grabbing', sorted && 'text-foreground', def.id === 'state_icon' && 'justify-center')}
+                      className={cn('flex min-w-0 flex-1 cursor-grab items-center gap-1 hover:text-foreground active:cursor-grabbing', sorted && 'text-foreground', CENTERED_COLUMNS.has(def.id) && 'relative justify-center')}
                     >
                       {def.icon ? <def.icon aria-hidden className="size-4 shrink-0" /> : <span className="truncate">{def.header ?? def.label}</span>}
-                      {sorted && (sortDirection === 'asc' ? <ArrowUp className="size-3.5 shrink-0" /> : <ArrowDown className="size-3.5 shrink-0" />)}
+                      {/* Beside a centered icon it takes no room, so the icon stays in the middle. */}
+                      {sorted && createElement(sortDirection === 'asc' ? ArrowUp : ArrowDown, { className: CENTERED_COLUMNS.has(def.id) ? 'absolute start-[calc(50%+9px)] size-3' : 'size-3.5 shrink-0' })}
                     </button>
                     {filterButton}
                   </div>

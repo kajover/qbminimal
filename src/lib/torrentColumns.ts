@@ -40,8 +40,8 @@ const col = (id: ColumnId, label: () => string, width: number, defaultVisible: b
   Object.defineProperty({ id, width, minWidth: 48, defaultVisible, ...extra }, 'label', { get: label, enumerable: true }) as ColumnDef
 
 export const COLUMNS: ColumnDef[] = [
-  // The queue position, headed # as in qBittorrent.
-  col('priority', () => t('Queue'), 44, true, { numeric: true, icon: ListOrdered, minWidth: 36 }),
+  // The queue position, as wide as the status icon's column.
+  col('priority', () => t('Queue'), 40, true, { numeric: true, icon: ListOrdered, minWidth: 36 }),
   col('name', () => t('Name'), 320, true, { minWidth: 120 }),
   col('size', () => t('Size'), 90, true, { numeric: true }),
   // With the files left out too; Size counts only the ones chosen.
