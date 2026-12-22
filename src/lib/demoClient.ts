@@ -63,6 +63,8 @@ const MiB = 1024 ** 2
 
 interface DemoTorrent {
   name: string
+  // Its name before it was renamed: the hash comes from it, and a rename doesn't change a hash.
+  firstName?: string
   size: number
   progress: number
   // Bytes per second while running.
@@ -168,6 +170,8 @@ function changedFields<T extends object>(before: T | undefined, next: T): Partia
   return any ? changed : null
 }
 
+const hashOf = (t: DemoTorrent) => fakeHash(t.firstName ?? t.name)
+
 function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torrent {
   const done = t.progress >= 1
   const running = !t.stopped
@@ -178,9 +182,9 @@ function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torre
   const added = Math.round(NOW - t.addedDaysAgo * 86400)
   const downloaded = Math.round(t.size * t.progress)
   return {
-    hash: fakeHash(t.name), name: t.name, magnet_uri: `magnet:?xt=urn:btih:${fakeHash(t.name)}`,
+    hash: hashOf(t), name: t.name, magnet_uri: `magnet:?xt=urn:btih:${hashOf(t)}`,
     category: t.category, tags: t.tags, tracker: t.tracker, trackers_count: 1, private: t.category === 'Movies', has_metadata: true,
-    infohash_v1: fakeHash(t.name), infohash_v2: t.category === 'Movies' ? '' : `${fakeHash(t.name)}${fakeHash(`v2 ${t.name}`).slice(0, 24)}`,
+    infohash_v1: hashOf(t), infohash_v2: t.category === 'Movies' ? '' : `${hashOf(t)}${fakeHash(`v2 ${t.firstName ?? t.name}`).slice(0, 24)}`,
     comment: t.comment ?? '', created_by: 'mktorrent 1.1', creation_date: added - 86400,
     state, progress: t.progress, size: t.size, total_size: t.size, amount_left: left, completed: downloaded,
     availability: done ? -1 : 1 + t.progress, pieces_num: 480, pieces_have: Math.round(480 * t.progress), piece_size: Math.ceil(t.size / 480),
@@ -262,11 +266,11 @@ class DemoClient implements ApiClient {
   // The language it ran in before the first change.
   private startedIn: string | undefined
 
-  private find = (hash: string) => this.torrents.find(t => fakeHash(t.name) === hash)
+  private find = (hash: string) => this.torrents.find(t => hashOf(t) === hash)
   // One pass over the torrents, so changing thousands at once stays quick.
   private each(hashes: string[], change: (t: DemoTorrent) => void) {
     const wanted = new Set(hashes)
-    for (const t of this.torrents) if (wanted.has(fakeHash(t.name))) change(t)
+    for (const t of this.torrents) if (wanted.has(hashOf(t))) change(t)
   }
 
   onUnauthorized(): void {}
@@ -435,7 +439,7 @@ class DemoClient implements ApiClient {
   async resumeTorrents(hashes: string[]) { this.each(hashes, t => { t.stopped = false }) }
   async deleteTorrents(hashes: string[]) {
     const gone = new Set(hashes)
-    this.torrents = this.torrents.filter(t => !gone.has(fakeHash(t.name)))
+    this.torrents = this.torrents.filter(t => !gone.has(hashOf(t)))
   }
   async recheckTorrents() {}
   async reannounceTorrents() {}
@@ -444,7 +448,7 @@ class DemoClient implements ApiClient {
     const slots = this.torrents.flatMap((t, i) => (t.progress < 1 ? [i] : []))
     const queue = slots.map(i => this.torrents[i])
     const chosen = new Set(hashes)
-    const picked = (t: DemoTorrent) => chosen.has(fakeHash(t.name))
+    const picked = (t: DemoTorrent) => chosen.has(hashOf(t))
     if (move === 'top' || move === 'bottom') {
       const moving = queue.filter(picked)
       const rest = queue.filter(t => !picked(t))
@@ -470,7 +474,7 @@ class DemoClient implements ApiClient {
   async setLocation() {}
   async setDownloadPath() {}
   async setComment(hashes: string[], comment: string) { this.each(hashes, t => { t.comment = comment }) }
-  async renameTorrent(hash: string, name: string) { this.each([hash], t => { t.name = name }) }
+  async renameTorrent(hash: string, name: string) { this.each([hash], t => { t.firstName ??= t.name; t.name = name }) }
   async setDownloadLimit() {}
   async setUploadLimit() {}
   async setShareLimits(hashes: string[], limits: ShareLimits) { this.each(hashes, t => { t.limits = limits }) }
@@ -585,7 +589,7 @@ class DemoClient implements ApiClient {
   async setCategory(hashes: string[], category: string) { this.each(hashes, t => { t.category = category }) }
   async getTags() { return [...new Set(this.torrents.flatMap(t => parseTags(t.tags)))] }
   async createTags() {}
-  async deleteTags(tags: string[]) { void this.removeTags(this.torrents.map(t => fakeHash(t.name)), tags) }
+  async deleteTags(tags: string[]) { void this.removeTags(this.torrents.map(t => hashOf(t)), tags) }
   // Tags change on the torrents, so renaming one in the filters shows in the demo.
   async addTags(hashes: string[], tags: string[]) {
     this.each(hashes, t => { t.tags = [...new Set([...parseTags(t.tags), ...tags])].join(', ') })

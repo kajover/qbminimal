@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { type FormEvent } from 'react'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
+import { useFollowedField } from '@/hooks/useFollowedField'
 import { qbitClient } from '@/lib/api'
 import { getShareLimitForm, parseShareLimits, type LimitBox, type ShareLimitForm, type ShareLimitMode } from '@/lib/shareLimits'
 import type { Torrent } from '@/types'
@@ -18,10 +19,11 @@ const REMOVAL_WARNINGS: Record<string, string> = {
   get RemoveWithContent() { return t('qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it\'s already past one.') },
 }
 
-// Values start from the torrent and don't follow refreshes, so typing isn't overwritten.
+// Follows the torrent until something is changed here, so a change isn't overwritten.
 export function ShareLimitsForm({ torrent, className }: { torrent: Torrent; className?: string }) {
   const action = useTorrentAction()
-  const [form, setForm] = useState(() => getShareLimitForm(torrent))
+  const limitsField = useFollowedField(getShareLimitForm(torrent))
+  const { value: form, set: setForm } = limitsField
   // Older qBittorrent versions don't report this setting, so it can't be shown or kept.
   const supportsAction = torrent.share_limit_action !== undefined
 
@@ -35,7 +37,7 @@ export function ShareLimitsForm({ torrent, className }: { torrent: Torrent; clas
     action.mutateAsync({
       work: () => qbitClient.setShareLimits([torrent.hash], limits),
       failed: t('Failed to save seeding limits'),
-    }).then(() => { toast.success(t('Seeding limits saved')) }, () => undefined)
+    }).then(() => { toast.success(t('Seeding limits saved')); limitsField.saved(form) }, () => undefined)
   }
 
   return (

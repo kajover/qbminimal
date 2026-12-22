@@ -13,6 +13,7 @@ import { qbitClient, type QueueMove } from '@/lib/api'
 import { useIncognito } from '@/lib/incognito'
 import { parseTags } from '@/lib/torrentFilters'
 import { toast } from '@/hooks/use-toast'
+import { useFollowedField } from '@/hooks/useFollowedField'
 import { DetailsHeading } from './DetailsHeading'
 import { ShareLimitsForm } from './ShareLimitsForm'
 import { SSLParametersForm } from './SSLParametersForm'
@@ -93,7 +94,7 @@ function FieldForm({ id, label, value, onChange, onSave, type = 'text', placehol
   )
 }
 
-// Field values start from the torrent and don't follow refreshes, so typing isn't overwritten.
+// Fields follow the torrent until something is typed in them, so typing isn't overwritten.
 export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDelete?: () => void }) {
   const hashes = [torrent.hash]
   const stopped = /^(stopped|paused)/.test(torrent.state)
@@ -102,13 +103,13 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   const canComment = useApiFeature('setComment')
   // The name and comment shown are stand-ins then, and saving them would replace the real ones.
   const incognito = useIncognito()
-  const [name, setName] = useState(torrent.name)
-  const [location, setLocation] = useState(torrent.save_path)
-  const [tags, setTags] = useState(parseTags(torrent.tags).join(', '))
-  const [dlLimit, setDlLimit] = useState(toKiB(torrent.dl_limit))
-  const [upLimit, setUpLimit] = useState(toKiB(torrent.up_limit))
-  const [comment, setComment] = useState(torrent.comment ?? '')
-  const [downloadPath, setDownloadPath] = useState(torrent.download_path ?? '')
+  const name = useFollowedField(torrent.name)
+  const location = useFollowedField(torrent.save_path)
+  const tags = useFollowedField(parseTags(torrent.tags).join(', '))
+  const dlLimit = useFollowedField(toKiB(torrent.dl_limit))
+  const upLimit = useFollowedField(toKiB(torrent.up_limit))
+  const comment = useFollowedField(torrent.comment ?? '')
+  const downloadPath = useFollowedField(torrent.download_path ?? '')
   // qBittorrent reports 0 for torrents outside the queue, including all of them when queueing is off.
   const queued = torrent.priority > 0
   const { data: allTorrents } = useTorrents()
@@ -141,8 +142,14 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       .then(() => { toast.success(t('Queue order changed')) }, () => setSent(null))
   }
 
-  const run = (work: () => Promise<unknown>, done: string, failed: string) =>
-    action.mutateAsync({ work, failed }).then(() => { toast.success(done) }, () => undefined)
+  const run = (work: () => Promise<unknown>, done: string, failed: string, after?: () => void) =>
+    action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.() }, () => undefined)
+
+  // Saves what a field holds, which follows the torrent again once that has been fetched anew.
+  const saveField = (field: ReturnType<typeof useFollowedField<string>>, work: () => Promise<unknown>, done: string, failed: string) => {
+    const value = field.value
+    return run(work, done, failed, () => field.saved(value))
+  }
 
   // An option shows its new state as soon as it's switched, before qBittorrent's next refresh, and
   // goes back if the change fails. The switch says it worked, so there's no notification.
@@ -163,21 +170,22 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   }
   const [confirmAuto, setConfirmAuto] = useState(false)
 
-  const saveLimit = (value: string, set: typeof qbitClient.setDownloadLimit, done: string, failed: string) => {
-    const kib = Number(value)
+  const saveLimit = (field: typeof dlLimit, set: typeof qbitClient.setDownloadLimit, done: string, failed: string) => {
+    const kib = Number(field.value)
     if (!Number.isFinite(kib) || kib < 0) {
       toast.error(t('Enter 0 or a higher number'))
       return Promise.resolve()
     }
-    return run(() => set.call(qbitClient, hashes, Math.round(kib * 1024)), done, failed)
+    return saveField(field, () => set.call(qbitClient, hashes, Math.round(kib * 1024)), done, failed)
   }
 
   const saveTags = () => {
-    const current = parseTags(torrent.tags)
-    const next = parseTags(tags)
+    // Against the tags the typing started from: one added elsewhere since isn't taken off.
+    const current = parseTags(tags.from)
+    const next = parseTags(tags.value)
     const added = next.filter(tag => !current.includes(tag))
     const removed = current.filter(tag => !next.includes(tag))
-    return run(() => changeTags(hashes, added, removed), t('Tags saved'), t('Failed to save tags'))
+    return saveField(tags, () => changeTags(hashes, added, removed), t('Tags saved'), t('Failed to save tags'))
   }
 
   return (
@@ -275,16 +283,16 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
         </select>
       </div>
 
-      <FieldForm id="torrent-tags" className="w-full @md:w-80" label={t('Tags, separated by commas')} value={tags} onChange={setTags} onSave={saveTags} pending={action.isPending} />
-      <FieldForm id="torrent-name" className="w-full @md:w-[26rem]" label={t('Name')} off={incognito ? t('Renaming is off in incognito mode') : undefined} value={name} onChange={setName} pending={action.isPending} onSave={() => run(() => qbitClient.renameTorrent(torrent.hash, name.trim()), t('Renamed'), t('Failed to rename'))} />
-      <FieldForm id="torrent-location" className="w-full @md:w-[26rem]" label={t('Move files to')} saveLabel={t('Move')} saveIcon={FolderInput} value={location} onChange={setLocation} pending={action.isPending} onSave={() => run(() => qbitClient.setLocation(hashes, location.trim()), t('Move started'), t('Failed to move'))} />
-      <FieldForm id="torrent-download-path" className="w-full @md:w-[26rem]" label={t('Folder for incomplete files (blank = save location)')} value={downloadPath} onChange={setDownloadPath} pending={action.isPending} onSave={() => run(() => qbitClient.setDownloadPath(hashes, downloadPath.trim()), t('Incomplete files folder saved'), t('Failed to save incomplete files folder'))} />
+      <FieldForm id="torrent-tags" className="w-full @md:w-80" label={t('Tags, separated by commas')} value={tags.value} onChange={tags.set} onSave={saveTags} pending={action.isPending} />
+      <FieldForm id="torrent-name" className="w-full @md:w-[26rem]" label={t('Name')} off={incognito ? t('Renaming is off in incognito mode') : undefined} value={name.value} onChange={name.set} pending={action.isPending} onSave={() => saveField(name, () => qbitClient.renameTorrent(torrent.hash, name.value.trim()), t('Renamed'), t('Failed to rename'))} />
+      <FieldForm id="torrent-location" className="w-full @md:w-[26rem]" label={t('Move files to')} saveLabel={t('Move')} saveIcon={FolderInput} value={location.value} onChange={location.set} pending={action.isPending} onSave={() => saveField(location, () => qbitClient.setLocation(hashes, location.value.trim()), t('Move started'), t('Failed to move'))} />
+      <FieldForm id="torrent-download-path" className="w-full @md:w-[26rem]" label={t('Folder for incomplete files (blank = save location)')} value={downloadPath.value} onChange={downloadPath.set} pending={action.isPending} onSave={() => saveField(downloadPath, () => qbitClient.setDownloadPath(hashes, downloadPath.value.trim()), t('Incomplete files folder saved'), t('Failed to save incomplete files folder'))} />
       {torrent.comment !== undefined && !incognito && (
         // A row of its own, with room for a few lines.
-        <form className="w-full max-w-3xl space-y-1" onSubmit={(e) => { e.preventDefault(); void run(() => qbitClient.setComment(hashes, comment.trim()), t('Comment saved'), t('Failed to save comment')) }}>
+        <form className="w-full max-w-3xl space-y-1" onSubmit={(e) => { e.preventDefault(); void saveField(comment, () => qbitClient.setComment(hashes, comment.value.trim()), t('Comment saved'), t('Failed to save comment')) }}>
           <Label htmlFor="torrent-comment" className="text-xs text-muted-foreground">{canComment ? t('Comment') : t('Comment (changing it needs qBittorrent 5.2 or newer)')}</Label>
           <div className="flex items-start gap-2">
-            <Textarea id="torrent-comment" readOnly={!canComment} rows={3} wrapperClassName="min-w-0 flex-1" value={comment} onChange={(e) => setComment(e.target.value)} onKeyDown={submitOnModEnter} className="min-h-16 text-xs" />
+            <Textarea id="torrent-comment" readOnly={!canComment} rows={3} wrapperClassName="min-w-0 flex-1" value={comment.value} onChange={(e) => comment.set(e.target.value)} onKeyDown={submitOnModEnter} className="min-h-16 text-xs" />
             <Button type="submit" size="sm" variant="outline" className={SMALL} disabled={action.isPending || !canComment} title={t('Ctrl or ⌘ and Enter')}><Check />{t('Save')}</Button>
           </div>
         </form>
@@ -295,8 +303,8 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Limits')}>
       {/* The seeding limits follow the speed limits on the same row where there's room. */}
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-      <FieldForm id="torrent-dl-limit" className="w-full @md:w-60" label={t('Download limit (KiB/s, 0 = unlimited)')} type="number" value={dlLimit} onChange={setDlLimit} pending={action.isPending} onSave={() => saveLimit(dlLimit, qbitClient.setDownloadLimit, t('Download limit saved'), t('Failed to save download limit'))} />
-      <FieldForm id="torrent-up-limit" className="w-full @md:w-60" label={t('Upload limit (KiB/s, 0 = unlimited)')} type="number" value={upLimit} onChange={setUpLimit} pending={action.isPending} onSave={() => saveLimit(upLimit, qbitClient.setUploadLimit, t('Upload limit saved'), t('Failed to save upload limit'))} />
+      <FieldForm id="torrent-dl-limit" className="w-full @md:w-60" label={t('Download limit (KiB/s, 0 = unlimited)')} type="number" value={dlLimit.value} onChange={dlLimit.set} pending={action.isPending} onSave={() => saveLimit(dlLimit, qbitClient.setDownloadLimit, t('Download limit saved'), t('Failed to save download limit'))} />
+      <FieldForm id="torrent-up-limit" className="w-full @md:w-60" label={t('Upload limit (KiB/s, 0 = unlimited)')} type="number" value={upLimit.value} onChange={upLimit.set} pending={action.isPending} onSave={() => saveLimit(upLimit, qbitClient.setUploadLimit, t('Upload limit saved'), t('Failed to save upload limit'))} />
       <ShareLimitsForm torrent={torrent} className="w-full @md:w-auto @md:max-w-xl" />
       </div>
       <div className="max-w-3xl"><SSLParametersForm hash={torrent.hash} /></div>

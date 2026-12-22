@@ -26,3 +26,12 @@ describe('demo log', () => {
     expect(logs.some(entry => entry.message === 'Load qBittorrent translation successful. Locale: de.' || entry.message.includes('Locale: de'))).toBe(true)
   })
 })
+
+// Details and the selection go by the hash, so with a new one they would close on a rename.
+it('keeps a torrent\'s hash when it is renamed, as qBittorrent does', async () => {
+  const [first] = await demoClient.getTorrentsInfo()
+  await demoClient.renameTorrent(first.hash, 'renamed')
+  await demoClient.renameTorrent(first.hash, 'renamed again')
+  expect((await demoClient.getTorrentsInfo()).find(torrent => torrent.hash === first.hash)?.name).toBe('renamed again')
+  await demoClient.renameTorrent(first.hash, first.name)
+})

@@ -219,17 +219,26 @@ const dateOf = (seconds: number) => {
 
 const emptyCookie = (): Cookie => ({ name: '', domain: '', path: '/', value: '', expirationDate: Math.floor(Date.now() / 1000) + 365 * 86400 })
 
+// Cookies with the same domain, path and name are one: a new value replaces the old.
+const cookieKey = ({ domain, path, name }: Cookie) => JSON.stringify([domain, path, name])
+
 // Saved straight away with its own button, since qBittorrent keeps cookies apart from the other settings.
 export function CookiesEditor() {
   const { data, refetch, isError } = useQuery({ queryKey: ['app', 'cookies'], queryFn: () => qbitClient.getCookies() })
   // Edits start from what qBittorrent has, until the first change makes them our own.
-  const [edited, setRows] = useState<Cookie[] | null>(null)
+  const [edited, setEdited] = useState<Cookie[] | null>(null)
+  // The cookies the edits started from.
+  const [base, setBase] = useState<Cookie[]>([])
   const [saving, setSaving] = useState(false)
   const rows = edited ?? data ?? null
 
   if (isError && !rows) return <p className="text-xs text-muted-foreground">{t('Couldn\'t load cookies')}</p>
   if (!rows) return <p className="text-xs text-muted-foreground">{t('Loading cookies...')}</p>
 
+  const setRows = (next: Cookie[]) => {
+    if (!edited) setBase(rows)
+    setEdited(next)
+  }
   const update = (i: number, changes: Partial<Cookie>) => setRows(rows.map((row, j) => (j === i ? { ...row, ...changes } : row)))
 
   const save = async () => {
@@ -245,9 +254,15 @@ export function CookiesEditor() {
     }
     setSaving(true)
     try {
-      await qbitClient.setCookies(cookies)
+      // The whole list is replaced, and qBittorrent may have got cookies since the page read it. So
+      // only what was changed here goes on top of what it has now.
+      const now = await qbitClient.getCookies()
+      const changed = cookies.filter(row => !base.includes(row))
+      const replaced = new Set([...changed, ...base.filter(row => !rows.includes(row))].map(cookieKey))
+      await qbitClient.setCookies(edited ? [...now.filter(row => !replaced.has(cookieKey(row))), ...changed] : now)
       const fresh = await refetch()
-      setRows(fresh.data ?? cookies)
+      // The rows as they are now, or as sent when they can't be read again.
+      setEdited(fresh.isError ? cookies : null)
       toast.success(t('Cookies saved'))
     } catch (e) {
       reportFailure(t('Couldn\'t save cookies'), e)
