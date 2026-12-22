@@ -20,5 +20,11 @@ export const pageKeys = (place: number) => `G ${place}`
 export function submitOnModEnter(event: { key: string; ctrlKey: boolean; metaKey: boolean; preventDefault: () => void; currentTarget: { form: HTMLFormElement | null } }) {
   if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return
   event.preventDefault()
-  event.currentTarget.form?.requestSubmit()
+  if (event.currentTarget.form) submitForm(event.currentTarget.form)
+}
+
+// Submits a form from the keyboard, unless its button is off, as while it's already being sent.
+export function submitForm(form: HTMLFormElement) {
+  const off = [...form.elements].some(element => element instanceof HTMLButtonElement && element.type === 'submit' && element.disabled)
+  if (!off) form.requestSubmit()
 }

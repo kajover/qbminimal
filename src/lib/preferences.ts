@@ -73,15 +73,18 @@ export function toStoredValue(def: PrefDef, value: unknown): unknown {
 
 export const ALL_PREFS: PrefDef[] = PREFERENCE_SECTIONS.flatMap(section => section.groups.flatMap(group => group.prefs))
 
-// The stored values that differ from what qBittorrent sent, or a list of invalid labels.
-export function getChangedPreferences(original: Record<string, unknown>, edits: Record<string, unknown>): { changes: Record<string, unknown>; invalid: string[] } {
+// The stored values that differ from what qBittorrent sent, and a list of invalid labels. `edited` has
+// only the settings changed by hand, as `changes` can bring along others that are sent with them.
+export function getChangedPreferences(original: Record<string, unknown>, edits: Record<string, unknown>): { changes: Record<string, unknown>; invalid: string[]; edited: string[] } {
   const changes: Record<string, unknown> = {}
   const invalid: string[] = []
+  const edited: string[] = []
   for (const [key, value] of Object.entries(edits)) {
     const def = ALL_PREFS.find(p => p.key === key)
     if (!def) {
       // Custom editors store their own final values.
       changes[key] = value
+      edited.push(key)
       continue
     }
     const stored = def.type === 'custom' ? value : toStoredValue(def, value)
@@ -89,9 +92,13 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
     const noFolder = def.custom === 'scanDirs' && Object.values(value ?? {}).some(target => typeof target === 'string' && !target.trim())
     if (stored === undefined || noFolder) {
       invalid.push(def.label)
+      edited.push(key)
       continue
     }
-    if (JSON.stringify(stored) !== JSON.stringify(original[key])) changes[key] = stored
+    if (JSON.stringify(stored) !== JSON.stringify(original[key])) {
+      changes[key] = stored
+      edited.push(key)
+    }
   }
 
   // qBittorrent only applies these when both halves arrive together.
@@ -111,7 +118,7 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       if (!(value >= 0)) invalid.push(t(label))
     }
   }
-  return { changes, invalid }
+  return { changes, invalid: [...new Set(invalid)], edited }
 }
 
 const SENT_TOGETHER: string[][] = [

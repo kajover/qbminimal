@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Toaster } from '@/components/ui/sonner'
 import { setCatalogForTests } from '@/i18n'
-import { AddTorrentDialog } from './AddTorrentView'
+import { AddTorrentDialog, AddTorrentView } from './AddTorrentView'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -52,6 +52,27 @@ describe('with qBittorrent 5.2', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Add/ }))
     expect(await screen.findByText('Already in your list')).toBeInTheDocument()
     expect(screen.getByText('Ubuntu, Debian')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
+  it('adds with Ctrl and Enter on the page too, once while qBittorrent answers, and keeps a link typed meanwhile', async () => {
+    let finish = (_: Response) => {}
+    const add = vi.fn(() => new Promise<Response>(resolve => { finish = resolve }))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).includes('torrents/add') ? add() : answer([]))))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<QueryClientProvider client={client}><AddTorrentView /></QueryClientProvider>)
+    const links = screen.getByRole('textbox', { name: /links/ })
+    fireEvent.change(links, { target: { value: 'https://a.test/1.torrent' } })
+    if (!screen.queryByLabelText(/^Rename torrent/)) fireEvent.click(screen.getByText('More options'))
+    fireEvent.change(screen.getByLabelText(/^Rename torrent/), { target: { value: 'New' } })
+    fireEvent.keyDown(links, { key: 'Enter', ctrlKey: true })
+    await waitFor(() => expect(add).toHaveBeenCalledTimes(1))
+    fireEvent.keyDown(links, { key: 'Enter', ctrlKey: true })
+    fireEvent.change(links, { target: { value: 'https://a.test/1.torrent\nhttps://a.test/2.torrent' } })
+    finish(answer('Ok.'))
+    await waitFor(() => expect(links).toHaveValue('https://a.test/2.torrent'))
+    expect(screen.getByLabelText(/^Rename torrent/)).toHaveValue('')
+    expect(add).toHaveBeenCalledTimes(1)
     fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
   })
 

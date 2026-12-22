@@ -31,6 +31,7 @@ import {
 import { recentPaths, rememberPath } from '@/lib/recentPaths'
 import { onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
+import { submitOnModEnter } from '@/lib/shortcutKeys'
 import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
 import { useRemembered } from '@/hooks/useRemembered'
@@ -168,6 +169,18 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     if (fileInputRef.current) fileInputRef.current.value = ''
     // Cleared at once too: the dialog closes after adding, before the effect above would run.
     draft = { ...draft, links: '', files: [], options: { ...draft.options, rename: '' }, metadata: null, metadataSource: null, priorities: [] }
+  }
+
+  // Clears what was just added. A link or file put in while qBittorrent was still answering stays.
+  const clearAdded = () => {
+    const links = draft.links.split('\n').filter(line => !linkList.includes(line.trim())).join('\n')
+    const left = draft.files.filter(file => !files.includes(file))
+    if (!links.trim() && !left.length) return clearEntry()
+    setLinks(links)
+    setFiles(left)
+    // The new name was for the torrent just added.
+    setOptions(prev => ({ ...prev, rename: '' }))
+    draft = { ...draft, links, files: left, options: { ...draft.options, rename: '' } }
   }
 
   const set = <K extends keyof AddTorrentOptions>(key: K, value: AddTorrentOptions[K]) => setOptions(prev => ({ ...prev, [key]: value }))
@@ -371,7 +384,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
         toast.success(message)
         rememberPlace({ ...options, category })
         rememberPath(options.savePath)
-        clearEntry()
+        clearAdded()
         onAdded?.()
       } else {
         toast.error(message)
@@ -411,6 +424,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   rows={3}
                   value={links}
                   onChange={(e) => setLinks(e.target.value)}
+                  onKeyDown={submitOnModEnter}
                   placeholder={t('magnet:?xt=...')}
                   className="pe-9 text-sm"
                 />

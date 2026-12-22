@@ -34,10 +34,18 @@ describe('preference values', () => {
 })
 
 describe('getChangedPreferences', () => {
+  it('counts only the settings changed by hand, not those sent along with them', () => {
+    const stored = { schedule_from_hour: 8, schedule_from_min: 30, max_ratio_enabled: false, max_ratio: -1 }
+    expect(getChangedPreferences(stored, { schedule_from_hour: '9' }).edited).toEqual(['schedule_from_hour'])
+    expect(getChangedPreferences(stored, { schedule_from_hour: '8' }).edited).toEqual([])
+    // Named once, though the ratio is both blank and needed.
+    expect(getChangedPreferences(stored, { max_ratio_enabled: true, max_ratio: '' }).invalid).toEqual(['Ratio'])
+  })
+
   const original = { dl_limit: 0, listen_port: 6881, dht: true, schedule_from_hour: 8, schedule_from_min: 30, max_ratio_enabled: false, max_ratio: -1 }
 
   it('sends only what changed', () => {
-    expect(getChangedPreferences(original, { dl_limit: '0', listen_port: '7000', dht: true })).toEqual({ changes: { listen_port: 7000 }, invalid: [] })
+    expect(getChangedPreferences(original, { dl_limit: '0', listen_port: '7000', dht: true })).toEqual({ changes: { listen_port: 7000 }, invalid: [], edited: ['listen_port'] })
   })
 
   it('sends both halves of a schedule time', () => {
@@ -45,18 +53,18 @@ describe('getChangedPreferences', () => {
   })
 
   it('reports invalid fields instead of sending them', () => {
-    expect(getChangedPreferences(original, { listen_port: 'x' })).toEqual({ changes: {}, invalid: ['Port for incoming connections'] })
+    expect(getChangedPreferences(original, { listen_port: 'x' })).toEqual({ changes: {}, invalid: ['Port for incoming connections'], edited: ['listen_port'] })
   })
 
   it('needs a value when a limit is switched on', () => {
     expect(getChangedPreferences(original, { max_ratio_enabled: true }).invalid).toEqual(['Ratio'])
-    expect(getChangedPreferences(original, { max_ratio_enabled: true, max_ratio: '2' })).toEqual({ changes: { max_ratio_enabled: true, max_ratio: 2 }, invalid: [] })
+    expect(getChangedPreferences(original, { max_ratio_enabled: true, max_ratio: '2' })).toEqual({ changes: { max_ratio_enabled: true, max_ratio: 2 }, invalid: [], edited: ['max_ratio_enabled', 'max_ratio'] })
   })
 
   it('passes custom editor values through', () => {
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': 0 } }).changes).toEqual({ scan_dirs: { '/watch': 0 } })
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': '/films' } }).invalid).toEqual([])
-    expect(getChangedPreferences(original, { scan_dirs: { '/watch': ' ' } })).toEqual({ changes: {}, invalid: ['Folders to watch for new .torrent files'] })
+    expect(getChangedPreferences(original, { scan_dirs: { '/watch': ' ' } })).toEqual({ changes: {}, invalid: ['Folders to watch for new .torrent files'], edited: ['scan_dirs'] })
   })
 
   it('lists every preference key only once', () => {

@@ -232,7 +232,16 @@ export function CookiesEditor() {
   const update = (i: number, changes: Partial<Cookie>) => setRows(rows.map((row, j) => (j === i ? { ...row, ...changes } : row)))
 
   const save = async () => {
-    const cookies = rows.filter(row => row.name.trim() && row.domain.trim())
+    // A row nothing was typed in is left out. One without a name or domain would be lost.
+    const cookies = rows.filter(row => row.name.trim() || row.domain.trim() || row.value.trim())
+    const missing = [
+      ...(cookies.some(row => !row.domain.trim()) ? [t('Cookie domain')] : []),
+      ...(cookies.some(row => !row.name.trim()) ? [t('Cookie name')] : []),
+    ]
+    if (missing.length) {
+      toast.error(t('Check these settings'), { description: missing.join(', ') })
+      return
+    }
     setSaving(true)
     try {
       await qbitClient.setCookies(cookies)
