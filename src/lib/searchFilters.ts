@@ -22,4 +22,13 @@ export function searchFilterTargets(results: SearchResult[]): FilterTarget[] {
 }
 
 // Each result's key, for selecting it: the same torrent can be found by two plugins.
-export const resultKey = (result: SearchResult) => `${result.fileUrl}|${result.descrLink}`
+export const resultKey = (result: SearchResult) => `${result.fileUrl}|${result.descrLink}|${result.engineName ?? ''}|${result.fileName}`
+
+// Without repeats: a plugin going through a site's pages can find the same torrent on two of them.
+export function withoutRepeats(results: SearchResult[]): SearchResult[] {
+  const seen = new Set<string>()
+  return results.filter(result => {
+    const key = resultKey(result)
+    return !seen.has(key) && seen.add(key)
+  })
+}

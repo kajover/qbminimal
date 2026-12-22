@@ -11,6 +11,7 @@ import { SearchInput } from '@/components/SearchInput'
 import { useRSSFeeds, useRSSItems } from '@/hooks/useApi'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
+import { useRemembered } from '@/hooks/useRemembered'
 import { FILL_PAGE } from '@/lib/pageScroll'
 import { ArticleList } from './ArticleList'
 import { FeedTree } from './FeedTree'
@@ -32,8 +33,8 @@ const SECTIONS: { id: Section; title: string }[] = [
 export function RSSView() {
   const queryClient = useQueryClient()
   const feedsQuery = useRSSFeeds()
-  const [section, setSection] = useState<Section>('articles')
-  const [chosenFeed, setChosenFeed] = useState<string | null>(null)
+  const [section, setSection] = useRemembered<Section>('rss.section', 'articles')
+  const [chosenFeed, setChosenFeed] = useRemembered<string | null>('rss.feed', null)
   const [articleSearch, setArticleSearch] = useState('')
   const [feedSearch, setFeedSearch] = useState('')
   const [prompt, setPrompt] = useState<Prompt | null>(null)
@@ -64,7 +65,7 @@ export function RSSView() {
   }
 
   const needle = articleSearch.trim().toLowerCase()
-  const articles = (articlesQuery.data?.articles ?? []).filter(a => !needle || a.title.toLowerCase().includes(needle) || a.description?.toLowerCase().includes(needle))
+  const articles = (articlesQuery.data ?? []).filter(a => !needle || a.title.toLowerCase().includes(needle) || a.description?.toLowerCase().includes(needle))
   const note = (text: string) => <p className="py-8 text-center text-sm text-muted-foreground">{text}</p>
 
   return (

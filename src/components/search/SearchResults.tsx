@@ -27,6 +27,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useAddedMatcher } from '@/hooks/useApi'
 import { Tooltip } from '@/components/ui/tooltip'
 import { formatBytes, formatDateTime } from '@/lib/format'
+import { webLink } from '@/lib/webLink'
 import { cn } from '@/lib/utils'
 import type { SearchResult } from '@/types'
 import { t } from '@/i18n'
@@ -293,33 +294,36 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
 
   const copy = (text: string, label: string) => void copyAndSay(text, label)
   // Smaller in the table, so its rows are as low as the torrent table's.
-  const links = (result: SearchResult, inTable = false) => (
-    <span className={cn('flex items-center', inTable ? 'gap-0.5' : 'gap-1')}>
-      {result.fileUrl && (
-        <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Add {fileName}', { fileName: result.fileName })} title={t('Add')} onClick={(e) => { e.stopPropagation(); onAdd(result) }}>
-          <Download className="size-4" />
-        </Button>
-      )}
-      {result.descrLink && (
-        <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} asChild>
-          <a href={result.descrLink} target="_blank" rel="noopener noreferrer" aria-label={t('Open its page')} title={t('Open its page')} onClick={(e) => e.stopPropagation()}><ExternalLink className="size-4" /></a>
-        </Button>
-      )}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Actions for {label}', { label: result.fileName })} title={t('Actions')} onClick={(e) => e.stopPropagation()}>
-            <MoreVertical className="size-4" />
+  const links = (result: SearchResult, inTable = false) => {
+    const page = webLink(result.descrLink)
+    return (
+      <span className={cn('flex items-center', inTable ? 'gap-0.5' : 'gap-1')}>
+        {result.fileUrl && (
+          <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Add {fileName}', { fileName: result.fileName })} title={t('Add')} onClick={(e) => { e.stopPropagation(); onAdd(result) }}>
+            <Download className="size-4" />
           </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
-          <DropdownMenuItem onClick={() => copy(result.fileName, t('Name'))}><Copy />{t('Copy name')}</DropdownMenuItem>
-          {result.fileUrl && <DropdownMenuItem onClick={() => copy(result.fileUrl, t('Download link'))}><Copy />{t('Copy download link')}</DropdownMenuItem>}
-          {result.descrLink && <DropdownMenuItem onClick={() => copy(result.descrLink, t('Page address'))}><Copy />{t('Copy page address')}</DropdownMenuItem>}
-          <DropdownMenuItem onClick={() => onSearchText(result.fileName)}><TextCursorInput />{t('Search for this name')}</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </span>
-  )
+        )}
+        {page && (
+          <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} asChild>
+            <a href={page} target="_blank" rel="noopener noreferrer" aria-label={t('Open its page')} title={t('Open its page')} onClick={(e) => e.stopPropagation()}><ExternalLink className="size-4" /></a>
+          </Button>
+        )}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Actions for {label}', { label: result.fileName })} title={t('Actions')} onClick={(e) => e.stopPropagation()}>
+              <MoreVertical className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+            <DropdownMenuItem onClick={() => copy(result.fileName, t('Name'))}><Copy />{t('Copy name')}</DropdownMenuItem>
+            {result.fileUrl && <DropdownMenuItem onClick={() => copy(result.fileUrl, t('Download link'))}><Copy />{t('Copy download link')}</DropdownMenuItem>}
+            {page && <DropdownMenuItem onClick={() => copy(page, t('Page address'))}><Copy />{t('Copy page address')}</DropdownMenuItem>}
+            <DropdownMenuItem onClick={() => onSearchText(result.fileName)}><TextCursorInput />{t('Search for this name')}</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </span>
+    )
+  }
 
   // The Columns menu, also opened by right-clicking a column title, as on the torrent list.
   const columnItems: ColumnChoices<SortKey> = {
@@ -390,7 +394,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
               <tr>
                 <th className="sticky start-0 z-10 bg-card px-2 text-start align-middle">
                   <Tooltip label={allState === false ? t('Select all') : t('Clear selection')}>
-                    <span className="inline-flex">
+                    <span className="flex w-fit">
                       <Checkbox aria-label={allState === false ? t('Select all') : t('Clear selection')} checked={allState} onCheckedChange={selectAll} />
                     </span>
                   </Tooltip>
@@ -442,7 +446,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
                     ? 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]'
                     : 'bg-card group-hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]')}>
                     {result.fileUrl && (
-                      <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={selected.has(resultKey(result))} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(resultKey(result), e.shiftKey) }} />
+                      <Checkbox className="block" aria-label={t('Select {name}', { name: result.fileName })} checked={selected.has(resultKey(result))} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(resultKey(result), e.shiftKey) }} />
                     )}
                   </td>
                   {visible.map(c => (

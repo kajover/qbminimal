@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NO_AUTOFILL } from '@/lib/noAutofill'
 import { Copy, Plus, Save, Send, Trash2 } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -70,7 +70,14 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
 }
 
 export function ApiKeyField({ value }: { value: unknown }) {
-  const [key, setKey] = useState(typeof value === 'string' ? value : '')
+  const queryClient = useQueryClient()
+  // The settings are read again after a change, so the key is right when this shows again.
+  const [changed, setChanged] = useState<string | null>(null)
+  const key = changed ?? (typeof value === 'string' ? value : '')
+  const setKey = (next: string) => {
+    setChanged(next)
+    void queryClient.invalidateQueries({ queryKey: ['preferences'] })
+  }
   const [shown, setShown] = useState<string | null>(null)
 
   const rotate = async () => {

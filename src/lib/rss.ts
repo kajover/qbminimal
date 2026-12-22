@@ -26,6 +26,13 @@ interface RawFeed {
 // rss/items returns a tree: each key is a feed, or a folder holding more of the same.
 export type RawRSSTree = { [name: string]: RawFeed | RawRSSTree }
 
+// Every feed and folder, and each feed's articles by the feed's uid.
+export interface RSSData {
+  feeds: RSSFeed[]
+  folders: string[]
+  articles: Record<string, RSSItem[]>
+}
+
 export interface FlatFeed {
   feed: RSSFeed
   articles: RSSItem[]
@@ -86,4 +93,26 @@ export function getRSSParent(path: string): string {
 
 export function joinRSSPath(folder: string, name: string): string {
   return folder ? `${folder}\\${name}` : name
+}
+
+export function readRSSTree(tree: RawRSSTree): RSSData {
+  const flat = flattenRSSTree(tree)
+  return {
+    feeds: flat.map(({ feed }) => feed),
+    folders: listRSSFolders(tree),
+    articles: Object.fromEntries(flat.map(({ feed, articles }) => [feed.uid, articles])),
+  }
+}
+
+// Only the start of a summary shows, so a very long one isn't read whole.
+const SUMMARY_LENGTH = 5000
+
+// A summary's words: feeds send it as HTML. The parsed page is never shown, so nothing in it runs or loads.
+export function plainText(html: string): string {
+  if (!/[<&]/.test(html)) return html
+  // Text from two lines or cells doesn't run together.
+  const spaced = html.slice(0, SUMMARY_LENGTH).replace(/<(?=\/?(?:p|br|div|li|tr|td|th|h\d)\b)/gi, ' <')
+  const { body } = new DOMParser().parseFromString(spaced, 'text/html')
+  body.querySelectorAll('script, style').forEach(element => element.remove())
+  return (body.textContent ?? '').replace(/\s+/g, ' ').trim()
 }

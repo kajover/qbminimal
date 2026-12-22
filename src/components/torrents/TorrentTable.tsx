@@ -204,6 +204,9 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   const rows = useRowWindow(scroller, torrents.length)
   // How far the rows can scroll sideways, which is how far the titles move along the timeline.
   const [scrollRange, setScrollRange] = useState(0)
+  // Only once the rows are known to scroll: Chrome's page crashed when the timeline came with a new
+  // table while some text was selected.
+  const linked = LINKED_SCROLL && scrollRange > 0
   useEffect(() => {
     const body = scroller.current
     if (!LINKED_SCROLL || !body) return
@@ -237,17 +240,17 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
         onWheel={(e) => { if (e.currentTarget.contains(e.target as Node)) wheelOnHead(e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) }}
         className="shrink-0 overflow-hidden rounded-t-xl border-b bg-card"
       >
-      <table className={cn('table-fixed text-sm tabular-nums', LINKED_SCROLL && 'table-head-linked')} style={tableWidth}>
+      <table className={cn('table-fixed text-sm tabular-nums', linked && 'table-head-linked')} style={tableWidth}>
         {colgroup}
         <ContextMenu>
         <ContextMenuTrigger asChild>
         <thead>
           <tr>
-            <th className={cn('sticky start-0 z-10 h-10 bg-card px-2 text-start', LINKED_SCROLL && 'table-head-pinned')}>
+            <th className={cn('sticky start-0 z-10 h-10 bg-card px-2 text-start', linked && 'table-head-pinned')}>
               {/* With some selected (a dash), a click clears them; the next one selects all. Its label says which. */}
               {/* Wrapped, as the tooltip would put its own data-state on the box and hide the dash. */}
               <Tooltip label={selectAllState === false ? withKeys(t('Select all'), modKey('A')) : withKeys(t('Clear selection'), 'Esc')}>
-                <span className="inline-flex">
+                <span className="flex w-fit">
                   <Checkbox aria-label={selectAllState === false ? t('Select all') : t('Clear selection')} checked={selectAllState} onCheckedChange={(checked) => onSelectAll(selectAllState !== 'indeterminate' && checked === true)} />
                 </span>
               </Tooltip>
@@ -297,7 +300,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
       </table>
       </div>
       {/* Rows scroll here, both ways; the titles above follow sideways. */}
-      <div ref={scroller} data-row-scroller onScroll={() => syncScroll(scroller.current, head.current)} style={LINKED_SCROLL ? { scrollTimeline: '--table-x inline' } as CSSProperties : undefined} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
+      <div ref={scroller} data-row-scroller onScroll={() => syncScroll(scroller.current, head.current)} style={linked ? { scrollTimeline: '--table-x inline' } as CSSProperties : undefined} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
       {/* Compact: the rows lose most of their padding (about 25px instead of 37px, as qui's dense
           rows), so more fit in the same height. */}
       <table className={cn('table-fixed caption-bottom text-sm tabular-nums', compact && COMPACT_ROWS)} style={tableWidth}>
@@ -316,13 +319,14 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
                   aria-current={openHash === torrent.hash ? 'true' : undefined}
                   className={cn(
                     'group cursor-pointer border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
-                    isSelected && 'bg-muted',
+                    isSelected && 'bg-muted hover:bg-muted',
                     openHash === torrent.hash && 'bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
                   )}
                 >
                   {/* The whole cell toggles the tick box, without opening the details. */}
-                  <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(torrent.hash, e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, openHash === torrent.hash && !isSelected && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', openHash === torrent.hash && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
+                  <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(torrent.hash, e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, openHash === torrent.hash && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', openHash === torrent.hash && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
                     <Checkbox
+                      className="block"
                       aria-label={t('Select {name}', { name: torrent.name })}
                       checked={isSelected}
                       // Handled here rather than on change, to see whether Shift is down.

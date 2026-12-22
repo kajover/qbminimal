@@ -24,6 +24,7 @@ import { chosenTextSize, setTextSize, TEXT_SIZES, type TextSize } from '@/lib/te
 import { changedLanguage, chosenLanguage, currentLanguage, LANGUAGES, qbittorrentLocale, setLanguage, t, type LanguageChoice } from '@/i18n'
 import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { qbitClient } from '@/lib/api'
+import { forget, useRemembered } from '@/hooks/useRemembered'
 import { englishNeedsRestart } from '@/lib/updates'
 
 // System is the default, so it comes first.
@@ -284,6 +285,8 @@ function AppSection() {
   )
 }
 
+const EDITS_KEY = 'settings.edits'
+
 // Edits live in SettingsView, so they survive switching sections and are all saved together.
 function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string; edits: Record<string, unknown>; setEdits: (update: (prev: Record<string, unknown>) => Record<string, unknown>) => void }) {
   const { data: original, isLoading, isError } = usePreferences()
@@ -311,14 +314,15 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
       return
     }
     if (!Object.keys(changes).length) return
-    save.mutate(changes, {
-      onSuccess: () => {
-        setEdits(() => ({}))
-        toast.success(t('Settings saved'))
-        // qBittorrent now serves a different Web UI, which only a reload shows.
-        if ('alternative_webui_enabled' in changes || 'alternative_webui_path' in changes) setTimeout(() => window.location.reload(), 1000)
-      },
-    })
+    // Also when another page is opened meanwhile, which `mutate` would leave out.
+    void save.mutateAsync(changes).then(() => {
+      forget(EDITS_KEY)
+      // What was changed again while it saved still waits.
+      setEdits(now => Object.fromEntries(Object.entries(now).filter(([key, value]) => value !== edits[key])))
+      toast.success(t('Settings saved'))
+      // qBittorrent now serves a different Web UI, which only a reload shows.
+      if ('alternative_webui_enabled' in changes || 'alternative_webui_path' in changes) setTimeout(() => window.location.reload(), 1000)
+    }, () => undefined)
   }
 
   return (
@@ -364,8 +368,9 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 
 
 export function SettingsView() {
-  const [sectionId, setSectionId] = useState('app')
-  const [edits, setEdits] = useState<Record<string, unknown>>({})
+  // Kept while another page shows, so unsaved changes aren't lost by looking something up there.
+  const [sectionId, setSectionId] = useRemembered('settings.section', 'app')
+  const [edits, setEdits] = useRemembered<Record<string, unknown>>(EDITS_KEY, {})
 
   return (
     // The whole page scrolls, like the torrent cards, rather than a box that stops at the screen's bottom.

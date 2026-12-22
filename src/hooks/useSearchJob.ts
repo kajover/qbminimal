@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast, reportFailure } from '@/hooks/use-toast'
-import { qbitClient } from '@/lib/api'
+import { hasStatus, qbitClient } from '@/lib/api'
 import { forgetSearches, keepSearchesOn, readSavedSearches, rememberSearch, type SavedSearch } from '@/lib/searchPatterns'
+import { withoutRepeats } from '@/lib/searchFilters'
 import { t } from '@/i18n'
 
 // Searches longer than this are stopped, keeping what they found.
@@ -55,7 +56,11 @@ export function useSearchJob() {
     placeholderData: (previous) => (job && !job.running ? previous : undefined),
     queryFn: async () => {
       const current = job!
-      const data = await qbitClient.getSearchResults(current.id)
+      const data = await qbitClient.getSearchResults(current.id).catch((error: unknown) => {
+        // qBittorrent no longer has this search, as when another browser started one in its place.
+        if (hasStatus(error, 404)) finish(current)
+        throw error
+      })
       if (current.running) {
         if (data.status === 'Stopped' || data.status === 'Completed') {
           finish(current)
@@ -65,7 +70,7 @@ export function useSearchJob() {
           finish(current)
         }
       }
-      return data.results ?? []
+      return withoutRepeats(data.results ?? [])
     },
   })
 

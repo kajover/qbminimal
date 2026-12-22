@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { formatBytes, formatDuration } from './format'
+import { formatBytes, formatDateTime, formatDuration } from './format'
+
+it('shows a dash for a time that is unset or impossible', () => {
+  for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
+})
 
 describe('formatDuration', () => {
   it('shows at most two units', () => {

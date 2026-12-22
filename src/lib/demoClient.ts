@@ -250,6 +250,7 @@ class DemoClient implements ApiClient {
   private searches: { id: number; endsAt: number }[] = []
   private rules: Record<string, RSSRule> = MANY ? Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`Rule ${i + 1}`, { enabled: i % 3 > 0, mustContain: `show ${i + 1}` } as RSSRule])) : {}
   private creatorTasks: TorrentCreatorTask[] = []
+  private lastTask = 0
   private plugins: SearchPlugin[] = [
     { name: 'demo', fullName: 'Demo search', version: '1.0', enabled: true, supportedCategories: [{ id: 'all', name: 'All categories' }, { id: 'movies', name: 'Movies' }, { id: 'tv', name: 'TV shows' }, { id: 'software', name: 'Software' }] },
     { name: 'sample', fullName: 'Sample index', version: '0.4', enabled: true, supportedCategories: [{ id: 'all', name: 'All categories' }, { id: 'books', name: 'Books' }] },
@@ -590,7 +591,7 @@ class DemoClient implements ApiClient {
   }
 
   async createTorrent(params: Record<string, string>) {
-    const taskID = `demo-${this.creatorTasks.length + 1}`
+    const taskID = `demo-${++this.lastTask}`
     this.creatorTasks.push({ taskID, sourcePath: params.sourcePath ?? '', status: 'Finished', progress: 100, timeAdded: new Date().toISOString() })
     return taskID
   }
@@ -598,8 +599,7 @@ class DemoClient implements ApiClient {
   async getTorrentCreatorTasks() { return this.creatorTasks }
   async deleteTorrentCreatorTask(taskID: string) { this.creatorTasks = this.creatorTasks.filter(task => task.taskID !== taskID) }
 
-  async getRSSFeeds() { return { feeds: FEEDS.map(f => f.feed), folders: [] } }
-  async getRSSItems(feedUid: string) { return { articles: FEEDS.find(f => f.feed.uid === feedUid)?.articles ?? [] } }
+  async getRSS() { return { feeds: FEEDS.map(f => f.feed), folders: [], articles: Object.fromEntries(FEEDS.map(f => [f.feed.uid, f.articles])) } }
   async addRSSFeed() {}
   async addRSSFolder() {}
   async removeRSSFeed() {}

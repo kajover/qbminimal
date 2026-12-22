@@ -1,5 +1,6 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import { flattenRSSTree, getRSSParent, joinRSSPath, listRSSFolders } from './rss'
+import { flattenRSSTree, getRSSParent, joinRSSPath, listRSSFolders, plainText } from './rss'
 
 describe('flattenRSSTree', () => {
   const tree = {
@@ -32,4 +33,11 @@ describe('flattenRSSTree', () => {
     expect(articles.map(article => article.url)).toEqual(['https://a.test/1', 'magnet:?x'])
   })
   it('handles an empty tree', () => expect(flattenRSSTree({})).toEqual([]))
+})
+
+describe('plainText', () => {
+  it('leaves the words of an HTML summary, apart', () => {
+    expect(plainText('<p>Size: <b>1 GB</b></p><p>Tom &amp; Ann</p><script>bad()</script><img src="x">')).toBe('Size: 1 GB Tom & Ann')
+    expect(plainText('No markup')).toBe('No markup')
+  })
 })

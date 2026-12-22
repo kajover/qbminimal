@@ -2,8 +2,6 @@ import type {
   Cookie,
   LogEntry,
   PeerLogEntry,
-  RSSFeed,
-  RSSItem,
   RSSRule,
   SearchResult,
   TorrentCategory,
@@ -16,7 +14,7 @@ import type {
 } from '@/types'
 import { withPredictions } from '@/lib/predictedChanges'
 import type { MainDataUpdate } from './mainData'
-import { flattenRSSTree, listRSSFolders, type RawRSSTree } from './rss'
+import { readRSSTree, type RawRSSTree } from './rss'
 import { shareLimitParams, type ShareLimits } from './shareLimits'
 import { categoryParams, type CategoryExtras } from './categoryOptions'
 import { encodeUrls } from './trackers'
@@ -347,17 +345,7 @@ class QbitClient {
   // --- RSS ---
 
   // qBittorrent returns the whole feed tree, articles included, in one answer.
-  private getRSSTree = () => this.get<RawRSSTree>('rss/items', { withData: true })
-
-  async getRSSFeeds(): Promise<{ feeds: RSSFeed[]; folders: string[] }> {
-    const tree = await this.getRSSTree()
-    return { feeds: flattenRSSTree(tree).map(entry => entry.feed), folders: listRSSFolders(tree) }
-  }
-
-  async getRSSItems(feedUid: string): Promise<{ articles: RSSItem[] }> {
-    const entry = flattenRSSTree(await this.getRSSTree()).find(({ feed }) => feed.uid === feedUid)
-    return { articles: entry?.articles ?? [] }
-  }
+  getRSS = async () => readRSSTree(await this.get<RawRSSTree>('rss/items', { withData: true }))
 
   // Folders use backslashes in qBittorrent. A new feed is named after its URL.
   addRSSFeed(url: string, folder = ''): Promise<void> {

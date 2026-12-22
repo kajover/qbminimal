@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { keepPredictions, setPredictionCache } from '@/lib/predictedChanges'
 import { useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { reportFailure, toast } from '@/hooks/use-toast'
@@ -6,13 +6,14 @@ import { hasStatus, qbitClient, type LogLevels } from '@/lib/api'
 import { disguiseTorrents, incognitoName, incognitoOn, useIncognito } from '@/lib/incognito'
 import { supportsFeature, type ApiFeature } from '@/lib/apiVersion'
 import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
-import { findFinished } from '@/lib/finished'
+import { finishFinder } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
 import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from '@/lib/mainData'
 import { finishNoticesOn, notifyInBackground, useFinishNotices } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
 import { isErrored } from '@/lib/statusNotes'
 import { recordSpeeds, recordTorrentSpeeds } from '@/lib/speedHistory'
+import { plainText, type RSSData } from '@/lib/rss'
 import type { RSSRule, Torrent, TorrentPeers } from '@/types'
 import { t } from '@/i18n'
 
@@ -93,11 +94,14 @@ export function useApiFeature(feature: ApiFeature): boolean {
 
 const MAIN_DATA: QueryKey = ['torrents', 'maindata']
 
+// A torrent's name in a message: in incognito mode its stand-in.
+const shownName = (torrent: Torrent) => (incognitoOn() ? incognitoName(torrent.hash, torrent.size, torrent.name) : torrent.name)
+
+const findFinished = finishFinder()
 // A notification outside the page when it's in the background, a message on it otherwise.
 function announceFinished(torrents: Torrent[]) {
   for (const torrent of torrents) {
-    // In incognito mode the notice names the torrent's stand-in.
-    const name = incognitoOn() ? incognitoName(torrent.hash, torrent.size, torrent.name) : torrent.name
+    const name = shownName(torrent)
     if (!notifyInBackground(t('Download finished'), name)) toast.success(t('Download finished'), { description: name })
   }
 }
@@ -133,7 +137,8 @@ function useMainData<T>(select: (data: MainData) => T) {
       const now = Date.now()
       recordSpeeds({ time: now, ...totalSpeeds(next.torrents) })
       recordTorrentSpeeds(now, next.torrents)
-      if (finishNoticesOn()) announceFinished(findFinished(previous?.torrents, next.torrents))
+      const finished = findFinished(previous?.torrents, next.torrents)
+      if (finishNoticesOn()) announceFinished(finished)
       return next
     },
     select,
@@ -160,13 +165,15 @@ const pickAddedMatcher = (data: MainData) => addedMatcher(pickTorrents(data))
 export const useAddedMatcher = () => useMainData(pickAddedMatcher)
 const pickErrored = (data: MainData) => Object.values(data.torrents).filter(torrent => isErrored(torrent.state)).length
 export const useErroredCount = () => useMainData(pickErrored)
-// Looks a torrent up in the list already fetched, by its hash or, for a hybrid one, its v1 hash.
+// Looks a torrent up in the list already fetched, by its hash or, for a hybrid one, its v1 hash, and
+// gives the name to show for it.
 export function useFindTorrent() {
   const queryClient = useQueryClient()
-  return (hash: string): Torrent | undefined => {
+  return (hash: string): string | undefined => {
     const wanted = hash.toLowerCase()
     const torrents = queryClient.getQueryData<MainData>(MAIN_DATA)?.torrents ?? {}
-    return Object.values(torrents).find(torrent => torrent.hash === wanted || torrent.infohash_v1 === wanted)
+    const found = Object.values(torrents).find(torrent => torrent.hash === wanted || torrent.infohash_v1 === wanted)
+    return found && shownName(found)
   }
 }
 export const useTransferInfo = () => useMainData(pickServerState)
@@ -291,9 +298,19 @@ export const useSearchPluginAction = () => useServerChange(({ work }: Job) => wo
 
 // --- RSS ---
 
-export const useRSSFeeds = () => useQuery({ queryKey: ['rss', 'feeds'], queryFn: () => qbitClient.getRSSFeeds() })
-export const useRSSItems = (feedUid: string) =>
-  useQuery({ queryKey: ['rss', 'items', feedUid], queryFn: () => qbitClient.getRSSItems(feedUid), enabled: !!feedUid })
+// Feeds and articles come in one answer, so they share one query. qBittorrent fetches a feed after it
+// has answered the request to, so while one loads it's asked again soon, and otherwise now and then.
+const RSS_IDLE = 60_000
+const RSS = {
+  queryKey: ['rss', 'feeds'],
+  queryFn: () => qbitClient.getRSS(),
+  refetchInterval: (query: { state: { data?: RSSData } }) => (query.state.data?.feeds.some(feed => feed.isLoading) ? FAST : RSS_IDLE),
+}
+export const useRSSFeeds = () => useQuery(RSS)
+export function useRSSItems(feedUid: string) {
+  const select = useCallback((data: RSSData) => (data.articles[feedUid] ?? []).map(article => ({ ...article, description: article.description && plainText(article.description) })), [feedUid])
+  return useQuery({ ...RSS, select })
+}
 export const useRSSRules = () => useQuery({ queryKey: ['rss', 'rules'], queryFn: () => qbitClient.getRSSRules() })
 export const useSetRSSRule = () => useServerChange(({ name, rule }: { name: string; rule: RSSRule }) => qbitClient.setRSSRule(name, rule), [['rss', 'rules']])
 export const useRemoveRSSRule = () => useServerChange((name: string) => qbitClient.removeRSSRule(name), [['rss', 'rules']])

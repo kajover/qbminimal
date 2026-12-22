@@ -16,7 +16,7 @@ class FakeNotification {
 let visibility: DocumentVisibilityState = 'visible'
 const setVisibility = (next: DocumentVisibilityState) => act(async () => { visibility = next; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('visibilitychange')); await vi.advanceTimersByTimeAsync(0) })
 const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
-const torrent = (progress: number) => ({ rid: 1, full_update: false, torrents: { h: { name: 'alpha', state: progress < 1 ? 'downloading' : 'uploading', progress, size: 1 } } })
+const torrent = (progress: number) => ({ rid: 1, full_update: false, torrents: { h: { name: 'alpha', state: progress < 1 ? 'downloading' : 'uploading', progress, size: 1, downloaded: 1 } } })
 
 beforeEach(() => {
   vi.useFakeTimers()

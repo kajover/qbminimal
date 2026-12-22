@@ -14,6 +14,7 @@ import { RSS_LIST, RSS_SEARCH, RSS_TOOLS } from './rssActions'
 import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
 import { ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
+import { qbitClient } from '@/lib/api'
 import { t } from '@/i18n'
 
 const EMPTY_RULE: RSSRule = { enabled: true, mustContain: '', mustNotContain: '', useRegex: false, affectedFeeds: [], assignedCategory: '', savePath: '' }
@@ -103,6 +104,10 @@ export function RSSRules() {
     }
     const def = withRuleAdding(editing.rule, editing.adding)
     try {
+      // The rule may have added torrents since the page read it. What it noted about them stays, or
+      // it would add the same episodes again.
+      const now = editing.isNew ? undefined : (await qbitClient.getRSSRules())[name]
+      if (now) Object.assign(def, { lastMatch: now.lastMatch, previouslyMatchedEpisodes: now.previouslyMatchedEpisodes })
       await setRule.mutateAsync({ name, rule: def })
       toast.success(t('Rule saved'))
       setEditorOpen(false)

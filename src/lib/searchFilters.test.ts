@@ -1,0 +1,10 @@
+import { expect, it } from 'vitest'
+import type { SearchResult } from '@/types'
+import { withoutRepeats } from './searchFilters'
+
+const result = (fileName: string, fileUrl: string, engineName = 'a') => ({ fileName, fileUrl, engineName, descrLink: '' }) as SearchResult
+
+it('shows a torrent found twice by one plugin once, and keeps the rest in order', () => {
+  const results = [result('one', 'magnet:1'), result('two', 'magnet:2'), result('one', 'magnet:1'), result('one', 'magnet:1', 'b'), result('three', '')]
+  expect(withoutRepeats(results)).toEqual([results[0], results[1], results[3], results[4]])
+})

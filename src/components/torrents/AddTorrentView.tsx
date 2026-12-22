@@ -339,7 +339,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     ]
     const existing = [...new Set(sourceHashes)].flatMap(hash => findTorrent(hash) ?? [])
     if (existing.length && existing.length === sourceCount) {
-      toast.error(t('Already in your list'), { description: existing.map(torrent => torrent.name).join(', ') })
+      toast.error(t('Already in your list'), { description: existing.join(', ') })
       return
     }
 
@@ -373,7 +373,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       // 409 means qBittorrent added none of them, mostly because it already has them.
       const known = hasStatus(error, 409) ? sourceHashes.flatMap(hash => findTorrent(hash) ?? []) : []
       if (known.length) {
-        toast.error(t('Already in your list'), { description: known.map(torrent => torrent.name).join(', ') })
+        toast.error(t('Already in your list'), { description: known.join(', ') })
         return
       }
       toast.error(t('Couldn\'t add the torrent'), {

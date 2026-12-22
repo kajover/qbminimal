@@ -35,6 +35,8 @@ export function formatDuration(seconds: number | undefined): string {
 export function formatDateTime(seconds: number | undefined): string {
   if (!seconds || seconds <= 0) return '-'
   const d = new Date(seconds * 1000)
+  // A date too far off to exist.
+  if (Number.isNaN(d.getTime())) return '-'
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
