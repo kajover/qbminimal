@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Запланированное удаление отменено: {name}",
   "Scheduled deletes cancelled: {count}": "Отменено запланированных удалений: {count}",
   "Share settings between browsers": "Общие настройки для браузеров",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Хранит тему, язык, столбцы, виды и расположение в qBittorrent. У телефонов общие настройки между собой, у компьютеров и планшетов — между собой.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Не удаётся переименовать: некоторые имена стали бы пустыми или совпали бы с другими. Они выделены красным.",
   "Enter a folder. Without one, this entry isn't saved.": "Укажите папку. Без неё эта запись не сохранится.",
   "Enter the folder to save to.": "Укажите папку для сохранения.",
-  "Searches all your plugins at once. The results show here.": "Ищет сразу во всех ваших плагинах. Результаты появятся здесь."
+  "Searches all your plugins at once. The results show here.": "Ищет сразу во всех ваших плагинах. Результаты появятся здесь.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Хранит тему, язык, столбцы, виды и расположение в qBittorrent. У телефонов свои настройки."
 }

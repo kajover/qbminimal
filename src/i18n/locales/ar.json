@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "أُلغي الحذف المجدول لـ {name}",
   "Scheduled deletes cancelled: {count}": "عمليات الحذف المجدولة الملغاة: {count}",
   "Share settings between browsers": "مشاركة الإعدادات بين المتصفحات",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "يحفظ السمة واللغة والأعمدة وطرق العرض والتخطيط في qBittorrent. تتشارك الهواتف إعداداتها فيما بينها، وكذلك أجهزة الكمبيوتر والأجهزة اللوحية.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "تتعذر إعادة التسمية: ستكون بعض الأسماء فارغة أو مطابقة لاسم آخر. وهي مميزة باللون الأحمر.",
   "Enter a folder. Without one, this entry isn't saved.": "أدخل مجلدًا. من دونه لن يُحفظ هذا الإدخال.",
   "Enter the folder to save to.": "أدخل المجلد المراد الحفظ فيه.",
-  "Searches all your plugins at once. The results show here.": "يبحث في جميع ملحقاتك دفعة واحدة. تظهر النتائج هنا."
+  "Searches all your plugins at once. The results show here.": "يبحث في جميع ملحقاتك دفعة واحدة. تظهر النتائج هنا.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "يحفظ السمة واللغة والأعمدة وطرق العرض والتخطيط في qBittorrent. للهواتف إعداداتها الخاصة."
 }

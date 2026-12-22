@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Penghapusan terjadwal dibatalkan untuk {name}",
   "Scheduled deletes cancelled: {count}": "Penghapusan terjadwal dibatalkan: {count}",
   "Share settings between browsers": "Bagikan pengaturan antar browser",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Menyimpan tema, bahasa, kolom, tampilan, dan tata letak di qBittorrent. Ponsel berbagi dengan sesama ponsel, komputer dan tablet berbagi satu sama lain.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Tidak dapat mengganti nama: beberapa nama akan kosong atau sama dengan yang lain. Nama tersebut ditandai merah.",
   "Enter a folder. Without one, this entry isn't saved.": "Masukkan folder. Tanpanya, entri ini tidak disimpan.",
   "Enter the folder to save to.": "Masukkan folder tujuan penyimpanan.",
-  "Searches all your plugins at once. The results show here.": "Mencari di semua plugin Anda sekaligus. Hasilnya muncul di sini."
+  "Searches all your plugins at once. The results show here.": "Mencari di semua plugin Anda sekaligus. Hasilnya muncul di sini.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Menyimpan tema, bahasa, kolom, tampilan, dan tata letak di qBittorrent. Ponsel punya pengaturan sendiri."
 }

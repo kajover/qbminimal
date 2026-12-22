@@ -67,7 +67,7 @@ export function BrowserSettings() {
       </CardHeader>
       <CardContent className="space-y-4">
         {canShare && (
-          <Row icon={<MonitorSmartphone className="size-4" />} title={t('Share settings between browsers')} description={t('Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.')}>
+          <Row icon={<MonitorSmartphone className="size-4" />} title={t('Share settings between browsers')} description={t('Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.')}>
             <Switch aria-label={t('Share settings between browsers')} checked={sharing} onCheckedChange={share} />
           </Row>
         )}

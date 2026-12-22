@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Đã hủy bỏ lịch xóa {name}",
   "Scheduled deletes cancelled: {count}": "Đã hủy bỏ lịch xóa: {count}",
   "Share settings between browsers": "Chia sẻ cài đặt giữa các trình duyệt",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Lưu chủ đề, ngôn ngữ, cột, chế độ xem và bố cục trong qBittorrent. Điện thoại chia sẻ cài đặt với điện thoại, máy tính và máy tính bảng chia sẻ với nhau.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Không thể đổi tên: một số tên sẽ trống hoặc trùng với tên khác. Chúng được đánh dấu màu đỏ.",
   "Enter a folder. Without one, this entry isn't saved.": "Nhập một thư mục. Nếu không có, mục này sẽ không được lưu.",
   "Enter the folder to save to.": "Nhập thư mục để lưu vào.",
-  "Searches all your plugins at once. The results show here.": "Tìm trong tất cả plugin của bạn cùng lúc. Kết quả hiển thị ở đây."
+  "Searches all your plugins at once. The results show here.": "Tìm trong tất cả plugin của bạn cùng lúc. Kết quả hiển thị ở đây.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Lưu chủ đề, ngôn ngữ, cột, chế độ xem và bố cục trong qBittorrent. Điện thoại có cài đặt riêng."
 }

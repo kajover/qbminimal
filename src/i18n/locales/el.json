@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Ακυρώθηκε η προγραμματισμένη διαγραφή για το {name}",
   "Scheduled deletes cancelled: {count}": "Ακυρωμένες προγραμματισμένες διαγραφές: {count}",
   "Share settings between browsers": "Κοινή χρήση ρυθμίσεων μεταξύ προγραμμάτων περιήγησης",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Κρατά το θέμα, τη γλώσσα, τις στήλες, τις προβολές και τη διάταξη στο qBittorrent. Τα τηλέφωνα μοιράζονται τις δικές τους μεταξύ τους, και οι υπολογιστές και τα tablet επίσης.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Δεν είναι δυνατή η μετονομασία: κάποια ονόματα θα ήταν κενά ή ίδια με άλλο. Επισημαίνονται με κόκκινο.",
   "Enter a folder. Without one, this entry isn't saved.": "Εισαγάγετε έναν φάκελο. Χωρίς αυτόν, η καταχώριση δεν αποθηκεύεται.",
   "Enter the folder to save to.": "Εισαγάγετε τον φάκελο αποθήκευσης.",
-  "Searches all your plugins at once. The results show here.": "Αναζητά σε όλα τα πρόσθετά σας ταυτόχρονα. Τα αποτελέσματα εμφανίζονται εδώ."
+  "Searches all your plugins at once. The results show here.": "Αναζητά σε όλα τα πρόσθετά σας ταυτόχρονα. Τα αποτελέσματα εμφανίζονται εδώ.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Κρατά το θέμα, τη γλώσσα, τις στήλες, τις προβολές και τη διάταξη στο qBittorrent. Τα τηλέφωνα έχουν τις δικές τους ρυθμίσεις."
 }

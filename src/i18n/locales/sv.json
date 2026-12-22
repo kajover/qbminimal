@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Schemalagd borttagning avbruten för {name}",
   "Scheduled deletes cancelled: {count}": "Schemalagda borttagningar avbrutna: {count}",
   "Share settings between browsers": "Dela inställningar mellan webbläsare",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Sparar tema, språk, kolumner, vyer och layout i qBittorrent. Telefoner delar sina med telefoner, datorer och surfplattor med varandra.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Kan inte byta namn: vissa namn skulle bli tomma eller samma som ett annat. De är markerade i rött.",
   "Enter a folder. Without one, this entry isn't saved.": "Ange en mapp. Utan den sparas inte posten.",
   "Enter the folder to save to.": "Ange mappen att spara i.",
-  "Searches all your plugins at once. The results show here.": "Söker i alla dina plugin samtidigt. Resultaten visas här."
+  "Searches all your plugins at once. The results show here.": "Söker i alla dina plugin samtidigt. Resultaten visas här.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Sparar tema, språk, kolumner, vyer och layout i qBittorrent. Telefoner har egna inställningar."
 }

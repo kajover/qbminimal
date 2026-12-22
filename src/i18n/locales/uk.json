@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Заплановане видалення скасовано для {name}",
   "Scheduled deletes cancelled: {count}": "Скасовано запланованих видалень: {count}",
   "Share settings between browsers": "Спільні налаштування для браузерів",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Зберігає тему, мову, стовпці, вигляди та розташування в qBittorrent. Телефони мають спільні налаштування між собою, комп’ютери та планшети — між собою.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "Не вдається перейменувати: деякі назви стали б порожніми або збіглися б з іншими. Їх позначено червоним.",
   "Enter a folder. Without one, this entry isn't saved.": "Вкажіть папку. Без неї цей запис не збережеться.",
   "Enter the folder to save to.": "Вкажіть папку для збереження.",
-  "Searches all your plugins at once. The results show here.": "Шукає одразу в усіх ваших плагінах. Результати з'являться тут."
+  "Searches all your plugins at once. The results show here.": "Шукає одразу в усіх ваших плагінах. Результати з'являться тут.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "Зберігає тему, мову, стовпці, вигляди та розташування в qBittorrent. У телефонів свої налаштування."
 }

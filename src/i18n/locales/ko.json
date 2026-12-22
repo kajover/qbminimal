@@ -1524,9 +1524,9 @@
   "Scheduled delete cancelled for {name}": "{name}의 예약된 삭제를 취소했습니다",
   "Scheduled deletes cancelled: {count}": "예약된 삭제를 취소한 토렌트: {count}",
   "Share settings between browsers": "브라우저 간 설정 공유",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "테마, 언어, 열, 보기, 레이아웃을 qBittorrent에 저장합니다. 휴대폰은 휴대폰끼리, 컴퓨터와 태블릿은 서로 공유합니다.",
   "Can't rename: some names would be empty or the same as another. They are marked in red.": "이름을 바꿀 수 없습니다. 비어 있거나 다른 이름과 같아지는 이름이 있습니다. 빨간색으로 표시됩니다.",
   "Enter a folder. Without one, this entry isn't saved.": "폴더를 입력하세요. 입력하지 않으면 이 항목은 저장되지 않습니다.",
   "Enter the folder to save to.": "저장할 폴더를 입력하세요.",
-  "Searches all your plugins at once. The results show here.": "모든 플러그인을 한 번에 검색합니다. 결과는 여기에 표시됩니다."
+  "Searches all your plugins at once. The results show here.": "모든 플러그인을 한 번에 검색합니다. 결과는 여기에 표시됩니다.",
+  "Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.": "테마, 언어, 열, 보기, 레이아웃을 qBittorrent에 저장합니다. 휴대폰 설정은 따로 저장됩니다."
 }
