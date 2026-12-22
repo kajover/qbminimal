@@ -19,7 +19,12 @@ describe('formatDuration', () => {
   it('shows a dash for unknown, negative, or infinite values', () => {
     expect(formatDuration(undefined)).toBe('-')
     expect(formatDuration(-1)).toBe('-')
-    expect(formatDuration(8640000)).toBe('-')
+    expect(formatDuration(Infinity)).toBe('-')
+  })
+
+  it('shows times of 100 days and more, such as a long seeding time', () => {
+    expect(formatDuration(8640000)).toBe('100d 0h')
+    expect(formatDuration(8929551)).toBe('103d 8h')
   })
 })
 
