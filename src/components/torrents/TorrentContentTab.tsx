@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Check, ChevronDown, ChevronRight, Download, File, Folder, Pencil, Replace, SquareMinus, SquarePlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -9,9 +9,10 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { getFileDownloadUrl } from '@/lib/fileDownloads'
 import { getNameProblem, getRenamedPath } from '@/lib/filePaths'
-import { allNodePaths, buildFileTree, filterFileTree, folderPaths, sortFileTree, type FileSortField, type FileTreeNode } from '@/lib/fileTree'
+import { allNodePaths, buildFileTree, filterFileTree, folderPaths, sortFileTree, visibleRows, type FileRow, type FileSortField, type FileTreeNode } from '@/lib/fileTree'
 import { disguiseFiles, useIncognito } from '@/lib/incognito'
 import { CopyButton } from '@/components/CopyButton'
+import { WindowedRows } from '@/components/WindowedRows'
 import { SearchInput } from '@/components/SearchInput'
 import { MultiRenameDialog } from './MultiRenameDialog'
 import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
@@ -123,9 +124,17 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
     setPriority.mutateAsync({ hash, id: indexes.join('|'), priority }).catch(() => toast.error(t('Couldn\'t change which files download')))
   const priorityOf = useMemo(() => new Map((files ?? []).map(file => [file.index, file.priority])), [files])
   // Searched, then sorted inside each folder. While searching, the folders leading to a match open.
-  const nodePriority = (node: FileTreeNode) => (node.kind === 'file' ? node.file.priority : folderPriority(node.indexes))
-  const tree = sortFileTree(filterFileTree(fullTree, search), sort.field, sort.descending, nodePriority)
   const searching = search.trim() !== ''
+  // A folder's priority, when all its files share one.
+  const folderPriority = useCallback((indexes: number[]) => {
+    const values = new Set(indexes.map(index => priorityOf.get(index) ?? 1))
+    return values.size === 1 ? [...values][0] : MIXED
+  }, [priorityOf])
+  const tree = useMemo(
+    () => sortFileTree(filterFileTree(fullTree, search), sort.field, sort.descending, node => (node.kind === 'file' ? node.file.priority : folderPriority(node.indexes))),
+    [fullTree, search, sort.field, sort.descending, folderPriority],
+  )
+  const rows = useMemo(() => visibleRows(tree, path => searching || !closed.has(path)), [tree, searching, closed])
   const allFolders = useMemo(() => folderPaths(fullTree), [fullTree])
   // Opening or closing everything. On phones it goes a step at a time: expanding opens every folder,
   // then every row's details; collapsing closes the details, then the folders.
@@ -155,11 +164,6 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
     }
   }
   const pathOnDisk = (path: string) => (savePath ? `${savePath.replace(/[\\/]+$/, '')}/${path}` : path)
-  // A folder's priority, when all its files share one.
-  const folderPriority = (indexes: number[]) => {
-    const values = new Set(indexes.map(index => priorityOf.get(index) ?? 1))
-    return values.size === 1 ? [...values][0] : MIXED
-  }
   const prioritySelect = (name: string, value: number, indexes: number[], className?: string) => (
     <NativeSelect
       aria-label={t('Priority of {name}', { name })}
@@ -252,7 +256,7 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
     </div>
   )
 
-  const render = (node: FileTreeNode, depth: number) => {
+  const render = ({ node, depth, open }: FileRow) => {
     if (renaming === node.path) return <RenameRow key={node.path} path={node.path} depth={depth} onSave={name => rename(node, name)} onCancel={() => setRenaming(null)} />
     const row = 'flex items-center gap-2 px-2 py-1 text-xs hover:bg-muted/50 max-sm:items-start'
     const pad = { paddingInlineStart: 8 + depth * INDENT }
@@ -277,26 +281,22 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
       )
     }
 
-    const open = searching || !closed.has(node.path)
+    // Only the arrow opens or closes the folder, so a click elsewhere on the row does nothing by accident.
     return (
-      <div key={node.path}>
-        {/* Only the arrow opens or closes the folder, so a click elsewhere on the row does nothing by accident. */}
-        <div className={cn(row, 'font-medium')} style={pad}>
-          {wantBox(node.name, node.wanted === 'all' ? true : node.wanted === 'some' ? 'indeterminate' : false, node.indexes)}
-          <button type="button" className="rounded p-0.5 hover:bg-muted" aria-label={open ? t('Collapse {name}', { name: node.name }) : t('Expand {name}', { name: node.name })} aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggleOpen(node.path) }}>
-            <ChevronRight className={cn('size-3.5 transition-transform', open ? 'rotate-90' : 'rtl:rotate-180')} />
-          </button>
-          <Folder className="size-4 shrink-0 text-muted-foreground" />
-          <div className="min-w-0 flex-1">
-            <span className={nameClass}>{node.name}{nameButtons(node)}</span>
-            {phoneDetails(node, node.size > 0 ? node.done / node.size : 0, node.size, prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'w-auto'))}
-          </div>
-          {moreButton(node)}
-          <ProgressCell value={node.size > 0 ? node.done / node.size : 0} className={cn(PROGRESS_COL, 'font-normal')} />
-          <span className={cn(SIZE_COL, 'font-normal text-muted-foreground')}>{formatBytes(node.size)}</span>
-          {prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'max-sm:hidden')}
+      <div key={node.path} className={cn(row, 'font-medium')} style={pad}>
+        {wantBox(node.name, node.wanted === 'all' ? true : node.wanted === 'some' ? 'indeterminate' : false, node.indexes)}
+        <button type="button" className="rounded p-0.5 hover:bg-muted" aria-label={open ? t('Collapse {name}', { name: node.name }) : t('Expand {name}', { name: node.name })} aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggleOpen(node.path) }}>
+          <ChevronRight className={cn('size-3.5 transition-transform', open ? 'rotate-90' : 'rtl:rotate-180')} />
+        </button>
+        <Folder className="size-4 shrink-0 text-muted-foreground" />
+        <div className="min-w-0 flex-1">
+          <span className={nameClass}>{node.name}{nameButtons(node)}</span>
+          {phoneDetails(node, node.size > 0 ? node.done / node.size : 0, node.size, prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'w-auto'))}
         </div>
-        {open && node.children.map(child => render(child, depth + 1))}
+        {moreButton(node)}
+        <ProgressCell value={node.size > 0 ? node.done / node.size : 0} className={cn(PROGRESS_COL, 'font-normal')} />
+        <span className={cn(SIZE_COL, 'font-normal text-muted-foreground')}>{formatBytes(node.size)}</span>
+        {prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'max-sm:hidden')}
       </div>
     )
   }
@@ -335,9 +335,10 @@ export function TorrentContentTab({ hash, savePath }: { hash: string; savePath?:
         {isLoading ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Loading files...')}</p>
           : fullTree.length === 0 ? <p className="py-8 text-center text-xs text-muted-foreground">{t('No files yet')}</p>
           : tree.length === 0 ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Nothing matches')}</p>
-          : tree.map(node => render(node, 0))}
+          : <WindowedRows rows={rows} render={render} />}
       </div>
-      <MultiRenameDialog key={String(multiRename)} hash={hash} files={all} open={multiRename} onOpenChange={setMultiRename} />
+      {/* Only while open: it works out every file's name again with each refresh. */}
+      {multiRename && <MultiRenameDialog hash={hash} files={all} open onOpenChange={setMultiRename} />}
     </div>
   )
 }

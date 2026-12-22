@@ -144,10 +144,12 @@ export function disguiseFiles<F extends { name: string }>(files: F[], hash: stri
   if (files.length === 1 && !files[0].name.includes('/')) return [{ ...files[0], name: torrentName }]
   const base = torrentName.replace(/\.(iso|mkv)$/, '')
   const names = new Map<string, string>()
+  let fileCount = 0
+  let folderCount = 0
   const stand = (part: string, isFile: boolean) => {
     const key = `${isFile ? 'f' : 'd'}:${part}`
     if (!names.has(key)) {
-      const n = [...names.keys()].filter(other => other[0] === key[0]).length + 1
+      const n = isFile ? ++fileCount : ++folderCount
       const extension = isFile && /\.[a-z0-9]{1,5}$/i.test(part) ? part.slice(part.lastIndexOf('.')) : ''
       names.set(key, isFile ? `${base}-${n}${extension}` : n === 1 ? base : `${base}-extras-${n - 1}`)
     }

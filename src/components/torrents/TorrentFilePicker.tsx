@@ -1,5 +1,6 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight, ListChecks, ListX } from 'lucide-react'
+import { WindowedRows } from '@/components/WindowedRows'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { formatBytes } from '@/lib/format'
@@ -39,6 +40,7 @@ function splitPath(path: string, root: string) {
 export function TorrentFilePicker({ metadata, priorities, onChange }: Props) {
   // Folded away at first: everything is downloaded unless the list is opened and changed.
   const [open, setOpen] = useState(false)
+  const rows = useMemo(() => metadata.files.map((file, i) => ({ file, i })), [metadata.files])
   const setOne = (index: number, value: number) => onChange(priorities.map((p, j) => (j === index ? value : p)))
   return (
     <>
@@ -58,12 +60,15 @@ export function TorrentFilePicker({ metadata, priorities, onChange }: Props) {
         <Button type="button" size="sm" variant="ghost" onClick={() => onChange(metadata.files.map(() => 0))}><ListX />{t('Select none')}</Button>
       </div>
       {/* The box around this list scrolls, with the name above it. */}
-      <ul className="space-y-1">
-        {metadata.files.map((file, i) => {
+      <WindowedRows
+        role="list"
+        className="-my-0.5"
+        rows={rows}
+        render={({ file, i }) => {
           const { name, folder } = splitPath(file.path, metadata.name)
           return (
           // The name gets the whole width; its folder, size and priority share the line below.
-          <li key={file.path} className="flex items-start gap-2 py-1">
+          <div role="listitem" key={file.path} className="flex items-start gap-2 py-1.5">
             <Checkbox
               className="mt-0.5"
               aria-label={t('Download {path}', { path: file.path })}
@@ -84,10 +89,10 @@ export function TorrentFilePicker({ metadata, priorities, onChange }: Props) {
                 </select>
               </div>
             </div>
-          </li>
+          </div>
           )
-        })}
-      </ul>
+        }}
+      />
       </>
       )}
     </>

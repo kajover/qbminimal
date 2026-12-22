@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildFileTree, filterFileTree, folderPaths, sortFileTree, type FileTreeFolder, type FileTreeNode } from './fileTree'
+import { buildFileTree, filterFileTree, folderPaths, sortFileTree, visibleRows, type FileTreeFolder, type FileTreeNode } from './fileTree'
 import type { TorrentFile } from '@/types'
 
 const file = (index: number, name: string, size: number, priority = 1, progress = 0): TorrentFile => ({ index, name, size, priority, progress })
@@ -88,4 +88,21 @@ describe('incognito file names', () => {
     expect(torrent.comment).toBe('')
     expect(disguiseText('Torrent finished: "Secret Name".')).toBe(`Torrent finished: "${torrent.name}".`)
   })
+})
+
+describe('visibleRows', () => {
+  const tree = buildFileTree([file(0, 'Show/S01/a.mkv', 1), file(1, 'Show/notes.txt', 1), file(2, 'readme.txt', 1)])
+  const shown = (closed: string[]) => visibleRows(tree, path => !closed.includes(path)).map(row => `${row.depth} ${row.node.name}`)
+  it('lists the tree from top to bottom with each row\'s depth', () => expect(shown([])).toEqual(['0 Show', '1 S01', '2 a.mkv', '1 notes.txt', '0 readme.txt']))
+  it('leaves out what a closed folder holds', () => {
+    expect(shown(['Show/S01'])).toEqual(['0 Show', '1 S01', '1 notes.txt', '0 readme.txt'])
+    expect(shown(['Show'])).toEqual(['0 Show', '0 readme.txt'])
+  })
+})
+
+it('keeps folders of the same name in different places apart, and handles very many files', () => {
+  const tree = buildFileTree(Array.from({ length: 200_000 }, (_, i) => file(i, `Root/${i % 2 ? 'A' : 'B'}/Extras/${i}`, 1)))
+  const root = tree[0] as FileTreeFolder
+  expect(root.indexes).toHaveLength(200_000)
+  expect(root.children.map(node => (node as FileTreeFolder).children.map(child => child.path))).toEqual([['Root/A/Extras'], ['Root/B/Extras']])
 })

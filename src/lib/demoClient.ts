@@ -96,6 +96,16 @@ const SEED: DemoTorrent[] = [
   { name: 'Big Buck Bunny (2008) [4K]', size: 680 * MiB, progress: 0, down: 0, up: 0, category: 'Movies', tags: 'open-movie', tracker: 'udp://tracker.opentrackr.org:1337/announce', addedDaysAgo: 0.01, ratio: 0, stopped: true },
 ]
 
+// `?files=5000` gives every torrent that many files, to try long file lists.
+function manyFiles(root: string) {
+  const asked = Number(new URLSearchParams(globalThis.location?.search ?? '').get('files'))
+  return Array.from({ length: Math.min(Math.max(Math.floor(asked) || 0, 0), 100_000) }, (_, i) => {
+    const part = `Part ${String(Math.floor(i / 100) + 1).padStart(3, '0')}`
+    const name = i % 9 === 0 ? `A.Long.File.Name.That.Wraps.On.A.Phone.With.Many.Words.In.It.${i + 1}.1080p.WEB.x264.mkv` : `file ${i + 1}.txt`
+    return { path: `${root}/${part}/${name}`, length: (i % 50 + 1) * MiB }
+  })
+}
+
 // 200 torrents, so the demo shows the lists as they look in real use: the seed torrents, more like
 // them under incognito mode's believable names and sizes, and past those numbered copies. The
 // address can ask for another number (?torrents=40), down to just the seed torrents.
@@ -398,6 +408,8 @@ class DemoClient implements ApiClient {
     const first = this.metadataAsked.get(source) ?? Date.now()
     this.metadataAsked.set(source, first)
     if (Date.now() - first < 2000) return { hash: fakeHash(source) }
+    const many = manyFiles('Collection')
+    if (many.length) return { hash: fakeHash(source), info: { name: 'Collection', length: many.reduce((sum, file) => sum + file.length, 0), files: many } }
     return {
       hash: fakeHash(source),
       info: {
@@ -461,6 +473,8 @@ class DemoClient implements ApiClient {
   async getTorrentFiles(hash: string): Promise<TorrentFile[]> {
     const t = this.find(hash)
     if (!t) return []
+    const many = manyFiles(t.name)
+    if (many.length) return many.map(({ path, length }, index) => ({ index, name: path, size: length, progress: t.progress, priority: index % 40 === 7 ? 0 : 1 }))
     return [
       { index: 0, name: `${t.name}/${t.name}`, size: t.size * 0.98, progress: t.progress, priority: 1 },
       { index: 1, name: `${t.name}/SHA256SUMS`, size: 1024, progress: 1, priority: 1 },

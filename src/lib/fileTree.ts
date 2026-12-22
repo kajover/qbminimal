@@ -32,15 +32,18 @@ const byName = (a: FileTreeNode, b: FileTreeNode) =>
 export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
   const root: FileTreeFolder = { kind: 'folder', name: '', path: '', children: [], size: 0, done: 0, indexes: [], wanted: 'none' }
 
+  // Every folder by its path: looking among a folder's contents for each file took long with thousands.
+  const folders = new Map<string, FileTreeFolder>()
   for (const file of files) {
     const parts = file.name.split('/')
     let folder = root
     parts.slice(0, -1).forEach((part, depth) => {
       const path = parts.slice(0, depth + 1).join('/')
-      let next = folder.children.find((node): node is FileTreeFolder => node.kind === 'folder' && node.path === path)
+      let next = folders.get(path)
       if (!next) {
         next = { kind: 'folder', name: part, path, children: [], size: 0, done: 0, indexes: [], wanted: 'none' }
         folder.children.push(next)
+        folders.set(path, next)
       }
       folder = next
     })
@@ -55,7 +58,7 @@ export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
         finish(node)
         folder.size += node.size
         folder.done += node.done
-        folder.indexes.push(...node.indexes)
+        for (const index of node.indexes) folder.indexes.push(index)
         wanted += node.wanted === 'all' ? node.indexes.length : node.wanted === 'some' ? 0.5 : 0
       } else {
         folder.size += node.file.size
@@ -101,6 +104,27 @@ export function filterFileTree(nodes: FileTreeNode[], text: string): FileTreeNod
     const children = filterFileTree(node.children, wanted)
     return children.length ? [{ ...node, children }] : []
   })
+}
+
+// A file or folder as the list shows it, with how deep it is and whether a folder is open.
+export interface FileRow {
+  node: FileTreeNode
+  depth: number
+  open: boolean
+}
+
+// The tree as rows from top to bottom, leaving out what closed folders hold.
+export function visibleRows(nodes: FileTreeNode[], isOpen: (path: string) => boolean): FileRow[] {
+  const rows: FileRow[] = []
+  const add = (list: FileTreeNode[], depth: number) => {
+    for (const node of list) {
+      const open = node.kind === 'folder' && isOpen(node.path)
+      rows.push({ node, depth, open })
+      if (open) add(node.children, depth + 1)
+    }
+  }
+  add(nodes, 0)
+  return rows
 }
 
 // Every folder's path, to open or close them all at once.
