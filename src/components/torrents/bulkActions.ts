@@ -4,6 +4,7 @@ import { toast } from '@/hooks/use-toast'
 import { getTorrentExportUrl, qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
 import type { Torrent } from '@/types'
+import { useIncognito } from '@/lib/incognito'
 import { altKey } from '@/lib/shortcutKeys'
 import { t } from '@/i18n'
 
@@ -64,7 +65,9 @@ export function actionKeyName(code: string): string | null {
 // Everything that can be done to a set of torrents besides starting, stopping, and deleting them.
 export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) => void): MenuGroup[] {
   const action = useTorrentAction()
-  const canComment = useApiFeature('setComment')
+  // In incognito mode the comment shown is blank, and saving that would erase the real one.
+  const incognito = useIncognito()
+  const canComment = useApiFeature('setComment') && !incognito
   const hashes = torrents.map(t => t.hash)
   const one = torrents.length === 1
 

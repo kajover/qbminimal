@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { choiceState, countFilterOptions, cycleChoice, excludeChoice, filterTorrents, parseTags, searchMatcher, type TorrentFilters, getTrackerHost, groupTrackersByHost, matchesTracker, NO_FILTERS, toggleChoice, TRACKERLESS, UNCATEGORIZED, UNTAGGED } from './torrentFilters'
+import { choiceState, countFilterOptions, cycleChoice, excludeChoice, filterTorrents, parseTags, renameChoice, searchMatcher, type TorrentFilters, getTrackerHost, groupTrackersByHost, matchesTracker, NO_FILTERS, toggleChoice, TRACKERLESS, UNCATEGORIZED, UNTAGGED } from './torrentFilters'
 import type { Torrent } from '@/types'
 
 const torrent = (over: Partial<Torrent>) => ({ name: 'Ubuntu', state: 'downloading', progress: 0.5, dlspeed: 0, upspeed: 0, category: '', tags: '', ...over }) as Torrent
@@ -145,4 +145,26 @@ describe('searchMatcher', () => {
     expect(matches('What Is This? [1080p]', 'What Is That? [1080p]')).toBe(false)
   })
   it('matches nothing for an empty search', () => expect(searchMatcher('  ')).toBeNull())
+})
+
+describe('renameChoice', () => {
+  const filters: TorrentFilters = { ...NO_FILTERS, categories: ['tv', 'tv/new', 'tvs'], excluded: { categories: ['tv/old'], tags: ['tv'] } }
+  it('moves a renamed category and its subcategories, picked or excluded', () => {
+    const next = renameChoice(filters, 'categories', 'tv', 'shows')
+    expect(next.categories.toSorted()).toEqual(['shows', 'shows/new', 'tvs'])
+    expect(next.excluded).toEqual({ categories: ['shows/old'], tags: ['tv'] })
+  })
+  it('lets a deleted category and its subcategories go', () => {
+    const next = renameChoice(filters, 'categories', 'tv', null)
+    expect(next.categories).toEqual(['tvs'])
+    expect(next.excluded?.categories).toEqual([])
+  })
+  it('leaves the filters alone when the name is not among them', () => expect(renameChoice(filters, 'tags', 'other', 'x')).toBe(filters))
+})
+
+it('counts tags and categories named like an object\'s own fields', () => {
+  const counts = countFilterOptions([torrent({ hash: 'a', category: 'toString', tags: 'constructor' })], new Map())
+  expect(counts.tag.constructor).toBe(1)
+  expect(counts.category.toString).toBe(1)
+  expect(counts.tag.valueOf).toBeUndefined()
 })

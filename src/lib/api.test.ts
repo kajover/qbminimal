@@ -1,0 +1,69 @@
+import { QueryClient } from '@tanstack/react-query'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { growingLog } from '@/hooks/useApi'
+import { qbitClient } from './api'
+
+afterEach(() => { vi.unstubAllGlobals(); qbitClient.onUnauthorized(null) })
+
+describe('web seeds', () => {
+  it('escapes percent signs, which qBittorrent decodes before it reads the address', async () => {
+    const sent: URLSearchParams[] = []
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => { sent.push(new URLSearchParams(String(init.body))); return new Response('') }))
+    await qbitClient.addWebSeeds('h', ['https://a.test/my%20file', 'https://b.test/x'])
+    await qbitClient.editWebSeed('h', 'https://a.test/my%20file', 'https://a.test/a%2Fb')
+    await qbitClient.removeWebSeeds('h', ['https://a.test/my%20file'])
+    expect(sent[0].get('urls')).toBe('https://a.test/my%2520file|https://b.test/x')
+    expect(sent[1].get('origUrl')).toBe('https://a.test/my%2520file')
+    expect(sent[1].get('newUrl')).toBe('https://a.test/a%252Fb')
+    expect(sent[2].get('urls')).toBe('https://a.test/my%2520file')
+  })
+})
+
+describe('a refusal (403)', () => {
+  const refuse = (check: () => Promise<Response>) => {
+    const ended = vi.fn()
+    qbitClient.onUnauthorized(ended)
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.endsWith('app/version') ? check() : new Response('Cannot write to directory', { status: 403 }))))
+    return ended
+  }
+  it('ends the session only when qBittorrent refuses the check too', async () => {
+    const ended = refuse(async () => new Response('', { status: 403 }))
+    await expect(qbitClient.setLocation(['h'], '/x')).rejects.toThrow('session has ended')
+    expect(ended).toHaveBeenCalled()
+  })
+  it.each([
+    ['answers', async () => new Response('v5.3.1')],
+    ['can\'t be reached', async () => { throw new TypeError('Failed to fetch') }],
+  ] as const)('keeps the session when the check %s', async (_name, check) => {
+    const ended = refuse(check)
+    await expect(qbitClient.setLocation(['h'], '/x')).rejects.toThrow('Cannot write to directory')
+    expect(ended).not.toHaveBeenCalled()
+  })
+})
+
+describe('growingLog', () => {
+  const entry = (id: number, timestamp = 100 + id) => ({ id, timestamp })
+  // Answers as qBittorrent does: the entries with a higher id.
+  const reader = (server: { log: { id: number; timestamp: number }[] }) => {
+    const client = new QueryClient()
+    const load = growingLog(client, ['log'], async known => server.log.filter(e => e.id > known))
+    return async () => { const next = await load(); client.setQueryData(['log'], next); return next }
+  }
+  it('adds the new entries and keeps the same list without any', async () => {
+    const server = { log: [entry(0), entry(1)] }
+    const read = reader(server)
+    const first = await read()
+    expect(await read()).toBe(first)
+    server.log.push(entry(2))
+    expect((await read()).map(e => e.id)).toEqual([0, 1, 2])
+  })
+  it('starts over when qBittorrent has restarted and numbers from 0 again', async () => {
+    const server = { log: [entry(0), entry(1), entry(2)] }
+    const read = reader(server)
+    await read()
+    server.log = [entry(0, 900)]
+    expect(await read()).toEqual([entry(0, 900)])
+    server.log = [0, 1, 2, 3].map(id => entry(id, 2000 + id))
+    expect(await read()).toEqual(server.log)
+  })
+})

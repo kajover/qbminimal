@@ -172,7 +172,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
     // The title's own width, plus its padding (16px), the arrow (14px and its gap), the filter button (20px and its gap), and a margin.
     // A column that neither sorts nor filters needs no room for those.
     [def.id, Math.max(
-      Math.ceil((def.icon ? 16 : textWidth(def.header ?? def.label, 12 * scale)) + 16 + (def.unsorted ? 0 : 18 + 22) + 4),
+      Math.ceil((def.icon ? 16 : textWidth(def.header ?? def.label, 12 * scale)) + 16 + (def.unsorted ? 0 : def.id === 'priority' ? 18 : 18 + 22) + 4),
       // The status column also fits its longest label in this language: 12px text, the badge's
       // padding (12px), the cell's (16px), and a margin.
       def.id === 'state' ? Math.ceil(Math.max(...stateLabels().map(label => textWidth(label, 12 * textScale()))) + 12 + 16 + 4) : 0,
@@ -256,7 +256,8 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
               // The default order, newest first, isn't marked until a sort is picked.
               const sorted = sortField === def.id && !defaultSort
               const { className: dragClass, ...dragProps } = drag.titleProps(def.id)
-              const target = filterTargets.get(def.id)
+              // The queue has no filter button of its own; the sidebar's funnel still offers it.
+              const target = def.id === 'priority' ? undefined : filterTargets.get(def.id)
               const filterButton = target ? <ColumnFilterButton target={target} filter={columnFilters[def.id]} onChange={(filter) => onColumnFilter(def.id, filter)} />
                 : sidebarFilter?.has(def.id) && <SidebarFilterButton label={t('Filter {label}', { label: def.label })} active={sidebarFilter.active(def.id)}>{sidebarFilter.choices(def.id)}</SidebarFilterButton>
               return (
@@ -314,7 +315,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
                   aria-selected={isSelected}
                   aria-current={openHash === torrent.hash ? 'true' : undefined}
                   className={cn(
-                    'group cursor-default border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
+                    'group cursor-pointer border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
                     isSelected && 'bg-muted',
                     openHash === torrent.hash && 'bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
                   )}

@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { parseFilterViews } from '@/lib/filterViews'
 import type { Torrent } from '@/types'
 
 const torrent = (hash: string, name: string, category: string, tags: string): Partial<Torrent> => ({
@@ -116,6 +117,23 @@ describe('the filter sidebar', () => {
     expect(api.createCategory).toHaveBeenCalledWith('Distros', '/data/linux', { incomplete: 'global', downloadPath: '' })
     expect(api.setCategory).toHaveBeenCalledWith(['h0'], 'Distros')
     expect(api.removeCategories).toHaveBeenCalledWith(['Linux'])
+  })
+
+  it('renames a tag in its case only, in the saved views too', async () => {
+    localStorage.setItem('qbminimal.filterViews', JSON.stringify([{ name: 'Mine', filters: { name: '', statuses: [], categories: [], tags: ['iso'], trackers: [] } }]))
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /^iso/ }))
+    fireEvent.contextMenu(within(sidebar).getByText('iso', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }))
+    const dialog = await screen.findByRole('dialog')
+    const name = within(dialog).getByRole('textbox', { name: 'Name' })
+    await userEvent.clear(name)
+    await userEvent.type(name, 'ISO')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    expect(api.addTags).toHaveBeenCalledWith(['h0'], ['ISO'])
+    expect(api.deleteTags).toHaveBeenCalledWith(['iso'])
+    await waitFor(() => expect(parseFilterViews(localStorage.getItem('qbminimal.filterViews'))[0].filters.tags).toEqual(['ISO']))
+    localStorage.removeItem('qbminimal.filterViews')
   })
 
   it('changes only the save path when the name stays', async () => {

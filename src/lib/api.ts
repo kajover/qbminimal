@@ -19,7 +19,7 @@ import type { MainDataUpdate } from './mainData'
 import { flattenRSSTree, listRSSFolders, type RawRSSTree } from './rss'
 import { shareLimitParams, type ShareLimits } from './shareLimits'
 import { categoryParams, type CategoryExtras } from './categoryOptions'
-import { encodeTrackerUrls } from './trackers'
+import { encodeUrls } from './trackers'
 import { applyPeersUpdate, type PeersUpdate } from './peersSync'
 import { demoClient } from './demoClient'
 
@@ -113,7 +113,7 @@ class QbitClient {
     const text = await response.text()
     // qBittorrent also answers 403 to refusals such as "Cannot write to directory", so a 403 ends
     // the session only when the session itself is gone.
-    if (response.status === 401 || (response.status === 403 && !(await this.checkSession()))) {
+    if (response.status === 401 || (response.status === 403 && await this.signedOut())) {
       this.sessionEnded?.()
       throw new ApiError(response.status, 'Your session has ended. Sign in again.')
     }
@@ -145,6 +145,16 @@ class QbitClient {
     try {
       const response = await fetch(`${API_ROOT}/app/version`, { credentials: 'same-origin' })
       return response.ok
+    } catch {
+      return false
+    }
+  }
+
+  // Whether qBittorrent refuses that too. No answer at all, as when it can't be reached, isn't one.
+  private async signedOut(): Promise<boolean> {
+    try {
+      const { status } = await fetch(`${API_ROOT}/app/version`, { credentials: 'same-origin' })
+      return status === 401 || status === 403
     } catch {
       return false
     }
@@ -277,7 +287,7 @@ class QbitClient {
   addTrackers = (hash: string, urls: string) => this.post('torrents/addTrackers', { hash, urls })
   // qBittorrent 5.2 calls the old URL `url`, earlier versions `origUrl`, so both are sent.
   editTracker = (hash: string, url: string, newUrl: string) => this.post('torrents/editTracker', { hash, url, origUrl: url, newUrl })
-  removeTrackers = (hash: string, urls: string[]) => this.post('torrents/removeTrackers', { hash, urls: encodeTrackerUrls(urls) })
+  removeTrackers = (hash: string, urls: string[]) => this.post('torrents/removeTrackers', { hash, urls: encodeUrls(urls) })
 
   // With the list from the last refresh, qBittorrent sends only what changed since.
   async getTorrentPeers(hash: string, previous?: TorrentPeers): Promise<TorrentPeers> {
@@ -288,9 +298,10 @@ class QbitClient {
     this.post<Record<string, { added: number; failed: number }>>('torrents/addPeers', { hashes: many(hashes), peers: many(peers) })
 
   getWebSeeds = (hash: string) => this.get<WebSeed[]>('torrents/webseeds', { hash })
-  addWebSeeds = (hash: string, urls: string[]) => this.post('torrents/addWebSeeds', { hash, urls: many(urls) })
-  editWebSeed = (hash: string, origUrl: string, newUrl: string) => this.post('torrents/editWebSeed', { hash, origUrl, newUrl })
-  removeWebSeeds = (hash: string, urls: string[]) => this.post('torrents/removeWebSeeds', { hash, urls: many(urls) })
+  // qBittorrent percent-decodes these too, so a %20 sent as it is would arrive as a space and be refused.
+  addWebSeeds = (hash: string, urls: string[]) => this.post('torrents/addWebSeeds', { hash, urls: encodeUrls(urls) })
+  editWebSeed = (hash: string, origUrl: string, newUrl: string) => this.post('torrents/editWebSeed', { hash, origUrl: encodeUrls([origUrl]), newUrl: encodeUrls([newUrl]) })
+  removeWebSeeds = (hash: string, urls: string[]) => this.post('torrents/removeWebSeeds', { hash, urls: encodeUrls(urls) })
 
   // --- Categories and tags ---
 

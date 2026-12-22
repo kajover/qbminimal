@@ -456,7 +456,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
               // The part of the form that gives way so the whole form fits the window. It scrolls as
               // one, so a long torrent name scrolls away with the files instead of crowding them out;
               // with the list open it keeps 10rem when the window is short.
-              <div className="relative flex min-h-0 flex-col gap-2 overflow-y-auto rounded-md border p-3 text-sm has-[ul]:min-h-40">
+              <div className="relative flex min-h-0 flex-col gap-2 overflow-y-auto rounded-md border p-3 text-sm has-[[role=list]]:min-h-40">
                 {!activeMetadata ? (
                   <div className="flex flex-wrap items-center gap-2" aria-live="polite">
                     {fetchingMetadata ? (
@@ -547,7 +547,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   </Field>
                 )}
 
-                {sourceCount <= 1 && (
+                {/* A name already typed stays in sight with more torrents, so it can be taken out. */}
+                {(sourceCount <= 1 || options.rename.trim() !== '') && (
                   <Field label={t('Rename torrent (blank = keep its name)')} htmlFor="add-rename">
                     <Input id="add-rename" value={options.rename} onChange={(e) => set('rename', e.target.value)} className="h-9" />
                   </Field>

@@ -184,6 +184,12 @@ export function TrackerUrlList({ value }: { value: unknown }) {
   return list ? <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-all rounded-md bg-muted p-2 text-xs">{list}</pre> : <p className="text-xs text-muted-foreground">{t('Nothing downloaded yet')}</p>
 }
 
+// An expiry out of a date's range shows an empty field instead of breaking the page.
+const dateOf = (seconds: number) => {
+  const date = new Date(seconds * 1000)
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
+}
+
 const emptyCookie = (): Cookie => ({ name: '', domain: '', path: '/', value: '', expirationDate: Math.floor(Date.now() / 1000) + 365 * 86400 })
 
 // Saved straight away with its own button, since qBittorrent keeps cookies apart from the other settings.
@@ -225,7 +231,7 @@ export function CookiesEditor() {
           <Input {...NO_AUTOFILL}
             aria-label={t('Cookie expiry date')}
             type="date"
-            value={new Date(row.expirationDate * 1000).toISOString().slice(0, 10)}
+            value={dateOf(row.expirationDate)}
             onChange={(e) => update(i, { expirationDate: Math.floor(new Date(e.target.value).getTime() / 1000) || row.expirationDate })}
             className="h-8 text-sm"
           />

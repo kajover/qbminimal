@@ -40,7 +40,8 @@ export interface ListShortcuts {
 export function useListShortcuts(keys: ListShortcuts) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (!isListShortcut(event)) return
+      // An Escape that closed a menu or a popup is used up. It may be gone from the page already.
+      if (event.defaultPrevented || !isListShortcut(event)) return
       const mod = event.metaKey || event.ctrlKey
       const plain = !mod && !event.altKey && !event.shiftKey
       // Actions on the selection take Option or Alt, so no key alone runs one by accident. Read

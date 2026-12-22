@@ -39,7 +39,8 @@ export function useRowWindow(scroller: RefObject<HTMLElement | null>, count: num
   if (!windowed) return { start: 0, end: count, before: 0, after: 0 }
   // Before the first measurement, a screenful of rows from the top.
   const shown = Math.ceil((view.height || 1000) / view.row)
-  const first = Math.round(view.top / view.row)
+  // Never past the end: a list that got shorter while scrolled far down would show nothing.
+  const first = Math.min(Math.round(view.top / view.row), Math.max(0, count - shown))
   const start = Math.max(0, first - (view.up ? AHEAD_ROWS : EXTRA_ROWS))
   const end = Math.min(count, first + shown + (view.up ? EXTRA_ROWS : AHEAD_ROWS))
   return { start, end, before: start * view.row, after: (count - end) * view.row }

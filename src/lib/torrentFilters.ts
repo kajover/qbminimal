@@ -79,6 +79,16 @@ export function withChoice(filters: TorrentFilters, list: FilterList, value: str
   }
 }
 
+// A renamed choice stays picked or excluded under its new name, and a deleted one (no new name) is let
+// go, or it would hide every torrent. A category's subcategories move, or go, with it.
+export function renameChoice(filters: TorrentFilters, list: FilterList, from: string, to: string | null): TorrentFilters {
+  const values = [...filters[list] as string[], ...filters.excluded?.[list] ?? []]
+  return values.filter(value => value === from || (list === 'categories' && value.startsWith(`${from}/`))).reduce((current, value) => {
+    const without = withChoice(current, list, value, null)
+    return to === null ? without : withChoice(without, list, to + value.slice(from.length), choiceState(filters, list, value))
+  }, filters)
+}
+
 // How many choices a list has picked or excluded.
 export const chosenCount = (filters: TorrentFilters, list: FilterList) => (filters[list] as string[]).length + (filters.excluded?.[list]?.length ?? 0)
 
@@ -176,9 +186,9 @@ function matchesStatus(torrent: Torrent, status: StatusFilter): boolean {
       return state === 'error' || state === 'missingFiles'
     case 'trackerError':
       return !!torrent.has_tracker_error
-    // Problems reaching the tracker at all, like a timeout.
     case 'unregistered':
       return torrent.tracker_issue === 'unregistered'
+    // Problems reaching the tracker at all, like a timeout.
     case 'trackerDown':
       return !!torrent.has_other_announce_error || torrent.tracker_issue === 'down'
     case 'trackerWarning':
@@ -308,8 +318,9 @@ export function countFilterOptions(torrents: Torrent[], hosts: Map<string, Set<s
   const counts: FilterCounts = {
     all: torrents.length,
     status: Object.fromEntries(STATUS_FILTERS.map(({ value }) => [value, 0])) as Record<StatusFilter, number>,
-    category: {},
-    tag: {},
+    // Without Object's own names, or a tag called "constructor" would count wrong.
+    category: Object.create(null) as Record<string, number>,
+    tag: Object.create(null) as Record<string, number>,
     tracker: Object.fromEntries([...hosts].map(([host, hashes]) => [host, hashes.size])),
     trackerless: 0,
   }

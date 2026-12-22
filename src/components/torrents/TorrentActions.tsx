@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { useApiFeature, useCategories, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
+import { useIncognito } from '@/lib/incognito'
 import { parseTags } from '@/lib/torrentFilters'
 import { toast } from '@/hooks/use-toast'
 import { DetailsHeading } from './DetailsHeading'
@@ -59,7 +60,7 @@ const SMALL = 'h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5'
 
 const toKiB = (bytes: number) => (bytes > 0 ? String(Math.round(bytes / 1024)) : '0')
 
-function FieldForm({ id, label, value, onChange, onSave, type = 'text', placeholder, pending, className, saveLabel, saveIcon: SaveIcon = Check }: {
+function FieldForm({ id, label, value, onChange, onSave, type = 'text', placeholder, pending, off, className, saveLabel, saveIcon: SaveIcon = Check }: {
   id: string
   // The button's name and icon, when saving does more than save, such as moving files.
   saveLabel?: string
@@ -73,6 +74,8 @@ function FieldForm({ id, label, value, onChange, onSave, type = 'text', placehol
   type?: string
   placeholder?: string
   pending: boolean
+  // Why it can't be changed now, if it can't.
+  off?: string
 }) {
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -83,8 +86,8 @@ function FieldForm({ id, label, value, onChange, onSave, type = 'text', placehol
     <form onSubmit={submit} className={cn('space-y-1', className)}>
       <Label htmlFor={id} className="text-xs text-muted-foreground">{label}</Label>
       <div className="flex gap-2">
-        <Input id={id} type={type} min={type === 'number' ? 0 : undefined} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className="h-7 text-xs" />
-        <Button type="submit" size="sm" variant="outline" className={SMALL} disabled={pending}><SaveIcon />{saveLabel ?? t('Save')}</Button>
+        <Input id={id} type={type} min={type === 'number' ? 0 : undefined} value={value} placeholder={placeholder} disabled={!!off} title={off} onChange={(e) => onChange(e.target.value)} className="h-7 text-xs" />
+        <Button type="submit" size="sm" variant="outline" className={SMALL} disabled={pending || !!off} title={off}><SaveIcon />{saveLabel ?? t('Save')}</Button>
       </div>
     </form>
   )
@@ -97,6 +100,8 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   const action = useTorrentAction()
   const { data: categories } = useCategories()
   const canComment = useApiFeature('setComment')
+  // The name and comment shown are stand-ins then, and saving them would replace the real ones.
+  const incognito = useIncognito()
   const [name, setName] = useState(torrent.name)
   const [location, setLocation] = useState(torrent.save_path)
   const [tags, setTags] = useState(parseTags(torrent.tags).join(', '))
@@ -267,10 +272,10 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       </div>
 
       <FieldForm id="torrent-tags" className="w-full @md:w-80" label={t('Tags, separated by commas')} value={tags} onChange={setTags} onSave={saveTags} pending={action.isPending} />
-      <FieldForm id="torrent-name" className="w-full @md:w-[26rem]" label={t('Name')} value={name} onChange={setName} pending={action.isPending} onSave={() => run(() => qbitClient.renameTorrent(torrent.hash, name.trim()), t('Renamed'), t('Failed to rename'))} />
+      <FieldForm id="torrent-name" className="w-full @md:w-[26rem]" label={t('Name')} off={incognito ? t('Renaming is off in incognito mode') : undefined} value={name} onChange={setName} pending={action.isPending} onSave={() => run(() => qbitClient.renameTorrent(torrent.hash, name.trim()), t('Renamed'), t('Failed to rename'))} />
       <FieldForm id="torrent-location" className="w-full @md:w-[26rem]" label={t('Move files to')} saveLabel={t('Move')} saveIcon={FolderInput} value={location} onChange={setLocation} pending={action.isPending} onSave={() => run(() => qbitClient.setLocation(hashes, location.trim()), t('Move started'), t('Failed to move'))} />
       <FieldForm id="torrent-download-path" className="w-full @md:w-[26rem]" label={t('Folder for incomplete files (blank = save location)')} value={downloadPath} onChange={setDownloadPath} pending={action.isPending} onSave={() => run(() => qbitClient.setDownloadPath(hashes, downloadPath.trim()), t('Incomplete files folder saved'), t('Failed to save incomplete files folder'))} />
-      {torrent.comment !== undefined && (
+      {torrent.comment !== undefined && !incognito && (
         // A row of its own, with room for a few lines.
         <form className="w-full max-w-3xl space-y-1" onSubmit={(e) => { e.preventDefault(); void run(() => qbitClient.setComment(hashes, comment.trim()), t('Comment saved'), t('Failed to save comment')) }}>
           <Label htmlFor="torrent-comment" className="text-xs text-muted-foreground">{canComment ? t('Comment') : t('Comment (changing it needs qBittorrent 5.2 or newer)')}</Label>

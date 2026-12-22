@@ -238,6 +238,7 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
     case 'downloaded': return torrent.downloaded ?? torrent.total_downloaded ?? 0
     // Unknown queue positions and limits (-1 or 0) sort after real ones.
     case 'priority': return torrent.priority > 0 ? torrent.priority : Number.MAX_SAFE_INTEGER
+    case 'dl_limit': case 'up_limit': return torrent[id] > 0 ? torrent[id] : Number.MAX_SAFE_INTEGER
     // Infinite popularity (-1) sorts above every number, and none known below.
     case 'popularity': return torrent.popularity === undefined ? -2 : torrent.popularity < 0 ? Number.MAX_SAFE_INTEGER : torrent.popularity
     case 'ratio_limit': {

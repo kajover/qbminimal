@@ -67,6 +67,11 @@ describe('sorting', () => {
     expect(compareTorrents(t({ priority: -1 }), t({ priority: 3 }), 'priority')).toBeGreaterThan(0)
   })
 
+  it('puts unlimited speeds after every limit', () => {
+    expect(compareTorrents(t({ dl_limit: 0 }), t({ dl_limit: 1024 }), 'dl_limit')).toBeGreaterThan(0)
+    expect(compareTorrents(t({ up_limit: -1 }), t({ up_limit: 1024 }), 'up_limit')).toBeGreaterThan(0)
+  })
+
   it('ranks infinite popularity highest and unknown lowest', () => {
     expect(compareTorrents(t({ popularity: -1 }), t({ popularity: 40 }), 'popularity')).toBeGreaterThan(0)
     expect(compareTorrents(t({}), t({ popularity: 0 }), 'popularity')).toBeLessThan(0)

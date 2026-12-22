@@ -272,16 +272,19 @@ export const useRemoveRSSRule = () => useServerChange((name: string) => qbitClie
 // --- Logs ---
 
 // After the first fetch only entries newer than the last one held are asked for, and added to it.
-// A restart of qBittorrent numbers its log from 0 again, but it also ends the sign-in, which
-// clears these lists.
 // qBittorrent keeps this many of each log and drops older ones; so does the list held here, which
 // otherwise would grow for as long as the page stays open.
 const LOG_LIMIT = 20_000
-function growingLog<T extends { id: number }>(client: QueryClient, queryKey: QueryKey, load: (lastKnownId: number) => Promise<T[]>) {
+export function growingLog<T extends { id: number; timestamp: number }>(client: QueryClient, queryKey: QueryKey, load: (lastKnownId: number) => Promise<T[]>) {
   return async () => {
     const held = client.getQueryData<T[]>(queryKey)
-    const fresh = await load(held?.at(-1)?.id ?? -1)
-    return held ? (fresh.length ? [...held, ...fresh].slice(-LOG_LIMIT) : held) : fresh
+    const last = held?.at(-1)
+    if (!held || !last) return load(-1)
+    // The newest entry held is asked for again: without it, qBittorrent has restarted and numbers
+    // its log from 0, so the whole log is read anew.
+    const [same, ...fresh] = await load(last.id - 1)
+    if (same?.id !== last.id || same.timestamp !== last.timestamp) return load(-1)
+    return fresh.length ? [...held, ...fresh].slice(-LOG_LIMIT) : held
   }
 }
 export function useLogs(levels: LogLevels) {

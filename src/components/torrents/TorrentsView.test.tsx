@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -236,5 +236,36 @@ describe('the torrent list', () => {
     expect(within(menu).getByText('2 torrents')).toBeTruthy()
     await user.click(within(menu).getByRole('menuitem', { name: 'Stop' }))
     expect(api.pauseTorrents).toHaveBeenCalledWith(['h0', 'h2'])
+  })
+
+  it('Esc closes an open menu or popup first, keeping the selection and the details', async () => {
+    await renderView()
+    const user = userEvent.setup()
+    await user.click(row('alpha'))
+    await screen.findByRole('region', { name: 'Torrent details' })
+    fireEvent.contextMenu(row('alpha'))
+    await screen.findByRole('menu')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(selectedNames()).toEqual(['alpha'])
+    expect(screen.queryByRole('region', { name: 'Torrent details' })).not.toBeNull()
+    // In a browser the menu can be gone before the list hears the key, which says it was used.
+    const used = createEvent.keyDown(document.body, { key: 'Escape' })
+    used.preventDefault()
+    fireEvent(document.body, used)
+    expect(selectedNames()).toEqual(['alpha'])
+    expect(screen.queryByRole('region', { name: 'Torrent details' })).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Filter Size' }))
+    await screen.findByRole('dialog')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(selectedNames()).toEqual(['alpha'])
+    expect(screen.queryByRole('region', { name: 'Torrent details' })).not.toBeNull()
+  })
+
+  it('has no filter button in the queue column', async () => {
+    await renderView()
+    expect(screen.getAllByRole('button', { name: /^Filter / }).length).toBeGreaterThan(3)
+    expect(screen.queryByRole('button', { name: 'Filter Queue' })).toBeNull()
   })
 })

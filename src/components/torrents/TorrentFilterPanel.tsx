@@ -14,7 +14,7 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { readStored, writeStored } from '@/lib/storage'
 import { renameCategory, renameTag } from '@/lib/renameLabels'
-import { getTrackerHost, choiceState, chosenCount, parseTags, STATUS_FILTERS, TRACKERLESS, UNCATEGORIZED, UNTAGGED, withChoice, type ChoiceState, type FilterList } from '@/lib/torrentFilters'
+import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STATUS_FILTERS, TRACKERLESS, UNCATEGORIZED, UNTAGGED, type FilterList } from '@/lib/torrentFilters'
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
@@ -134,9 +134,10 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
   const limitsSupported = useApiFeature('categoryShareLimits')
   const run = (work: () => Promise<unknown>, failed: string, done: string, after?: () => void) =>
     action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.(); onClose() }, () => undefined)
-  const clash = (list: string[], from?: string) => {
+  // Only a tag or view can change just its case: a category's folder would be the same one on some disks.
+  const clash = (list: string[], from?: string, caseOnly = false) => {
     const wanted = name.trim()
-    return wanted !== from && list.some(existing => existing.toLowerCase() === wanted.toLowerCase())
+    return wanted !== from && list.some(existing => !(caseOnly && existing === from) && existing.toLowerCase() === wanted.toLowerCase())
   }
 
   const submit = (e: FormEvent) => {
@@ -167,11 +168,11 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
     } else if (prompt.kind === 'editTag') {
       if (!wanted || wanted.includes(',')) return void toast.error(t('Enter at least one tag'))
       if (wanted === prompt.name) return onClose()
-      if (clash(taken.tags, prompt.name)) return void toast.error(t('There is already a tag called {name}', { name: wanted }))
+      if (clash(taken.tags, prompt.name, true)) return void toast.error(t('There is already a tag called {name}', { name: wanted }))
       void run(() => renameTag(qbitClient, torrents, prompt.name, wanted), t('Failed to rename tag'), t('Tag renamed'), () => onRenamed('tags', prompt.name, wanted))
     } else if (prompt.kind === 'renameView') {
       if (!wanted) return
-      if (clash(taken.views, prompt.name)) return void toast.error(t('There is already a view called {name}', { name: wanted }))
+      if (clash(taken.views, prompt.name, true)) return void toast.error(t('There is already a view called {name}', { name: wanted }))
       onRenameView(prompt.name, wanted)
       onClose()
     } else if (prompt.kind === 'deleteView') {
@@ -343,7 +344,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   }
   // A deleted category, tag or tracker can't stay chosen, or it would hide every torrent.
   const forget = (key: FilterList, values: string[]) => {
-    const next = values.reduce((current, value) => (choiceState(current, key, value) ? withChoice(current, key, value, null) : current), filters)
+    const next = values.reduce((current, value) => renameChoice(current, key, value, null), filters)
     if (next !== filters) list.applyFilters(next)
   }
   // The quick search narrows the views by name too.
@@ -353,10 +354,15 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
     saveFilterViews(next)
     onViewsChange(next)
   }
-  // A renamed category or tag stays picked, or excluded, under its new name.
+  // A renamed category or tag stays picked, or excluded, under its new name, in the saved views too.
   const renamed = (key: FilterList, from: string, to: string) => {
-    const state: ChoiceState = choiceState(filters, key, from)
-    if (state) list.applyFilters(withChoice(withChoice(filters, key, from, null), key, to, state))
+    const next = renameChoice(filters, key, from, to)
+    if (next !== filters) list.applyFilters(next)
+    const nextViews = views.map(view => {
+      const changed = renameChoice(view.filters, key, from, to)
+      return changed === view.filters ? view : { ...view, filters: changed }
+    })
+    if (nextViews.some((view, i) => view !== views[i])) changeViews(nextViews)
   }
   const renameView = (from: string, to: string) => changeViews(views.map(view => (view.name === from ? { ...view, name: to } : view)))
   const updateView = (name: string) => {
