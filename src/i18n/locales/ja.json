@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "{name} の削除予約をキャンセルしました",
   "Scheduled deletes cancelled: {count}": "削除予約をキャンセルしたトレント: {count}",
   "Share settings between browsers": "ブラウザー間で設定を共有",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "テーマ、言語、列、ビュー、レイアウトを qBittorrent に保存します。スマートフォンはスマートフォン同士、パソコンとタブレットは互いに共有します。"
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "テーマ、言語、列、ビュー、レイアウトを qBittorrent に保存します。スマートフォンはスマートフォン同士、パソコンとタブレットは互いに共有します。",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "名前を変更できません: 空になる名前か、ほかと同じになる名前があります。赤で表示されています。",
+  "Enter a folder. Without one, this entry isn't saved.": "フォルダーを入力してください。入力しないと、この項目は保存されません。",
+  "Enter the folder to save to.": "保存先のフォルダーを入力してください。",
+  "Searches all your plugins at once. The results show here.": "すべてのプラグインを一度に検索します。結果はここに表示されます。"
 }

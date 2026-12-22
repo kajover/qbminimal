@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Ütemezett törlés megszüntetve: {name}",
   "Scheduled deletes cancelled: {count}": "Megszüntetett ütemezett törlések: {count}",
   "Share settings between browsers": "Beállítások megosztása a böngészők között",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "A témát, a nyelvet, az oszlopokat, a nézeteket és az elrendezést a qBittorrentben tárolja. A telefonok a telefonokkal, a számítógépek és táblagépek egymással osztják meg."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "A témát, a nyelvet, az oszlopokat, a nézeteket és az elrendezést a qBittorrentben tárolja. A telefonok a telefonokkal, a számítógépek és táblagépek egymással osztják meg.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Nem nevezhető át: néhány név üres vagy egy másikkal azonos lenne. Ezek pirossal vannak jelölve.",
+  "Enter a folder. Without one, this entry isn't saved.": "Adjon meg egy mappát. Enélkül ez a bejegyzés nem lesz mentve.",
+  "Enter the folder to save to.": "Adja meg a mappát, ahová menteni kell.",
+  "Searches all your plugins at once. The results show here.": "Az összes bővítményben egyszerre keres. A találatok itt jelennek meg."
 }

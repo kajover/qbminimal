@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "המחיקה המתוזמנת בוטלה עבור {name}",
   "Scheduled deletes cancelled: {count}": "מחיקות מתוזמנות שבוטלו: {count}",
   "Share settings between browsers": "שיתוף הגדרות בין דפדפנים",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "שומר את ערכת הנושא, השפה, העמודות, התצוגות והפריסה ב-qBittorrent. טלפונים משתפים את שלהם עם טלפונים, ומחשבים וטאבלטים זה עם זה."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "שומר את ערכת הנושא, השפה, העמודות, התצוגות והפריסה ב-qBittorrent. טלפונים משתפים את שלהם עם טלפונים, ומחשבים וטאבלטים זה עם זה.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "לא ניתן לשנות שם: חלק מהשמות יהיו ריקים או זהים לשם אחר. הם מסומנים באדום.",
+  "Enter a folder. Without one, this entry isn't saved.": "יש להזין תיקייה. בלעדיה הרשומה לא נשמרת.",
+  "Enter the folder to save to.": "יש להזין את התיקייה לשמירה.",
+  "Searches all your plugins at once. The results show here.": "מחפש בכל התוספים שלך בבת אחת. התוצאות מופיעות כאן."
 }

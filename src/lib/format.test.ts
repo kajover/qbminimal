@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { formatBytes, formatDateTime, formatDuration } from './format'
+import { formatAgo, formatBytes, formatDateTime, formatDuration } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
   for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
+})
+
+it('says how long ago for the last day, then gives the date', () => {
+  const now = Date.UTC(2026, 11, 22, 12) / 1000
+  expect(formatAgo(now - 5, now)).toBe('1 minute ago')
+  expect(formatAgo(now - 2.9 * 3600, now)).toBe('2 hours ago')
+  for (const then of [now - 86400, now + 600]) expect(formatAgo(then, now)).toBe(formatDateTime(then))
 })
 
 describe('formatDuration', () => {

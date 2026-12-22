@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { planRenames, renameEntries, type RenameOptions } from './multiRename'
+import { planRenames, renameClashes, renameEntries, renameOrder, type RenameOptions } from './multiRename'
 
 const options = (extra: Partial<RenameOptions>): RenameOptions => ({
   search: '', replacement: '', useRegex: false, allOccurrences: false, caseSensitive: false,
@@ -30,6 +30,24 @@ describe('multi-rename', () => {
   it('renames folders when asked', () => {
     const plan = planRenames(renameEntries(files), options({ search: 'Show', replacement: 'Series', caseSensitive: true, includeFiles: false, includeFolders: true }))
     expect(plan).toEqual([{ path: 'Show', folder: true, name: 'Show', newName: 'Series', newPath: 'Series' }])
+  })
+
+  it('finds names that would be the same or empty', () => {
+    const clashes = (paths: string[], extra: Partial<RenameOptions>) => { const entries = renameEntries(paths); return [...renameClashes(entries, planRenames(entries, options(extra)))] }
+    expect(clashes(files, { search: '\\d+(?=\\.mkv)', replacement: '', useRegex: true })).toEqual(['Show/Show.S01E01.mkv', 'Show/Show.S01E02.mkv'])
+    // One that isn't renamed already has the name.
+    expect(clashes(['a.txt', 'b.txt'], { search: 'a', replacement: 'b', part: 'name' })).toEqual(['a.txt'])
+    expect(clashes(['notes'], { search: 'notes' })).toEqual(['notes'])
+    // The same name in another folder is fine, and so is one that's freed.
+    expect(clashes(['x/a', 'y/b'], { search: 'a', replacement: 'b' })).toEqual([])
+    expect(clashes(['1', '2'], { search: '\\d', replacement: '$d', useRegex: true, numberFrom: 2 })).toEqual([])
+  })
+
+  it('renames what a folder holds first, and frees a name before it is taken', () => {
+    const order = (paths: string[], extra: Partial<RenameOptions>) => renameOrder(planRenames(renameEntries(paths), options({ useRegex: true, ...extra }))).map(entry => entry.path)
+    expect(order(['1', '2', '3'], { search: '\\d', replacement: '$d', numberFrom: 2 })).toEqual(['3', '2', '1'])
+    expect(order(['2', '3', '4'], { search: '\\d', replacement: '$d', numberFrom: 1 })).toEqual(['2', '3', '4'])
+    expect(order(['s/s1', 's/t/s2'], { search: 's', replacement: 'x', includeFolders: true })).toEqual(['s/t/s2', 's/s1', 's'])
   })
 
   it('makes no plan from an invalid regular expression', () => {

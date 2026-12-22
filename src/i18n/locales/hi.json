@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "{name} के लिए शेड्यूल किया डिलीट रद्द किया गया",
   "Scheduled deletes cancelled: {count}": "रद्द किए गए शेड्यूल्ड डिलीट: {count}",
   "Share settings between browsers": "ब्राउज़रों के बीच सेटिंग साझा करें",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "थीम, भाषा, कॉलम, दृश्य और लेआउट को qBittorrent में रखता है। फ़ोन अपनी सेटिंग फ़ोनों के साथ, और कंप्यूटर व टैबलेट एक-दूसरे के साथ साझा करते हैं।"
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "थीम, भाषा, कॉलम, दृश्य और लेआउट को qBittorrent में रखता है। फ़ोन अपनी सेटिंग फ़ोनों के साथ, और कंप्यूटर व टैबलेट एक-दूसरे के साथ साझा करते हैं।",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "नाम नहीं बदला जा सकता: कुछ नाम खाली या किसी दूसरे के समान हो जाएँगे। वे लाल रंग में चिह्नित हैं।",
+  "Enter a folder. Without one, this entry isn't saved.": "एक फ़ोल्डर दर्ज करें। इसके बिना यह प्रविष्टि सहेजी नहीं जाती।",
+  "Enter the folder to save to.": "वह फ़ोल्डर दर्ज करें जिसमें सहेजना है।",
+  "Searches all your plugins at once. The results show here.": "आपके सभी प्लगइन में एक साथ खोजता है। परिणाम यहाँ दिखते हैं।"
 }

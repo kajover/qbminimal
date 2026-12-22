@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "حذف زمان‌بندی‌شدهٔ {name} لغو شد",
   "Scheduled deletes cancelled: {count}": "حذف‌های زمان‌بندی‌شدهٔ لغوشده: {count}",
   "Share settings between browsers": "اشتراک تنظیمات بین مرورگرها",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "پوسته، زبان، ستون‌ها، نماها و چیدمان را در qBittorrent نگه می‌دارد. تلفن‌ها تنظیمات خود را با تلفن‌ها و رایانه‌ها و تبلت‌ها با یکدیگر به اشتراک می‌گذارند."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "پوسته، زبان، ستون‌ها، نماها و چیدمان را در qBittorrent نگه می‌دارد. تلفن‌ها تنظیمات خود را با تلفن‌ها و رایانه‌ها و تبلت‌ها با یکدیگر به اشتراک می‌گذارند.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "تغییر نام ممکن نیست: برخی نام‌ها خالی یا مانند نامی دیگر می‌شوند. آن‌ها با رنگ قرمز مشخص شده‌اند.",
+  "Enter a folder. Without one, this entry isn't saved.": "یک پوشه وارد کنید. بدون آن، این مورد ذخیره نمی‌شود.",
+  "Enter the folder to save to.": "پوشه‌ای را که باید در آن ذخیره شود وارد کنید.",
+  "Searches all your plugins at once. The results show here.": "همهٔ افزونه‌های شما را یک‌جا جستجو می‌کند. نتایج اینجا نمایش داده می‌شوند."
 }

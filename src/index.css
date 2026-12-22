@@ -50,7 +50,7 @@
   --secondary: oklch(0.965 0.002 260);
   --secondary-foreground: var(--primary);
   --muted: oklch(0.965 0.002 260);
-  --muted-foreground: oklch(0.54 0.006 260);
+  --muted-foreground: oklch(0.51 0.006 260);
   --accent: oklch(0.955 0.003 260);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.58 0.22 27);
@@ -232,35 +232,37 @@
 /* The app's colors. Every green, blue, yellow, amber, orange, red and sky shade is one of the
    Okabe–Ito colors, made to stay apart with any kind of color blindness: green is bluish green,
    blue stays blue, yellow, amber and orange are orange, red is vermillion. Checked with the
-   dataviz palette validator: the four status colors keep a CVD separation of at least 11
-   (deutan, protan, tritan) in both themes. Dark mode uses lighter versions for contrast on the
-   dark background. Amber 700 stays darker, for the stripes on pieces being downloaded. Switches
+   dataviz palette validator: the 500 shades of the four status colors keep a CVD separation of at
+   least 11 (deutan, protan, tritan) in both themes. Text in light mode uses the darker 600 and 700
+   shades, for a contrast of 4.5. They are harder to tell apart, so the icon, tint or border beside
+   them keeps the 500 shade and a word says the same. Dark mode uses lighter versions, and a lighter
+   blue 400 for text. Amber 700 stays darker, for the stripes on pieces being downloaded. Switches
    keep the system's own color (.switch below). */
 :root {
   --color-green-400: #009e73;
   --color-green-500: #009e73;
-  --color-green-600: #009e73;
-  --color-green-700: #009e73;
+  --color-green-600: #007453;
+  --color-green-700: #007453;
   --color-blue-400: #0072b2;
   --color-blue-500: #0072b2;
-  --color-blue-600: #0072b2;
-  --color-blue-700: #0072b2;
+  --color-blue-600: #005c94;
+  --color-blue-700: #005c94;
   --color-yellow-400: #e69f00;
   --color-yellow-500: #e69f00;
-  --color-yellow-600: #e69f00;
-  --color-yellow-700: #e69f00;
+  --color-yellow-600: #966c00;
+  --color-yellow-700: #966c00;
   --color-amber-400: #e69f00;
   --color-amber-500: #e69f00;
-  --color-amber-600: #e69f00;
-  --color-amber-700: #a86f00;
+  --color-amber-600: #966c00;
+  --color-amber-700: #8a5f00;
   --color-orange-400: #e69f00;
   --color-orange-500: #e69f00;
-  --color-orange-600: #e69f00;
-  --color-orange-700: #e69f00;
+  --color-orange-600: #966c00;
+  --color-orange-700: #966c00;
   --color-red-400: #d55e00;
   --color-red-500: #d55e00;
-  --color-red-600: #d55e00;
-  --color-red-700: #d55e00;
+  --color-red-600: #a83200;
+  --color-red-700: #a83200;
   --color-sky-400: #56b4e9;
   --color-sky-500: #56b4e9;
   --color-sky-600: #56b4e9;
@@ -271,7 +273,7 @@
   --color-green-500: #22b68c;
   --color-green-600: #22b68c;
   --color-green-700: #22b68c;
-  --color-blue-400: #3a9ad4;
+  --color-blue-400: #5aaee0;
   --color-blue-500: #3a9ad4;
   --color-blue-600: #3a9ad4;
   --color-blue-700: #3a9ad4;
@@ -431,6 +433,18 @@
 :root:not([data-pointer]) .switch:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* A small button's place to tap reaches past it on touch screens. Nothing moves or looks larger. */
+@media (pointer: coarse) {
+  .tap-area {
+    position: relative;
+  }
+  .tap-area::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
 }
 
 /* Monochrome under Settings > App: torrents' statuses and speeds lose their colors and read like

@@ -28,6 +28,20 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
     if (valueKey !== seen.sent) setRows(dirs)
   }
 
+  // The box being typed in isn't marked as empty yet. A new row starts in its own.
+  const [typing, setTyping] = useState('')
+  const leave = (name: string) => {
+    const mark = () => setTyping(current => (current === name ? '' : current))
+    // The note moves what's below it, so it waits for the click that left the box to land.
+    if ('pointer' in document.documentElement.dataset) window.addEventListener('click', () => setTimeout(mark), { once: true })
+    else mark()
+  }
+  const box = (name: string, text: string) => {
+    const missing = !text.trim() && typing !== name && !disabled
+    return { missing, props: { ...NO_AUTOFILL, value: text, disabled, onFocus: () => setTyping(name), onBlur: () => leave(name), 'aria-invalid': missing, 'aria-describedby': missing ? `watched-${name}` : undefined, className: 'h-8 text-sm' } }
+  }
+  const missingNote = (name: string, text: string) => <p id={`watched-${name}`} className="text-xs text-destructive">{text}</p>
+
   const update = (next: [string, WatchTarget][]) => {
     setRows(next)
     const changed = Object.fromEntries(next.filter(([path]) => path.trim()).map(([path, target]) => [path.trim(), target]))
@@ -38,14 +52,18 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
   return (
     <div className="space-y-2">
       {rows.length === 0 && <p className="text-xs text-muted-foreground">{t('No watched folders')}</p>}
-      {rows.map(([path, target], i) => (
+      {rows.map(([path, target], i) => {
+        const folder = box(`path-${i}`, path)
+        const other = typeof target === 'string' ? box(`target-${i}`, target) : null
+        return (
         <div key={i} className="space-y-1 rounded-md border p-2">
           <div className="flex gap-2">
-            <Input {...NO_AUTOFILL} aria-label={t('Watched folder')} placeholder={t('Folder to watch')} value={path} disabled={disabled} onChange={(e) => update(rows.map((row, j) => (j === i ? [e.target.value, row[1]] : row)))} className="h-8 text-sm" />
+            <Input {...folder.props} autoFocus={typing === `path-${i}`} aria-label={t('Watched folder')} placeholder={t('Folder to watch')} onChange={(e) => update(rows.map((row, j) => (j === i ? [e.target.value, row[1]] : row)))} />
             <Button type="button" size="icon" variant="ghost" className="size-8 shrink-0" aria-label={t('Remove watched folder')} disabled={disabled} onClick={() => update(rows.filter((_, j) => j !== i))}>
               <Trash2 className="size-4" />
             </Button>
           </div>
+          {folder.missing && missingNote(`path-${i}`, t('Enter a folder. Without one, this entry isn\'t saved.'))}
           <select
             aria-label={t('Save torrents from this folder to')}
             value={typeof target === 'string' ? 'other' : String(target)}
@@ -57,12 +75,14 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
             <option value="1">{t('Save to the default save path')}</option>
             <option value="other">{t('Save to another folder')}</option>
           </select>
-          {typeof target === 'string' && (
-            <Input {...NO_AUTOFILL} aria-label={t('Save folder')} placeholder={t('Save folder')} value={target} disabled={disabled} onChange={(e) => update(rows.map((row, j) => (j === i ? [row[0], e.target.value] : row)))} className="h-8 text-sm" />
+          {other && (
+            <Input {...other.props} aria-label={t('Save folder')} placeholder={t('Save folder')} onChange={(e) => update(rows.map((row, j) => (j === i ? [row[0], e.target.value] : row)))} />
           )}
+          {other?.missing && missingNote(`target-${i}`, t('Enter the folder to save to.'))}
         </div>
-      ))}
-      <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => update([...rows, ['', 0]])}>
+        )
+      })}
+      <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => { setTyping(`path-${rows.length}`); update([...rows, ['', 0]]) }}>
         <Plus className="me-1 size-4" />{' '}{t('Add folder')}
       </Button>
     </div>

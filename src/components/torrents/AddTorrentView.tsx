@@ -33,6 +33,7 @@ import { onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
 import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
+import { useRemembered } from '@/hooks/useRemembered'
 import { t } from '@/i18n'
 
 const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
@@ -422,7 +423,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   <Upload className="me-2 size-4" />
                   {t('Choose .torrent files')}
                 </Button>
-                <span className="text-xs text-muted-foreground">{t('or drop them here')}</span>
+                <span className="text-xs text-muted-foreground max-sm:hidden">{t('or drop them here')}</span>
                 {/* iOS Files can grey out every torrent with an accept filter. addFiles checks the extension. */}
                 <input
                   ref={fileInputRef}
@@ -609,7 +610,7 @@ const SECTIONS = [
 ] as const
 
 export function AddTorrentView() {
-  const [section, setSection] = useState<'add' | 'create'>('add')
+  const [section, setSection] = useRemembered<'add' | 'create'>('add.section', 'add')
   return (
     <div className={section === 'add' ? FIT_PAGE : 'space-y-4'}>
       <PageHeader title={t('Add')} />

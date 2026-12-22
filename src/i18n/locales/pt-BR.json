@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Exclusão agendada cancelada para {name}",
   "Scheduled deletes cancelled: {count}": "Exclusões agendadas canceladas: {count}",
   "Share settings between browsers": "Compartilhar configurações entre navegadores",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Guarda o tema, o idioma, as colunas, as visualizações e o layout no qBittorrent. Os celulares compartilham as suas entre si, e os computadores e tablets também."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Guarda o tema, o idioma, as colunas, as visualizações e o layout no qBittorrent. Os celulares compartilham as suas entre si, e os computadores e tablets também.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Não é possível renomear: alguns nomes ficariam vazios ou iguais a outro. Eles estão marcados em vermelho.",
+  "Enter a folder. Without one, this entry isn't saved.": "Digite uma pasta. Sem ela, esta entrada não é salva.",
+  "Enter the folder to save to.": "Digite a pasta onde salvar.",
+  "Searches all your plugins at once. The results show here.": "Pesquisa em todos os seus plugins de uma vez. Os resultados aparecem aqui."
 }

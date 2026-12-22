@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "已取消 {name} 的计划删除",
   "Scheduled deletes cancelled: {count}": "已取消计划删除：{count}",
   "Share settings between browsers": "在浏览器之间共享设置",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "将主题、语言、列、视图和布局保存在 qBittorrent 中。手机之间共享各自的设置，电脑和平板之间互相共享。"
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "将主题、语言、列、视图和布局保存在 qBittorrent 中。手机之间共享各自的设置，电脑和平板之间互相共享。",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "无法重命名：某些名称会为空或与其他名称相同。它们已用红色标出。",
+  "Enter a folder. Without one, this entry isn't saved.": "请输入文件夹。否则此条目不会保存。",
+  "Enter the folder to save to.": "请输入要保存到的文件夹。",
+  "Searches all your plugins at once. The results show here.": "同时搜索您的所有插件。结果显示在这里。"
 }

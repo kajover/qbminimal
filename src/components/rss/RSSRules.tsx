@@ -15,6 +15,7 @@ import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
 import { ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
 import { qbitClient } from '@/lib/api'
+import { formatDateTime } from '@/lib/format'
 import { t } from '@/i18n'
 
 const EMPTY_RULE: RSSRule = { enabled: true, mustContain: '', mustNotContain: '', useRegex: false, affectedFeeds: [], assignedCategory: '', savePath: '' }
@@ -28,10 +29,10 @@ interface Editing {
 
 const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 
-// When the rule last added a torrent, in this device's format.
+// When the rule last added a torrent, as dates show everywhere.
 function lastMatchText(lastMatch: string | undefined) {
   const date = lastMatch ? new Date(lastMatch) : null
-  return date && !Number.isNaN(date.getTime()) ? date.toLocaleString() : t('Never')
+  return date && !Number.isNaN(date.getTime()) ? formatDateTime(date.getTime() / 1000) : t('Never')
 }
 
 export function RSSRules() {

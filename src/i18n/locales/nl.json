@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Geplande verwijdering geannuleerd voor {name}",
   "Scheduled deletes cancelled: {count}": "Geplande verwijderingen geannuleerd: {count}",
   "Share settings between browsers": "Instellingen delen tussen browsers",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Bewaart het thema, de taal, kolommen, weergaven en indeling in qBittorrent. Telefoons delen die met telefoons, computers en tablets met elkaar."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Bewaart het thema, de taal, kolommen, weergaven en indeling in qBittorrent. Telefoons delen die met telefoons, computers en tablets met elkaar.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Hernoemen kan niet: sommige namen zouden leeg zijn of hetzelfde als een andere. Ze zijn rood gemarkeerd.",
+  "Enter a folder. Without one, this entry isn't saved.": "Voer een map in. Zonder map wordt dit item niet opgeslagen.",
+  "Enter the folder to save to.": "Voer de map in om in op te slaan.",
+  "Searches all your plugins at once. The results show here.": "Zoekt in al je plug-ins tegelijk. De resultaten verschijnen hier."
 }

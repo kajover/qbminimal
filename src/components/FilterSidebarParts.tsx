@@ -123,7 +123,7 @@ export function SidebarHeader({ title, filterButton, sidebarFiltered, columnFilt
         </button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" disabled={!any} aria-label={t('Choose which filters to clear')} title={t('Choose which filters to clear')} className="rounded-e border-s px-1 py-1 enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
+            <button type="button" disabled={!any} aria-label={t('Choose which filters to clear')} title={t('Choose which filters to clear')} className="rounded-e border-s px-1.5 py-1 self-stretch enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
               <ChevronDown className="size-3.5" />
             </button>
           </DropdownMenuTrigger>

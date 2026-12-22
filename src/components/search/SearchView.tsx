@@ -243,6 +243,13 @@ export function SearchView() {
         <div ref={setResultsColumn} className="flex min-w-0 flex-1 flex-col gap-4 frame:min-h-0">
           <SearchResults searchId={search.jobId ?? null} results={search.results} onAdd={(result) => setAdding([result])} onSearchText={(text) => { setPattern(text); document.getElementById('search-pattern')?.focus() }} toolbarSlot={toolbarSlot} filters={filters} onFilterChange={setFilter} selection={resultSelection} onShown={onShown} />
           {search.results.length === 0 && search.searched && !search.running && <p className="py-8 text-center text-sm text-muted-foreground">{t('Nothing found')}</p>}
+          {/* Before the first search: what it does, or what it still needs. */}
+          {!search.searched && plugins && (
+            <div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-sm text-muted-foreground">
+              <p>{enabled.length ? t('Searches all your plugins at once. The results show here.') : plugins.length ? t('Every search plugin is turned off. Turn one on under Manage plugins.') : t('No search plugins are installed. Add one under Manage plugins.')}</p>
+              {!enabled.length && <Button type="button" variant="outline" size="sm" onClick={() => setPluginsOpen(true)}>{t('Manage plugins')}</Button>}
+            </div>
+          )}
           {/* Room for the selection bar above the tab bar, so it never covers the last card. */}
           {hasSelection && !barInHeader && <div aria-hidden className="h-10 shrink-0 wide:hidden" />}
         </div>

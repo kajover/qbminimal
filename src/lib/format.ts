@@ -1,3 +1,5 @@
+import { currentLanguage } from '@/i18n'
+
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
 
 // Binary sizes with at most one decimal, dropping a trailing ".0": 1536 -> "1.5 KB", 1024 -> "1 KB".
@@ -39,4 +41,17 @@ export function formatDateTime(seconds: number | undefined): string {
   if (Number.isNaN(d.getTime())) return '-'
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+const agoFormats = new Map<string, Intl.RelativeTimeFormat>()
+
+// How long ago in words for the last day, such as "2 hours ago", in the app's language; before that,
+// and for a time still to come, the date.
+export function formatAgo(seconds: number, now = Date.now() / 1000): string {
+  const minutes = Math.floor((now - seconds) / 60)
+  if (minutes < 0 || minutes >= 24 * 60) return formatDateTime(seconds)
+  const language = currentLanguage()
+  let format = agoFormats.get(language)
+  if (!format) agoFormats.set(language, format = new Intl.RelativeTimeFormat(language))
+  return minutes < 60 ? format.format(-Math.max(minutes, 1), 'minute') : format.format(-Math.floor(minutes / 60), 'hour')
 }

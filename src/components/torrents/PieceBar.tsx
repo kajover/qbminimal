@@ -103,7 +103,7 @@ function AvailabilityBar({ hash }: { hash: string }) {
   return (
     <div className="space-y-1 pt-1">
       <canvas ref={canvasRef} role="img" aria-label={summary} className="block h-2 w-full rounded-sm bg-muted" />
-      <p className={`text-xs ${missing ? 'text-red-500' : 'text-muted-foreground'}`}>{summary}</p>
+      <p className={`text-xs ${missing ? 'text-red-600' : 'text-muted-foreground'}`}>{summary}</p>
     </div>
   )
 }

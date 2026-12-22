@@ -85,7 +85,9 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       continue
     }
     const stored = def.type === 'custom' ? value : toStoredValue(def, value)
-    if (stored === undefined) {
+    // A watched folder that saves to another one needs that one's path.
+    const noFolder = def.custom === 'scanDirs' && Object.values(value ?? {}).some(target => typeof target === 'string' && !target.trim())
+    if (stored === undefined || noFolder) {
       invalid.push(def.label)
       continue
     }

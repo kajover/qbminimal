@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Ștergere programată anulată pentru {name}",
   "Scheduled deletes cancelled: {count}": "Ștergeri programate anulate: {count}",
   "Share settings between browsers": "Partajează configurările între browsere",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Păstrează tema, limba, coloanele, vizualizările și aspectul în qBittorrent. Telefoanele le partajează între ele, la fel și calculatoarele și tabletele."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Păstrează tema, limba, coloanele, vizualizările și aspectul în qBittorrent. Telefoanele le partajează între ele, la fel și calculatoarele și tabletele.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Nu se poate redenumi: unele nume ar fi goale sau identice cu altul. Sunt marcate cu roșu.",
+  "Enter a folder. Without one, this entry isn't saved.": "Introduceți un dosar. Fără el, această intrare nu se salvează.",
+  "Enter the folder to save to.": "Introduceți dosarul în care se salvează.",
+  "Searches all your plugins at once. The results show here.": "Caută în toate pluginurile odată. Rezultatele apar aici."
 }

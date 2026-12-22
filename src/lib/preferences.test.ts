@@ -55,6 +55,8 @@ describe('getChangedPreferences', () => {
 
   it('passes custom editor values through', () => {
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': 0 } }).changes).toEqual({ scan_dirs: { '/watch': 0 } })
+    expect(getChangedPreferences(original, { scan_dirs: { '/watch': '/films' } }).invalid).toEqual([])
+    expect(getChangedPreferences(original, { scan_dirs: { '/watch': ' ' } })).toEqual({ changes: {}, invalid: ['Folders to watch for new .torrent files'] })
   })
 
   it('lists every preference key only once', () => {

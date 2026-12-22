@@ -123,3 +123,31 @@ export function planRenames(entries: RenameEntry[], options: RenameOptions): Pla
   }
   return planned
 }
+
+// The planned renames that can't be made: two names in one folder would be the same, or one empty.
+// qBittorrent refuses those, after making the renames before them.
+export function renameClashes(entries: RenameEntry[], plan: PlannedRename[]): Set<string> {
+  const newPaths = new Map(plan.map(entry => [entry.path, entry.newPath]))
+  const counts = new Map<string, number>()
+  for (const { path } of entries) {
+    const after = newPaths.get(path) ?? path
+    counts.set(after, (counts.get(after) ?? 0) + 1)
+  }
+  return new Set(plan.filter(entry => !entry.newName.trim() || counts.get(entry.newPath)! > 1).map(entry => entry.path))
+}
+
+// The order to make them in. Deepest first, so a folder is renamed after what's in it, whose paths
+// still use its old name. And a name another file still has only once that one has its new name.
+export function renameOrder(plan: PlannedRename[]): PlannedRename[] {
+  const byPath = new Map(plan.map(entry => [entry.path, entry]))
+  const ordered = new Set<PlannedRename>()
+  const add = (first: PlannedRename) => {
+    const waiting: PlannedRename[] = []
+    // A circle of names has no such order; it stops where it began.
+    for (let entry: PlannedRename | undefined = first; entry && !ordered.has(entry) && !waiting.includes(entry); entry = byPath.get(entry.newPath)) waiting.push(entry)
+    for (const entry of waiting.reverse()) ordered.add(entry)
+  }
+  const depth = (entry: PlannedRename) => entry.path.split('/').length
+  for (const entry of [...plan].sort((a, b) => depth(b) - depth(a))) add(entry)
+  return [...ordered]
+}

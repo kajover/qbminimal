@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { SortMenu } from '@/components/torrents/DetailsSort'
 import { compareText } from '@/lib/collate'
 import { useRemembered } from '@/hooks/useRemembered'
@@ -38,7 +38,7 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: str
   { key: 'fileName', get label() { return t('Name') }, className: 'truncate', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => formatBytes(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => r.nbSeeders },
-  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-red-500', cell: r => r.nbLeechers },
+  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-red-600', cell: r => r.nbLeechers },
   { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate text-muted-foreground', cell: r => r.engineName || '-' },
   { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate text-muted-foreground', cell: r => formatDateTime(published(r)) },
 ]
@@ -91,10 +91,11 @@ interface ResultSelection {
 
 // A card in the list. As on the torrent cards: with a mouse a click ticks it; on touch screens a
 // finger held on it starts ticking, and taps tick once some are ticked. Only its add icon asks to add it.
-function ResultCard({ result, details, isSelected, ticking, added, links, onToggle }: {
+function ResultCard({ result, size, source, isSelected, ticking, added, links, onToggle }: {
   result: SearchResult
-  // Size, plugin and date, as far as their columns are shown.
-  details: string
+  // As far as their columns are shown: the size, then the plugin and date.
+  size: string | false
+  source: string
   isSelected: boolean
   // A click or tap ticks it, and its box shows: always with a mouse, on touch screens once one is ticked.
   ticking: boolean
@@ -106,19 +107,25 @@ function ResultCard({ result, details, isSelected, ticking, added, links, onTogg
   // Results without a .torrent link can't be added, so they don't tick either.
   const toggle = (range: boolean) => { if (result.fileUrl) onToggle(key, range) }
   const press = useLongPress(result.fileUrl ? () => onToggle(key, false) : undefined)
+  // For screen readers the tick box does the ticking; the card's text is the larger place to tap.
+  const tap = { type: 'button', tabIndex: -1, 'aria-hidden': true, ...press.handlers, onClick: (e: MouseEvent) => { if (!press.wasHeld() && ticking) toggle(e.shiftKey) } } as const
   return (
-    <li className={cn('flex items-start gap-2 rounded-xl border bg-card px-3 py-2.5', isSelected && 'border-primary ring-1 ring-inset ring-primary')}>
-      {ticking && result.fileUrl && (
-        <Checkbox className="mt-0.5" aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
-      )}
-      {/* For screen readers the box above does the ticking; this is the larger place to tap. */}
-      <button type="button" tabIndex={-1} aria-hidden className="min-w-0 flex-1 text-start" {...press.handlers} onClick={(e) => { if (!press.wasHeld() && ticking) toggle(e.shiftKey) }}>
-        <span className="block text-xs text-muted-foreground">{t('{seeds} seeds · {leeches} leeches', { seeds: result.nbSeeders, leeches: result.nbLeechers })}</span>
+    <li className={cn('rounded-xl border bg-card px-3 pt-2.5 pb-1.5', isSelected && 'border-primary ring-1 ring-inset ring-primary')}>
+      {/* The name comes first and has the card's whole width; the buttons sit below it. */}
+      <div className="flex items-center gap-2">
+        {ticking && result.fileUrl && (
+          <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
+        )}
         {/* One line, clipped; hovering, or the add prompt, gives the whole name. */}
-        <span className="block truncate text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</span>
-        <span className="block truncate text-xs text-muted-foreground">{details}</span>
-      </button>
-      {links}
+        <button {...tap} className="min-w-0 flex-1 truncate text-start text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
+      </div>
+      <div className="flex items-center gap-2">
+        <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
+          <span className="block truncate">{[size, t('{seeds} seeds · {leeches} leeches', { seeds: result.nbSeeders, leeches: result.nbLeechers })].filter(Boolean).join(' · ')}</span>
+          {source && <span className="block truncate">{source}</span>}
+        </button>
+        <span className="-me-1.5 shrink-0">{links}</span>
+      </div>
     </li>
   )
 }
@@ -476,7 +483,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
           <ResultCard
             key={resultKey(result)}
             result={result}
-            details={[shows('fileSize') && formatBytes(result.fileSize), shows('engineName') && result.engineName, shows('pubDate') && published(result) > 0 && formatDateTime(published(result))].filter(Boolean).join(' · ')}
+            size={shows('fileSize') && formatBytes(result.fileSize)}
+            source={[shows('engineName') && result.engineName, shows('pubDate') && published(result) > 0 && formatDateTime(published(result))].filter(Boolean).join(' · ')}
             isSelected={selected.has(resultKey(result))}
             ticking={mouse || selected.size > 0}
             added={isAdded(result)}

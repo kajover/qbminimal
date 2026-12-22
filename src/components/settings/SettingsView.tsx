@@ -301,7 +301,8 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
   const { changes: allChanges, invalid } = getChangedPreferences(original, edits)
   // A cleared password box means "keep the current password".
   const changes = Object.fromEntries(Object.entries(allChanges).filter(([key, value]) => !(key === 'web_ui_password' && value === '')))
-  const changeCount = Object.keys(changes).length
+  // Those that can't be saved yet count too.
+  const changeCount = Object.keys(changes).length + invalid.length
 
   const submit = () => {
     if (invalid.length) {
@@ -352,7 +353,7 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
         </Card>
       ))}
 
-      {(changeCount > 0 || invalid.length > 0) && (
+      {changeCount > 0 && (
         // Kept in view above the tab bar while the page scrolls.
         <div className="glass sticky bottom-[calc(var(--bottom-nav-height,0px)+0.25rem)] z-10 flex items-center justify-between gap-2 rounded-2xl p-3">
           <span className="text-sm">{changeCount === 1 ? t('1 unsaved change') : t('{changeCount} unsaved changes', { changeCount })}</span>

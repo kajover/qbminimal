@@ -241,7 +241,7 @@ function Statistics() {
             ))}
 
             {state.average_time_queue !== undefined && state.average_time_queue > 5000 && (
-              <p className="text-xs text-amber-500">{t('Disk jobs are waiting {time} on average, so the disk may be slowing transfers.', { time: formatDuration(state.average_time_queue / 1000) })}</p>
+              <p className="text-xs text-amber-600">{t('Disk jobs are waiting {time} on average, so the disk may be slowing transfers.', { time: formatDuration(state.average_time_queue / 1000) })}</p>
             )}
           </>
         )}

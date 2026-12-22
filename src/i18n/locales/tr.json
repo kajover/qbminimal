@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "{name} için zamanlanmış silme iptal edildi",
   "Scheduled deletes cancelled: {count}": "İptal edilen zamanlanmış silmeler: {count}",
   "Share settings between browsers": "Ayarları tarayıcılar arasında paylaş",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Temayı, dili, sütunları, görünümleri ve yerleşimi qBittorrent'te tutar. Telefonlar kendi ayarlarını telefonlarla, bilgisayarlar ve tabletler birbirleriyle paylaşır."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Temayı, dili, sütunları, görünümleri ve yerleşimi qBittorrent'te tutar. Telefonlar kendi ayarlarını telefonlarla, bilgisayarlar ve tabletler birbirleriyle paylaşır.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Yeniden adlandırılamıyor: bazı adlar boş ya da başka biriyle aynı olurdu. Bunlar kırmızıyla işaretli.",
+  "Enter a folder. Without one, this entry isn't saved.": "Bir klasör girin. Klasör olmadan bu kayıt kaydedilmez.",
+  "Enter the folder to save to.": "Kaydedilecek klasörü girin.",
+  "Searches all your plugins at once. The results show here.": "Tüm eklentilerinizde aynı anda arar. Sonuçlar burada görünür."
 }

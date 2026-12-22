@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label'
 import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
-import { planRenames, renameEntries, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
+import { planRenames, renameClashes, renameEntries, renameOrder, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
+import { cn } from '@/lib/utils'
 import type { TorrentFile } from '@/types'
 import { t } from '@/i18n'
 
@@ -39,15 +40,17 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
   const set = <K extends keyof RenameOptions>(key: K, value: RenameOptions[K]) => setOptions(current => ({ ...current, [key]: value }))
   const entries = useMemo(() => renameEntries(files.map(file => file.name)), [files])
   const plan = useMemo(() => planRenames(entries, options), [entries, options])
+  const clashes = useMemo(() => renameClashes(entries, plan), [entries, plan])
+  // Those that can't be made come first, so they're seen in a long list.
+  const listed = useMemo(() => (clashes.size ? [...plan].sort((a, b) => Number(clashes.has(b.path)) - Number(clashes.has(a.path))) : plan), [plan, clashes])
   const pattern = renamePattern(options)
   const invalid = typeof pattern === 'string' ? pattern : null
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (!plan.length) return
-    // Deepest first, so a folder is renamed after what's in it, whose paths still use its old name.
+    if (!plan.length || clashes.size) return
     const work = async () => {
-      for (const entry of [...plan].reverse()) {
+      for (const entry of renameOrder(plan)) {
         await (entry.folder ? qbitClient.renameFolder(hash, entry.path, entry.newPath) : qbitClient.renameFile(hash, entry.path, entry.newPath))
       }
     }
@@ -98,20 +101,21 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
             <div className="rounded-md border">
               {plan.length === 0 ? <p className="p-3 text-xs text-muted-foreground">{t('Nothing matches')}</p> : (
                 <ul className="max-h-60 divide-y overflow-y-auto text-xs">
-                  {plan.slice(0, SHOWN).map(entry => (
+                  {listed.slice(0, SHOWN).map(entry => (
                     <li key={entry.path} className="flex flex-wrap items-center gap-x-2 px-3 py-1.5 break-all">
                       <span className="text-muted-foreground">{entry.name}</span>
                       <ArrowRight className="size-3 shrink-0 text-muted-foreground" aria-label={t('becomes')} />
-                      <span>{entry.newName}</span>
+                      <span className={cn(clashes.has(entry.path) && 'text-destructive')}>{entry.newName}</span>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
           )}
+          {clashes.size > 0 && <p role="alert" className="text-xs text-destructive">{t('Can\'t rename: some names would be empty or the same as another. They are marked in red.')}</p>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{t('Cancel')}</Button>
-            <Button type="submit" disabled={!plan.length || action.isPending}><Replace />{plan.length ? t('Rename {count}', { count: plan.length }) : t('Rename')}</Button>
+            <Button type="submit" disabled={!plan.length || clashes.size > 0 || action.isPending}><Replace />{plan.length ? t('Rename {count}', { count: plan.length }) : t('Rename')}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

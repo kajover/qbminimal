@@ -1524,5 +1524,9 @@
   "Scheduled delete cancelled for {name}": "Plánované smazání zrušeno: {name}",
   "Scheduled deletes cancelled: {count}": "Zrušená plánovaná smazání: {count}",
   "Share settings between browsers": "Sdílet nastavení mezi prohlížeči",
-  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Uchovává motiv, jazyk, sloupce, pohledy a rozložení v qBittorrentu. Telefony sdílejí svá nastavení s telefony, počítače a tablety mezi sebou."
+  "Keeps the theme, language, columns, views and layout in qBittorrent. Phones share theirs with phones, computers and tablets with each other.": "Uchovává motiv, jazyk, sloupce, pohledy a rozložení v qBittorrentu. Telefony sdílejí svá nastavení s telefony, počítače a tablety mezi sebou.",
+  "Can't rename: some names would be empty or the same as another. They are marked in red.": "Nelze přejmenovat: některé názvy by byly prázdné nebo stejné jako jiný. Jsou označeny červeně.",
+  "Enter a folder. Without one, this entry isn't saved.": "Zadejte složku. Bez ní se tato položka neuloží.",
+  "Enter the folder to save to.": "Zadejte složku, do které se má ukládat.",
+  "Searches all your plugins at once. The results show here.": "Hledá ve všech vašich pluginech najednou. Výsledky se zobrazí zde."
 }

@@ -1,4 +1,5 @@
 import { useApiFeature } from '@/hooks/useApi'
+import { useRemembered } from '@/hooks/useRemembered'
 import { nameOf } from '@/lib/filePaths'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Download, FolderOpen, Loader2, Plus, Trash2 } from 'lucide-react'
@@ -31,7 +32,8 @@ function Field({ label, htmlFor, children }: { label: string; htmlFor: string; c
 // Makes a new .torrent from files on the machine where qBittorrent runs (qBittorrent 5.0 and newer).
 export function TorrentCreator() {
   const queryClient = useQueryClient()
-  const [form, setForm] = useState<CreatorForm>(DEFAULT_CREATOR_FORM)
+  // Kept while another page shows, so looking something up there doesn't empty it.
+  const [form, setForm] = useRemembered<CreatorForm>('creator.form', DEFAULT_CREATOR_FORM)
   const [picking, setPicking] = useState<'source' | 'output' | null>(null)
   const [creating, setCreating] = useState(false)
   const { data: build } = useQuery({ queryKey: ['app', 'buildInfo'], queryFn: () => qbitClient.getBuildInfo() })

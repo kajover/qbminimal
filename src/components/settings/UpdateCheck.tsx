@@ -11,6 +11,7 @@ import { canInstall, installUpdate, pageActions, UpdateError, type UpdateFailure
 import { checkForUpdates } from '@/lib/updateNotice'
 import { cancelInstall, getInstallState, setInstallState, startInstallControl, useInstallState, installLabel, type InstallStep } from '@/lib/updateInstall'
 import { countReleaseDownload, QBITTORRENT_DOWNLOADS, QBMINIMAL_RELEASES } from '@/lib/updates'
+import { formatDateTime } from '@/lib/format'
 import { t } from '@/i18n'
 import { cn } from '@/lib/utils'
 
@@ -140,7 +141,7 @@ export function UpdateCheck() {
               <a href={QBMINIMAL_RELEASES} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2">{t('Download it from GitHub')}</a>
             </p>
           )}
-          <p className="text-xs text-muted-foreground">{t('Last checked {time}', { time: new Date(notice.lastChecked).toLocaleString() })}</p>
+          <p className="text-xs text-muted-foreground">{t('Last checked {time}', { time: formatDateTime(notice.lastChecked / 1000) })}</p>
         </dl>
       )}
     </div>
