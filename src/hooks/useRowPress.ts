@@ -1,4 +1,5 @@
 import { useEffect, useRef, type HTMLAttributes, type MouseEvent, type PointerEvent } from 'react'
+import { swallowClick } from '@/lib/dragCursor'
 
 const LONG_PRESS_MS = 500
 // A finger that moves this far is scrolling, not holding.
@@ -20,9 +21,6 @@ export function useRowPress<T>({ onPress, onLongPress, onMenu }: RowPressHandler
   const press = useRef<{ timer: number; x: number; y: number } | null>(null)
   const touch = useRef(false)
   const held = useRef(false)
-  // A finger's tap acts when it lifts, not on the click Safari sends after it (which can lag while
-  // it waits for a double tap); that click is then skipped.
-  const tapped = useRef(false)
 
   const cancel = () => {
     if (press.current) window.clearTimeout(press.current.timer)
@@ -35,7 +33,6 @@ export function useRowPress<T>({ onPress, onLongPress, onMenu }: RowPressHandler
       cancel()
       touch.current = event.pointerType !== 'mouse'
       held.current = false
-      tapped.current = false
       if (!touch.current || (event.target as HTMLElement).closest(CONTROLS)) return
       // Keeps the context menu's own long-press from opening: on phones a hold selects instead.
       event.preventDefault()
@@ -56,16 +53,14 @@ export function useRowPress<T>({ onPress, onLongPress, onMenu }: RowPressHandler
       const tap = !!press.current && touch.current
       cancel()
       if (!tap) return
-      tapped.current = true
+      // A finger's tap acts when it lifts, not on the click Safari sends after it, which can lag
+      // and then land on the details the tap opened.
+      swallowClick()
       onPress(event, item, true)
     },
     onPointerCancel: cancel,
     onClick: (event: MouseEvent) => {
-      // The tap that ends a long press, or a finger's tap, already did its work.
-      if (tapped.current) {
-        tapped.current = false
-        return
-      }
+      // The tap that ends a long press already did its work.
       if (held.current) {
         held.current = false
         return

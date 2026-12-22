@@ -10,13 +10,22 @@ export function holdCursor(cursor: string): () => void {
   }
 }
 
-// After a drag the browser may still send a click to whatever now lies under the pointer, as the
-// panel moved or closed: a card or row there would be selected. That one click is dropped.
+// After a drag or a finger's tap the browser may still send a click to whatever now lies there: a
+// card where a panel closed, or a button of the details a tap just opened. That one click is dropped.
+// Safari can send it late, while it waits for a double tap; a new press ends the wait, so its own
+// click counts.
 export function swallowClick() {
+  const stop = () => {
+    window.clearTimeout(timer)
+    window.removeEventListener('click', drop, { capture: true })
+    window.removeEventListener('pointerdown', stop, { capture: true })
+  }
   const drop = (event: MouseEvent) => {
     event.stopPropagation()
     event.preventDefault()
+    stop()
   }
-  window.addEventListener('click', drop, { capture: true, once: true })
-  window.setTimeout(() => window.removeEventListener('click', drop, { capture: true }), 400)
+  const timer = window.setTimeout(stop, 700)
+  window.addEventListener('click', drop, { capture: true })
+  window.addEventListener('pointerdown', stop, { capture: true })
 }
