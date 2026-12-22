@@ -88,3 +88,12 @@ it('has the real name back after incognito mode, not its stand-in', () => {
   change({ name: 'debian.iso' })
   expect(field('Name')).toHaveValue('debian.iso')
 })
+
+it('leaves the folder for incomplete files alone while qBittorrent manages the torrent, as it would ignore a change', () => {
+  const folder = /^Folder for incomplete files/
+  const change = show()
+  expect(field(folder)).toBeEnabled()
+  change({ auto_tmm: true })
+  expect(field(folder)).toBeDisabled()
+  expect(field(folder)).toHaveAttribute('title', expect.stringContaining('from its category'))
+})

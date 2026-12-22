@@ -13,7 +13,7 @@ import { SearchInput } from '@/components/SearchInput'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS } from './rssActions'
 import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
-import { ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
+import { episodeFilter, ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
 import { qbitClient } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import { t } from '@/i18n'
@@ -28,6 +28,8 @@ interface Editing {
 }
 
 const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+
+const EPISODE_HELP = () => t('A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.')
 
 // When the rule last added a torrent, as dates show everywhere.
 function lastMatchText(lastMatch: string | undefined) {
@@ -46,6 +48,9 @@ export function RSSRules() {
   const [removing, setRemoving] = useState<string | null>(null)
   const [removeOpen, setRemoveOpen] = useState(false)
   const [search, setSearch] = useState('')
+  // Counts what was opened: a slow answer mustn't close the dialog opened since.
+  const opening = useRef(0)
+  const [saving, setSaving] = useState(false)
 
   const feeds = feedsData?.feeds ?? []
   const importInput = useRef<HTMLInputElement>(null)
@@ -90,6 +95,7 @@ export function RSSRules() {
   const updateAdding = (patch: Partial<RuleAdding>) => setEditing(current => current && { ...current, adding: { ...current.adding, ...patch } })
 
   const open = (next: Editing) => {
+    opening.current++
     setEditing(next)
     setEditorOpen(true)
   }
@@ -99,7 +105,14 @@ export function RSSRules() {
     if (!editing) return
     const name = editing.name.trim()
     if (!name) return
-    const def = withRuleAdding(editing.rule, editing.adding)
+    const episodes = episodeFilter(editing.rule.episodeFilter ?? '')
+    if (episodes === null) {
+      toast.error(t('Episode filter'), { description: EPISODE_HELP() })
+      return
+    }
+    const opened = opening.current
+    setSaving(true)
+    const def = withRuleAdding({ ...editing.rule, episodeFilter: episodes }, editing.adding)
     try {
       // The rule may have added torrents since the page read it. What it noted about them stays, or
       // it would add the same episodes again.
@@ -112,18 +125,21 @@ export function RSSRules() {
       if (now) Object.assign(def, { lastMatch: now.lastMatch, previouslyMatchedEpisodes: now.previouslyMatchedEpisodes })
       await setRule.mutateAsync({ name, rule: def })
       toast.success(t('Rule saved'))
-      setEditorOpen(false)
+      if (opening.current === opened) setEditorOpen(false)
     } catch (error) {
       reportFailure(t('Failed to save rule'), error)
+    } finally {
+      setSaving(false)
     }
   }
 
   const confirmRemove = async () => {
     if (!removing) return
+    const opened = opening.current
     try {
       await removeRule.mutateAsync(removing)
       toast(t('Rule removed'))
-      setRemoveOpen(false)
+      if (opening.current === opened) setRemoveOpen(false)
     } catch (error) {
       reportFailure(t('Failed to remove rule'), error)
     }
@@ -168,7 +184,7 @@ export function RSSRules() {
                   {rule.enabled ? t('On') : t('Off')}{rule.mustContain ? t(' · Must contain: {mustContain}', { mustContain: rule.mustContain }) : ''}
                 </p>
               </div>
-              <RuleMenu name={name} rule={rule} existing={Object.keys(rules ?? {})} onDelete={() => { setRemoving(name); setRemoveOpen(true) }} onEdit={() => open({
+              <RuleMenu name={name} rule={rule} existing={Object.keys(rules ?? {})} onDelete={() => { opening.current++; setRemoving(name); setRemoveOpen(true) }} onEdit={() => open({
                 name,
                 isNew: false,
                 adding: ruleAdding(rule),
@@ -243,7 +259,7 @@ export function RSSRules() {
                 <Label htmlFor="rule-episodes">{t('Episode filter')}</Label>
                 {/* Inter would draw the x between digits as ×, but an x is what to type. */}
                 <Input id="rule-episodes" className="[font-feature-settings:'calt'_0]" placeholder="1x2;8-15;30-;" value={editing.rule.episodeFilter ?? ''} onChange={(e) => update({ episodeFilter: e.target.value })} />
-                <p className="text-xs text-muted-foreground [font-feature-settings:'calt'_0]">{t('A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.')}</p>
+                <p className="text-xs text-muted-foreground [font-feature-settings:'calt'_0]">{EPISODE_HELP()}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Checkbox id="rule-smart" checked={!!editing.rule.smartFilter} onCheckedChange={(checked) => update({ smartFilter: !!checked })} />
@@ -282,7 +298,7 @@ export function RSSRules() {
               </fieldset>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setEditorOpen(false)}>{t('Cancel')}</Button>
-                <Button type="submit" disabled={setRule.isPending}><Save />{t('Save')}</Button>
+                <Button type="submit" disabled={saving}><Save />{t('Save')}</Button>
               </DialogFooter>
             </form>
           )}

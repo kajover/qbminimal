@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { formatBytes, formatDateTime, formatDuration, formatRatio } from '@/lib/format'
+import { formatBytes, formatDateTime, formatDuration, formatRatio, wholePercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, ratioLimitShown, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
@@ -52,7 +52,7 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     case 'size': return formatBytes(torrent.size)
     case 'progress': {
       // Whole percents, rounded down so only a finished torrent reads 100%.
-      const percent = Math.floor(torrent.progress * 100)
+      const percent = wholePercent(torrent.progress)
       return (
         <div className="flex items-center gap-2">
           <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">

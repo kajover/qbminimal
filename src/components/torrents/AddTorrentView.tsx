@@ -35,6 +35,7 @@ import { submitOnModEnter } from '@/lib/shortcutKeys'
 import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
 import { useRemembered } from '@/hooks/useRemembered'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { t } from '@/i18n'
 
 const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
@@ -119,6 +120,7 @@ let draft = EMPTY_DRAFT
 // The fields and options for adding torrents, on the Add page and in the dialog the torrent list's
 // + button opens. Both share what was entered (see draft above). `onAdded` runs after a success.
 function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
+  const whileShown = useWhileShown()
   const queryClient = useQueryClient()
   const findTorrent = useFindTorrent()
   const { data: categories } = useCategories()
@@ -385,7 +387,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
         rememberPlace({ ...options, category })
         rememberPath(options.savePath)
         clearAdded()
-        onAdded?.()
+        if (onAdded) whileShown(onAdded)
       } else {
         toast.error(message)
       }

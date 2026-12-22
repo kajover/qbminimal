@@ -290,7 +290,7 @@ export function CookiesEditor() {
           <Button type="button" size="sm" variant="ghost" onClick={() => setRows(rows.filter((_, j) => j !== i))}><Trash2 />{t('Remove')}</Button>
         </div>
       ))}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button type="button" size="sm" variant="outline" onClick={() => setRows([...rows, emptyCookie()])}>
           <Plus className="me-1 size-4" />{' '}{t('Add cookie')}
         </Button>

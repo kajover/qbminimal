@@ -2,6 +2,7 @@ import * as React from "react"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 
+import { menuOpeners } from "@/lib/menuOpeners"
 import { cn } from "@/lib/utils"
 
 // The right-click menu, styled like the dropdown menus.
@@ -12,13 +13,22 @@ const ContextMenu = ContextMenuPrimitive.Root
 const ContextMenuTrigger = ContextMenuPrimitive.Trigger
 const ContextMenuSub = ContextMenuPrimitive.Sub
 
-function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+// Noted as the menu is drawn, before it takes the focus itself.
+function NoteOpener() {
+  const [opener] = React.useState(() => document.activeElement)
+  return <span hidden ref={(element) => { const menu = element?.closest('[role="menu"]'); if (menu) menuOpeners.set(menu, opener) }} />
+}
+
+function ContextMenuContent({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
         className={cn(panel, "max-h-(--radix-context-menu-content-available-height) origin-(--radix-context-menu-content-transform-origin)", className)}
         {...props}
-      />
+      >
+        <NoteOpener />
+        {children}
+      </ContextMenuPrimitive.Content>
     </ContextMenuPrimitive.Portal>
   )
 }

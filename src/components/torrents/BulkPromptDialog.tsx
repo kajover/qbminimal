@@ -11,6 +11,7 @@ import { NativeSelect } from '@/components/NativeSelect'
 import { useCategories, useTags, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { toast } from '@/hooks/use-toast'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { getShareLimitForm, parseShareLimits, type ShareLimitForm, type ShareLimitMode } from '@/lib/shareLimits'
 import { ShareModeOptions } from './ShareLimitsForm'
@@ -103,6 +104,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
   // mustn't quietly leave it out.
   const [torrents] = useState(opened)
   const action = useTorrentAction()
+  const whileShown = useWhileShown()
   const { data: categories } = useCategories()
   const { data: allTags } = useTags()
   const [query, setQuery] = useState('')
@@ -158,7 +160,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
   const noun = count === 1 ? t('torrent') : t('torrents')
 
   const apply = (work: () => Promise<unknown>, done: string, failed: string) =>
-    action.mutateAsync({ work, failed }).then(() => { toast.success(done); onClose() }, () => undefined)
+    action.mutateAsync({ work, failed }).then(() => { toast.success(done); whileShown(onClose) }, () => undefined)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()

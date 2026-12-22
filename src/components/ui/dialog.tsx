@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { submitForm, withKeys } from '@/lib/shortcutKeys'
+import { menuOpeners } from '@/lib/menuOpeners'
 import { keepOpenForNotices } from '@/lib/notices'
 import { Button } from "@/components/ui/button"
 
@@ -73,11 +74,11 @@ function focusOnOpen(event: Event) {
 }
 
 // What had the focus when a dialog opened. A menu that closes as its dialog opens stands for the
-// button that opened the menu.
+// button that opened the menu, or for what had the focus when it was right-clicked.
 function openerOf(element: Element | null): HTMLElement | null {
   let opener = element
   for (let menu = opener?.closest('[role="menu"]'); menu; menu = opener?.closest('[role="menu"]')) {
-    opener = document.getElementById(menu.getAttribute('aria-labelledby') ?? '')
+    opener = document.getElementById(menu.getAttribute('aria-labelledby') ?? '') ?? menuOpeners.get(menu) ?? null
   }
   return opener instanceof HTMLElement && opener !== document.body ? opener : null
 }

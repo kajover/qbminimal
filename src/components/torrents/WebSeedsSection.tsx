@@ -93,7 +93,7 @@ export function WebSeedsSection({ hash }: { hash: string }) {
       return
     }
     action.mutateAsync({ work: () => qbitClient.addWebSeeds(hash, urls), failed: t('Failed to add web seeds') })
-      .then(() => { setNewUrls(''); toast.success(urls.length === 1 ? t('Web seed added') : t('Web seeds added')) }, () => undefined)
+      .then(() => { setNewUrls(now => (now === newUrls ? '' : now)); toast.success(urls.length === 1 ? t('Web seed added') : t('Web seeds added')) }, () => undefined)
   }
 
   const status = (text: string) => <p className="py-2 text-xs text-muted-foreground">{text}</p>

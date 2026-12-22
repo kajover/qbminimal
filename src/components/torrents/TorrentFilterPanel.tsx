@@ -18,6 +18,7 @@ import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STAT
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { loadFilterViews, saveFilterViews, sameFilters, upsertView, type FilterView } from '@/lib/filterViews'
 import type { Torrent, TorrentCategory } from '@/types'
 import { SaveViewButton } from './FilterViews'
@@ -123,6 +124,7 @@ const CATEGORY_REMOVAL_WARNINGS: Record<string, string> = {
 // Creating, editing, renaming and deleting categories, tags and views, one small dialog at a time.
 function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, onRenameView, onDeleteView }: PromptDialogProps) {
   const action = useTorrentAction()
+  const whileShown = useWhileShown()
   const { data: trackerMap } = useTrackerMap()
   const { data: allCategories } = useCategories()
   const [name, setName] = useState(prompt && 'name' in prompt ? prompt.name : prompt?.kind === 'newCategory' && prompt.parent ? `${prompt.parent}/` : '')
@@ -133,7 +135,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
   const [limits, setLimits] = useState(() => categoryLimitForm(editing))
   const limitsSupported = useApiFeature('categoryShareLimits')
   const run = (work: () => Promise<unknown>, failed: string, done: string, after?: () => void) =>
-    action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.(); onClose() }, () => undefined)
+    action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.(); whileShown(onClose) }, () => undefined)
   // Only a tag or view can change just its case: a category's folder would be the same one on some disks.
   const clash = (list: string[], from?: string, caseOnly = false) => {
     const wanted = name.trim()

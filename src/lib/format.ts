@@ -59,3 +59,12 @@ export function formatAgo(seconds: number, now = Date.now() / 1000): string {
 // qBittorrent sends -1 for a ratio without end: something uploaded, nothing downloaded.
 export const ratioValue = (ratio: number) => (ratio < 0 ? Infinity : ratio)
 export const formatRatio = (ratio: number) => (ratioValue(ratio) === Infinity ? '∞' : ratio.toFixed(2))
+
+// A share of 0 to 1 in percent. 0.29 * 100 is 28.999999999999996, which would show as 28%; what is
+// nearly done still stays below 100.
+export const percentOf = (share: number) => Number((share * 100).toFixed(9))
+export const wholePercent = (share: number) => Math.floor(percentOf(share))
+
+// A count with the app language's separators, not the browser's: 1,234 reads as a fraction in German.
+// The digits stay those of the rest of the page.
+export const formatCount = (count: number) => count.toLocaleString(`${currentLanguage()}-u-nu-latn`)

@@ -16,7 +16,7 @@ import { WindowedRows } from '@/components/WindowedRows'
 import { SearchInput } from '@/components/SearchInput'
 import { MultiRenameDialog } from './MultiRenameDialog'
 import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
-import { formatBytes } from '@/lib/format'
+import { formatBytes, wholePercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import type { TorrentFile } from '@/types'
@@ -64,7 +64,7 @@ function ProgressCell({ value, className }: { value: number; className?: string 
       <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
         <span className="block h-full bg-primary" style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} />
       </span>
-      <span className="w-8 shrink-0 text-end text-muted-foreground">{Math.floor(value * 100)}%</span>
+      <span className="w-8 shrink-0 text-end text-muted-foreground">{wholePercent(value)}%</span>
     </span>
   )
 }
@@ -232,7 +232,7 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
     return (
       <>
       {/* The percentage beside the arrow, so it shows while the row is closed. */}
-      <span className="shrink-0 font-normal text-muted-foreground tabular-nums sm:hidden">{Math.floor(progress * 100)}%</span>
+      <span className="shrink-0 font-normal text-muted-foreground tabular-nums sm:hidden">{wholePercent(progress)}%</span>
       <Button type="button" variant="ghost" size="icon" className="-my-1 size-6 shrink-0 font-normal sm:hidden" aria-expanded={open} aria-label={label} title={label} onClick={(e) => { e.stopPropagation(); toggleDetails(node.path) }}>
         <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />
       </Button>

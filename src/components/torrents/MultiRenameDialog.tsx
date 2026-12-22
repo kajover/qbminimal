@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { planRenames, renameClashes, renameEntries, renameOrder, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
 import { cn } from '@/lib/utils'
@@ -38,6 +39,7 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
   const action = useTorrentAction()
   const [options, setOptions] = useState(START)
   const set = <K extends keyof RenameOptions>(key: K, value: RenameOptions[K]) => setOptions(current => ({ ...current, [key]: value }))
+  const whileShown = useWhileShown()
   const entries = useMemo(() => renameEntries(files.map(file => file.name)), [files])
   const plan = useMemo(() => planRenames(entries, options), [entries, options])
   const clashes = useMemo(() => renameClashes(entries, plan), [entries, plan])
@@ -56,7 +58,7 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
     }
     void action.mutateAsync({ work, failed: t('Failed to rename file') }).then(() => {
       toast.success(t('Renamed: {count}', { count: plan.length }))
-      onOpenChange(false)
+      whileShown(() => onOpenChange(false))
     }, () => undefined)
   }
 

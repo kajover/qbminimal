@@ -19,7 +19,13 @@ const path = (key: string, label: Label, extra: Partial<PrefDef> = {}): PrefDef 
 const select = (key: string, label: Label, options: PrefOption[], extra: Partial<PrefDef> = {}): PrefDef => pref({ key, type: 'select', options }, label, extra)
 const custom = (key: string, label: Label, kind: CustomPref, extra: Partial<PrefDef> = {}): PrefDef => pref({ key, type: 'custom', custom: kind }, label, extra)
 
-const KIB_PER_SECOND = { unit: 'KiB/s', scale: 1024 }
+const KIB_PER_SECOND = { unit: 'KiB/s', scale: 1024, min: 0 }
+
+// The values qBittorrent's own settings page accepts. qBittorrent itself takes any number and makes
+// something else of it: Web UI port 70000 becomes 4464, where nobody finds this app.
+const PORT = { min: 0, max: 65535 }
+const HOUR = { min: 0, max: 23 }
+const MINUTE = { min: 0, max: 59 }
 
 export const PREFERENCE_SECTIONS: PrefSection[] = [
   {
@@ -138,10 +144,10 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
       {
         get title() { return t('Listening port') },
         prefs: [
-          int('listen_port', () => t('Port for incoming connections'), { get help() { return t('0 picks a random port.') } }),
+          int('listen_port', () => t('Port for incoming connections'), { ...PORT, get help() { return t('0 picks a random port.') } }),
           bool('upnp', () => t('Use UPnP / NAT-PMP port forwarding from my router')),
           bool('ssl_enabled', () => t('Accept SSL torrent connections')),
-          int('ssl_listen_port', () => t('SSL port'), { dependsOn: 'ssl_enabled' }),
+          int('ssl_listen_port', () => t('SSL port'), { ...PORT, dependsOn: 'ssl_enabled' }),
         ],
       },
       {
@@ -158,7 +164,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         prefs: [
           bool('i2p_enabled', () => t('Use I2P')),
           text('i2p_address', () => t('Host'), { dependsOn: 'i2p_enabled' }),
-          int('i2p_port', () => t('Port'), { dependsOn: 'i2p_enabled' }),
+          int('i2p_port', () => t('Port'), { ...PORT, dependsOn: 'i2p_enabled' }),
           bool('i2p_mixed_mode', () => t('Mixed mode'), { dependsOn: 'i2p_enabled' }),
           bool('i2p_pex_enabled', () => t('Find more peers with I2P peer exchange (needs a restart)'), { dependsOn: 'i2p_enabled' }),
           int('i2p_inbound_quantity', () => t('Inbound tunnels'), { dependsOn: 'i2p_enabled' }),
@@ -174,7 +180,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         prefs: [
           select('proxy_type', () => t('Type'), [{ value: 'None', get label() { return t('None') } }, { value: 'SOCKS4', label: 'SOCKS4' }, { value: 'SOCKS5', label: 'SOCKS5' }, { value: 'HTTP', label: 'HTTP' }]),
           text('proxy_ip', () => t('Host')),
-          int('proxy_port', () => t('Port')),
+          int('proxy_port', () => t('Port'), PORT),
           bool('proxy_auth_enabled', () => t('Proxy needs a login')),
           text('proxy_username', () => t('Username'), { dependsOn: 'proxy_auth_enabled' }),
           { key: 'proxy_password', get label() { return t('Password') }, type: 'password', dependsOn: 'proxy_auth_enabled' },
@@ -213,10 +219,10 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           int('alt_dl_limit', () => t('Download'), KIB_PER_SECOND),
           int('alt_up_limit', () => t('Upload'), KIB_PER_SECOND),
           bool('scheduler_enabled', () => t('Use the alternative limits on a schedule')),
-          int('schedule_from_hour', () => t('From hour (0-23)'), { dependsOn: 'scheduler_enabled' }),
-          int('schedule_from_min', () => t('From minute'), { dependsOn: 'scheduler_enabled' }),
-          int('schedule_to_hour', () => t('To hour (0-23)'), { dependsOn: 'scheduler_enabled' }),
-          int('schedule_to_min', () => t('To minute'), { dependsOn: 'scheduler_enabled' }),
+          int('schedule_from_hour', () => t('From hour (0-23)'), { ...HOUR, dependsOn: 'scheduler_enabled' }),
+          int('schedule_from_min', () => t('From minute'), { ...MINUTE, dependsOn: 'scheduler_enabled' }),
+          int('schedule_to_hour', () => t('To hour (0-23)'), { ...HOUR, dependsOn: 'scheduler_enabled' }),
+          int('schedule_to_min', () => t('To minute'), { ...MINUTE, dependsOn: 'scheduler_enabled' }),
           select('scheduler_days', () => t('When'), [
             { value: 0, get label() { return t('Every day') } }, { value: 1, get label() { return t('Weekdays') } }, { value: 2, get label() { return t('Weekends') } },
             { value: 3, get label() { return t('Monday') } }, { value: 4, get label() { return t('Tuesday') } }, { value: 5, get label() { return t('Wednesday') } }, { value: 6, get label() { return t('Thursday') } },
@@ -254,9 +260,9 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         get title() { return t('Queueing') },
         prefs: [
           bool('queueing_enabled', () => t('Use torrent queueing')),
-          int('max_active_downloads', () => t('Maximum active downloads'), { dependsOn: 'queueing_enabled' }),
-          int('max_active_uploads', () => t('Maximum active uploads'), { dependsOn: 'queueing_enabled' }),
-          int('max_active_torrents', () => t('Maximum active torrents'), { dependsOn: 'queueing_enabled' }),
+          int('max_active_downloads', () => t('Maximum active downloads'), { min: -1, dependsOn: 'queueing_enabled' }),
+          int('max_active_uploads', () => t('Maximum active uploads'), { min: -1, dependsOn: 'queueing_enabled' }),
+          int('max_active_torrents', () => t('Maximum active torrents'), { min: -1, dependsOn: 'queueing_enabled' }),
           bool('dont_count_slow_torrents', () => t('Don\'t count slow torrents in these limits'), { dependsOn: 'queueing_enabled' }),
           int('slow_torrent_dl_rate_threshold', () => t('Slow download threshold'), { unit: 'KiB/s', dependsOn: 'dont_count_slow_torrents' }),
           int('slow_torrent_ul_rate_threshold', () => t('Slow upload threshold'), { unit: 'KiB/s', dependsOn: 'dont_count_slow_torrents' }),
@@ -319,7 +325,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         get warning() { return t('A wrong address, port, or HTTPS setting can make the Web UI unreachable, including this app.') },
         prefs: [
           text('web_ui_address', () => t('IP address'), { get help() { return t('* listens on every address.') } }),
-          int('web_ui_port', () => t('Port')),
+          int('web_ui_port', () => t('Port'), { min: 1, max: 65535 }),
           bool('web_ui_upnp', () => t('Forward the port with UPnP / NAT-PMP')),
           bool('use_https', () => t('Use HTTPS')),
           { key: 'web_ui_https_cert_path', get label() { return t('Certificate file') }, type: 'file', dependsOn: 'use_https' },
@@ -330,7 +336,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         get title() { return t('Login') },
         get warning() { return t('If you change the username or password, sign in again with the new ones.') },
         prefs: [
-          text('web_ui_username', () => t('Username')),
+          text('web_ui_username', () => t('Username'), { accepts: name => typeof name === 'string' && name.length >= 3 && !name.includes(':') }),
           custom('web_ui_password', () => t('New password'), 'webUiPassword'),
           bool('bypass_local_auth', () => t('Skip the login for clients on localhost')),
           bool('bypass_auth_subnet_whitelist_enabled', () => t('Skip the login for these networks')),
@@ -397,14 +403,14 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           bool('confirm_remove_tracker_from_all_torrents', () => t('Confirm removing a tracker from all torrents (qBittorrent\'s own interface)')),
           bool('recheck_completed_torrents', () => t('Recheck torrents when they complete')),
           bool('start_paused', () => t('Start with every transfer paused')),
-          int('shutdown_timeout', () => t('Wait for trackers when quitting (-1 = no limit)'), { get unit() { return t('seconds') } }),
+          int('shutdown_timeout', () => t('Wait for trackers when quitting (-1 = no limit)'), { min: -1, get unit() { return t('seconds') } }),
           text('app_instance_name', () => t('Instance name')),
           int('refresh_interval', () => t('Refresh interval'), { unit: 'ms' }),
           bool('resolve_peer_host_names', () => t('Resolve peer host names')),
           bool('resolve_peer_countries', () => t('Resolve peer countries')),
           bool('reannounce_when_address_changed', () => t('Reannounce to all trackers when the IP or port changes')),
           bool('enable_embedded_tracker', () => t('Run the built-in tracker')),
-          int('embedded_tracker_port', () => t('Built-in tracker port'), { dependsOn: 'enable_embedded_tracker' }),
+          int('embedded_tracker_port', () => t('Built-in tracker port'), { ...PORT, dependsOn: 'enable_embedded_tracker' }),
           bool('embedded_tracker_port_forwarding', () => t('Forward the built-in tracker port'), { dependsOn: 'enable_embedded_tracker' }),
           bool('mark_of_the_web', () => t('Mark downloaded files as from the internet (Windows and macOS)')),
           bool('ignore_ssl_errors', () => t('Ignore SSL errors')),
@@ -438,10 +444,10 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           int('socket_send_buffer_size', () => t('Socket send buffer size (0 = system default)'), { unit: 'KiB', scale: 1024 }),
           int('socket_receive_buffer_size', () => t('Socket receive buffer size (0 = system default)'), { unit: 'KiB', scale: 1024 }),
           int('socket_backlog_size', () => t('Socket backlog size')),
-          int('outgoing_ports_min', () => t('Outgoing ports, from (0 = any)')),
-          int('outgoing_ports_max', () => t('Outgoing ports, to (0 = any)')),
+          int('outgoing_ports_min', () => t('Outgoing ports, from (0 = any)'), PORT),
+          int('outgoing_ports_max', () => t('Outgoing ports, to (0 = any)'), PORT),
           int('upnp_lease_duration', () => t('UPnP lease duration (0 = permanent)'), { get unit() { return t('seconds') } }),
-          int('peer_tos', () => t('Type of service (ToS) for peer connections')),
+          int('peer_tos', () => t('Type of service (ToS) for peer connections'), { min: 0, max: 255 }),
           select('utp_tcp_mixed_mode', () => t('μTP-TCP mixed mode'), [{ value: 0, get label() { return t('Prefer TCP') } }, { value: 1, get label() { return t('Peer proportional (throttles TCP)') } }]),
           int('hostname_cache_ttl', () => t('Host name cache lifetime'), { get unit() { return t('seconds') } }),
           bool('idn_support_enabled', () => t('Support internationalized domain names')),
@@ -456,12 +462,12 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           bool('announce_to_all_trackers', () => t('Announce to all trackers in a tier')),
           bool('announce_to_all_tiers', () => t('Announce to all tiers')),
           text('announce_ip', () => t('IP address reported to trackers (blank = automatic)')),
-          int('announce_port', () => t('Port reported to trackers (0 = listening port)')),
+          int('announce_port', () => t('Port reported to trackers (0 = listening port)'), PORT),
           int('max_concurrent_http_announces', () => t('Maximum simultaneous HTTP announces')),
           int('stop_tracker_timeout', () => t('Stop tracker timeout'), { get unit() { return t('seconds') } }),
-          int('peer_turnover', () => t('Peer turnover disconnect'), { unit: '%' }),
-          int('peer_turnover_cutoff', () => t('Peer turnover threshold'), { unit: '%' }),
-          int('peer_turnover_interval', () => t('Peer turnover interval'), { get unit() { return t('seconds') } }),
+          int('peer_turnover', () => t('Peer turnover disconnect'), { min: 0, max: 100, unit: '%' }),
+          int('peer_turnover_cutoff', () => t('Peer turnover threshold'), { min: 0, max: 100, unit: '%' }),
+          int('peer_turnover_interval', () => t('Peer turnover interval'), { min: 0, max: 3600, get unit() { return t('seconds') } }),
           int('request_queue_size', () => t('Maximum outstanding requests to a peer')),
           int('max_outstanding_block_requests', () => t('Maximum outstanding block requests from a peer')),
           text('webtorrent_stun_server', () => t('STUN server for WebTorrent')),

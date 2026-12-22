@@ -1,4 +1,4 @@
-import { ratioValue } from './format'
+import { ratioValue, percentOf } from './format'
 import { CircleDot, ListOrdered, type LucideIcon } from 'lucide-react'
 import { readStored, writeStored } from '@/lib/storage'
 import { compareText } from '@/lib/collate'
@@ -289,7 +289,7 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
   const date = (seconds: number | undefined) => (seconds && seconds > 0 ? seconds : NaN)
   switch (id) {
     case 'priority': return torrent.priority > 0 ? torrent.priority : NaN
-    case 'progress': return torrent.progress * 100
+    case 'progress': return percentOf(torrent.progress)
     case 'state': case 'state_icon': return getStateLabel(torrent.state, torrent.completion_on)
     case 'eta': return torrent.eta >= 0 && torrent.eta < 8640000 ? torrent.eta : Infinity
     case 'ratio': return ratioValue(torrent.ratio)

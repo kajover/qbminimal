@@ -3,7 +3,7 @@ import { CardName } from './CardName'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Clock, HardDrive, Users } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
-import { formatBytes, formatRatio } from '@/lib/format'
+import { formatBytes, formatRatio, wholePercent } from '@/lib/format'
 import { getStateIcon } from '@/lib/stateIcons'
 import { DOWN_SPEED_COLOR, formatEta, getStateIconStyle, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
@@ -131,7 +131,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
             <div className="h-full bg-primary transition-[width]" style={{ width: `${torrent.progress * 100}%` }} />
           </div>
-          <span className="w-9 shrink-0 py-[calc((1lh-1cap)/2)] text-end text-xs text-muted-foreground tabular-nums [text-box:trim-both_cap_alphabetic]">{Math.floor(torrent.progress * 100)}%</span>
+          <span className="w-9 shrink-0 py-[calc((1lh-1cap)/2)] text-end text-xs text-muted-foreground tabular-nums [text-box:trim-both_cap_alphabetic]">{wholePercent(torrent.progress)}%</span>
         </div>
         </div>
       </div>

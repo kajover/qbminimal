@@ -190,7 +190,8 @@ export function TrackersTab({ hash }: { hash: string }) {
       work: () => qbitClient.addTrackers(hash, urls),
       failed: t('Failed to add trackers'),
     }).then(() => {
-      setNewUrls('')
+      // What was typed meanwhile stays.
+      setNewUrls(now => (now === newUrls ? '' : now))
       toast.success(t('Trackers added'))
     }, () => undefined)
   }

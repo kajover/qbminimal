@@ -270,7 +270,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
 
   const sorted = useMemo(() => {
     const value = (r: SearchResult) => (sort.key === 'pubDate' ? published(r) : r[sort.key] ?? '')
-    return applyColumnFilters(results, SEARCH_FILTER_COLUMNS, filters).sort((a, b) => {
+    return [...applyColumnFilters(results, SEARCH_FILTER_COLUMNS, filters)].sort((a, b) => {
       const x = value(a)
       const y = value(b)
       const order = typeof x === 'number' && typeof y === 'number' ? x - y : compareText(String(x), String(y))

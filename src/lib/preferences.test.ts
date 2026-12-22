@@ -53,7 +53,7 @@ describe('getChangedPreferences', () => {
   })
 
   it('reports invalid fields instead of sending them', () => {
-    expect(getChangedPreferences(original, { listen_port: 'x' })).toEqual({ changes: {}, invalid: ['Port for incoming connections'], edited: ['listen_port'] })
+    expect(getChangedPreferences(original, { listen_port: 'x' })).toEqual({ changes: {}, invalid: ['Port for incoming connections (0–65535)'], edited: ['listen_port'] })
   })
 
   it('needs a value when a limit is switched on', () => {
@@ -90,4 +90,37 @@ describe('preference keys', () => {
     const keys = PREFERENCE_SECTIONS.flatMap(section => section.groups.flatMap(group => group.prefs.map(def => def.key)))
     expect(keys.length).toBe(new Set(keys).size)
   })
+})
+
+describe('values qBittorrent would turn into something else', () => {
+  const invalid = (original: Record<string, unknown>, edits: Record<string, unknown>) => getChangedPreferences(original, edits).invalid
+
+  it('refuses ports, hours and percentages outside their range, and says which it can be', () => {
+    expect(invalid({ web_ui_port: 8080 }, { web_ui_port: '70000' })).toEqual(['Port (1\u201365535)'])
+    expect(invalid({ web_ui_port: 8080 }, { web_ui_port: '0' })).toHaveLength(1)
+    expect(invalid({ listen_port: 6881 }, { listen_port: '-1' })).toHaveLength(1)
+    expect(invalid({ schedule_from_hour: 8, schedule_from_min: 0 }, { schedule_from_hour: '24' })).toHaveLength(1)
+    expect(invalid({ dl_limit: 0 }, { dl_limit: '-5' })).toEqual(['Download'])
+    expect(invalid({ web_ui_port: 8080, listen_port: 1, schedule_to_hour: 1, schedule_to_min: 1 }, { web_ui_port: '65535', listen_port: '0', schedule_to_hour: '23', schedule_to_min: '59' })).toEqual([])
+  })
+
+  it('refuses a Web UI name qBittorrent would, after saving only what came before it', () => {
+    expect(invalid({ web_ui_username: 'admin' }, { web_ui_username: 'me' })).toEqual(['Username'])
+    expect(invalid({ web_ui_username: 'admin' }, { web_ui_username: 'a:bc' })).toEqual(['Username'])
+    expect(invalid({ web_ui_username: 'admin' }, { web_ui_username: 'me2' })).toEqual([])
+  })
+
+  it('wants the files of HTTPS and of another Web UI before switching them on', () => {
+    const https = { use_https: false, web_ui_https_cert_path: '', web_ui_https_key_path: '' }
+    expect(invalid(https, { use_https: true })).toEqual(['Certificate file', 'Key file'])
+    expect(invalid(https, { use_https: true, web_ui_https_cert_path: '/c', web_ui_https_key_path: '/k' })).toEqual([])
+    expect(invalid({ ...https, use_https: true, web_ui_https_cert_path: '/c', web_ui_https_key_path: '/k' }, { web_ui_https_key_path: ' ' })).toEqual(['Key file'])
+    expect(invalid({ alternative_webui_enabled: true, alternative_webui_path: '/ui' }, { alternative_webui_path: '' })).toEqual(['Files location'])
+    expect(invalid({ alternative_webui_enabled: true, alternative_webui_path: '/ui' }, { alternative_webui_enabled: false, alternative_webui_path: '' })).toEqual([])
+  })
+})
+
+it('lets a value out of range stay when qBittorrent has it already', () => {
+  expect(getChangedPreferences({ web_ui_port: 0, web_ui_username: 'me' }, { web_ui_port: '0', web_ui_username: 'me' }).invalid).toEqual([])
+  expect(getChangedPreferences({ web_ui_port: 0 }, { web_ui_port: '70000' }).invalid).toHaveLength(1)
 })

@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from '@/hooks/use-toast'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { getRSSParent, joinRSSPath } from '@/lib/rss'
 import { rssName, useRSSAction, type Prompt } from './rssActions'
@@ -15,6 +16,7 @@ const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border 
 // One dialog covers every action that needs typing or choosing something.
 export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; folders: string[]; onClose: () => void }) {
   const action = useRSSAction()
+  const whileShown = useWhileShown()
   const initial = (() => {
     switch (prompt.kind) {
       case 'rename': return rssName(prompt.path)
@@ -28,7 +30,7 @@ export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; 
   const [folder, setFolder] = useState('')
 
   const run = (work: () => Promise<unknown>, done: string, failed: string) =>
-    action.mutateAsync({ work, done, failed }).then(onClose, () => undefined)
+    action.mutateAsync({ work, done, failed }).then(() => whileShown(onClose), () => undefined)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()

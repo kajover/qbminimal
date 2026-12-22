@@ -1,6 +1,15 @@
 import type { RSSRule } from '@/types'
 import { parseTags } from './torrentFilters'
 
+// A rule's episodes as qBittorrent reads them, such as "1x2;8-15;30-;". Without the last semicolon, or
+// with a space in it, qBittorrent takes the rule but never finds a match. Null when it can't be read.
+export function episodeFilter(text: string): string | null {
+  const parts = text.toLowerCase().replace(/\s+/g, '').split(/[;,]/).filter(Boolean)
+  if (!parts.length) return ''
+  const filter = `${parts.join(';')};`
+  return /^\d{1,4}x(\d{1,4}(-\d{0,4})?;)+$/.test(filter) ? filter : null
+}
+
 // What a rule does with the torrents it adds, beyond category and save location. qBittorrent 4.6
 // and newer keep these in torrentParams, which wins over the older top-level fields when present,
 // so both are written.

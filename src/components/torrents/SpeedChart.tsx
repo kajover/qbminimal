@@ -94,9 +94,10 @@ export function SpeedChart({ hash }: { hash?: string } = {}) {
               ))}
             </div>
           )}
-          <div className="mt-0.5 flex justify-between" aria-hidden>
-            <span>{ago(latest.time - samples[0].time)}</span>
-            <span>{t('now')}</span>
+          {/* The graph runs from left to right in every language, so its times do too. */}
+          <div className="mt-0.5 flex justify-between" dir="ltr" aria-hidden>
+            <span dir="auto">{ago(latest.time - samples[0].time)}</span>
+            <span dir="auto">{t('now')}</span>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { SectionNav } from '@/components/SectionNav'
 import { useTheme, type Theme } from '@/lib/theme'
 import { ALargeSmall, Captions, Check, Contrast, ExternalLink, Gauge, Info, Languages, Monitor, Moon, Paintbrush, Palette, PanelLeft, Rainbow, Sun, Undo2, VenetianMask, type LucideIcon } from 'lucide-react'
@@ -374,6 +374,16 @@ export function SettingsView() {
   // Kept while another page shows, so unsaved changes aren't lost by looking something up there.
   const [sectionId, setSectionId] = useRemembered('settings.section', 'app')
   const [edits, setEdits] = useRemembered<Record<string, unknown>>(EDITS_KEY, {})
+  // Some choices here open the page anew, such as shared settings or an update. The browser asks first
+  // while there are changes to save, as they would be gone.
+  const { data: saved } = usePreferences()
+  const unsaved = !!saved && Object.keys(edits).length > 0 && getChangedPreferences(saved as Record<string, unknown>, edits).edited.length > 0
+  useEffect(() => {
+    if (!unsaved) return
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', ask)
+    return () => window.removeEventListener('beforeunload', ask)
+  }, [unsaved])
 
   return (
     // The whole page scrolls, like the torrent cards, rather than a box that stops at the screen's bottom.

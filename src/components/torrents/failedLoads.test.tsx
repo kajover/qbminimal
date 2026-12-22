@@ -4,6 +4,7 @@ import type { ReactElement } from 'react'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ApiError, qbitClient } from '@/lib/api'
+import { LogsView } from '@/components/logs/LogsView'
 import { SettingsView } from '@/components/settings/SettingsView'
 import { PieceBar } from './PieceBar'
 import { TorrentContentTab } from './TorrentContentTab'
@@ -38,8 +39,9 @@ it('keeps the pieces after a failed refresh', async () => {
   expect(screen.getByText('1 of 2 pieces')).toBeInTheDocument()
 })
 
+const load = vi.spyOn(qbitClient, 'getPreferences')
 it('keeps the settings form after a failed refresh', async () => {
-  const load = vi.spyOn(qbitClient, 'getPreferences').mockResolvedValue({ save_path: '/data' })
+  load.mockResolvedValue({ save_path: '/data' })
   const client = show(<SettingsView />)
   fireEvent.click(screen.getByRole('button', { name: 'Downloads' }))
   expect(await screen.findByDisplayValue('/data')).toBeInTheDocument()
@@ -67,4 +69,27 @@ it('names every tracker state qBittorrent has', async () => {
   ])
   show(<TrackersTab hash="h" />)
   for (const name of ['Tracker error', 'Unreachable', 'Updating']) expect((await screen.findAllByText(name)).length).toBeGreaterThan(0)
+})
+
+it('says that the peer log couldn\'t be loaded, not that nothing matches', async () => {
+  vi.spyOn(qbitClient, 'getLogs').mockResolvedValue([])
+  vi.spyOn(qbitClient, 'getPeerLog').mockImplementation(lost)
+  show(<LogsView />)
+  await screen.findByText('No matching entries')
+  fireEvent.click(screen.getByRole('button', { name: /^Levels/ }))
+  fireEvent.click(await screen.findByRole('checkbox', { name: /peer/i }))
+  expect(await screen.findByText('Couldn\'t load the log')).toBeInTheDocument()
+})
+
+it('has the browser ask before settings not saved yet are lost, and only then', async () => {
+  load.mockResolvedValue({ save_path: '/data' })
+  show(<SettingsView />)
+  fireEvent.click(screen.getByRole('button', { name: 'Downloads' }))
+  const field = await screen.findByDisplayValue('/data')
+  const asks = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  expect(asks()).toBe(false)
+  fireEvent.change(field, { target: { value: '/other' } })
+  expect(asks()).toBe(true)
+  fireEvent.change(field, { target: { value: '/data' } })
+  expect(asks()).toBe(false)
 })

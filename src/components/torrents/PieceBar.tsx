@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useTorrentAvailability, useTorrentPieces } from '@/hooks/useApi'
+import { formatCount } from '@/lib/format'
 import { countPieces, getAvailabilityColumns, getPieceColumns } from '@/lib/pieces'
 import { t } from '@/i18n'
 
@@ -98,7 +99,7 @@ function AvailabilityBar({ hash }: { hash: string }) {
   const missing = availability.filter(peers => peers === 0).length
   const summary = missing === 0
     ? t('Every piece is available from connected peers')
-    : missing === 1 ? t('1 piece isn\'t available from connected peers') : t('{count} pieces aren\'t available from connected peers', { count: missing.toLocaleString() })
+    : missing === 1 ? t('1 piece isn\'t available from connected peers') : t('{count} pieces aren\'t available from connected peers', { count: formatCount(missing) })
 
   return (
     <div className="space-y-1 pt-1">
@@ -139,8 +140,8 @@ export function PieceBar({ hash, torrentComplete }: { hash: string; torrentCompl
 
   const { total, done, downloading } = countPieces(states)
   const summary = downloading
-    ? t('{done} of {total} pieces, {downloading} downloading', { done: done.toLocaleString(), total: total.toLocaleString(), downloading: downloading.toLocaleString() })
-    : t('{done} of {total} pieces', { done: done.toLocaleString(), total: total.toLocaleString() })
+    ? t('{done} of {total} pieces, {downloading} downloading', { done: formatCount(done), total: formatCount(total), downloading: formatCount(downloading) })
+    : t('{done} of {total} pieces', { done: formatCount(done), total: formatCount(total) })
 
   return (
     <div className="space-y-1 px-2 py-2">

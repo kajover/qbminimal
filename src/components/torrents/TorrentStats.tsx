@@ -8,9 +8,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { usePreferences, useTorrents, useTransferInfo } from '@/hooks/useApi'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
-import { formatDuration } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { formatBytes } from '@/lib/format'
+import { formatBytes, formatCount, formatDuration } from '@/lib/format'
 import { SpeedChart } from './SpeedChart'
 import { torrentOverview } from '@/lib/torrentOverview'
 import { CONNECTION_LABELS } from '@/lib/statusNotes'
@@ -18,7 +17,7 @@ import { t } from '@/i18n'
 import { FILL_PAGE } from '@/lib/pageScroll'
 
 const size = (bytes: number | undefined) => (bytes === undefined ? '-' : formatBytes(bytes))
-const count = (value: number | undefined) => (value === undefined ? '-' : value.toLocaleString())
+const count = (value: number | undefined) => (value === undefined ? '-' : formatCount(value))
 const limit = (bytes: number | undefined) => (bytes === undefined ? '-' : bytes > 0 ? `${formatBytes(bytes)}/s` : t('Unlimited'))
 
 function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {

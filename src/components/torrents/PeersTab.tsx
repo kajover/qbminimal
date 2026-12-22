@@ -204,7 +204,8 @@ export function PeersTab({ hash }: { hash: string }) {
         work: () => qbitClient.addPeers([hash], valid),
         failed: t('Failed to add peers'),
       }) as Awaited<ReturnType<typeof qbitClient.addPeers>>
-      setNewPeers('')
+      // What was typed meanwhile stays.
+      setNewPeers(now => (now === newPeers ? '' : now))
       const { added = 0, failed = 0 } = results[hash] ?? {}
       if (failed > 0) toast.warning(t('Added {added}, couldn\'t add {failed}', { added, failed }), { description: t('The Logs page may say why.') })
       else toast.success(added === 1 ? t('Peer added') : t('Added {added} peers', { added }))

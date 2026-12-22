@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { toast, reportFailure } from '@/hooks/use-toast'
+import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import type { RSSRule } from '@/types'
 import { t } from '@/i18n'
@@ -47,6 +48,7 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
   const queryClient = useQueryClient()
   const [value, setValue] = useState(clone ? t('{name} (copy)', { name }) : name)
   const [saving, setSaving] = useState(false)
+  const whileShown = useWhileShown()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -60,7 +62,7 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
       else await qbitClient.renameRSSRule(name, next)
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(clone ? t('Rule copied') : t('Rule renamed'))
-      onClose()
+      whileShown(onClose)
     } catch (err) {
       reportFailure(clone ? t('Failed to copy rule') : t('Failed to rename rule'), err)
     } finally {
@@ -90,6 +92,7 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
 function ClearEpisodesDialog({ name, rule, onClose }: { name: string; rule: RSSRule; onClose: () => void }) {
   const queryClient = useQueryClient()
   const [saving, setSaving] = useState(false)
+  const whileShown = useWhileShown()
   const clear = async () => {
     setSaving(true)
     try {
@@ -98,7 +101,7 @@ function ClearEpisodesDialog({ name, rule, onClose }: { name: string; rule: RSSR
       if (now) await qbitClient.setRSSRule(name, { ...now, previouslyMatchedEpisodes: [] })
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(t('Downloaded episodes cleared'))
-      onClose()
+      whileShown(onClose)
     } catch (err) {
       reportFailure(t('Failed to save rule'), err)
     } finally {

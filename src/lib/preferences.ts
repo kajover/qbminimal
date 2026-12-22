@@ -25,6 +25,11 @@ export interface PrefDef {
   unit?: string
   // The value qBittorrent stores is the shown value times this, such as KiB shown and bytes stored.
   scale?: number
+  // The lowest and highest number it can be, as shown.
+  min?: number
+  max?: number
+  // Whether qBittorrent takes the text.
+  accepts?: (value: unknown) => boolean
   help?: string
   // Greyed out unless this boolean preference is on.
   dependsOn?: string
@@ -88,14 +93,19 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       continue
     }
     const stored = def.type === 'custom' ? value : toStoredValue(def, value)
+    const number = Number(value)
+    // What qBittorrent has already can stay, whatever it is.
+    const kept = JSON.stringify(stored) === JSON.stringify(original[key])
+    const outside = !kept && ((def.min !== undefined && number < def.min) || (def.max !== undefined && number > def.max))
     // A watched folder that saves to another one needs that one's path.
     const noFolder = def.custom === 'scanDirs' && Object.values(value ?? {}).some(target => typeof target === 'string' && !target.trim())
-    if (stored === undefined || noFolder) {
-      invalid.push(def.label)
+    if (stored === undefined || noFolder || outside || (!kept && def.accepts?.(value) === false)) {
+      // With both ends of the range, it says which numbers it can be.
+      invalid.push(def.min !== undefined && def.max !== undefined ? `${def.label} (${def.min}\u2013${def.max})` : def.label)
       edited.push(key)
       continue
     }
-    if (JSON.stringify(stored) !== JSON.stringify(original[key])) {
+    if (!kept) {
       changes[key] = stored
       edited.push(key)
     }
@@ -118,6 +128,15 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       if (!(value >= 0)) invalid.push(t(label))
     }
   }
+
+  // Switched on without its files, HTTPS or another Web UI would leave no page to turn it off again.
+  for (const [enabledKey, ...paths] of NEEDS_PATHS) {
+    if (!(enabledKey in changes) && !paths.some(key => key in changes)) continue
+    if (!(changes[enabledKey] ?? original[enabledKey])) continue
+    for (const key of paths) {
+      if (!String(changes[key] ?? original[key] ?? '').trim()) invalid.push(ALL_PREFS.find(p => p.key === key)!.label)
+    }
+  }
   return { changes, invalid: [...new Set(invalid)], edited }
 }
 
@@ -127,6 +146,11 @@ const SENT_TOGETHER: string[][] = [
   ['max_ratio_enabled', 'max_ratio'],
   ['max_seeding_time_enabled', 'max_seeding_time'],
   ['max_inactive_seeding_time_enabled', 'max_inactive_seeding_time'],
+]
+
+const NEEDS_PATHS: string[][] = [
+  ['use_https', 'web_ui_https_cert_path', 'web_ui_https_key_path'],
+  ['alternative_webui_enabled', 'alternative_webui_path'],
 ]
 
 const LIMITS_WITH_SWITCH: [string, string, string][] = [

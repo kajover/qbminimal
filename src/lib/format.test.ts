@@ -1,5 +1,7 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import { formatAgo, formatBytes, formatDateTime, formatDuration } from './format'
+import { setLanguage } from '@/i18n'
+import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, percentOf, wholePercent } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
   for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
@@ -10,6 +12,23 @@ it('says how long ago for the last day, then gives the date', () => {
   expect(formatAgo(now - 5, now)).toBe('1 minute ago')
   expect(formatAgo(now - 2.9 * 3600, now)).toBe('2 hours ago')
   for (const then of [now - 86400, now + 600]) expect(formatAgo(then, now)).toBe(formatDateTime(then))
+})
+
+it('gives every whole percent as it is, and 100 only when done', () => {
+  for (let percent = 0; percent <= 100; percent++) {
+    expect(wholePercent(percent / 100)).toBe(percent)
+    expect(percentOf(percent / 100)).toBe(percent)
+  }
+  expect(wholePercent(0.9999)).toBe(99)
+})
+
+it('separates thousands as the app\'s language does, with the same digits everywhere', async () => {
+  expect(formatCount(1234567)).toBe('1,234,567')
+  await setLanguage('de')
+  expect(formatCount(1234567)).toBe('1.234.567')
+  await setLanguage('fa')
+  expect(formatCount(12)).toBe('12')
+  await setLanguage('en')
 })
 
 describe('formatDuration', () => {

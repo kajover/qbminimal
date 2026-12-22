@@ -3,7 +3,7 @@ import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/CopyButton'
 import { getTorrentExportUrl } from '@/lib/api'
-import { formatBytes, formatDateTime, formatDuration, formatRatio } from '@/lib/format'
+import { formatBytes, formatDateTime, formatDuration, formatRatio, wholePercent } from '@/lib/format'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { Torrent } from '@/types'
@@ -119,7 +119,7 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
 
       <div className="grid gap-x-6 gap-y-4 border-t pt-3 sm:grid-cols-2 xl:grid-cols-4">
         <Column title={t('Transfer')}>
-          <Stat label={t('Progress')} value={t('{part} of {whole}', { part: `${Math.floor(x.progress * 100)}%`, whole: formatBytes(x.size) })} />
+          <Stat label={t('Progress')} value={t('{part} of {whole}', { part: `${wholePercent(x.progress)}%`, whole: formatBytes(x.size) })} />
           <Stat label={t('Downloaded')} value={formatBytes(x.downloaded ?? x.total_downloaded ?? 0)} />
           <Stat label={t('Uploaded')} value={formatBytes(x.uploaded)} />
           {/* The phone sheet, dragged up, grows until this row shows; further, it maximizes. */}

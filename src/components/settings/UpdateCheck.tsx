@@ -109,7 +109,7 @@ export function UpdateCheck() {
               onConfirm={() => void install()}
             />
           )}
-          <Button variant="outline" size="sm" disabled={checking || installing !== null} onClick={() => void check()}>
+          <Button variant="outline" size="sm" className="h-auto min-h-8 max-w-full whitespace-normal" disabled={checking || installing !== null} onClick={() => void check()}>
             <RefreshCw className={checking ? 'animate-spin' : undefined} />
             {checking ? t('Checking for updates...') : t('Check for updates')}
           </Button>

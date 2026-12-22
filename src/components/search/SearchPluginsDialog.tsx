@@ -45,7 +45,8 @@ export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onO
       work: () => qbitClient.installSearchPlugin([target]),
       failed: t('Failed to install plugin'),
     }).then(() => {
-      setSource('')
+      // What was typed meanwhile stays.
+      setSource(now => (now === source ? '' : now))
       watchForChanges()
       toast.success(t('Installing plugin'), { description: t('It\'ll appear in the list when it\'s ready. If it doesn\'t, check the link.') })
     }, () => undefined)

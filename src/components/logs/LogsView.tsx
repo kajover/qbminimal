@@ -394,7 +394,7 @@ export function LogsView() {
             autoScroll={autoScroll}
             onOpen={setOpen}
             note={loading ? <Note>{t('Loading logs...')}</Note>
-              : main.isError && !main.data ? <Note>{t('Couldn\'t load the log')}</Note>
+              : (main.isError && !main.data) || (rows.length === 0 && shown.peers && peers.isError && !peers.data) ? <Note>{t('Couldn\'t load the log')}</Note>
               : rows.length === 0 ? <Note>{t('No matching entries')}</Note>
               : null}
           />
