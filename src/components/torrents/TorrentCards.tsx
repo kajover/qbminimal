@@ -1,4 +1,4 @@
-import { createElement, memo, useLayoutEffect, useRef, useState } from 'react'
+import { createElement, memo } from 'react'
 import { CardName } from './CardName'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Clock, HardDrive, Users } from 'lucide-react'
@@ -8,6 +8,7 @@ import { getStateIcon } from '@/lib/stateIcons'
 import { DOWN_SPEED_COLOR, formatEta, getStateIconStyle, getStateLabel, getStatePill, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import { cn } from '@/lib/utils'
 import type { RowProps } from '@/hooks/useRowPress'
+import { useRowHandlers, type RowHandlers } from '@/hooks/useRowHandlers'
 import type { Torrent } from '@/types'
 import { t } from '@/i18n'
 
@@ -50,10 +51,6 @@ function Speed({ icon, bytes, color, label }: { icon: ComponentType<{ className?
   return <Fact icon={icon} label={label} placeholder="999.9 KB/s" className={bytes > 0 ? color : 'text-muted-foreground/60'}>{bytes > 0 ? `${formatBytes(bytes)}/s` : '-'}</Fact>
 }
 
-// The events a card hands on to the list's row handlers.
-const EVENTS = ['onPointerDown', 'onPointerMove', 'onPointerUp', 'onPointerCancel', 'onClick', 'onContextMenu', 'onFocus', 'onKeyDown'] as const
-type CardHandlers = Pick<RowProps, typeof EVENTS[number]> & { onToggle: (range: boolean) => void }
-
 // One card. It draws again only when its own torrent, selection, open state or focus changes, so a
 // click redraws the two or three cards it affects, not the whole page of them. Its handlers stay
 // the same and pass each event on to the list's current ones.
@@ -63,7 +60,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
   isOpen: boolean
   showCheckboxes: boolean
   tabIndex: number | undefined
-  handlers: CardHandlers
+  handlers: RowHandlers
 }) {
   const { onToggle, ...events } = handlers
   return (
@@ -145,38 +142,8 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
 // The phone layout: one card per torrent. A tap opens its details, and holding a card starts
 // selecting, after which taps add or remove cards. Wide screens get a grid. On phones the cards
 // reach 8px from the screen's edges, which gives a card's line of facts room at 12px.
-// The cards' torrents by hash, once per list: pointer moves look them up, and a find over
-// 10,000 torrents on each would show.
-const hashMaps = new WeakMap<readonly Torrent[], Map<string, Torrent>>()
-function byHash(torrents: readonly Torrent[]): Map<string, Torrent> {
-  let map = hashMaps.get(torrents)
-  if (!map) {
-    map = new Map(torrents.map(torrent => [torrent.hash, torrent]))
-    hashMaps.set(torrents, map)
-  }
-  return map
-}
-
 export function TorrentCards({ torrents, selected, showCheckboxes, onToggle, openHash, rowProps, wrapList }: TorrentCardsProps) {
-  // The newest handlers and torrents, for the cards' unchanging handlers to call.
-  const latest = useRef({ rowProps, onToggle, torrents })
-  useLayoutEffect(() => { latest.current = { rowProps, onToggle, torrents } })
-  // One set of handlers per torrent for as long as the list is shown.
-  const [cache] = useState(() => new Map<string, CardHandlers>())
-  const handlersFor = (hash: string): CardHandlers => {
-    let handlers = cache.get(hash)
-    if (!handlers) {
-      const forward = (name: typeof EVENTS[number]) => (event: never) => {
-        const torrent = byHash(latest.current.torrents).get(hash)
-        const handler = torrent && latest.current.rowProps(torrent)[name] as ((event: never) => void) | undefined
-        handler?.(event)
-      }
-      handlers = Object.fromEntries(EVENTS.map(name => [name, forward(name)])) as unknown as CardHandlers
-      handlers.onToggle = (range) => latest.current.onToggle(hash, range)
-      cache.set(hash, handlers)
-    }
-    return handlers
-  }
+  const handlersFor = useRowHandlers(torrents, rowProps, onToggle)
   return <div className="max-sm:-mx-2">{wrapList(
     <ul data-list-edge className="card-grid">
       {torrents.map(torrent => (

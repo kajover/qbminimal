@@ -1,48 +1,68 @@
-import { useLayoutEffect, useState, type RefObject } from 'react'
+import { startTransition, useEffect, useLayoutEffect, useState, type RefObject } from 'react'
 
-// Long lists draw only the rows in view, and some above and below, so selecting or changing
-// hundreds of torrents redraws a few dozen rows rather than all of them. Short lists draw every row.
-const ALL_ROWS_UP_TO = 80
-const EXTRA_ROWS = 10
-// More in the direction of a scroll, so a fast one finds the next rows drawn (as qui does).
-const AHEAD_ROWS = 30
+// Long lists draw only the rows near the view. Browsers scroll without waiting for the page, so rows
+// drawn too late leave the table empty: lists up to 300 (as many as the cards draw at once) draw
+// every row, and longer ones several screens ahead.
+const ALL_ROWS_UP_TO = 300
+// The same above and below, so turning around in a scroll finds its rows drawn too.
+const EXTRA_ROWS = 80
+// Rows are added this many at a time, so most of a scroll draws nothing at all.
+const STEP = 10
 // Until a row is measured: a table row with 14px text and its padding.
 const ROW_HEIGHT = 37
+// A compact row, the lowest there is.
+const LOWEST_ROW = 25
 
 export interface RowWindow { start: number; end: number; before: number; after: number }
 
 export function useRowWindow(scroller: RefObject<HTMLElement | null>, count: number): RowWindow {
-  const [view, setView] = useState({ top: 0, height: 0, row: ROW_HEIGHT, up: false })
+  const [view, setView] = useState({ top: 0, height: 0, row: ROW_HEIGHT })
   const windowed = count > ALL_ROWS_UP_TO
+  // A screenful first, so the page opens at once; the other rows follow straight after, at low
+  // priority, so a tap in the meantime isn't held up.
+  const [opened, setOpened] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => startTransition(() => setOpened(true)))
+    return () => window.clearTimeout(timer)
+  }, [])
   useLayoutEffect(() => {
     const box = scroller.current
     if (!box || !windowed) return
+    let row = ROW_HEIGHT
+    let height = 0
+    const place = () => {
+      const top = Math.floor(box.scrollTop / row / STEP) * STEP * row
+      setView(current => (top === current.top && height === current.height && row === current.row ? current : { top, height, row }))
+    }
+    // Only when a size changes: measuring a row on each scroll event made a scroll wait for it.
     const measure = () => {
       // A drawn row, not the space standing in for the rows above.
-      const row = box.querySelector('tbody tr:not([aria-hidden])')?.getBoundingClientRect().height || ROW_HEIGHT
-      // Kept in whole rows, so scrolling within a row draws nothing again.
-      setView(current => {
-        const top = Math.floor(box.scrollTop / row) * row
-        const next = { top, height: box.clientHeight, row, up: top === current.top ? current.up : top < current.top }
-        return next.top === current.top && next.height === current.height && next.row === current.row ? current : next
-      })
+      row = box.querySelector('tbody tr:not([aria-hidden])')?.getBoundingClientRect().height || ROW_HEIGHT
+      height = box.clientHeight
+      place()
     }
     measure()
-    box.addEventListener('scroll', measure, { passive: true })
+    box.addEventListener('scroll', place, { passive: true })
     const observer = new ResizeObserver(measure)
     observer.observe(box)
+    // The table too: compact rows and a larger text size change its rows, not the box.
+    if (box.firstElementChild) observer.observe(box.firstElementChild)
     return () => {
-      box.removeEventListener('scroll', measure)
+      box.removeEventListener('scroll', place)
       observer.disconnect()
     }
   }, [scroller, windowed])
-  if (!windowed) return { start: 0, end: count, before: 0, after: 0 }
+  if (!windowed) {
+    const end = opened ? count : Math.min(count, Math.ceil(window.innerHeight / LOWEST_ROW))
+    return { start: 0, end, before: 0, after: (count - end) * ROW_HEIGHT }
+  }
   // Before the first measurement, a screenful of rows from the top.
-  const shown = Math.ceil((view.height || 1000) / view.row)
+  const shown = Math.ceil((view.height || 1000) / view.row) + STEP
   // Never past the end: a list that got shorter while scrolled far down would show nothing.
   const first = Math.min(Math.round(view.top / view.row), Math.max(0, count - shown))
-  const start = Math.max(0, first - (view.up ? AHEAD_ROWS : EXTRA_ROWS))
-  const end = Math.min(count, first + shown + (view.up ? EXTRA_ROWS : AHEAD_ROWS))
+  const extra = opened ? EXTRA_ROWS : STEP
+  const start = Math.max(0, first - extra)
+  const end = Math.min(count, first + shown + extra)
   return { start, end, before: start * view.row, after: (count - end) * view.row }
 }
 

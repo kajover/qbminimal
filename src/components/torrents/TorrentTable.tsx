@@ -1,4 +1,4 @@
-import { createElement, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
+import { createElement, memo, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import { textScale } from '@/lib/textSize'
 import { useRowWindow } from '@/hooks/useRowWindow'
 import { ArrowDown, ArrowUp } from 'lucide-react'
@@ -12,6 +12,7 @@ import { getStateIcon } from '@/lib/stateIcons'
 import { DOWN_SPEED_COLOR, formatEta, getStatePill, getStateIconStyle, getStateLabel, stateLabels, UP_SPEED_COLOR, peerPair as pair } from '@/lib/torrentState'
 import type { SortDirection } from '@/lib/listSettings'
 import type { RowProps } from '@/hooks/useRowPress'
+import { useRowHandlers, type RowHandlers } from '@/hooks/useRowHandlers'
 import type { Torrent } from '@/types'
 import { useTransferInfo } from '@/hooks/useApi'
 import { ColumnsContextMenu } from '@/components/ColumnMenuItems'
@@ -115,6 +116,53 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
   }
 }
 
+// One row. It draws again only when its own torrent, selection, open state, focus or the columns
+// change. When every row was drawn again for each one scrolled past, a fast scroll showed an empty
+// table until it stopped.
+const TorrentRow = memo(function TorrentRow({ torrent, columnIds, isSelected, isOpen, tabIndex, handlers }: {
+  torrent: Torrent
+  // The ids joined by commas: text, so it only counts as changed when the columns do.
+  columnIds: string
+  isSelected: boolean
+  isOpen: boolean
+  tabIndex: number | undefined
+  handlers: RowHandlers
+}) {
+  const { onToggle, ...events } = handlers
+  return (
+    <tr
+      {...events}
+      data-hash={torrent.hash}
+      tabIndex={tabIndex}
+      aria-selected={isSelected}
+      aria-current={isOpen ? 'true' : undefined}
+      className={cn(
+        'group cursor-pointer border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
+        isSelected && 'bg-muted hover:bg-muted',
+        isOpen && 'bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
+      )}
+    >
+      {/* The whole cell toggles the tick box, without opening the details. */}
+      <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, isOpen && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', isOpen && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
+        <Checkbox
+          className="block"
+          aria-label={t('Select {name}', { name: torrent.name })}
+          checked={isSelected}
+          // Handled here rather than on change, to see whether Shift is down.
+          onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
+        />
+      </td>
+      {columnIds.split(',').map(id => (
+        <td key={id} className={cn('truncate px-2 py-1.5 whitespace-nowrap', id === 'state_icon' && 'text-center')}>
+          {/* Numbers, sizes, dates and paths read left to right, also in a right-to-left language. */}
+          {WORD_COLUMNS.has(id as ColumnId) ? <Cell torrent={torrent} id={id as ColumnId} /> : <span dir="ltr"><Cell torrent={torrent} id={id as ColumnId} /></span>}
+        </td>
+      ))}
+      <td aria-hidden />
+    </tr>
+  )
+})
+
 interface TorrentTableProps {
   torrents: Torrent[]
   layout: ColumnLayout
@@ -202,6 +250,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
     if (!LINKED_SCROLL && from && to && to.scrollLeft !== from.scrollLeft) to.scrollLeft = from.scrollLeft
   }
   const rows = useRowWindow(scroller, torrents.length)
+  const handlersFor = useRowHandlers(torrents, rowProps, onToggle)
   // How far the rows can scroll sideways, which is how far the titles move along the timeline.
   const [scrollRange, setScrollRange] = useState(0)
   // Only once the rows are known to scroll: Chrome's page crashed when the timeline came with a new
@@ -309,40 +358,17 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
           <tbody>
             {/* Space for the rows above and below those drawn, so the scrollbar is as for all of them. */}
             {rows.before > 0 && <tr aria-hidden style={{ height: rows.before }} />}
-            {torrents.slice(rows.start, rows.end).map(torrent => {
-              const isSelected = selected.has(torrent.hash)
-              return (
-                <tr
-                  key={torrent.hash}
-                  {...rowProps(torrent)}
-                  aria-selected={isSelected}
-                  aria-current={openHash === torrent.hash ? 'true' : undefined}
-                  className={cn(
-                    'group cursor-pointer border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
-                    isSelected && 'bg-muted hover:bg-muted',
-                    openHash === torrent.hash && 'bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
-                  )}
-                >
-                  {/* The whole cell toggles the tick box, without opening the details. */}
-                  <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(torrent.hash, e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, openHash === torrent.hash && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', openHash === torrent.hash && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
-                    <Checkbox
-                      className="block"
-                      aria-label={t('Select {name}', { name: torrent.name })}
-                      checked={isSelected}
-                      // Handled here rather than on change, to see whether Shift is down.
-                      onClick={(e) => { e.preventDefault(); onToggle(torrent.hash, e.shiftKey) }}
-                    />
-                  </td>
-                  {columns.map(def => (
-                    <td key={def.id} className={cn('truncate px-2 py-1.5 whitespace-nowrap', def.id === 'state_icon' && 'text-center')}>
-                      {/* Numbers, sizes, dates and paths read left to right, also in a right-to-left language. */}
-                      {WORD_COLUMNS.has(def.id) ? <Cell torrent={torrent} id={def.id} /> : <span dir="ltr"><Cell torrent={torrent} id={def.id} /></span>}
-                    </td>
-                  ))}
-                  <td aria-hidden />
-                </tr>
-              )
-            })}
+            {torrents.slice(rows.start, rows.end).map(torrent => (
+              <TorrentRow
+                key={torrent.hash}
+                torrent={torrent}
+                columnIds={columnKey}
+                isSelected={selected.has(torrent.hash)}
+                isOpen={openHash === torrent.hash}
+                tabIndex={rowProps(torrent).tabIndex}
+                handlers={handlersFor(torrent.hash)}
+              />
+            ))}
             {rows.after > 0 && <tr aria-hidden style={{ height: rows.after }} />}
           </tbody>,
         )}
