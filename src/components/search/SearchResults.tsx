@@ -28,6 +28,7 @@ import { useAddedMatcher } from '@/hooks/useApi'
 import { Tooltip } from '@/components/ui/tooltip'
 import { formatBytes, formatDateTime } from '@/lib/format'
 import { webLink } from '@/lib/webLink'
+import { textScale } from '@/lib/textSize'
 import { cn } from '@/lib/utils'
 import type { SearchResult } from '@/types'
 import { t } from '@/i18n'
@@ -205,6 +206,9 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
   const fitted = useMemo(() => fittedWidths(results), [results])
   const { data: addedMatch } = useAddedMatcher()
   const isAdded = (result: SearchResult) => addedMatch?.(result) ?? false
+  // Widths are kept as at the default text size, and grow and shrink with the chosen one: the
+  // buttons at the end no longer fit otherwise.
+  const scale = textScale()
   const [tableWidth, setTableWidth] = useState(0)
   const frame = useRef<HTMLDivElement>(null)
   const head = useRef<HTMLDivElement>(null)
@@ -223,15 +227,15 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
     return () => observer.disconnect()
   }, [hasResults, showTable])
   const saveWidth = (key: SortKey, width: number) => setWidths(current => {
-    const next = { ...current, [key]: Math.max(MIN_SEARCH_WIDTH, Math.round(width)) }
+    const next = { ...current, [key]: Math.max(MIN_SEARCH_WIDTH, Math.round(width / scale)) }
     saveSearchWidths(next)
     return next
   })
   const resize = useColumnResize<SortKey>({
     widthOf: (key): number => (key === 'fileName' && widths.fileName === undefined && tableWidth > 0
-      ? Math.max(MIN_NAME_WIDTH, tableWidth - others() - ACTIONS_WIDTH - SELECT_WIDTH)
-      : widths[key] ?? fitted[key] ?? FALLBACK_SEARCH_WIDTHS[key]),
-    minWidthOf: () => MIN_SEARCH_WIDTH,
+      ? Math.max(MIN_NAME_WIDTH * scale, tableWidth - others() - (ACTIONS_WIDTH + SELECT_WIDTH) * scale)
+      : (widths[key] ?? fitted[key] ?? FALLBACK_SEARCH_WIDTHS[key]) * scale),
+    minWidthOf: () => MIN_SEARCH_WIDTH * scale,
     onResize: saveWidth,
     // Double-clicking the edge fits the column to its widest value on this page, and to its title.
     onFit: key => {
@@ -244,16 +248,16 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
   const widthOf: (key: SortKey) => number = resize.width
   // The other columns' widths, which the name's share of the table leaves room for.
   const others = (): number => visible.reduce((sum, c) => sum + (c.key === 'fileName' ? 0 : widthOf(c.key)), 0)
-  const total = SELECT_WIDTH + ACTIONS_WIDTH + visible.reduce((sum, c) => sum + widthOf(c.key), 0)
+  const total = (SELECT_WIDTH + ACTIONS_WIDTH) * scale + visible.reduce((sum, c) => sum + widthOf(c.key), 0)
   const drag = useColumnDrag<SortKey>({ keys: visible.map(c => c.key), onMove: (key, target) => setOrder(moveInOrder(order, key, target)), busy: resize.busy })
   // The titles sit in a table of their own, so they stay in view below the header while the rows
   // scroll sideways along with them.
   const syncScroll = () => { if (head.current && scroller.current) head.current.scrollLeft = scroller.current.scrollLeft }
   const colgroup = (
     <colgroup>
-      <col style={{ width: SELECT_WIDTH }} />
+      <col style={{ width: SELECT_WIDTH * scale }} />
       {visible.map(c => <col key={c.key} style={{ width: widthOf(c.key) }} />)}
-      <col style={{ width: ACTIONS_WIDTH }} />
+      <col style={{ width: ACTIONS_WIDTH * scale }} />
       {/* Takes any room left over, so the columns keep their widths. */}
       <col />
     </colgroup>

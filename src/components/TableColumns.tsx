@@ -78,7 +78,8 @@ export function useColumnResize<K extends string>({ widthOf, minWidthOf, onResiz
   const release = useRef<(() => void) | null>(null)
   const width = (key: K) => (resizing?.key === key ? resizing.width : widthOf(key))
   const end = () => {
-    if (resizing) onResize(resizing.key, resizing.width)
+    // A click without a drag keeps the width as it is, also one that adapts to the window.
+    if (resizing && resizing.width !== start.current?.width) onResize(resizing.key, resizing.width)
     start.current = null
     release.current?.()
     release.current = null

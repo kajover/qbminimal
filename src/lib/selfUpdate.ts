@@ -202,7 +202,9 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
       await removeAll(true)
       throw new UpdateError('canceled')
     }
-    const found = (await mine().catch(() => []))[0]
+    // One request that fails says nothing about the torrent: the next one tells.
+    const list = await mine().catch(() => null)
+    const found = list?.[0]
     if (found) {
       hash = found.hash
       // Force-started, so qBittorrent's queue never holds the update back behind other downloads.
@@ -220,7 +222,7 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
         onProgress(Math.floor(Math.min(found.progress, 1) * 100))
       }
       if (found.progress >= 1) break
-    } else if (hash) {
+    } else if (hash && list) {
       throw new UpdateError('missing')
     }
     if (Date.now() - lastMoved > stallMs) {

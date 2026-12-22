@@ -382,6 +382,9 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
         <DialogPrimitive.Content
           ref={attachSheet}
           aria-describedby={undefined}
+          // Only a tap outside closes it. Opened from the More menu, the focus goes back to that menu's
+          // button as it closes, which counted as leaving the details and closed them at once.
+          onFocusOutside={event => event.preventDefault()}
           onInteractOutside={keepOpenForList}
           data-keeps-swipes
           data-details-sheet={large ? 'large' : 'medium'}

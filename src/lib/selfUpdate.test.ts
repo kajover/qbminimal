@@ -58,6 +58,19 @@ const run = (client: UpdateClient, extra: Partial<Parameters<typeof installUpdat
 })
 
 describe('install update', () => {
+  it('carries on after a request that fails', async () => {
+    const client = fakeClient([0.4, 0.6, 1])
+    const answer = client.getTorrentsInfo.getMockImplementation()!
+    let asked = 0
+    client.getTorrentsInfo.mockImplementation(async () => {
+      if (++asked === 3) throw new TypeError('Failed to fetch')
+      return answer()
+    })
+    await run(client)
+    expect(asked).toBeGreaterThan(3)
+    expect(client.setPreferences).toHaveBeenCalledWith({ alternative_webui_path: '/opt/qbminimal-1.2.3' })
+  })
+
   it('adds the torrent, waits for it, switches the Web UI and removes the torrent but not its files', async () => {
     const client = fakeClient([0, 0.4, 1])
     const percents: number[] = []

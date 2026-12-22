@@ -268,6 +268,42 @@ describe('search', () => {
     await waitFor(() => expect(screen.queryByRole('toolbar', { name: 'Selected results' })).not.toBeInTheDocument())
   })
 
+  it('tries only the results that failed again', async () => {
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    for (const name of ['ubuntu-desktop.iso', 'ubuntu-server.iso']) {
+      await userEvent.click(screen.getAllByRole('checkbox', { name: `Select ${name}` })[0])
+    }
+    api.downloadSearchTorrent.mockClear()
+    api.downloadSearchTorrent.mockImplementation(async (url?: string) => { if (url !== 'https://example.org/1.torrent') throw new Error('Refused') })
+    try {
+      await userEvent.click(within(screen.getByRole('toolbar', { name: 'Selected results' })).getByRole('button', { name: 'Add' }))
+      await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Add' }))
+      expect(await screen.findByRole('heading', { name: 'Add this torrent?' })).toBeInTheDocument()
+      expect(within(screen.getByRole('dialog')).queryByText('ubuntu-server.iso')).not.toBeInTheDocument()
+      expect(api.downloadSearchTorrent).toHaveBeenCalledTimes(2)
+    } finally {
+      api.downloadSearchTorrent.mockImplementation(async () => {})
+    }
+  })
+
+  it('leaves room for the buttons of a result at a larger text size', async () => {
+    localStorage.setItem('qbminimal.textSize', 'larger')
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    const widths = [...document.querySelectorAll('colgroup')[0].children].map(col => (col as HTMLElement).style.width)
+    // The tick boxes first and the buttons before the filler, both 125%.
+    expect([widths[0], widths.at(-2)]).toEqual(['50px', '120px'])
+    // A click on a column's edge, without a drag, keeps the widths as they are.
+    vi.spyOn(HTMLElement.prototype, 'setPointerCapture').mockImplementation(() => {})
+    const edge = screen.getByRole('separator', { name: 'Resize Name' })
+    fireEvent.pointerDown(edge, { clientX: 100 })
+    fireEvent.pointerUp(edge, { clientX: 100 })
+    expect(localStorage.getItem('qbminimal.searchWidths')).toBeNull()
+  })
+
   it('ticks a card when it is tapped, and asks to add only from its add icon', async () => {
     localStorage.setItem('qbminimal.searchView', 'cards')
     renderView()

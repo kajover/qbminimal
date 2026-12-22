@@ -133,23 +133,28 @@ export function SearchView() {
   // can, for sites that need its login. Added one after another; those that fail are told.
   const add = async (results: SearchResult[]) => {
     setAddBusy(true)
-    let failed = 0
+    const refused: SearchResult[] = []
     let reason: string | undefined
     for (const result of results) {
       try {
         await (result.engineName ? qbitClient.downloadSearchTorrent(result.fileUrl, result.engineName) : qbitClient.addTorrentUrl(result.fileUrl))
       } catch (error) {
-        failed++
+        refused.push(result)
         reason = error instanceof Error ? error.message : undefined
       }
     }
     setAddBusy(false)
+    const failed = refused.length
     const added = results.length - failed
     if (added) toast.success(results.length === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
     if (failed) toast.error(results.length === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
     if (!failed) {
       setAdding(null)
       if (results.length > 1) selection.clear()
+    } else if (added) {
+      // The dialog stays for another try with only those that failed: the others are in already.
+      setAdding(refused)
+      selection.replace(refused.map(resultKey))
     }
   }
 
