@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { hasStatus, qbitClient } from '@/lib/api'
+import { compareNumbered } from '@/lib/collate'
 import { t } from '@/i18n'
 
 interface FolderPickerProps {
@@ -36,6 +37,8 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
   const [entries, setEntries] = useState<{ path: string; isDir: boolean }[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  // Go reads the folder again also when it's the one shown, as after a lost connection.
+  const [reads, setReads] = useState(0)
   // The first path may be a file picked before, or a folder not made yet: then it opens where that is.
   const first = useRef(true)
   const field = useRef<HTMLInputElement>(null)
@@ -56,7 +59,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
         first.current = false
         const dirSet = new Set(dirs)
         const files = all.filter(path => !dirSet.has(path))
-        setEntries([...dirs.sort().map(path => ({ path, isDir: true })), ...files.sort().map(path => ({ path, isDir: false }))])
+        setEntries([...dirs.sort(compareNumbered).map(path => ({ path, isDir: true })), ...files.sort(compareNumbered).map(path => ({ path, isDir: false }))])
       } catch (e) {
         if (cancelled) return
         first.current = false
@@ -73,7 +76,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
     }
     void load()
     return () => { cancelled = true }
-  }, [dir, mode, open])
+  }, [dir, mode, open, reads])
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -81,7 +84,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
         <DialogHeader>
           <DialogTitle>{mode === 'dirs' ? t('Choose a folder') : mode === 'all' ? t('Choose a file') : t('Choose a file or folder')}</DialogTitle>
         </DialogHeader>
-        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); const value = (e.currentTarget.elements.namedItem('picker-path') as HTMLInputElement).value.trim(); if (value) setDir(value) }}>
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); const value = (e.currentTarget.elements.namedItem('picker-path') as HTMLInputElement).value.trim(); if (value) { setDir(value); setReads(n => n + 1) } }}>
           <Button type="button" size="icon" variant="outline" className="size-8 shrink-0" aria-label={t('Up one folder')} onClick={() => setDir(parentOf(dir))}>
             <ChevronUp className="size-4" />
           </Button>

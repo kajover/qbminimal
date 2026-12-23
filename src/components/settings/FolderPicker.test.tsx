@@ -27,3 +27,11 @@ it('uses the folder typed in, also without Go', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Use this folder' }))
   expect(onPick).toHaveBeenCalledWith('/media/films')
 })
+
+it('reads the folder again with Go after it couldn\'t be opened, and lists folder 2 before 10', async () => {
+  vi.spyOn(qbitClient, 'getDirectoryContent').mockRejectedValueOnce(new Error('offline')).mockResolvedValue(['/data/Season 10', '/data/Season 2'])
+  render(<FolderPicker open onOpenChange={() => undefined} start="/data" mode="dirs" onPick={() => undefined} />)
+  expect(await screen.findByText('Couldn\'t open this folder.')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Go' }))
+  expect((await screen.findAllByText(/^Season/)).map(entry => entry.textContent)).toEqual(['Season 2', 'Season 10'])
+})

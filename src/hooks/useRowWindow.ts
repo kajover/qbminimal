@@ -13,7 +13,8 @@ const ROW_HEIGHT = 37
 // A compact row, the lowest there is.
 const LOWEST_ROW = 25
 
-export interface RowWindow { start: number; end: number; before: number; after: number }
+// `visible` is a row in view, given when others are left out.
+export interface RowWindow { start: number; end: number; before: number; after: number; visible?: number }
 
 export function useRowWindow(scroller: RefObject<HTMLElement | null>, count: number): RowWindow {
   const [view, setView] = useState({ top: 0, height: 0, row: ROW_HEIGHT })
@@ -63,7 +64,8 @@ export function useRowWindow(scroller: RefObject<HTMLElement | null>, count: num
   const extra = opened ? EXTRA_ROWS : STEP
   const start = Math.max(0, first - extra)
   const end = Math.min(count, first + shown + extra)
-  return { start, end, before: start * view.row, after: (count - end) * view.row }
+  // The view starts up to a step below `first`.
+  return { start, end, before: start * view.row, after: (count - end) * view.row, visible: Math.min(first + (first && STEP), end - 1) }
 }
 
 // Brings a row that may not be drawn yet into view, then hands it over once it is.

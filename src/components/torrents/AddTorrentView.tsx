@@ -28,6 +28,8 @@ import {
   type TorrentMetadata,
   picksFolders,
 } from '@/lib/addTorrent'
+import { sortNames } from '@/lib/collate'
+import { saveFile } from '@/lib/fileDownloads'
 import { rememberPath } from '@/lib/recentPaths'
 import { hasIncoming, onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
@@ -193,12 +195,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const saveTorrentFile = async () => {
     if (typeof singleSource !== 'string' || !activeMetadata) return
     try {
-      const url = URL.createObjectURL(await qbitClient.saveMetadata(singleSource))
-      const link = document.createElement('a')
-      link.href = url
-      link.download = `${activeMetadata.name.replace(/[\\/:*?"<>|]/g, '_') || activeMetadata.hash || 'torrent'}.torrent`
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      saveFile(await qbitClient.saveMetadata(singleSource), `${activeMetadata.name.replace(/[\\/:*?"<>|]/g, '_') || activeMetadata.hash || 'torrent'}.torrent`)
     } catch (error) {
       reportFailure(t('Couldn\'t save the .torrent file'), error)
     }
@@ -382,7 +379,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     }
   }
 
-  const categoryNames = Object.keys(categories ?? {}).sort()
+  const categoryNames = sortNames(Object.keys(categories ?? {}))
   // A remembered category deleted since is left out, rather than sent to qBittorrent.
   const category = categories && !categoryNames.includes(options.category) ? '' : options.category
 

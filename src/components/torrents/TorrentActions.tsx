@@ -22,6 +22,7 @@ import { SSLParametersForm } from './SSLParametersForm'
 import type { Torrent } from '@/types'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { recheckMessage } from './BulkPromptDialog'
+import { sortNames } from '@/lib/collate'
 import { perLanguage, t } from '@/i18n'
 
 // One headed part of the tab. All but the first are set off by a rule, as in the Details tab.
@@ -294,7 +295,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
         >
           <option value="">{t('No category')}</option>
           {torrent.category && !categories?.[torrent.category] && <option value={torrent.category}>{torrent.category}</option>}
-          {Object.keys(categories ?? {}).map(category => <option key={category} value={category}>{category}</option>)}
+          {sortNames(Object.keys(categories ?? {})).map(category => <option key={category} value={category}>{category}</option>)}
         </select>
       </div>
 

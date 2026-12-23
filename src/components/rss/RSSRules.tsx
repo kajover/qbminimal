@@ -1,4 +1,4 @@
-import { foldCase } from '@/lib/collate'
+import { foldCase, sortNames } from '@/lib/collate'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Download, Plus, Save, Trash2, Upload } from 'lucide-react'
@@ -19,6 +19,7 @@ import { withKeys } from '@/lib/shortcutKeys'
 import { changedOnTop, episodeFilter, ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
 import { qbitClient } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
+import { saveFile } from '@/lib/fileDownloads'
 import { t } from '@/i18n'
 
 const EMPTY_RULE: RSSRule = { enabled: true, mustContain: '', mustNotContain: '', useRegex: false, affectedFeeds: [], assignedCategory: '', savePath: '' }
@@ -62,14 +63,7 @@ export function RSSRules() {
   const importInput = useRef<HTMLInputElement>(null)
   const [importing, setImporting] = useState(false)
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([exportRules(rules ?? {})], { type: 'application/json' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'qbittorrent-rss-rules.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
+  const download = () => saveFile(new Blob([exportRules(rules ?? {})], { type: 'application/json' }), 'qbittorrent-rss-rules.json')
 
   // Like qBittorrent's own import, a rule with the same name is replaced.
   const importFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -250,7 +244,7 @@ export function RSSRules() {
                 <select id="rule-category" value={editing.rule.assignedCategory} onChange={(e) => update({ assignedCategory: e.target.value })} className={selectClass}>
                   <option value="">{t('No category')}</option>
                   {editing.rule.assignedCategory && !categories?.[editing.rule.assignedCategory] && <option value={editing.rule.assignedCategory}>{editing.rule.assignedCategory}</option>}
-                  {Object.keys(categories ?? {}).map(category => <option key={category} value={category}>{category}</option>)}
+                  {sortNames(Object.keys(categories ?? {})).map(category => <option key={category} value={category}>{category}</option>)}
                 </select>
               </div>
               <div className="space-y-1">

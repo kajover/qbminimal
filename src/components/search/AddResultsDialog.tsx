@@ -9,6 +9,7 @@ import { useApiFeature, useCategories } from '@/hooks/useApi'
 import { lastPlace, type AddPlace } from '@/lib/addPlace'
 import { countText, isMagnet, resultKey, sizeText } from '@/lib/searchFilters'
 import type { SearchResult } from '@/types'
+import { sortNames } from '@/lib/collate'
 import { t } from '@/i18n'
 
 interface AddResultsDialogProps {
@@ -33,7 +34,7 @@ export function AddResultsDialog({ adding, busy, onClose, onAdd }: AddResultsDia
 function Contents({ adding, busy, onClose, onAdd }: AddResultsDialogProps & { adding: SearchResult[] }) {
   const { data: categories } = useCategories()
   const [place, setPlace] = useState(lastPlace)
-  const names = Object.keys(categories ?? {}).sort()
+  const names = sortNames(Object.keys(categories ?? {}))
   // A remembered category deleted since is left out, rather than sent to qBittorrent.
   const category = categories && !names.includes(place.category) ? '' : place.category
   // Before 5.2, qBittorrent takes no folder or category for what a plugin downloads.

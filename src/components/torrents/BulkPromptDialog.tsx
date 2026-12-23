@@ -1,4 +1,4 @@
-import { foldCase } from '@/lib/collate'
+import { foldCase, sortNames } from '@/lib/collate'
 import { useState, type FormEvent } from 'react'
 import { changeTags, typedTags } from '@/lib/tagChanges'
 import { Check, FileCheck, Folder, Plus, Power, Tag as TagIcon } from 'lucide-react'
@@ -259,7 +259,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
       <form onSubmit={submit} className="space-y-3">
         {prompt === 'category' && (
           <PickList
-            options={[{ value: '', label: t('No category') }, ...Object.keys(categories ?? {}).sort((a, b) => a.localeCompare(b)).map(name => ({ value: name, label: name }))]}
+            options={[{ value: '', label: t('No category') }, ...sortNames(Object.keys(categories ?? {})).map(name => ({ value: name, label: name }))]}
             picked={picked} onPick={pick} query={query} onQuery={setQuery}
             createLabel={name => t('New category: {name}', { name })}
           />
@@ -268,7 +268,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
           // Every tag, with how many of these torrents have it.
           <PickList
             multiple
-            options={[...new Set([...(allTags ?? []), ...tagCounts.keys()])].sort((a, b) => a.localeCompare(b)).map(name => ({ value: name, label: name }))}
+            options={sortNames(new Set([...(allTags ?? []), ...tagCounts.keys()])).map(name => ({ value: name, label: name }))}
             picked={picked} mixed={mixed} onPick={pick} query={query} onQuery={setQuery} counts={tagCounts}
             createLabel={name => t('New tag: {name}', { name })}
           />

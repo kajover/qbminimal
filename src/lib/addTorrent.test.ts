@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_ADD_OPTIONS, buildAddParams, defaultDownloadPath, defaultSavePath, describeAddResult, magnetHash, parseLinks, readMetadata, selectedSize } from './addTorrent'
 
 describe('parseLinks', () => {
+  it('counts a link pasted twice once', () => {
+    expect(parseLinks('magnet:?a\nhttps://x.test/a.torrent\n magnet:?a ')).toEqual(['magnet:?a', 'https://x.test/a.torrent'])
+  })
   it('keeps one link per non-blank line', () => {
     expect(parseLinks(' magnet:?a \n\nhttps://x.test/a.torrent\n')).toEqual(['magnet:?a', 'https://x.test/a.torrent'])
   })

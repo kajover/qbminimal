@@ -150,11 +150,13 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   const phone = !roomy
   const [collapsing, setCollapsing] = useState(false)
   const allPaths = useMemo(() => allNodePaths(tree), [tree])
-  const foldersOpen = shut.size === 0
-  const detailsOpen = details.size > 0
+  // Counted among the rows there are: a renamed or deleted folder's old path is still in the sets.
+  const shutCount = allFolders.filter(path => shut.has(path)).length
+  const foldersOpen = shutCount === 0
+  const detailsOpen = allPaths.some(path => details.has(path))
   const everythingOpen = foldersOpen && allPaths.every(path => details.has(path))
   // The minus shows once everything is open, and stays while collapsing still has a step to go.
-  const allOpen = phone ? everythingOpen || (collapsing && (detailsOpen || shut.size < allFolders.length)) : foldersOpen
+  const allOpen = phone ? everythingOpen || (collapsing && (detailsOpen || shutCount < allFolders.length)) : foldersOpen
   const toggleAll = () => {
     if (!phone) return setShut(allOpen ? new Set(allFolders) : new Set())
     if (!allOpen) {

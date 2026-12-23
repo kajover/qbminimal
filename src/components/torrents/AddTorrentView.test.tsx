@@ -33,6 +33,14 @@ it('keeps a typed new name in sight when a second link is added, so it can be ta
   expect(screen.queryByLabelText(/^Rename torrent/)).toBeNull()
 })
 
+it('lists the categories in the sidebar\'s order', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  client.setQueryData(['categories'], { Movies: { name: 'Movies' }, anime: { name: 'anime' }, TV: { name: 'TV' } })
+  render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  if (!screen.queryByLabelText('Category')) fireEvent.click(screen.getByText('More options'))
+  expect([...screen.getByLabelText<HTMLSelectElement>('Category').options].map(option => option.value)).toEqual(['', 'anime', 'Movies', 'TV'])
+})
+
 describe('with qBittorrent 5.2', () => {
   const answer = (body: unknown, status = 200) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
   const open = (routes: Record<string, () => Response>) => {

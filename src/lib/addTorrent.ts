@@ -51,8 +51,9 @@ export const DEFAULT_ADD_OPTIONS: AddTorrentOptions = {
   shareLimits: { mode: 'global', ratio: '', seedingMinutes: '', inactiveMinutes: '', action: 'Default' },
 }
 
+// The same link twice is one torrent: sent twice, qBittorrent reports the second as failed.
 export function parseLinks(text: string): string[] {
-  return text.split('\n').map(link => link.trim()).filter(Boolean)
+  return [...new Set(text.split('\n').map(link => link.trim()).filter(Boolean))]
 }
 
 const isAbsolutePath = (path: string) => /^([/\\]|[A-Za-z]:)/.test(path)

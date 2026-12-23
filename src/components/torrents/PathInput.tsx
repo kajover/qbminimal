@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Input } from '@/components/ui/input'
 import { qbitClient } from '@/lib/api'
+import { compareNumbered } from '@/lib/collate'
 
 // The folder a typed path is in, with its slash: "/data/fi" and "/data/" are both in "/data/".
 // Only for full paths, as qBittorrent lists no others.
@@ -32,7 +33,7 @@ export function PathInput({ id, value, onChange, placeholder, known, disabled }:
     staleTime: 30_000,
     retry: false,
   })
-  const suggestions = [...new Set([...known, ...(settled === folder && folders ? folders.toSorted() : [])])].filter(path => path && path !== value)
+  const suggestions = [...new Set([...known, ...(settled === folder && folders ? folders.toSorted(compareNumbered) : [])])].filter(path => path && path !== value)
   return (
     <>
       <Input id={id} disabled={disabled} list={listId} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="h-9" />

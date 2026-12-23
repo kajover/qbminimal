@@ -46,3 +46,16 @@ it('keeps rows drawn ahead of a scroll, and draws nothing for a few rows', () =>
   expect(900 - result.current.start).toBeGreaterThanOrEqual(80)
   vi.useRealTimers()
 })
+
+it('names a row in view for Tab once the others are left out', () => {
+  const box = document.createElement('div')
+  Object.defineProperty(box, 'clientHeight', { value: 740 })
+  const scroller = { current: box }
+  const { result } = renderHook(() => useRowWindow(scroller, 5000))
+  expect(result.current.visible).toBe(0)
+  for (const row of [1000, 1009, 4980]) {
+    act(() => { box.scrollTop = 37 * row; box.dispatchEvent(new Event('scroll')) })
+    expect(result.current.visible).toBeGreaterThanOrEqual(row)
+    expect(result.current.visible).toBeLessThan(row + 20)
+  }
+})

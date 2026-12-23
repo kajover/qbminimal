@@ -17,6 +17,7 @@ import { disguiseText, useIncognito } from '@/lib/incognito'
 import { t } from '@/i18n'
 import { parseLogMessage, type ParsedLogMessage } from '@/lib/logDetails'
 import type { LogEntry } from '@/types'
+import { saveFile } from '@/lib/fileDownloads'
 import { buildLogText, formatLogTime, logFileName } from '@/lib/logExport'
 import { FILL_BOTTOM, pageScroller } from '@/lib/pageScroll'
 import { readStored, writeStored } from '@/lib/storage'
@@ -351,12 +352,7 @@ export function LogsView() {
   const [exporting, setExporting] = useState(false)
   const exportLogs = () => {
     const text = buildLogText(rows.map(row => ({ timestamp: row.timestamp, level: row.level, message: row.message })))
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = logFileName('main')
-    link.click()
-    URL.revokeObjectURL(url)
+    saveFile(new Blob([text], { type: 'text/plain' }), logFileName('main'))
   }
 
   const loading = main.isLoading || (shown.peers && peers.isLoading)

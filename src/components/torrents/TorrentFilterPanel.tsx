@@ -1,4 +1,4 @@
-import { foldCase } from '@/lib/collate'
+import { foldCase, sortNames } from '@/lib/collate'
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
 import { FilterItem, NothingMatches, Section, countOfAll, SidebarHeader } from '@/components/FilterSidebarParts'
@@ -43,7 +43,7 @@ function choicesFor(key: FilterList, list: TorrentList, categories: Record<strin
   const named = (value: string, icon: LucideIcon, count: number): Choice => ({ value, label: choiceLabel(value), icon, count })
   // A picked name that's gone since (deleted elsewhere, or its last torrent) stays, to be let go again.
   const picked = [...list.filters[key] as string[], ...list.filters.excluded?.[key] ?? []].filter(value => !value.startsWith('\u0000'))
-  const sorted = (names: string[]) => [...new Set([...names, ...picked])].sort((a, b) => a.localeCompare(b))
+  const sorted = (names: string[]) => sortNames(new Set([...names, ...picked]))
   switch (key) {
     case 'statuses': return STATUS_FILTERS.filter(({ value }) => counts.trackerStatesKnown || !TRACKER_STATUSES.has(value) || choiceState(list.filters, 'statuses', value)).map(({ value, label }) => ({ value, label, icon: STATUS_ICONS[value], count: counts.status[value] }))
     case 'categories': return [named(UNCATEGORIZED, FolderX, counts.category[UNCATEGORIZED] ?? 0), ...sorted(Object.keys(categories)).map(name => named(name, Folder, counts.category[name] ?? 0))]
@@ -387,8 +387,8 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
     toast.success(t('View updated'))
   }
   const removeView = (name: string) => changeViews(views => views.filter(view => view.name !== name))
-  const categoryNames = Object.keys(categories).sort((a, b) => a.localeCompare(b))
-  const tagNames = [...tags].sort((a, b) => a.localeCompare(b))
+  const categoryNames = sortNames(Object.keys(categories))
+  const tagNames = sortNames(tags)
   // Categories and tags no torrent has, for "Delete unused".
   // qBittorrent deletes a category's subcategories with it, so one whose subcategories have torrents is in use.
   // One pass over the torrents, each marking its category and the ones above it.

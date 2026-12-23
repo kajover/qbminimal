@@ -38,3 +38,18 @@ it('leaves the box of another file open when a rename is answered late', async (
   await act(async () => { answer(); await new Promise(resolve => setTimeout(resolve, 20)) })
   expect(screen.getByDisplayValue('dos.mkv')).toBeInTheDocument()
 })
+
+it('offers Collapse all while every folder is open, also after a closed one was renamed', async () => {
+  const file = (index: number, name: string) => ({ index, name, size: 1, progress: 1, priority: 1, is_seed: true, piece_range: [0, 0], availability: 1 }) as unknown as TorrentFile
+  const files = vi.spyOn(qbitClient, 'getTorrentFiles').mockResolvedValue([file(0, 'Show/one.mkv')])
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  // As wide as a desktop panel: phones open the rows' details too.
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(2000)
+  render(<QueryClientProvider client={client}><TorrentContentTab hash="h" /></QueryClientProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Collapse Show' }))
+  files.mockResolvedValue([file(0, 'Series/one.mkv')])
+  await act(() => client.invalidateQueries())
+  expect(await screen.findByText('one.mkv')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }))
+  expect(screen.queryByText('one.mkv')).toBeNull()
+})

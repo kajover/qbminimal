@@ -258,6 +258,10 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   }
   const rows = useRowWindow(scroller, torrents.length)
   const handlersFor = useRowHandlers(torrents, rowProps, onToggle)
+  const drawn = torrents.slice(rows.start, rows.end)
+  const tabStops = drawn.map(torrent => rowProps(torrent).tabIndex)
+  // The row Tab reaches may be scrolled out of those drawn: then it reaches one in view, or none would be left.
+  if (rows.visible !== undefined && !tabStops.includes(0)) tabStops[rows.visible - rows.start] = 0
   // How far the rows can scroll sideways, which is how far the titles move along the timeline.
   const [scrollRange, setScrollRange] = useState(0)
   // Only once the rows are known to scroll: Chrome's page crashed when the timeline came with a new
@@ -373,14 +377,14 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
           <tbody>
             {/* Space for the rows above and below those drawn, so the scrollbar is as for all of them. */}
             {rows.before > 0 && <tr aria-hidden style={{ height: rows.before }} />}
-            {torrents.slice(rows.start, rows.end).map(torrent => (
+            {drawn.map((torrent, i) => (
               <TorrentRow
                 key={torrent.hash}
                 torrent={torrent}
                 columnIds={columnKey}
                 isSelected={selected.has(torrent.hash)}
                 isOpen={openHash === torrent.hash}
-                tabIndex={rowProps(torrent).tabIndex}
+                tabIndex={tabStops[i]}
                 handlers={handlersFor(torrent.hash)}
               />
             ))}
