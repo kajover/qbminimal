@@ -68,3 +68,6 @@ export const wholePercent = (share: number) => Math.floor(percentOf(share))
 // A count with the app language's separators, not the browser's: 1,234 reads as a fraction in German.
 // The digits stay those of the rest of the page.
 export const formatCount = (count: number) => count.toLocaleString(`${currentLanguage()}-u-nu-latn`)
+
+// A speed limit in whole KiB/s, for a field. At least 1 for any limit, as 0 means unlimited.
+export const toKiB = (bytes: number) => (bytes > 0 ? String(Math.max(1, Math.round(bytes / 1024))) : '0')

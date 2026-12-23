@@ -48,3 +48,30 @@ it('sends a queue position past the end as the last place, and can send it again
   expect(field()).toHaveValue(3)
   expect(moveInQueue).toHaveBeenCalledTimes(1)
 })
+
+const renderLimit = (dl_limit: number) => {
+  const set = vi.spyOn(qbitClient, 'setDownloadLimit').mockReset().mockResolvedValue(undefined)
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  render(<QueryClientProvider client={client}><TorrentActions torrent={{ ...torrent, dl_limit }} /></QueryClientProvider>)
+  const field = screen.getByLabelText(/^Download limit/)
+  return { set, field, save: () => fireEvent.submit(field.closest('form')!) }
+}
+
+it('doesn\'t take an emptied limit for "no limit"', async () => {
+  const { set, field, save } = renderLimit(500 * 1024)
+  fireEvent.change(field, { target: { value: '' } })
+  save()
+  await act(async () => {})
+  expect(set).not.toHaveBeenCalled()
+})
+
+it('leaves a limit alone that was saved as shown, in whole KiB', async () => {
+  const { set, save } = renderLimit(1536)
+  save()
+  await act(async () => {})
+  expect(set).not.toHaveBeenCalled()
+})
+
+it('never shows a small limit as 0, which means unlimited', () => {
+  expect(renderLimit(300).field).toHaveValue(1)
+})

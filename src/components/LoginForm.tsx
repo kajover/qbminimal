@@ -19,7 +19,8 @@ export function LoginForm() {
     try {
       await signIn(String(fields.get('username') ?? ''), String(fields.get('password') ?? ''))
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : t('Signing in failed.'))
+      // The browser's own words for an unreachable server, such as "Failed to fetch", are no help.
+      setProblem(error instanceof Error && !(error instanceof TypeError) ? error.message : t('Signing in failed.'))
       setBusy(false)
     }
   }

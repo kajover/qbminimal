@@ -11,6 +11,7 @@ import { useApiFeature, useCategories, useTorrentAction, useTorrents } from '@/h
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
 import { useIncognito } from '@/lib/incognito'
+import { toKiB } from '@/lib/format'
 import { parseTags } from '@/lib/torrentFilters'
 import { toast } from '@/hooks/use-toast'
 import { useFollowedField } from '@/hooks/useFollowedField'
@@ -58,8 +59,6 @@ const FLAG_DONE = perLanguage((): Record<Flag, [on: string, off: string]> => ({
 
 // Buttons as small as Add peers in the Peers tab, so the tab stays compact.
 const SMALL = 'h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5'
-
-const toKiB = (bytes: number) => (bytes > 0 ? String(Math.round(bytes / 1024)) : '0')
 
 function FieldForm({ id, label, value, onChange, onSave, type = 'text', placeholder, pending, off, className, saveLabel, saveIcon: SaveIcon = Check }: {
   id: string
@@ -170,10 +169,17 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   }
   const [confirmAuto, setConfirmAuto] = useState(false)
 
-  const saveLimit = (field: typeof dlLimit, set: typeof qbitClient.setDownloadLimit, done: string, failed: string) => {
+  const saveLimit = (field: typeof dlLimit, bytes: number, set: typeof qbitClient.setDownloadLimit, done: string, failed: string) => {
     const kib = Number(field.value)
-    if (!Number.isFinite(kib) || kib < 0) {
+    // An emptied field isn't 0, which would lift the limit.
+    if (field.value.trim() === '' || !Number.isFinite(kib) || kib < 0) {
       toast.error(t('Enter 0 or a higher number'))
+      return Promise.resolve()
+    }
+    // As it is already. It shows whole KiB, so sending it would round the limit.
+    if (field.value === toKiB(bytes)) {
+      field.saved(field.value)
+      toast.success(done)
       return Promise.resolve()
     }
     return saveField(field, () => set.call(qbitClient, hashes, Math.round(kib * 1024)), done, failed)
@@ -304,8 +310,8 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Limits')}>
       {/* The seeding limits follow the speed limits on the same row where there's room. */}
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-      <FieldForm id="torrent-dl-limit" className="w-full @md:w-60" label={t('Download limit (KiB/s, 0 = unlimited)')} type="number" value={dlLimit.value} onChange={dlLimit.set} pending={action.isPending} onSave={() => saveLimit(dlLimit, qbitClient.setDownloadLimit, t('Download limit saved'), t('Failed to save download limit'))} />
-      <FieldForm id="torrent-up-limit" className="w-full @md:w-60" label={t('Upload limit (KiB/s, 0 = unlimited)')} type="number" value={upLimit.value} onChange={upLimit.set} pending={action.isPending} onSave={() => saveLimit(upLimit, qbitClient.setUploadLimit, t('Upload limit saved'), t('Failed to save upload limit'))} />
+      <FieldForm id="torrent-dl-limit" className="w-full @md:w-60" label={t('Download limit (KiB/s, 0 = unlimited)')} type="number" value={dlLimit.value} onChange={dlLimit.set} pending={action.isPending} onSave={() => saveLimit(dlLimit, torrent.dl_limit, qbitClient.setDownloadLimit, t('Download limit saved'), t('Failed to save download limit'))} />
+      <FieldForm id="torrent-up-limit" className="w-full @md:w-60" label={t('Upload limit (KiB/s, 0 = unlimited)')} type="number" value={upLimit.value} onChange={upLimit.set} pending={action.isPending} onSave={() => saveLimit(upLimit, torrent.up_limit, qbitClient.setUploadLimit, t('Upload limit saved'), t('Failed to save upload limit'))} />
       <ShareLimitsForm torrent={torrent} className="w-full @md:w-auto @md:max-w-xl" />
       </div>
       <div className="max-w-3xl"><SSLParametersForm hash={torrent.hash} /></div>

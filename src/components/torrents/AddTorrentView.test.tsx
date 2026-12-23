@@ -55,6 +55,24 @@ describe('with qBittorrent 5.2', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
   })
 
+  it('takes an added link out of the form when it was closed and opened again meanwhile', async () => {
+    let finish = (_: Response) => {}
+    vi.stubGlobal('fetch', vi.fn((url: string) => (String(url).includes('torrents/add') ? new Promise<Response>(resolve => { finish = resolve }) : Promise.resolve(answer([])))))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const dialog = (shown: boolean) => <QueryClientProvider client={client}><AddTorrentDialog open={shown} onOpenChange={() => {}} /><Toaster /></QueryClientProvider>
+    const { rerender } = render(dialog(true))
+    const links = () => screen.getByRole('textbox', { name: /links/ })
+    fireEvent.change(links(), { target: { value: 'https://a.test/again.torrent' } })
+    fireEvent.click(screen.getByRole('button', { name: /^Add torrent/ }))
+    rerender(dialog(false))
+    rerender(dialog(true))
+    expect(links()).toHaveValue('https://a.test/again.torrent')
+    fireEvent.change(links(), { target: { value: 'https://a.test/again.torrent\nhttps://a.test/other.torrent' } })
+    finish(answer({ success_count: 1, failure_count: 0, pending_count: 0 }))
+    await waitFor(() => expect(links()).toHaveValue('https://a.test/other.torrent'))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
   it('adds with Ctrl and Enter on the page too, once while qBittorrent answers, and keeps a link typed meanwhile', async () => {
     let finish = (_: Response) => {}
     const add = vi.fn(() => new Promise<Response>(resolve => { finish = resolve }))
