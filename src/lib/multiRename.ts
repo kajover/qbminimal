@@ -1,3 +1,4 @@
+import { compareNumbered } from './collate'
 // Renaming many of a torrent's files and folders at once by search and replace, as qBittorrent's
 // own "Rename Files" does, with the same options and the same $ variables in the replacement:
 // $0-$9 and named groups from a regular expression, and $d, $dd, ... for a running number.
@@ -29,7 +30,8 @@ export interface PlannedRename extends RenameEntry {
   newPath: string
 }
 
-// Every folder and file of a torrent, each folder before what's in it.
+// Every folder and file of a torrent, each folder before what's in it. In the order of qBittorrent's own
+// rename page, as $d numbers them in it: folders before files, and "ep2" before "ep10".
 export function renameEntries(filePaths: string[]): RenameEntry[] {
   const folders = new Set<string>()
   for (const path of filePaths) {
@@ -40,7 +42,12 @@ export function renameEntries(filePaths: string[]): RenameEntry[] {
   const compare = (a: RenameEntry, b: RenameEntry) => {
     const x = a.path.split('/')
     const y = b.path.split('/')
-    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i].localeCompare(y[i])
+    for (let i = 0; i < Math.min(x.length, y.length); i++) {
+      if (x[i] === y[i]) continue
+      const files = [!a.folder && i === x.length - 1, !b.folder && i === y.length - 1]
+      if (files[0] !== files[1]) return files[0] ? 1 : -1
+      return compareNumbered(x[i], y[i]) || (x[i] < y[i] ? -1 : 1)
+    }
     return x.length - y.length
   }
   return entries.sort(compare)

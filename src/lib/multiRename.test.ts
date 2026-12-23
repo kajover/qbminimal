@@ -8,6 +8,11 @@ const options = (extra: Partial<RenameOptions>): RenameOptions => ({
 const files = ['Show/Show.S01E01.mkv', 'Show/Show.S01E02.mkv', 'Show/notes.txt']
 
 describe('multi-rename', () => {
+  it('numbers files in the order qBittorrent does: folders first, and 2 before 10', () => {
+    const paths = ['S/ep10.mkv', 'S/ep2.mkv', 'S/ep1.mkv', 'S/x/ep3.mkv']
+    expect(renameEntries(paths).filter(entry => !entry.folder).map(entry => entry.path)).toEqual(['S/x/ep3.mkv', 'S/ep1.mkv', 'S/ep2.mkv', 'S/ep10.mkv'])
+  })
+
   it('lists folders before their contents', () => {
     expect(renameEntries(files).map(entry => entry.path)).toEqual(['Show', 'Show/notes.txt', 'Show/Show.S01E01.mkv', 'Show/Show.S01E02.mkv'])
   })

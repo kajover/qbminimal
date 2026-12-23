@@ -51,7 +51,7 @@ export function useListShortcuts(keys: ListShortcuts) {
       const key = pressedKey(event)
       const take = (run: () => void) => { event.preventDefault(); run() }
       if (mod && key === 'a') take(event.shiftKey ? keys.selectNone : keys.selectAll)
-      else if (mod && key === 'i') take(keys.invertSelection)
+      else if (mod && !event.shiftKey && !event.altKey && key === 'i') take(keys.invertSelection)
       else if (event.key === 'Escape') keys.escape()
       else if (alt && event.code === 'KeyS') take(keys.start)
       else if (alt && event.code === 'KeyP') take(keys.stop)

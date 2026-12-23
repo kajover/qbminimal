@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactElement } from 'react'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { forgetPages } from '@/hooks/useRemembered'
+import { cleanup, act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ApiError, qbitClient } from '@/lib/api'
 import { LogsView } from '@/components/logs/LogsView'
@@ -92,6 +93,18 @@ it('has the browser ask before settings not saved yet are lost, and only then', 
   fireEvent.change(field, { target: { value: '/other' } })
   expect(asks()).toBe(true)
   fireEvent.change(field, { target: { value: '/data' } })
+  expect(asks()).toBe(false)
+})
+
+it('has it ask on the other pages too', async () => {
+  load.mockResolvedValue({ save_path: '/data' })
+  show(<SettingsView />)
+  if (!screen.queryByDisplayValue('/data')) fireEvent.click(screen.getByRole('button', { name: 'Downloads' }))
+  fireEvent.change(await screen.findByDisplayValue('/data'), { target: { value: '/other' } })
+  cleanup()
+  const asks = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  expect(asks()).toBe(true)
+  forgetPages()
   expect(asks()).toBe(false)
 })
 

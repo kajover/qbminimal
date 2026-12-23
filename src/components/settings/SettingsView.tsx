@@ -439,20 +439,24 @@ function FoundSettings({ found, onOpen }: { found: FoundSetting[]; onOpen: (sett
   )
 }
 
+// Closing the page or opening it anew, as shared settings or an update do, loses changes not saved yet,
+// so the browser asks first, on every page of the app.
+let savedPreferences: Record<string, unknown> | undefined
+function askWhileUnsaved(event: BeforeUnloadEvent) {
+  const edits = (remembered(EDITS_KEY) ?? {}) as Record<string, unknown>
+  const unsaved = Object.keys(edits).length > 0 && getChangedPreferences(savedPreferences ?? {}, edits).edited.length > 0
+  // Cookies are saved apart from the other settings.
+  if (unsaved || remembered('settings.cookies')) event.preventDefault()
+}
+
 export function SettingsView() {
   // Kept while another page shows, so unsaved changes aren't lost by looking something up there.
   const [sectionId, setSectionId] = useRemembered('settings.section', 'app')
   const [edits, setEdits] = useRemembered<Record<string, unknown>>(EDITS_KEY, {})
-  // Some choices here open the page anew, such as shared settings or an update. The browser asks first
-  // while there are changes to save, as they would be gone.
   const { data: saved } = usePreferences()
-  const unsaved = !!saved && Object.keys(edits).length > 0 && getChangedPreferences(saved as Record<string, unknown>, edits).edited.length > 0
-  useEffect(() => {
-    // Cookies are saved apart from the other settings, so theirs are looked up when it matters.
-    const ask = (event: BeforeUnloadEvent) => { if (unsaved || remembered('settings.cookies')) event.preventDefault() }
-    window.addEventListener('beforeunload', ask)
-    return () => window.removeEventListener('beforeunload', ask)
-  }, [unsaved])
+  useEffect(() => { savedPreferences = saved as Record<string, unknown> | undefined ?? savedPreferences }, [saved])
+  // Stays after this page is left, as the changes do; added again, it's still only there once.
+  useEffect(() => window.addEventListener('beforeunload', askWhileUnsaved), [])
 
   const settings = useAllSettings()
   const [query, setQuery] = useState('')
