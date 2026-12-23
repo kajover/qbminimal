@@ -13,7 +13,7 @@ import { t } from '@/i18n'
 
 // Drop-downs and numbers sit at the end of their row, as the switches do, only as wide as they need.
 const AT_END = 'ms-auto max-w-full'
-const selectClass = 'border-control dark:bg-input/30 h-9 w-auto max-w-full rounded-md border bg-transparent px-2 text-sm disabled:opacity-50'
+const selectClass = 'border-input dark:bg-input/30 h-9 w-auto max-w-full rounded-md border bg-transparent px-2 text-sm disabled:opacity-50'
 
 interface PreferenceFieldProps {
   def: PrefDef

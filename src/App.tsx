@@ -1,5 +1,5 @@
 import { lazy, startTransition, useEffect, useLayoutEffect, useState, type ComponentType } from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { notifyManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Direction } from 'radix-ui'
 import { Toaster } from '@/components/ui/sonner'
 import { HoverLabels } from '@/components/HoverLabels'
@@ -10,7 +10,7 @@ import type { PageId } from '@/components/navigation'
 import { TorrentsView } from '@/components/torrents/TorrentsView'
 import { AddTorrentView } from '@/components/torrents/AddTorrentView'
 import { SessionProvider } from '@/components/SessionProvider'
-import { installPredictions, prefetchSettings } from '@/hooks/useApi'
+import { installPredictions, prefetchSettings, recordSpeedsFrom } from '@/hooks/useApi'
 import { useSession } from '@/hooks/useSession'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { hasIncoming, onIncoming } from '@/lib/incoming'
@@ -43,7 +43,10 @@ const preloadPages = () => {
 }
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 5000, retry: 1 } } })
+// New data is drawn at once. React Query's own way waits for a timer first, which browsers may hold back.
+notifyManager.setScheduler(queueMicrotask)
 installPredictions(queryClient)
+recordSpeedsFrom(queryClient)
 
 // Notifications rise just above the bars at the bottom: on phones above the tab bar, or the
 // selection bar while torrents are selected, where the tap that caused them was; on wide screens in

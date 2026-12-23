@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "הטורנטים שבה יעברו לקטגוריה {name}. שום קובץ לא יימחק.",
   "Couldn't load the results": "לא ניתן לטעון את התוצאות",
   "Couldn't load RSS": "לא ניתן לטעון את RSS",
-  "{time} left": "נותרו {time}",
-  "Find a setting": "חיפוש הגדרה",
   "Speeds in the browser tab": "מהירויות בלשונית הדפדפן",
   "No torrents yet.": "אין עדיין טורנטים.",
   "No feeds yet.": "עדיין אין הזנות.",
-  "or drop .torrent files here": "או שחררו קובצי ‎.torrent כאן"
+  "or drop .torrent files here": "או שחררו קובצי ‎.torrent כאן",
+  "{count} results": "תוצאות: {count}",
+  "1 result": "תוצאה אחת"
 }

@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "इसके टोरेंट {name} श्रेणी में चले जाएँगे। कोई फ़ाइल नहीं हटाई जाएगी।",
   "Couldn't load the results": "परिणाम लोड नहीं हो सके",
   "Couldn't load RSS": "RSS लोड नहीं हो सका",
-  "{time} left": "{time} शेष",
-  "Find a setting": "सेटिंग खोजें",
   "Speeds in the browser tab": "ब्राउज़र टैब में गति",
   "No torrents yet.": "अभी कोई टोरेंट नहीं है।",
   "No feeds yet.": "अभी कोई फ़ीड नहीं।",
-  "or drop .torrent files here": "या .torrent फ़ाइलें यहाँ छोड़ें"
+  "or drop .torrent files here": "या .torrent फ़ाइलें यहाँ छोड़ें",
+  "{count} results": "{count} परिणाम",
+  "1 result": "1 परिणाम"
 }

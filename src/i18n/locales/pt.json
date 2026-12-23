@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Os torrents nela passam para a categoria {name}. Nenhum ficheiro é eliminado.",
   "Couldn't load the results": "Não foi possível carregar os resultados",
   "Couldn't load RSS": "Não foi possível carregar o RSS",
-  "{time} left": "{time} restantes",
-  "Find a setting": "Procurar uma definição",
   "Speeds in the browser tab": "Velocidades no separador do navegador",
   "No torrents yet.": "Ainda sem torrents.",
   "No feeds yet.": "Ainda não há feeds.",
-  "or drop .torrent files here": "ou largue ficheiros .torrent aqui"
+  "or drop .torrent files here": "ou largue ficheiros .torrent aqui",
+  "{count} results": "{count} resultados",
+  "1 result": "1 resultado"
 }

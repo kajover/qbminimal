@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "このカテゴリのトレントは {name} カテゴリに移ります。ファイルは削除されません。",
   "Couldn't load the results": "結果を読み込めませんでした",
   "Couldn't load RSS": "RSSを読み込めませんでした",
-  "{time} left": "残り {time}",
-  "Find a setting": "設定を検索",
   "Speeds in the browser tab": "ブラウザーのタブの速度表示",
   "No torrents yet.": "トレントはまだありません。",
   "No feeds yet.": "フィードはまだありません。",
-  "or drop .torrent files here": "または .torrent ファイルをここにドロップ"
+  "or drop .torrent files here": "または .torrent ファイルをここにドロップ",
+  "{count} results": "{count} 件の結果",
+  "1 result": "1 件の結果"
 }

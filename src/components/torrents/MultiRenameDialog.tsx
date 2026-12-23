@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 import type { TorrentFile } from '@/types'
 import { t } from '@/i18n'
 
-const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 
 const START: RenameOptions = {
   search: '', replacement: '', useRegex: false, allOccurrences: false, caseSensitive: false,

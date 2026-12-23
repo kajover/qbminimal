@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from './mainData'
+import { applyMainDataUpdate, dropIncomplete, refreshEvery, totalSpeeds, type MainData } from './mainData'
 
 const first = applyMainDataUpdate(null, {
   rid: 1,
@@ -63,4 +63,12 @@ describe('applyMainDataUpdate', () => {
     expect(totalSpeeds(torrents)).toEqual({ down: 1500, up: 20 })
     expect(totalSpeeds({})).toEqual({ down: 0, up: 0 })
   })
+})
+
+it('asks for news as often as qBittorrent refreshes itself, at most twice a second', () => {
+  const every = (refresh_interval?: number) => refreshEvery({ ...first, serverState: { ...first.serverState, refresh_interval } })
+  expect(refreshEvery(undefined)).toBe(1500)
+  expect(every()).toBe(1500)
+  expect(every(3000)).toBe(3000)
+  expect(every(100)).toBe(500)
 })

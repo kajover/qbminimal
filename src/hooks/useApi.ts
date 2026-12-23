@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { keepPredictions, setPredictionCache } from '@/lib/predictedChanges'
-import { useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
+import { hashKey, notifyManager, useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { reportFailure, toast } from '@/hooks/use-toast'
 import { hasStatus, qbitClient, type LogLevels } from '@/lib/api'
 import { disguiseTorrents, incognitoName, incognitoOn, useIncognito } from '@/lib/incognito'
@@ -8,7 +8,7 @@ import { supportsFeature, type ApiFeature } from '@/lib/apiVersion'
 import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
 import { finishFinder } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
-import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from '@/lib/mainData'
+import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData, refreshEvery } from '@/lib/mainData'
 import { useDisplayOption } from '@/lib/displayOptions'
 import { finishNoticesOn, notifyInBackground, useFinishNotices } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
@@ -107,13 +107,31 @@ function announceFinished(torrents: Torrent[]) {
   }
 }
 
-// One incremental request every two seconds feeds the torrent list, the speeds, and the status.
+// One incremental request every 1.5 seconds (refreshEvery) feeds the torrent list, the speeds, and the status.
 // Its key starts with 'torrents', so refreshing ['torrents'] after an action refreshes it too.
 // Lets predicted actions change the list in place (lib/predictedChanges).
 export function installPredictions(queryClient: QueryClient) {
   setPredictionCache({
     read: () => queryClient.getQueryData<MainData>(MAIN_DATA)?.torrents,
     write: change => queryClient.setQueryData<MainData>(MAIN_DATA, data => (data ? { ...data, torrents: change(data.torrents) } : data)),
+  })
+}
+
+// The graphs take their speeds from the list as it's put on screen, so both change together. A change
+// made here meanwhile, such as Stop, corrects the latest point rather than adding one.
+export function recordSpeedsFrom(queryClient: QueryClient) {
+  const key = hashKey(MAIN_DATA)
+  return queryClient.getQueryCache().subscribe((event) => {
+    if (event.type !== 'updated' || event.action.type !== 'success' || event.query.queryHash !== key) return
+    const { torrents } = event.query.state.data as MainData
+    const replace = !!event.action.manual
+    const time = Date.now()
+    // In the same turn as React Query tells the list and the details, so they're drawn together. At
+    // once, the graphs were drawn first and a long list up to a second later.
+    notifyManager.schedule(() => {
+      recordSpeeds({ time, ...totalSpeeds(torrents) }, replace)
+      recordTorrentSpeeds(time, torrents, replace)
+    })
   })
 }
 
@@ -136,15 +154,12 @@ function useMainData<T>(select: (data: MainData) => T) {
       const merged = applyMainDataUpdate(previous, update)
       // After the predictions: a torrent just deleted here can still be sent, without its name.
       const next = dropIncomplete({ ...merged, torrents: keepPredictions(merged.torrents, askedAt, update.full_update ? merged.torrents : update.torrents ?? {}) }, update)
-      const now = Date.now()
-      recordSpeeds({ time: now, ...totalSpeeds(next.torrents) })
-      recordTorrentSpeeds(now, next.torrents)
       const finished = findFinished(previous?.torrents, next.torrents)
       if (finishNoticesOn()) announceFinished(finished)
       return next
     },
     select,
-    refetchInterval: () => (document.visibilityState === 'hidden' ? BACKGROUND : FAST),
+    refetchInterval: query => (document.visibilityState === 'hidden' ? BACKGROUND : refreshEvery(query.state.data)),
     // A hidden tab stops asking, except to say when a torrent finishes or to show the speeds in its
     // title. Shown again, it asks at once.
     refetchIntervalInBackground: notices || tabSpeeds,

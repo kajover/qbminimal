@@ -56,8 +56,6 @@
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.915 0.003 260);
   --input: oklch(0.905 0.003 260);
-  /* The outline of fields and tick boxes, 3:1 against the page and the cards. */
-  --control: oklch(0.65 0.006 260);
   --ring: oklch(0.7 0.006 260);
 }
 
@@ -77,7 +75,6 @@
   --destructive: oklch(0.7 0.19 22);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --control: oklch(0.55 0.006 260);
   --ring: oklch(0.56 0.006 260);
 }
 
@@ -107,7 +104,6 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-control: var(--control);
   --color-ring: var(--ring);
 }
 

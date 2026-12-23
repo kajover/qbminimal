@@ -45,7 +45,6 @@ import { AddTorrentDialog } from './AddTorrentView'
 import { DETAILS_MEMORY, TorrentDetailsPanel } from './TorrentDetails'
 import { TorrentDetailsDialog } from './TorrentDetailsSheet'
 import { AddTorrentButton, QuickSearchField, TorrentToolbar } from './TorrentToolbar'
-import { formatCount } from '@/lib/format'
 import { EmptyNote } from '@/components/EmptyNote'
 import { t } from '@/i18n'
 
@@ -411,8 +410,6 @@ export function TorrentsView() {
     <PageHeader
       // The title opens the connection status and statistics.
       title={t('Torrents')}
-      note={total === 0 ? undefined : matchingLength < total ? t('{part} of {whole}', { part: formatCount(matchingLength), whole: formatCount(total) }) : formatCount(total)}
-      shortNote={formatCount(matchingLength)}
       middle={selectionBar}
       middleWidth={barWidth}
       actions={total > 0
@@ -441,16 +438,13 @@ export function TorrentsView() {
 
   const addDialog = addOpen && <AddTorrentDialog open onOpenChange={setAddOpen} />
 
-  const notice = isError && total === 0 ? t('Couldn\'t load torrents. Check the connection to qBittorrent.')
-    : total === 0 ? t('No torrents yet.')
-    : null
-  if (notice) {
+  if (total === 0) {
     return (
       <div className="space-y-4">
         {header}
-        {isError ? <EmptyNote text={notice} /> : (
+        {isError ? <EmptyNote text={t('Couldn\'t load torrents. Check the connection to qBittorrent.')} /> : (
           // Files can be dropped anywhere on the page (DropOverlay), which a finger can't do.
-          <EmptyNote text={notice} hint={<p className="hidden text-xs text-muted-foreground pointer-fine:block">{t('or drop .torrent files here')}</p>}>
+          <EmptyNote text={t('No torrents yet.')} hint={<p className="hidden text-xs text-muted-foreground pointer-fine:block">{t('or drop .torrent files here')}</p>}>
             <Button variant="outline" size="sm" title={withKeys(t('Add torrents'), 'N')} onClick={() => setAddOpen(true)}><Plus />{t('Add torrents')}</Button>
           </EmptyNote>
         )}
@@ -472,8 +466,6 @@ export function TorrentsView() {
       groupActions={groupActions}
     />
   )
-
-
 
   return (
     // In the frame (wide screens) the page fills the window above the details panel: only the

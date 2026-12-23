@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { getSpeedHistory, HISTORY_LENGTH, niceCeiling, recordSpeeds } from './speedHistory'
+import { getSpeedHistory, HISTORY_TIME, niceCeiling, recordSpeeds } from './speedHistory'
 
 describe('speed history', () => {
-  it('keeps only the most recent samples', () => {
-    for (let i = 0; i < HISTORY_LENGTH + 5; i++) recordSpeeds({ time: i, down: i, up: 0 })
+  it('keeps only the last ten minutes', () => {
+    for (let i = 0; i < 15; i++) recordSpeeds({ time: i * HISTORY_TIME / 10, down: i, up: 0 })
     const history = getSpeedHistory()
-    expect(history).toHaveLength(HISTORY_LENGTH)
-    expect(history[0].time).toBe(5)
+    expect(history).toHaveLength(10)
+    expect(history[0].down).toBe(5)
   })
 
   it('rounds the scale up to 1, 2, or 5 times a power of ten', () => {

@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "其中的種子將移至分類「{name}」。不會刪除任何檔案。",
   "Couldn't load the results": "無法載入結果",
   "Couldn't load RSS": "無法載入 RSS",
-  "{time} left": "剩餘 {time}",
-  "Find a setting": "尋找設定",
   "Speeds in the browser tab": "瀏覽器分頁中的速度",
   "No torrents yet.": "尚無 torrent。",
   "No feeds yet.": "尚無訂閱源。",
-  "or drop .torrent files here": "或將 .torrent 檔案拖放至此"
+  "or drop .torrent files here": "或將 .torrent 檔案拖放至此",
+  "{count} results": "{count} 個結果",
+  "1 result": "1 個結果"
 }

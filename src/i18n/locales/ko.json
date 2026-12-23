@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "이 범주의 토렌트는 {name} 범주로 옮겨집니다. 파일은 삭제되지 않습니다.",
   "Couldn't load the results": "결과를 불러오지 못했습니다",
   "Couldn't load RSS": "RSS를 불러오지 못했습니다",
-  "{time} left": "{time} 남음",
-  "Find a setting": "설정 찾기",
   "Speeds in the browser tab": "브라우저 탭의 속도",
   "No torrents yet.": "아직 토렌트가 없습니다.",
   "No feeds yet.": "아직 피드가 없습니다.",
-  "or drop .torrent files here": "또는 .torrent 파일을 여기에 놓기"
+  "or drop .torrent files here": "또는 .torrent 파일을 여기에 놓기",
+  "{count} results": "결과 {count}개",
+  "1 result": "결과 1개"
 }

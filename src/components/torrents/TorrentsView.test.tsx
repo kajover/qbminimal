@@ -286,6 +286,8 @@ describe('the torrent list', () => {
       await screen.findByText(/No torrents yet/)
       // The button in the header and the one under the text.
       expect(screen.getAllByRole('button', { name: 'Add torrents' })).toHaveLength(2)
+      // There's nothing to filter, so no sidebar.
+      expect(screen.queryByRole('button', { name: /^Search and filter/ })).toBeNull()
       fireEvent.keyDown(document.body, { key: '?' })
       expect(await screen.findByRole('dialog')).toBeInTheDocument()
     } finally {

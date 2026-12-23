@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { AddFilterButton, ColumnFilterChips, type FilterTarget } from '@/components/ColumnFilters'
-import { FilterItem, NothingMatches, Section, SidebarHeader } from '@/components/FilterSidebarParts'
+import { FilterItem, NothingMatches, Section, countOfAll, SidebarHeader } from '@/components/FilterSidebarParts'
 import { useSidebarSections } from '@/hooks/useSidebarSections'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient, type SearchPlugin } from '@/lib/api'
@@ -45,13 +45,16 @@ interface SearchSidebarProps {
   onManagePlugins: () => void
   targets: FilterTarget[]
   filters: ColumnFilters
+  // How many results the filters leave, and how many there are.
+  shownCount: number
+  foundCount: number
   onFilterChange: (id: string, filter: ColumnFilter | null) => void
 }
 
 // Earlier searches, the plugins and category to search with, and the column filters, laid out like
 // the torrent list's filter sidebar.
 export function SearchSidebar(props: SearchSidebarProps) {
-  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, onFilterChange } = props
+  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, shownCount, foundCount, onFilterChange } = props
   const queryClient = useQueryClient()
   const { data: searches = [] } = useQuery({ queryKey: ['search', 'status'], queryFn: () => qbitClient.getSearchStatus(), refetchInterval: 5000 })
   const [keep, setKeep] = useState(keepSearchesOn)
@@ -121,6 +124,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
       {/* The funnel adds a filter on any column of the results. */}
       <SidebarHeader
         title={t('Filters')}
+        count={foundCount === 1 && shownCount === 1 ? t('1 result') : t('{count} results', { count: countOfAll(shownCount, foundCount) })}
         filterButton={<AddFilterButton targets={targets} onChange={onFilterChange} active={activeCount(filters) > 0} />}
         sidebarFiltered={sidebarFiltered}
         columnFiltered={columnFiltered}

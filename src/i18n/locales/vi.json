@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Các torrent trong đó chuyển sang danh mục {name}. Không tệp nào bị xóa.",
   "Couldn't load the results": "Không thể tải kết quả",
   "Couldn't load RSS": "Không thể tải RSS",
-  "{time} left": "còn {time}",
-  "Find a setting": "Tìm cài đặt",
   "Speeds in the browser tab": "Tốc độ trên thẻ trình duyệt",
   "No torrents yet.": "Chưa có torrent nào.",
   "No feeds yet.": "Chưa có nguồn cấp nào.",
-  "or drop .torrent files here": "hoặc thả tệp .torrent vào đây"
+  "or drop .torrent files here": "hoặc thả tệp .torrent vào đây",
+  "{count} results": "{count} kết quả",
+  "1 result": "1 kết quả"
 }

@@ -3,6 +3,8 @@ import type { Torrent } from '@/types'
 // The parts of sync/maindata's server_state the app shows. qBittorrent may add more.
 export interface ServerState {
   // 'connected', 'firewalled', or 'disconnected'.
+  // How often qBittorrent refreshes itself, in milliseconds.
+  refresh_interval?: number
   connection_status?: string
   dht_nodes?: number
   dl_info_speed?: number
@@ -97,3 +99,7 @@ export function totalSpeeds(torrents: Record<string, Torrent>): { down: number; 
   }
   return { down, up }
 }
+
+// How long to wait before asking for news: as often as qBittorrent refreshes itself (Settings,
+// Advanced), as its own Web UI does. Asking more often brings nothing new.
+export const refreshEvery = (data: MainData | undefined) => Math.max(data?.serverState?.refresh_interval || 1500, 500)

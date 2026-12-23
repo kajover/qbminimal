@@ -76,11 +76,20 @@ describe('the filter sidebar', () => {
     expect(shown()).toEqual(['bravo', 'charlie'])
   })
 
+  it('counts 0 torrents when the filters leave none', async () => {
+    const sidebar = await openSidebar()
+    await userEvent.type(document.getElementById('torrent-search')!, 'nothing like it')
+    expect(await within(sidebar).findByText('0 torrents', {}, { timeout: 3000 })).toBeInTheDocument()
+  })
+
   it('combines tags with categories', async () => {
     const sidebar = await openSidebar()
+    // How many torrents show, of all of them once filtered.
+    expect(within(sidebar).getByText('3 torrents')).toBeInTheDocument()
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Untagged/ }))
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /^iso/ }))
     expect(shown()).toEqual(['alpha', 'charlie'])
+    expect(within(sidebar).getByText('2 of 3 torrents')).toBeInTheDocument()
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
     expect(shown()).toEqual(['alpha'])
   })

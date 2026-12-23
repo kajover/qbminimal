@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Az ide tartozó torrentek a(z) {name} kategóriába kerülnek. Egyetlen fájl sem törlődik.",
   "Couldn't load the results": "A találatok nem tölthetők be",
   "Couldn't load RSS": "Az RSS nem tölthető be",
-  "{time} left": "{time} van hátra",
-  "Find a setting": "Beállítás keresése",
   "Speeds in the browser tab": "Sebességek a böngészőlapon",
   "No torrents yet.": "Még nincs torrent.",
   "No feeds yet.": "Még nincsenek hírcsatornák.",
-  "or drop .torrent files here": "vagy húzz ide .torrent fájlokat"
+  "or drop .torrent files here": "vagy húzz ide .torrent fájlokat",
+  "{count} results": "{count} találat",
+  "1 result": "1 találat"
 }

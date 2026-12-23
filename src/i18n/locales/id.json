@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Torrent di dalamnya pindah ke kategori {name}. Tidak ada berkas yang dihapus.",
   "Couldn't load the results": "Tidak dapat memuat hasil",
   "Couldn't load RSS": "Tidak dapat memuat RSS",
-  "{time} left": "sisa {time}",
-  "Find a setting": "Cari pengaturan",
   "Speeds in the browser tab": "Kecepatan di tab browser",
   "No torrents yet.": "Belum ada torrent.",
   "No feeds yet.": "Belum ada feed.",
-  "or drop .torrent files here": "atau jatuhkan berkas .torrent di sini"
+  "or drop .torrent files here": "atau jatuhkan berkas .torrent di sini",
+  "{count} results": "{count} hasil",
+  "1 result": "1 hasil"
 }

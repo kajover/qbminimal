@@ -392,10 +392,12 @@ describe('search', () => {
     const bar = await screen.findByRole('toolbar', { name: 'Selected results' })
     expect(bar).toHaveTextContent('2/2 selected')
     // The server result has 9 seeds, the desktop one 10.
+    expect(screen.getByText('2 results')).toBeInTheDocument()
     await userEvent.click(within(screen.getAllByRole('table')[0]).getByRole('button', { name: 'Filter Seeds' }))
     await userEvent.type(await screen.findByLabelText('From'), '10')
     await userEvent.click(screen.getByRole('button', { name: 'Apply' }))
     await waitFor(() => expect(within(screen.getAllByRole('table').at(-1)!).queryByText('ubuntu-server.iso')).toBeNull())
+    expect(screen.getByText('1 of 2 results')).toBeInTheDocument()
     await waitFor(() => expect(screen.getByRole('toolbar', { name: 'Selected results' })).toHaveTextContent('1/1 selected'))
   })
 

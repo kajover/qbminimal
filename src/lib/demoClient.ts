@@ -348,7 +348,7 @@ class DemoClient implements ApiClient {
     const dl = list.reduce((sum, t) => sum + t.dlspeed, 0)
     const ul = list.reduce((sum, t) => sum + t.upspeed, 0)
     const state: ServerState = {
-      connection_status: 'connected', dht_nodes: 312, dl_info_speed: dl, up_info_speed: ul,
+      refresh_interval: 1500, connection_status: 'connected', dht_nodes: 312, dl_info_speed: dl, up_info_speed: ul,
       dl_info_data: 146 * GiB, up_info_data: 83 * GiB, dl_rate_limit: this.limits.down, up_rate_limit: this.limits.up,
       free_space_on_disk: 512 * GiB, alltime_dl: 4.1 * 1024 * GiB, alltime_ul: 8.6 * 1024 * GiB, global_ratio: '2.10',
       total_peer_connections: 46, use_alt_speed_limits: this.altSpeed, session_state: this.sessionPaused,

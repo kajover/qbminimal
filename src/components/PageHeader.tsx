@@ -5,12 +5,8 @@ import { cn } from '@/lib/utils'
 
 // The same title row on every page: the page name on the left, its main buttons on the right, and
 // on wide screens anything given as `middle` between them.
-export function PageHeader({ title, note, shortNote = note, middle, middleWidth, actions, className, ref }: {
+export function PageHeader({ title, middle, middleWidth, actions, className, ref }: {
   title: ReactNode
-  // A few quiet words after the title, such as how many torrents show.
-  note?: string
-  // Shown instead where those don't fit, as on phones.
-  shortNote?: string
   // Placed by the header: a function gets whether it went into the header bar.
   middle?: ReactNode | ((inHeader: boolean, centered: boolean) => ReactNode)
   // How wide `middle` needs to be. Below wide screens it goes into the header bar when that much
@@ -30,11 +26,6 @@ export function PageHeader({ title, note, shortNote = note, middle, middleWidth,
   const [crowded, setCrowded] = useState(false)
   // The room between the title and the buttons, for `middle`.
   const [free, setFree] = useState(0)
-  const noteText = useRef<HTMLSpanElement>(null)
-  const shortText = useRef<HTMLSpanElement>(null)
-  const shownNote = useRef<HTMLSpanElement>(null)
-  // How wide the note and the short one are, with the gap before them.
-  const [noteWidths, setNoteWidths] = useState([0, 0])
   // Whether `middle`, centred on the header bar, keeps clear of the title and the buttons. When it
   // wouldn't, it's centred in the room between them instead.
   const [centered, setCentered] = useState(true)
@@ -48,11 +39,9 @@ export function PageHeader({ title, note, shortNote = note, middle, middleWidth,
       const room = box.clientWidth - (buttons.current?.offsetWidth ?? 0) - 2 * gap
       setCrowded(title.scrollWidth > room)
       setFree(room - title.scrollWidth)
-      const widths = [noteText, shortText].map(text => (text.current?.scrollWidth ?? 0) + gap)
-      setNoteWidths(current => (current.every((width, i) => width === widths[i]) ? current : widths))
       const header = box.closest('header')?.getBoundingClientRect()
       // The room left between the title and the buttons, from the title's end.
-      const start = (shownNote.current ?? title).getBoundingClientRect()
+      const start = title.getBoundingClientRect()
       const end = buttons.current?.getBoundingClientRect()
       if (header && middleWidth !== undefined) {
         const rtl = getComputedStyle(box).direction === 'rtl'
@@ -72,7 +61,7 @@ export function PageHeader({ title, note, shortNote = note, middle, middleWidth,
     window.addEventListener('resize', remeasure)
     measure()
     return () => { observer.disconnect(); window.removeEventListener('resize', remeasure); cancelAnimationFrame(frame) }
-  }, [slot, title, note, shortNote, middleWidth])
+  }, [slot, title, middleWidth])
   const setRow = (node: HTMLDivElement | null) => {
     row.current = node
     if (typeof ref === 'function') ref(node)
@@ -81,10 +70,6 @@ export function PageHeader({ title, note, shortNote = note, middle, middleWidth,
   const inHeader = !!slot && (slot.whole || (middleWidth !== undefined && middleWidth <= free))
   const place = (inBar: boolean) => (typeof middle === 'function' ? middle(inBar, centered) : middle)
   if (slot) {
-    const inBar = inHeader && place(true)
-    // `middle`, which comes and goes with a selection, goes before the note.
-    const noteRoom = free - (inBar ? (middleWidth ?? 0) + 24 : 0)
-    const shown = noteWidths[0] <= noteRoom ? note : noteWidths[1] <= noteRoom ? shortNote : undefined
     // Compact mode: the row goes up into the header bar, a little tighter. Where `middle` doesn't fit
     // there it stays in the page, since it places itself (the selection bar above the screen's
     // bottom edge).
@@ -96,11 +81,7 @@ export function PageHeader({ title, note, shortNote = note, middle, middleWidth,
             {/* Just the title: the header has no room for a line below it. Its capitals sit on the
                 buttons' middle (index.css, .page-title). */}
             <h2 ref={heading} className={cn('page-title min-w-0 shrink truncate', crowded && 'sr-only')}>{title}</h2>
-            {/* Screen readers get the whole note; it and the short one are measured unseen. */}
-            {note && <span ref={noteText} role="status" className="sr-only text-xs tabular-nums">{note}</span>}
-            {note && <span ref={shortText} aria-hidden className="sr-only text-xs tabular-nums">{shortNote}</span>}
-            {note && shown && <span ref={shownNote} aria-hidden title={note} className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">{shown}</span>}
-            <div className="flex min-w-0 flex-1 justify-center">{inBar}</div>
+            <div className="flex min-w-0 flex-1 justify-center">{inHeader && place(true)}</div>
             {/* As close together as the buttons above the search results. */}
             {actions && <div ref={buttons} className="flex shrink-0 items-center gap-1">{actions}</div>}
           </div>,

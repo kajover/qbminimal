@@ -16,8 +16,8 @@ import { DEFAULT_CREATOR_FORM, PIECE_SIZES, buildCreatorParams, isLibtorrentV2, 
 import { formatBytes } from '@/lib/format'
 import { t } from '@/i18n'
 
-const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
-const textareaClass = 'border-control dark:bg-input/30 w-full rounded-md border bg-transparent px-3 py-2 text-sm'
+const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const textareaClass = 'border-input dark:bg-input/30 w-full rounded-md border bg-transparent px-3 py-2 text-sm'
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (

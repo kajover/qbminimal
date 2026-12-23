@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Τα torrents σε αυτήν μεταφέρονται στην κατηγορία {name}. Δεν διαγράφονται αρχεία.",
   "Couldn't load the results": "Αδυναμία φόρτωσης αποτελεσμάτων",
   "Couldn't load RSS": "Αδυναμία φόρτωσης RSS",
-  "{time} left": "απομένουν {time}",
-  "Find a setting": "Εύρεση ρύθμισης",
   "Speeds in the browser tab": "Ταχύτητες στην καρτέλα του προγράμματος περιήγησης",
   "No torrents yet.": "Δεν υπάρχουν torrent ακόμα.",
   "No feeds yet.": "Δεν υπάρχουν ακόμη ροές.",
-  "or drop .torrent files here": "ή αφήστε αρχεία .torrent εδώ"
+  "or drop .torrent files here": "ή αφήστε αρχεία .torrent εδώ",
+  "{count} results": "{count} αποτελέσματα",
+  "1 result": "1 αποτέλεσμα"
 }

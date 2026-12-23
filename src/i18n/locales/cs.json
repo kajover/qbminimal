@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Torrenty v ní se přesunou do kategorie {name}. Žádné soubory se nesmažou.",
   "Couldn't load the results": "Výsledky se nepodařilo načíst",
   "Couldn't load RSS": "RSS se nepodařilo načíst",
-  "{time} left": "zbývá {time}",
-  "Find a setting": "Najít nastavení",
   "Speeds in the browser tab": "Rychlosti na kartě prohlížeče",
   "No torrents yet.": "Zatím žádné torrenty.",
   "No feeds yet.": "Zatím žádné kanály.",
-  "or drop .torrent files here": "nebo sem přetáhněte soubory .torrent"
+  "or drop .torrent files here": "nebo sem přetáhněte soubory .torrent",
+  "{count} results": "Výsledky: {count}",
+  "1 result": "1 výsledek"
 }

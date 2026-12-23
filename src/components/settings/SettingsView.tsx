@@ -472,9 +472,9 @@ export function SettingsView() {
       <div className="flex flex-wrap-reverse items-center gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-88"><SectionNav label={t('Settings sections')} sections={SECTIONS} current={sectionId} onChange={(id) => { setQuery(''); setSectionId(id) }} /></div>
         <SearchInput
-          aria-label={t('Find a setting')}
-          placeholder={t('Find a setting')}
-          title={withKeys(t('Find a setting'), 'S')}
+          aria-label={t('Search')}
+          placeholder={t('Search')}
+          title={withKeys(t('Search'), 'S')}
           data-key="s"
           value={query}
           onValueChange={setQuery}

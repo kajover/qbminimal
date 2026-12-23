@@ -39,7 +39,7 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: str
   { key: 'fileName', get label() { return t('Name') }, className: 'truncate', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => formatBytes(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
-  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, cell: r => countText(r.nbLeechers) },
+  { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-blue-600 dark:text-blue-400', cell: r => countText(r.nbLeechers) },
   { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate text-muted-foreground', cell: r => r.engineName || '-' },
   { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate text-muted-foreground', cell: r => formatDateTime(published(r)) },
 ]
@@ -279,7 +279,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
   }, [results, sort, filters])
 
   // Ranges and select all go by the results shown, in their order.
-  useEffect(() => { onShown(sorted.filter(result => result.fileUrl).map(resultKey), sorted.length) }, [sorted, onShown])
+  // Before it's drawn, so the sidebar's count never lags behind the list.
+  useLayoutEffect(() => { onShown(sorted.filter(result => result.fileUrl).map(resultKey), sorted.length) }, [sorted, onShown])
   const { selected, toggle } = selection
   const shownSelected = useMemo(() => sorted.reduce((sum, result) => sum + (selected.has(resultKey(result)) ? 1 : 0), 0), [sorted, selected])
   const addable = useMemo(() => sorted.filter(result => result.fileUrl).length, [sorted])

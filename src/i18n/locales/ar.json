@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "ستنتقل التورنتات التي فيها إلى التصنيف {name}. لن تُحذف أي ملفات.",
   "Couldn't load the results": "تعذر تحميل النتائج",
   "Couldn't load RSS": "تعذر تحميل RSS",
-  "{time} left": "متبقٍ {time}",
-  "Find a setting": "البحث عن إعداد",
   "Speeds in the browser tab": "السرعات في علامة تبويب المتصفح",
   "No torrents yet.": "لا توجد تورنتات بعد.",
   "No feeds yet.": "لا توجد خلاصات بعد.",
-  "or drop .torrent files here": "أو أفلت ملفات ‎.torrent هنا"
+  "or drop .torrent files here": "أو أفلت ملفات ‎.torrent هنا",
+  "{count} results": "{count} نتيجة",
+  "1 result": "نتيجة واحدة"
 }

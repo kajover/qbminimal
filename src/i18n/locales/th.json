@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "ทอร์เรนต์ในนั้นจะย้ายไปหมวดหมู่ {name} ไม่มีการลบไฟล์",
   "Couldn't load the results": "โหลดผลลัพธ์ไม่ได้",
   "Couldn't load RSS": "โหลด RSS ไม่ได้",
-  "{time} left": "เหลือ {time}",
-  "Find a setting": "ค้นหาการตั้งค่า",
   "Speeds in the browser tab": "ความเร็วบนแท็บเบราว์เซอร์",
   "No torrents yet.": "ยังไม่มีทอร์เรนต์",
   "No feeds yet.": "ยังไม่มีฟีด",
-  "or drop .torrent files here": "หรือวางไฟล์ .torrent ที่นี่"
+  "or drop .torrent files here": "หรือวางไฟล์ .torrent ที่นี่",
+  "{count} results": "{count} ผลลัพธ์",
+  "1 result": "1 ผลลัพธ์"
 }

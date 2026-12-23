@@ -18,7 +18,6 @@ import { rememberPlace, type AddPlace } from '@/lib/addPlace'
 import { describeAddResult } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
 import { activeCount, withFilter, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
-import { formatCount } from '@/lib/format'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import type { SavedSearch } from '@/lib/searchPatterns'
 import { readStored, writeStored } from '@/lib/storage'
@@ -186,7 +185,6 @@ export function SearchView() {
     }
   }
 
-  const found = search.results.length
   const selectionBar = (inHeader: boolean, centered: boolean) => selectedResults.length > 0 && (
     <SelectionBar
       label={t('Selected results')}
@@ -225,6 +223,8 @@ export function SearchView() {
       targets={targets}
       filters={filters}
       onFilterChange={setFilter}
+      shownCount={Math.min(shownCount, search.results.length)}
+      foundCount={search.results.length}
     />
   )
 
@@ -238,8 +238,6 @@ export function SearchView() {
           a search too so the view can be picked first. The sidebar button comes last. */}
       <PageHeader
         title={t('Search')}
-        note={!found ? undefined : shownCount < found ? t('{part} of {whole}', { part: formatCount(shownCount), whole: formatCount(found) }) : formatCount(found)}
-        shortNote={formatCount(shownCount)}
         middle={selectionBar}
         middleWidth={barWidth}
         actions={(

@@ -38,7 +38,7 @@ import { createSignal } from '@/lib/signal'
 import { useWhileShown } from '@/hooks/useWhileShown'
 import { t } from '@/i18n'
 
-const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 const METADATA_POLL_MS = 1500
 const METADATA_TIMEOUT_MS = 60000
 const METADATA_DEBOUNCE_MS = 600

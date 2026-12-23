@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Торенти в ній перейдуть до категорії {name}. Файли не видаляються.",
   "Couldn't load the results": "Не вдалося завантажити результати",
   "Couldn't load RSS": "Не вдалося завантажити RSS",
-  "{time} left": "залишилося {time}",
-  "Find a setting": "Знайти налаштування",
   "Speeds in the browser tab": "Швидкості на вкладці браузера",
   "No torrents yet.": "Торрентів ще немає.",
   "No feeds yet.": "Стрічок ще немає.",
-  "or drop .torrent files here": "або перетягніть .torrent-файли сюди"
+  "or drop .torrent files here": "або перетягніть .torrent-файли сюди",
+  "{count} results": "Результатів: {count}",
+  "1 result": "1 результат"
 }

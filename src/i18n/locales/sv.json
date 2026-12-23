@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Torrenter i den flyttas till kategorin {name}. Inga filer tas bort.",
   "Couldn't load the results": "Kunde inte läsa in resultaten",
   "Couldn't load RSS": "Kunde inte läsa in RSS",
-  "{time} left": "{time} kvar",
-  "Find a setting": "Hitta en inställning",
   "Speeds in the browser tab": "Hastigheter i webbläsarfliken",
   "No torrents yet.": "Inga torrenter ännu.",
   "No feeds yet.": "Inga flöden ännu.",
-  "or drop .torrent files here": "eller släpp .torrent-filer här"
+  "or drop .torrent files here": "eller släpp .torrent-filer här",
+  "{count} results": "{count} resultat",
+  "1 result": "1 resultat"
 }

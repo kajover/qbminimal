@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Torentele din ea trec în categoria {name}. Niciun fișier nu este șters.",
   "Couldn't load the results": "Rezultatele nu au putut fi încărcate",
   "Couldn't load RSS": "RSS nu a putut fi încărcat",
-  "{time} left": "{time} rămase",
-  "Find a setting": "Caută o setare",
   "Speeds in the browser tab": "Viteze în fila browserului",
   "No torrents yet.": "Niciun torrent încă.",
   "No feeds yet.": "Încă niciun flux.",
-  "or drop .torrent files here": "sau plasează fișiere .torrent aici"
+  "or drop .torrent files here": "sau plasează fișiere .torrent aici",
+  "{count} results": "Rezultate: {count}",
+  "1 result": "1 rezultat"
 }

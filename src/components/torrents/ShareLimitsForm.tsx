@@ -12,7 +12,7 @@ import type { Torrent } from '@/types'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
-export const selectClass = 'border-control dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs'
+export const selectClass = 'border-input dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs'
 
 const REMOVAL_WARNINGS: Record<string, string> = {
   get Remove() { return t('qBittorrent will remove this torrent without asking once a limit is reached, or right away if it\'s already past one. Its files are kept.') },

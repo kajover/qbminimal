@@ -1,7 +1,7 @@
 import { createSignal } from '@/lib/signal'
 
 // Download and upload speeds over the last minutes, kept while the page is open, for the graph
-// in the statistics. Each sync/maindata reply adds one sample.
+// in the statistics. Each sync/maindata reply adds one sample; `replace` corrects the latest instead.
 
 export interface SpeedSample {
   time: number
@@ -9,14 +9,19 @@ export interface SpeedSample {
   up: number
 }
 
-// Ten minutes at one sample every two seconds.
-export const HISTORY_LENGTH = 300
+// Ten minutes, however often samples come.
+export const HISTORY_TIME = 10 * 60_000
 
 let samples: SpeedSample[] = []
 const changes = createSignal()
 
-export function recordSpeeds(sample: SpeedSample) {
-  samples = [...samples.slice(-(HISTORY_LENGTH - 1)), sample]
+const withSample = (list: SpeedSample[], sample: SpeedSample, replace: boolean) => {
+  const last = list.at(-1)
+  return replace && last ? [...list.slice(0, -1), { ...sample, time: last.time }] : [...list.filter(s => sample.time - s.time < HISTORY_TIME), sample]
+}
+
+export function recordSpeeds(sample: SpeedSample, replace = false) {
+  samples = withSample(samples, sample, replace)
   changes.notify()
 }
 
@@ -37,13 +42,13 @@ export function watchTorrentSpeeds(hash: string) {
   }
 }
 
-export function recordTorrentSpeeds(time: number, torrents: Record<string, { dlspeed?: number; upspeed?: number }>) {
+export function recordTorrentSpeeds(time: number, torrents: Record<string, { dlspeed?: number; upspeed?: number }>, replace = false) {
   if (!watched.size) return
   for (const hash of watched.keys()) {
     const torrent = torrents[hash]
     if (!torrent) continue
     const list = torrentSamples.get(hash) ?? []
-    torrentSamples.set(hash, [...list.slice(-(HISTORY_LENGTH - 1)), { time, down: torrent.dlspeed ?? 0, up: torrent.upspeed ?? 0 }])
+    torrentSamples.set(hash, withSample(list, { time, down: torrent.dlspeed ?? 0, up: torrent.upspeed ?? 0 }, replace))
   }
   changes.notify()
 }

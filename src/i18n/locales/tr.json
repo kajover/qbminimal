@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "İçindeki torrentler {name} kategorisine geçer. Hiçbir dosya silinmez.",
   "Couldn't load the results": "Sonuçlar yüklenemedi",
   "Couldn't load RSS": "RSS yüklenemedi",
-  "{time} left": "{time} kaldı",
-  "Find a setting": "Ayar bul",
   "Speeds in the browser tab": "Tarayıcı sekmesindeki hızlar",
   "No torrents yet.": "Henüz torrent yok.",
   "No feeds yet.": "Henüz besleme yok.",
-  "or drop .torrent files here": "veya .torrent dosyalarını buraya bırakın"
+  "or drop .torrent files here": "veya .torrent dosyalarını buraya bırakın",
+  "{count} results": "{count} sonuç",
+  "1 result": "1 sonuç"
 }

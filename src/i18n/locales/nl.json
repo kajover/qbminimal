@@ -1556,10 +1556,10 @@
   "Torrents in it move to the {name} category. No files are deleted.": "Torrents erin gaan naar de categorie {name}. Er worden geen bestanden verwijderd.",
   "Couldn't load the results": "Kan resultaten niet laden",
   "Couldn't load RSS": "Kan RSS niet laden",
-  "{time} left": "nog {time}",
-  "Find a setting": "Instelling zoeken",
   "Speeds in the browser tab": "Snelheden in het browsertabblad",
   "No torrents yet.": "Nog geen torrents.",
   "No feeds yet.": "Nog geen feeds.",
-  "or drop .torrent files here": "of zet .torrent-bestanden hier neer"
+  "or drop .torrent files here": "of zet .torrent-bestanden hier neer",
+  "{count} results": "{count} resultaten",
+  "1 result": "1 resultaat"
 }

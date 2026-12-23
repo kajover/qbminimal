@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
-import { FilterItem, NothingMatches, Section, SidebarHeader } from '@/components/FilterSidebarParts'
+import { FilterItem, NothingMatches, Section, countOfAll, SidebarHeader } from '@/components/FilterSidebarParts'
 import { useSidebarSections } from '@/hooks/useSidebarSections'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -397,6 +397,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
       {/* The funnel adds a filter on any table column. */}
       <SidebarHeader
         title={t('Filters')}
+        count={torrents.length === 1 && list.matching.length === 1 ? t('1 torrent') : t('{count} torrents', { count: countOfAll(list.matching.length, torrents.length) })}
         filterButton={<AddFilterButton targets={columnTargets} onChange={list.setColumnFilter} active={list.columnFiltered} />}
         sidebarFiltered={list.sidebarFiltered}
         columnFiltered={list.columnFiltered}

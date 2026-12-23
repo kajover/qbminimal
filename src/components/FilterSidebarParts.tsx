@@ -6,6 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { SearchInput } from '@/components/SearchInput'
 import { useLongPress } from '@/hooks/useLongPress'
 import { cn } from '@/lib/utils'
+import { formatCount } from '@/lib/format'
 import { keepOpenForNotices } from '@/lib/notices'
 import { WIDE } from '@/lib/pageScroll'
 import { t } from '@/i18n'
@@ -100,11 +101,18 @@ export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded,
   )
 }
 
+// The number in the sidebar's count: "200", or while some are filtered out "75 of 200". With none
+// left it's just "0".
+export const countOfAll = (shown: number, all: number) =>
+  (shown > 0 && shown < all ? t('{part} of {whole}', { part: formatCount(shown), whole: formatCount(all) }) : formatCount(shown))
+
 // The sidebar's title row: the title with the filter button beside it, and Clear filters at the end.
 // Clear filters clears both kinds; its arrow offers clearing only one. The funnel adds a column filter. The header's sidebar button
 // closes the sidebar, so it has no close button of its own.
-export function SidebarHeader({ title, filterButton, sidebarFiltered, columnFiltered, onClearSidebar, onClearColumns }: {
+export function SidebarHeader({ title, count, filterButton, sidebarFiltered, columnFiltered, onClearSidebar, onClearColumns }: {
   title: string
+  // How many of all torrents or results show (countOfAll).
+  count?: string
   filterButton: ReactNode
   sidebarFiltered: boolean
   columnFiltered: boolean
@@ -113,26 +121,30 @@ export function SidebarHeader({ title, filterButton, sidebarFiltered, columnFilt
 }) {
   const any = sidebarFiltered || columnFiltered
   return (
-    <div className="flex items-center gap-1">
-      <h3 className="truncate text-sm font-medium">{title}</h3>
-      {filterButton}
-      {/* Always there, greyed out while nothing is filtered. */}
-      <div className="ms-auto flex shrink-0 items-center text-xs text-muted-foreground">
-        <button type="button" disabled={!any} onClick={() => { if (sidebarFiltered) onClearSidebar(); if (columnFiltered) onClearColumns() }} className="rounded-s px-1 py-1 enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
-          {t('Clear filters')}
-        </button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button type="button" disabled={!any} aria-label={t('Choose which filters to clear')} title={t('Choose which filters to clear')} className="rounded-e border-s px-1.5 py-1 self-stretch enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
-              <ChevronDown className="size-3.5" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem disabled={!sidebarFiltered} onSelect={onClearSidebar}>{t('Clear sidebar filters')}</DropdownMenuItem>
-            <DropdownMenuItem disabled={!columnFiltered} onSelect={onClearColumns}>{t('Clear column filters')}</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+    <div>
+      <div className="flex items-center gap-1">
+        <h3 className="truncate text-sm font-medium">{title}</h3>
+        {filterButton}
+        {/* Always there, greyed out while nothing is filtered. */}
+        <div className="ms-auto flex shrink-0 items-center text-xs text-muted-foreground">
+          <button type="button" disabled={!any} onClick={() => { if (sidebarFiltered) onClearSidebar(); if (columnFiltered) onClearColumns() }} className="rounded-s px-1 py-1 enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
+            {t('Clear filters')}
+          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" disabled={!any} aria-label={t('Choose which filters to clear')} title={t('Choose which filters to clear')} className="rounded-e border-s px-1.5 py-1 self-stretch enabled:hover:text-foreground disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
+                <ChevronDown className="size-3.5" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem disabled={!sidebarFiltered} onSelect={onClearSidebar}>{t('Clear sidebar filters')}</DropdownMenuItem>
+              <DropdownMenuItem disabled={!columnFiltered} onSelect={onClearColumns}>{t('Clear column filters')}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
+      {/* On a line of its own: beside the title it wouldn't fit in every language. */}
+      {count && <p className="text-xs text-muted-foreground tabular-nums">{count}</p>}
     </div>
   )
 }
