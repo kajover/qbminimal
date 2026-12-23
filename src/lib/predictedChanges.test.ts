@@ -38,6 +38,19 @@ describe('predicted changes', () => {
     expect(list().a).toMatchObject({ state: 'uploading', upspeed: 5 })
   })
 
+  it('puts the first values back when two changes on top of each other are refused', async () => {
+    const { list } = setup()
+    const refuse: (() => void)[] = []
+    const client = withPredictions({ setCategory: () => new Promise((_, reject) => { refuse.push(() => reject(new Error('refused'))) }) } as unknown as ApiClient)
+    const both = [client.setCategory(['a'], 'x'), client.setCategory(['a'], 'y')]
+    refuse[0]()
+    await expect(both[0]).rejects.toThrow()
+    expect(list().a.category).toBe('y')
+    refuse[1]()
+    await expect(both[1]).rejects.toThrow()
+    expect(list().a.category).toBe('')
+  })
+
   it('takes deleted torrents from the list, and brings them back on a refusal', async () => {
     const { client, list, finish } = setup(true)
     const done = client.deleteTorrents(['a'])

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildFileTree, filterFileTree, folderPaths, sortFileTree, visibleRows, type FileTreeFolder, type FileTreeNode } from './fileTree'
+import { buildFileTree, filterFileTree, folderPaths, progressOf, sortFileTree, visibleRows, type FileTreeFolder, type FileTreeNode } from './fileTree'
 import type { TorrentFile } from '@/types'
 
 const file = (index: number, name: string, size: number, priority = 1, progress = 0): TorrentFile => ({ index, name, size, priority, progress })
@@ -23,7 +23,14 @@ describe('buildFileTree', () => {
 
   it('adds up downloaded bytes for folder progress', () => {
     const [folder] = buildFileTree([file(0, 'A/1', 100, 1, 1), file(1, 'A/2', 100, 1, 0.5)]) as FileTreeFolder[]
-    expect(folder.done / folder.size).toBe(0.75)
+    expect(progressOf(folder)).toBe(0.75)
+  })
+
+  it('counts only wanted files in a folder\'s progress, as qBittorrent does', () => {
+    const progress = (...files: TorrentFile[]) => progressOf(buildFileTree(files)[0])
+    expect(progress(file(0, 'A/1', 100, 1, 1), file(1, 'A/2', 100, 0, 0))).toBe(1)
+    expect(progress(file(0, 'A/1', 100, 0, 1), file(1, 'A/2', 100, 0, 0))).toBe(0.5)
+    expect(progress(file(0, 'A/empty', 0, 1, 1))).toBe(1)
   })
 })
 

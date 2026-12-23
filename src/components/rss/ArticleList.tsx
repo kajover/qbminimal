@@ -12,7 +12,7 @@ interface ArticleListProps {
   // The feed's names, which the feed picker already shows, so they're left off the titles.
   feedNames?: string[]
   onOpened: (article: RSSItem) => void
-  onDownload: (url: string) => void
+  onDownload: (article: RSSItem) => void
 }
 
 // A feed's articles, unread ones in bold, as rows like the Logs page's. Opening one marks it read.
@@ -53,7 +53,7 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
               {article.description && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{article.description}</p>}
             </div>
             {article.torrentUrl && (
-              <Button variant="ghost" size="icon" className="size-8" aria-label={t('Download {title}', { title })} title={t('Add the torrent')} onClick={() => onDownload(article.torrentUrl!)}>
+              <Button variant="ghost" size="icon" className="size-8" aria-label={t('Download {title}', { title })} title={t('Add the torrent')} onClick={() => onDownload(article)}>
                 <Download className="size-4" />
               </Button>
             )}

@@ -8,8 +8,10 @@ export interface FileTreeFolder {
   path: string
   children: FileTreeNode[]
   size: number
-  // Bytes downloaded, for the folder's progress.
+  // Bytes downloaded, and of the files that are wanted, for the folder's progress.
   done: number
+  wantedSize: number
+  wantedDone: number
   // Every file index below this folder, to change them all at once.
   indexes: number[]
   // Whether all, none, or some of the files below are wanted.
@@ -30,7 +32,7 @@ const byName = (a: FileTreeNode, b: FileTreeNode) =>
 
 // Turns qBittorrent's flat file list into folders and files, folders first, both in name order.
 export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
-  const root: FileTreeFolder = { kind: 'folder', name: '', path: '', children: [], size: 0, done: 0, indexes: [], wanted: 'none' }
+  const root: FileTreeFolder = { kind: 'folder', name: '', path: '', children: [], size: 0, done: 0, wantedSize: 0, wantedDone: 0, indexes: [], wanted: 'none' }
 
   // Every folder by its path: looking among a folder's contents for each file took long with thousands.
   const folders = new Map<string, FileTreeFolder>()
@@ -41,7 +43,7 @@ export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
       const path = parts.slice(0, depth + 1).join('/')
       let next = folders.get(path)
       if (!next) {
-        next = { kind: 'folder', name: part, path, children: [], size: 0, done: 0, indexes: [], wanted: 'none' }
+        next = { kind: 'folder', name: part, path, children: [], size: 0, done: 0, wantedSize: 0, wantedDone: 0, indexes: [], wanted: 'none' }
         folder.children.push(next)
         folders.set(path, next)
       }
@@ -58,13 +60,19 @@ export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
         finish(node)
         folder.size += node.size
         folder.done += node.done
+        folder.wantedSize += node.wantedSize
+        folder.wantedDone += node.wantedDone
         for (const index of node.indexes) folder.indexes.push(index)
         wanted += node.wanted === 'all' ? node.indexes.length : node.wanted === 'some' ? 0.5 : 0
       } else {
         folder.size += node.file.size
         folder.done += node.file.size * node.file.progress
         folder.indexes.push(node.file.index)
-        if (node.file.priority > 0) wanted++
+        if (node.file.priority > 0) {
+          wanted++
+          folder.wantedSize += node.file.size
+          folder.wantedDone += node.file.size * node.file.progress
+        }
       }
     }
     folder.wanted = wanted === 0 ? 'none' : wanted === folder.indexes.length ? 'all' : 'some'
@@ -76,7 +84,13 @@ export function buildFileTree(files: TorrentFile[]): FileTreeNode[] {
 
 export type FileSortField = 'name' | 'progress' | 'size' | 'priority'
 
-const progressOf = (node: FileTreeNode) => (node.kind === 'file' ? node.file.progress : node.size > 0 ? node.done / node.size : 0)
+// A folder is done once its wanted files are, as the torrent itself. With none wanted, it's how much
+// of it is there. One with only empty files has nothing to wait for.
+export function progressOf(node: FileTreeNode): number {
+  if (node.kind === 'file') return node.file.progress
+  if (node.wantedSize > 0) return node.wantedDone / node.wantedSize
+  return node.size > 0 ? node.done / node.size : 1
+}
 const sizeOf = (node: FileTreeNode) => (node.kind === 'file' ? node.file.size : node.size)
 
 // The tree with each folder's contents in the given order. `priorityOf`

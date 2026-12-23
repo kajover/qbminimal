@@ -81,9 +81,9 @@ export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded,
       {trailing}
       {menu && (
         <DropdownMenu open={!!menuAt} onOpenChange={(open) => { if (!open) setMenuAt(null) }}>
-          {/* A point where the menu was asked for, for it to open from. */}
+          {/* A point where the menu was asked for, for it to open from. The focus it gets back belongs to the choice. */}
           <DropdownMenuTrigger asChild>
-            <span aria-hidden tabIndex={-1} className="pointer-events-none absolute size-0" style={{ left: menuAt?.x ?? 0, top: menuAt?.y ?? 0 }} />
+            <span aria-hidden tabIndex={-1} onFocus={() => row.current?.querySelector('button')?.focus()} className="pointer-events-none absolute size-0" style={{ left: menuAt?.x ?? 0, top: menuAt?.y ?? 0 }} />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" aria-label={t('More actions for {name}', { name: label })}>
             {onExclude && (

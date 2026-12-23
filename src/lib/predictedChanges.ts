@@ -69,8 +69,28 @@ function applyEntry(torrents: Torrents, entry: Held): Torrents {
   return next
 }
 
+// The fields that still have their predicted value, as they were before or as qBittorrent sent them since.
+function oldValues(entry: Held, hash: string, change: Partial<Torrent>, torrent: Torrent): Partial<Torrent> {
+  const before = entry.before.get(hash)!
+  const sent = entry.sent.get(hash) ?? {}
+  const keys = (Object.keys(change) as (keyof Torrent)[]).filter(key => torrent[key] === change[key])
+  return Object.fromEntries(keys.map(key => [key, key in sent ? sent[key] : before[key]]))
+}
+
 // Puts back what a refused action changed, unless qBittorrent has changed it since.
 function undo(entry: Held) {
+  // An action made on top of this one took its values for the old ones. If that's refused too, it
+  // has to go back to those from before both.
+  let later = false
+  for (const other of held) {
+    if (other === entry) later = true
+    else if (later) {
+      for (const [hash, change] of entry.after) {
+        const torrent = other.before.get(hash)
+        if (change && torrent) other.before.set(hash, { ...torrent, ...oldValues(entry, hash, change, torrent) })
+      }
+    }
+  }
   held.delete(entry)
   cache?.write(current => {
     const next = { ...current }
@@ -82,12 +102,7 @@ function undo(entry: Held) {
       }
       const torrent = next[hash]
       if (!torrent) continue
-      const restored: Partial<Torrent> = {}
-      const sent = entry.sent.get(hash) ?? {}
-      for (const key of Object.keys(change) as (keyof Torrent)[]) {
-        if (torrent[key] === change[key]) Object.assign(restored, { [key]: key in sent ? sent[key] : before[key] })
-      }
-      next[hash] = { ...torrent, ...restored }
+      next[hash] = { ...torrent, ...oldValues(entry, hash, change, torrent) }
     }
     return next
   })

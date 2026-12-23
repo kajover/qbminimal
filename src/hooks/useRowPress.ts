@@ -27,6 +27,12 @@ export function useRowPress<T>({ onPress, onLongPress, onMenu }: RowPressHandler
     press.current = null
   }
   useEffect(() => cancel, [])
+  // A key after a tap is no touch any more, so the menu key opens the menu.
+  useEffect(() => {
+    const onKey = () => { touch.current = false }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
 
   return (item: T) => ({
     onPointerDown: (event: PointerEvent) => {

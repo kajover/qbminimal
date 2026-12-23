@@ -9,7 +9,7 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { getFileDownloadUrl } from '@/lib/fileDownloads'
 import { getNameProblem, getRenamedPath } from '@/lib/filePaths'
-import { allNodePaths, buildFileTree, filterFileTree, folderPaths, sortFileTree, visibleRows, type FileRow, type FileSortField, type FileTreeNode } from '@/lib/fileTree'
+import { allNodePaths, buildFileTree, filterFileTree, folderPaths, progressOf, sortFileTree, visibleRows, type FileRow, type FileSortField, type FileTreeNode } from '@/lib/fileTree'
 import { disguiseFiles, useIncognito } from '@/lib/incognito'
 import { CopyButton } from '@/components/CopyButton'
 import { WindowedRows } from '@/components/WindowedRows'
@@ -237,7 +237,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   const moreButton = (node: FileTreeNode) => {
     const open = details.has(node.path)
     const label = open ? t('Show less') : t('Show more')
-    const progress = node.kind === 'file' ? node.file.progress : node.size > 0 ? node.done / node.size : 0
+    const progress = progressOf(node)
     return (
       <>
       {/* The percentage beside the arrow, so it shows while the row is closed. */}
@@ -300,10 +300,10 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
         <Folder className="size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
           <span className={nameClass}>{node.name}{nameButtons(node)}</span>
-          {phoneDetails(node, node.size > 0 ? node.done / node.size : 0, node.size, prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'w-auto'))}
+          {phoneDetails(node, progressOf(node), node.size, prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'w-auto'))}
         </div>
         {moreButton(node)}
-        <ProgressCell value={node.size > 0 ? node.done / node.size : 0} className={cn(PROGRESS_COL, 'font-normal')} />
+        <ProgressCell value={progressOf(node)} className={cn(PROGRESS_COL, 'font-normal')} />
         <span className={cn(SIZE_COL, 'font-normal text-muted-foreground')}>{formatBytes(node.size)}</span>
         {prioritySelect(node.name, folderPriority(node.indexes), node.indexes, '@max-[42rem]:hidden')}
       </div>

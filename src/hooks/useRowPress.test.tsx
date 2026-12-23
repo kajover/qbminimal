@@ -27,3 +27,20 @@ it('drops the click a tap leaves behind when it lands on what the tap opened, an
   fireEvent.click(screen.getByText('copy'))
   expect(copy).toHaveBeenCalledOnce()
 })
+
+it('opens the menu with the menu key after a tap, but not for a held finger', () => {
+  const onMenu = vi.fn()
+  function Row() {
+    return <div {...useRowPress<string>({ onPress: () => {}, onLongPress: () => {}, onMenu })('a')}>one</div>
+  }
+  render(<Row />)
+  const row = screen.getByText('one')
+  const touch = { pointerType: 'touch', clientX: 10, clientY: 10 }
+  fireEvent.pointerDown(row, touch)
+  fireEvent.contextMenu(row)
+  fireEvent.pointerUp(row, touch)
+  expect(onMenu).not.toHaveBeenCalled()
+  fireEvent.keyDown(row, { key: 'ContextMenu' })
+  fireEvent.contextMenu(row)
+  expect(onMenu).toHaveBeenCalledWith('a')
+})

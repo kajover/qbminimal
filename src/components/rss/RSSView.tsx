@@ -24,6 +24,7 @@ import { RSSRules } from './RSSRules'
 import { withKeys } from '@/lib/shortcutKeys'
 import { EmptyNote } from '@/components/EmptyNote'
 import { t } from '@/i18n'
+import type { RSSItem } from '@/types'
 
 type Section = 'articles' | 'feeds' | 'rules'
 
@@ -58,12 +59,15 @@ export function RSSView() {
 
   const refresh = (path: string, label: string) => action.mutate({ work: () => qbitClient.refreshRSSItem(path), done: label, failed: t('Failed to refresh') })
 
-  const addTorrent = async (url: string) => {
+  const addTorrent = async (article: RSSItem) => {
     try {
       // Before 5.2, qBittorrent says "Fails." for one it already has, and answers 200.
-      const { ok, message } = describeAddResult(await qbitClient.addTorrentUrl(url), 1)
-      if (ok) toast.success(message)
-      else toast.error(message)
+      const { ok, message } = describeAddResult(await qbitClient.addTorrentUrl(article.torrentUrl!), 1)
+      if (ok) {
+        toast.success(message)
+        // Downloaded is read, as in qBittorrent itself.
+        if (feed && !article.isRead) void markRead(feed.path, article.id)
+      } else toast.error(message)
       void queryClient.invalidateQueries({ queryKey: ['torrents'] })
     } catch (error) {
       reportFailure(t('Couldn\'t add the torrent'), error)

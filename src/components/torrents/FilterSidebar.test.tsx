@@ -114,6 +114,14 @@ describe('the filter sidebar', () => {
     await waitFor(() => expect(shown()).toEqual(['alpha', 'bravo', 'charlie']))
   })
 
+  it('gives the focus back to the choice when its menu is closed', async () => {
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    await screen.findByRole('menuitem', { name: 'Delete' })
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(within(sidebar).getByRole('checkbox', { name: /Linux/ })).toHaveFocus())
+  })
+
   it('stops filtering by the subcategories deleted along with a category', async () => {
     api.getCategories.mockResolvedValue({ ...CATEGORIES, 'Linux/Old': { name: 'Linux/Old', savePath: '' } })
     const sidebar = await openSidebar()

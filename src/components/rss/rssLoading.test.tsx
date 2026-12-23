@@ -63,13 +63,19 @@ it('says so when qBittorrent before 5.2 did not add an article it already has', 
   const feed = { uid: 'u', path: 'Feed', title: 'Feed', url: 'https://a.test/rss' }
   const article = { id: '1', title: 'Article one', torrentUrl: 'magnet:?xt=urn:btih:1', date: '', isRead: false }
   feeds.mockReset().mockResolvedValue({ feeds: [{ ...feed, articles: [article] }], folders: [], articles: { u: [article] } } as never)
-  vi.spyOn(qbitClient, 'addTorrentUrl').mockResolvedValue('Fails.' as never)
+  const add = vi.spyOn(qbitClient, 'addTorrentUrl').mockResolvedValue('Fails.' as never)
+  const read = vi.spyOn(qbitClient, 'markAsRead').mockResolvedValue(undefined as never)
   const [good, bad] = [vi.spyOn(toast, 'success'), vi.spyOn(toast, 'error')]
   show(<RSSView />)
   await screen.findAllByText('Article one')
   await userEvent.click(screen.getByRole('button', { name: 'Download Article one' }))
   await waitFor(() => expect(bad).toHaveBeenCalled())
   expect(good).not.toHaveBeenCalled()
+  expect(read).not.toHaveBeenCalled()
+  // One that was added counts as read.
+  add.mockResolvedValue('Ok.' as never)
+  await userEvent.click(screen.getByRole('button', { name: 'Download Article one' }))
+  await waitFor(() => expect(read).toHaveBeenCalledWith('Feed', '1'))
 })
 
 it('says that rules download nothing while automatic downloading is off', async () => {
