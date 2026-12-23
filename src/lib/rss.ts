@@ -1,3 +1,4 @@
+import { compareNumbered } from './collate'
 import type { RSSFeed, RSSItem } from '@/types'
 
 interface RawArticle {
@@ -41,8 +42,14 @@ export interface FlatFeed {
 const isFeed = (node: RawFeed | RawRSSTree): node is RawFeed =>
   typeof (node as RawFeed).uid === 'string' && typeof (node as RawFeed).url === 'string'
 
+// A feed is named after its URL until someone renames it, so the feed's own title reads better then.
+const titleOf = (name: string, node: RawFeed | RawRSSTree): string => (isFeed(node) && name === node.url && node.title ? node.title : name)
+
+// A folder's items as their names read: qBittorrent sends capitals before small letters, and 10 before 2.
+const inOrder = (tree: RawRSSTree) => Object.entries(tree).sort(([a, one], [b, other]) => compareNumbered(titleOf(a, one), titleOf(b, other)))
+
 export function flattenRSSTree(tree: RawRSSTree, parent = ''): FlatFeed[] {
-  return Object.entries(tree).flatMap(([name, node]) => {
+  return inOrder(tree).flatMap(([name, node]) => {
     // qBittorrent separates item paths with a backslash.
     const path = parent ? `${parent}\\${name}` : name
     if (!isFeed(node)) return flattenRSSTree(node, path)
@@ -53,8 +60,7 @@ export function flattenRSSTree(tree: RawRSSTree, parent = ''): FlatFeed[] {
         uid: node.uid,
         path,
         url: node.url,
-        // A feed is named after its URL until someone renames it, so the feed's own title reads better then.
-        title: name !== node.url ? name : node.title || name,
+        title: titleOf(name, node),
         unreadCount: articles.filter(article => !article.isRead).length,
         hasError: !!node.hasError,
         isLoading: !!node.isLoading,
@@ -78,7 +84,7 @@ export function flattenRSSTree(tree: RawRSSTree, parent = ''): FlatFeed[] {
 
 // Every folder path in the tree, including empty ones, parents first.
 export function listRSSFolders(tree: RawRSSTree, parent = ''): string[] {
-  return Object.entries(tree).flatMap(([name, node]) => {
+  return inOrder(tree).flatMap(([name, node]) => {
     if (isFeed(node)) return []
     const path = parent ? `${parent}\\${name}` : name
     return [path, ...listRSSFolders(node, path)]

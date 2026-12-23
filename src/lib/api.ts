@@ -83,6 +83,9 @@ export interface SearchJob {
   id: number
   status: string
   total: number
+  // Web API 2.16.1 and newer.
+  pattern?: string
+  category?: string
 }
 
 export interface LogLevels {

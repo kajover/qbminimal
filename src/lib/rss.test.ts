@@ -14,11 +14,11 @@ describe('flattenRSSTree', () => {
 
   it('flattens folders and keeps each feed path', () => {
     const feeds = flattenRSSTree(tree).map(({ feed }) => [feed.uid, feed.path, feed.title])
-    expect(feeds).toEqual([['a', 'Movies', 'Movies'], ['b', 'Folder\\Nested', 'Nested'], ['c', 'https://c.test/rss', 'Feed C']])
+    expect(feeds).toEqual([['c', 'https://c.test/rss', 'Feed C'], ['b', 'Folder\\Nested', 'Nested'], ['a', 'Movies', 'Movies']])
   })
 
   it('lists folders, including empty ones', () => {
-    expect(listRSSFolders({ ...tree, Empty: {}, Folder: { Nested: tree.Folder.Nested, Inner: {} } })).toEqual(['Folder', 'Folder\\Inner', 'Empty'])
+    expect(listRSSFolders({ ...tree, Empty: {}, Folder: { Nested: tree.Folder.Nested, Inner: {} } })).toEqual(['Empty', 'Folder', 'Folder\\Inner'])
   })
 
   it('splits and joins item paths', () => {
@@ -28,7 +28,7 @@ describe('flattenRSSTree', () => {
     expect(joinRSSPath('A', 'feed')).toBe('A\\feed')
   })
   it('counts unread articles and maps their links', () => {
-    const [{ feed, articles }] = flattenRSSTree(tree)
+    const { feed, articles } = flattenRSSTree(tree).find(({ feed: { uid } }) => uid === 'a')!
     expect(feed.unreadCount).toBe(1)
     expect(articles.map(article => article.url)).toEqual(['https://a.test/1', 'magnet:?x'])
   })
@@ -40,4 +40,11 @@ describe('plainText', () => {
     expect(plainText('<p>Size: <b>1 GB</b></p><p>Tom &amp; Ann</p><script>bad()</script><img src="x">')).toBe('Size: 1 GB Tom & Ann')
     expect(plainText('No markup')).toBe('No markup')
   })
+})
+
+it('lists feeds and folders as they read, not capitals first and 10 before 2', () => {
+  const feed = (url: string, title: string) => ({ uid: url, url, title, articles: [] })
+  const tree = { Zebra: feed('https://z.test', ''), 'https://a.test': feed('https://a.test', 'news'), 'Feed 10': {}, 'Feed 2': {}, apple: feed('https://b.test', '') }
+  expect(flattenRSSTree(tree).map(({ feed: { title } }) => title)).toEqual(['apple', 'news', 'Zebra'])
+  expect(listRSSFolders(tree)).toEqual(['Feed 2', 'Feed 10'])
 })

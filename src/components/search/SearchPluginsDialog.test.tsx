@@ -34,3 +34,11 @@ it('keeps the focus on a plugin while it is switched on or off', async () => {
   expect(box).toBeEnabled()
   answer()
 })
+
+it('lists the plugins by name, as qBittorrent has them in no order', async () => {
+  const plugin = (name: string, fullName: string) => ({ name, fullName, enabled: true, version: '1', supportedCategories: [] })
+  vi.spyOn(qbitClient, 'searchPlugins').mockResolvedValue([plugin('x', 'Zoo'), plugin('y', 'archive'), plugin('z', 'Movies')])
+  render(<QueryClientProvider client={new QueryClient()}><SearchPluginsDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  await screen.findByRole('checkbox', { name: 'Enable Zoo' })
+  expect(screen.getAllByRole('checkbox', { name: /^Enable / }).map(box => box.getAttribute('aria-label'))).toEqual(['Enable archive', 'Enable Movies', 'Enable Zoo'])
+})

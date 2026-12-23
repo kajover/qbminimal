@@ -20,7 +20,7 @@ import { describeAddResult } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
 import { activeCount, withFilter, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
 import { searchFilterTargets } from '@/lib/searchFilters'
-import { readSavedSearches, type SavedSearch } from '@/lib/searchPatterns'
+import type { SavedSearch } from '@/lib/searchPatterns'
 import { readStored, writeStored } from '@/lib/storage'
 import type { SearchResult } from '@/types'
 import { AddResultsDialog } from './AddResultsDialog'
@@ -140,12 +140,11 @@ export function SearchView() {
     return search.start(saved.pattern, 'enabled', saved.category)
   }
   // Its text and category show in the form and sidebar, as picking a category searches for that text again.
-  // One started in another browser has a text that isn't known here.
-  const openSaved = (id: number, running: boolean) => {
-    const saved = readSavedSearches()[id]
+  // One started in another browser has a text that isn't known here before qBittorrent 5.3.
+  const openSaved = (id: number, running: boolean, saved: SavedSearch | undefined) => {
     setPattern(saved?.pattern ?? '')
     setCategory(saved?.category ?? 'all')
-    search.open(id, running)
+    search.open(id, running, saved)
   }
   const targets = useMemo(() => searchFilterTargets(search.results), [search.results])
   const pluginCounts = useMemo(() => {

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef } from 'react'
 import { keepPredictions, setPredictionCache } from '@/lib/predictedChanges'
 import { hashKey, notifyManager, useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { reportFailure, toast } from '@/hooks/use-toast'
-import { hasStatus, qbitClient, type LogLevels } from '@/lib/api'
+import { hasStatus, qbitClient, type LogLevels, type SearchPlugin } from '@/lib/api'
+import { compareText } from '@/lib/collate'
 import { disguiseTorrents, incognitoName, incognitoOn, useIncognito } from '@/lib/incognito'
 import { supportsFeature, type ApiFeature } from '@/lib/apiVersion'
 import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
@@ -329,8 +330,10 @@ export const useUnbanPeer = () => useServerChange(async (ip: string) => {
 
 // --- Search ---
 
+// By name: qBittorrent lists them in no order, another one after each restart.
+const pluginsByName = (plugins: SearchPlugin[]) => [...plugins].sort((a, b) => compareText(a.fullName || a.name, b.fullName || b.name))
 export const useSearchPlugins = (refetchInterval: number | false = false) =>
-  useQuery({ queryKey: ['search', 'plugins'], queryFn: () => qbitClient.searchPlugins(), refetchInterval })
+  useQuery({ queryKey: ['search', 'plugins'], queryFn: () => qbitClient.searchPlugins(), refetchInterval, select: pluginsByName })
 
 export const useSearchPluginAction = () => useServerChange(({ work }: Job) => work(), [['search', 'plugins']], job => job.failed)
 

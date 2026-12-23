@@ -141,8 +141,7 @@ export function useSearchJob() {
 
   // Shows the results of a search qBittorrent still holds. One still running is followed again until
   // it ends; another search left running carries on in qBittorrent meanwhile.
-  const open = (id: number, running = false) => {
-    const saved = readSavedSearches()[id]
+  const open = (id: number, running: boolean, saved: SavedSearch | undefined) => {
     setJob({ id, running, startedAt: startTimes.get(id) ?? Date.now() }, { pattern: saved?.pattern ?? '', category: saved?.category ?? 'all' })
   }
   // Clears the results, for when their search was deleted or the Clear button was used.

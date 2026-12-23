@@ -1,10 +1,12 @@
+import type { SearchJob } from './api'
 import { readStored, writeStored } from './storage'
 
-// qBittorrent doesn't say what each search was for, so this browser remembers it, with the plugin
+// qBittorrent before 5.3 doesn't say what each search was for, so this browser remembers it, with the plugin
 // and category, so a search can be run again.
 const PATTERNS_KEY = 'qbminimal.searchPatterns'
 
-export interface SavedSearch { pattern: string; plugins: string; category: string }
+// `at` is when it was started, in ms; searches kept by older versions have none.
+export interface SavedSearch { pattern: string; plugins: string; category: string; at?: number }
 
 export function parseSavedSearches(raw: string | null): Record<string, SavedSearch> {
   try {
@@ -19,6 +21,7 @@ export function parseSavedSearches(raw: string | null): Record<string, SavedSear
         pattern: saved.pattern,
         plugins: typeof saved.plugins === 'string' ? saved.plugins : 'enabled',
         category: typeof saved.category === 'string' ? saved.category : 'all',
+        ...(typeof saved.at === 'number' && { at: saved.at }),
       }]]
     }))
   } catch {
@@ -30,7 +33,22 @@ export const readSavedSearches = () => parseSavedSearches(readStored(PATTERNS_KE
 
 // Without storage the list just shows search numbers.
 export function rememberSearch(id: number, search: SavedSearch) {
-  writeStored(PATTERNS_KEY, JSON.stringify({ ...readSavedSearches(), [id]: search }))
+  writeStored(PATTERNS_KEY, JSON.stringify({ ...readSavedSearches(), [id]: { ...search, at: Date.now() } }))
+}
+
+// What each search was for: from this browser's notes, else from qBittorrent 5.3, which also knows
+// the ones started elsewhere.
+export function searchTexts(jobs: readonly SearchJob[]): Record<string, SavedSearch> {
+  const told = jobs.flatMap(({ id, pattern, category }): [string, SavedSearch][] => (pattern ? [[String(id), { pattern, plugins: 'enabled', category: category || 'all' }]] : []))
+  return { ...Object.fromEntries(told), ...readSavedSearches() }
+}
+
+// The latest first. qBittorrent 5.3 lists searches in the order they were started; older versions in
+// no order at all, so there the time noted here decides, and those without one come last.
+export function latestFirst(jobs: readonly SearchJob[], saved: Record<string, SavedSearch>): SearchJob[] {
+  const reversed = [...jobs].reverse()
+  if (jobs.some(job => job.pattern !== undefined)) return reversed
+  return reversed.sort((a, b) => (saved[b.id]?.at ?? 0) - (saved[a.id]?.at ?? 0))
 }
 
 export function forgetSearches(ids: number[]) {

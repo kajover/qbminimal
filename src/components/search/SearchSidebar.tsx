@@ -12,7 +12,7 @@ import { useSidebarSections } from '@/hooks/useSidebarSections'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient, type SearchPlugin } from '@/lib/api'
 import { activeCount, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
-import { forgetSearches, keepSearchesOn, parseSearchesShown, readSavedSearches, searchesShown, setKeepSearches, setSearchesShown, type SavedSearch } from '@/lib/searchPatterns'
+import { forgetSearches, keepSearchesOn, parseSearchesShown, readSavedSearches, searchTexts, searchesShown, latestFirst, setKeepSearches, setSearchesShown, type SavedSearch } from '@/lib/searchPatterns'
 import { toggleChoice } from '@/lib/torrentFilters'
 import { t } from '@/i18n'
 
@@ -30,7 +30,7 @@ interface SearchSidebarProps {
   activeId: number | null
   running: boolean
   // Opens a search, following it while it still runs.
-  onOpen: (id: number, running: boolean) => void
+  onOpen: (id: number, running: boolean, saved: SavedSearch | undefined) => void
   // Starts the same search again and says whether it started.
   onRun: (search: SavedSearch) => Promise<boolean>
   onStop: (id: number) => void
@@ -68,7 +68,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
   const { folded, fold, searchProps, matching } = useSidebarSections(FOLDED_KEY, () => ['plugins', 'categories'])
   const nothing = <NothingMatches />
 
-  const saved = readSavedSearches()
+  const saved = searchTexts(searches)
   const name = (id: number) => saved[id]?.pattern ?? t('Search {id}', { id })
   const remove = async (id: number) => {
     try {
@@ -84,7 +84,9 @@ export function SearchSidebar(props: SearchSidebarProps) {
   // The new search replaces the old one, so the list doesn't fill up with the same text. Starting it
   // already removes a search with the same settings; one saved with other plugins goes here.
   const runAgain = async (id: number, search: SavedSearch) => {
-    if (await onRun(search) && readSavedSearches()[id]) await remove(id)
+    // Without a note here, only qBittorrent knew what it was for, so nothing has removed it yet.
+    const noted = !!readSavedSearches()[id]
+    if (await onRun(search) && (!noted || readSavedSearches()[id])) await remove(id)
   }
   // Deletes every search, or every one but the search shown, when past searches stop being kept.
   const clear = async (keepShown = false) => {
@@ -96,7 +98,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
     onCleared(deleted)
     if (outcomes.some(outcome => outcome.status === 'rejected')) toast.error(t('Couldn\'t delete every search'))
   }
-  const matchingSearches = matching('saved', [...searches].reverse(), search => name(search.id))
+  const matchingSearches = matching('saved', latestFirst(searches, saved), search => name(search.id))
   const shownSearches = matchingSearches.slice(0, perPage + extra)
   const hiddenSearches = matchingSearches.length - shownSearches.length
 
@@ -196,7 +198,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
                 label={label}
                 count={search.id === activeId && loaded ? foundCount : search.total}
                 checked={activeId === search.id}
-                onToggle={() => onOpen(search.id, search.status === 'Running')}
+                onToggle={() => onOpen(search.id, search.status === 'Running', saved[search.id])}
                 trailing={(
                   <>
                     {/* Runs it again, and while that runs, the same button stops it. */}

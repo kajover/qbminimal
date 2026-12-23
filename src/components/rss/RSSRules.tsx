@@ -1,4 +1,4 @@
-import { foldCase, sortNames } from '@/lib/collate'
+import { compareNumbered, foldCase, sortNames } from '@/lib/collate'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Download, Plus, Save, Trash2, Upload } from 'lucide-react'
@@ -164,7 +164,7 @@ export function RSSRules() {
   }
 
   const needle = foldCase(search.trim())
-  const shownRules = Object.entries(rules ?? {}).filter(([name, rule]) => !needle || foldCase(name).includes(needle) || foldCase(rule.mustContain ?? '').includes(needle))
+  const shownRules = Object.entries(rules ?? {}).sort(([a], [b]) => compareNumbered(a, b)).filter(([name, rule]) => !needle || foldCase(name).includes(needle) || foldCase(rule.mustContain ?? '').includes(needle))
 
   return (
     // The page's rules section: a toolbar and the list, as on the Logs page.
