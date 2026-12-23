@@ -25,10 +25,10 @@ export function useSelection(order: readonly string[], memoryKey?: string) {
       anchor.current = key
       setSelected(new Set([key]))
     },
-    // Adds everything between the anchor and this key. The anchor stays, as in file managers.
-    extendTo(key: string) {
-      const from = anchor.current ?? key
-      if (!anchor.current) anchor.current = key
+    // Adds everything between the anchor and this key. The anchor stays, as in file managers. With
+    // nothing clicked yet, it starts at `start`: the row the keyboard is on.
+    extendTo(key: string, start = key) {
+      const from = anchor.current ??= start
       setSelected(current => new Set([...current, ...rangeBetween(latestOrder.current, from, key)]))
     },
     replace(keys: Iterable<string>) {

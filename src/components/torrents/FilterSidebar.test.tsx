@@ -58,6 +58,13 @@ const shown = () => ['alpha', 'bravo', 'charlie'].filter(name => within(screen.g
 const CATEGORIES = { Linux: { name: 'Linux', savePath: '/data/linux' }, Video: { name: 'Video', savePath: '' } }
 
 describe('the filter sidebar', () => {
+  it('leaves out tracker problems where qBittorrent doesn\'t tell them', async () => {
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('button', { name: 'Show empty statuses' }))
+    expect(within(sidebar).getByRole('checkbox', { name: /^Errored/ })).toBeInTheDocument()
+    expect(within(sidebar).queryByRole('checkbox', { name: /^Tracker error/ })).toBeNull()
+  })
+
   beforeEach(() => {
     for (const mock of [api.createCategory, api.editCategory, api.setCategory, api.removeCategories, api.createTags, api.addTags, api.removeTags, api.deleteTags]) mock.mockClear()
     api.getCategories.mockResolvedValue(CATEGORIES)

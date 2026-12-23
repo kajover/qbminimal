@@ -66,6 +66,8 @@ export function QuickSearchField({ list, wide, onClose }: { list: TorrentList; w
     if (draft !== query) setQuery(draft)
   }, [])
   const empty = () => {
+    // Esc closes the field before it's drawn empty.
+    latest.current = { draft: '', query: '', setQuery }
     setDraft('')
     setQuery('')
   }

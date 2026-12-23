@@ -321,7 +321,7 @@ export function TorrentsView() {
       revealRow(target, next.hash, row => row.focus())
       // Shift extends the selection, Ctrl or Cmd only moves, and a plain arrow selects the row,
       // following with the details when they're open.
-      if (event.shiftKey) selection.extendTo(next.hash)
+      if (event.shiftKey) selection.extendTo(next.hash, torrent.hash)
       else if (!event.metaKey && !event.ctrlKey) {
         selection.only(next.hash)
         if (detailsHash) setDetailsHash(next.hash)

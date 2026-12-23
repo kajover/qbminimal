@@ -27,6 +27,7 @@ import {
   readMetadata,
   type AddTorrentOptions,
   type TorrentMetadata,
+  picksFolders,
 } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
 import { onIncoming, takeIncoming } from '@/lib/incoming'
@@ -84,6 +85,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const [links, setLinks] = useState(addDraft.current.links)
   const [files, setFiles] = useState<File[]>(addDraft.current.files)
   const [options, setOptions] = useState<AddTorrentOptions>(addDraft.current.options)
+  const managed = picksFolders(options, prefs)
   const [showOptions, setShowOptions] = useState(addDraft.current.showOptions)
   const [adding, setAdding] = useState(false)
   const [dragging, setDragging] = useState(false)
@@ -532,11 +534,11 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                     <TriSelect id="add-queue-top" value={options.addToTopOfQueue} onChange={(value) => set('addToTopOfQueue', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                   <Field label={t('Separate folder for incomplete files')} htmlFor="add-use-download-path">
-                    <TriSelect id="add-use-download-path" value={options.autoTMM === 'true' ? '' : options.useDownloadPath} disabled={options.autoTMM === 'true'} onChange={(value) => set('useDownloadPath', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
+                    <TriSelect id="add-use-download-path" value={managed ? '' : options.useDownloadPath} disabled={managed} onChange={(value) => set('useDownloadPath', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                 </div>
 
-                {options.useDownloadPath === 'true' && options.autoTMM !== 'true' && (
+                {options.useDownloadPath === 'true' && !managed && (
                   <Field label={t('Folder for incomplete files (blank = default)')} htmlFor="add-download-path">
                     <PathInput id="add-download-path" value={options.downloadPath} onChange={(value) => set('downloadPath', value)} placeholder={typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''} known={[]} />
                   </Field>

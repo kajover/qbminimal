@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
+import { forget, useRemembered } from '@/hooks/useRemembered'
 import type { Cookie } from '@/types'
 import { t } from '@/i18n'
 
@@ -233,10 +234,11 @@ const cookieKey = ({ domain, path, name }: Cookie) => JSON.stringify([domain, pa
 export function CookiesEditor() {
   const { data: version } = useWebApiVersion()
   const { data, refetch, isError } = useQuery({ queryKey: ['app', 'cookies'], queryFn: () => qbitClient.getCookies() })
-  // Edits start from what qBittorrent has, until the first change makes them our own.
-  const [edited, setEdited] = useState<Cookie[] | null>(null)
+  // Edits start from what qBittorrent has, until the first change makes them our own. Like other
+  // unsaved settings they stay while another section or page shows.
+  const [edited, setEdited] = useRemembered<Cookie[] | null>('settings.cookies', null)
   // The cookies the edits started from.
-  const [base, setBase] = useState<Cookie[]>([])
+  const [base, setBase] = useRemembered<Cookie[]>('settings.cookiesBase', [])
   const [saving, setSaving] = useState(false)
   const rows = edited ?? data ?? null
 
@@ -272,8 +274,10 @@ export function CookiesEditor() {
       const fresh = await refetch()
       // The rows as they are now, or as sent when they can't be read again. Rows changed meanwhile
       // stay, to be saved on top of what was just sent.
-      setBase(rows)
-      setEdited(current => (current !== edited ? current : fresh.isError ? cookies : null))
+      // Forgotten first, as nothing below is kept once this section was left.
+      forget('settings.cookies', 'settings.cookiesBase')
+      setBase([...rows])
+      setEdited(current => (current !== edited ? current && [...current] : fresh.isError ? cookies : null))
       toast.success(t('Cookies saved'))
     } catch (e) {
       reportFailure(t('Couldn\'t save cookies'), e)

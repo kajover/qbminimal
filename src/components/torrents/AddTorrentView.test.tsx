@@ -126,3 +126,15 @@ it('turns the folder fields off under automatic management', () => {
   fireEvent.change(screen.getByLabelText('Automatic management'), { target: { value: 'false' } })
   expect(screen.getByLabelText('Save path (blank = default)')).toHaveValue('/films')
 })
+
+it('turns the incomplete folder off where automatic management is qBittorrent\'s default, until a folder is given', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  client.setQueryData(['preferences'], { auto_tmm_enabled: true, save_path: '/downloads' })
+  render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  if (!screen.queryByLabelText('Automatic management')) fireEvent.click(screen.getByRole('button', { name: 'More options' }))
+  fireEvent.change(screen.getByLabelText('Automatic management'), { target: { value: '' } })
+  fireEvent.change(screen.getByLabelText('Save path (blank = default)'), { target: { value: '' } })
+  expect(screen.getByLabelText('Separate folder for incomplete files')).toBeDisabled()
+  fireEvent.change(screen.getByLabelText('Save path (blank = default)'), { target: { value: '/films' } })
+  expect(screen.getByLabelText('Separate folder for incomplete files')).toBeEnabled()
+})

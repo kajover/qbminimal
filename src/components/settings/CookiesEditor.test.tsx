@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { Toaster } from '@/components/ui/sonner'
 import { qbitClient } from '@/lib/api'
+import { forgetPages } from '@/hooks/useRemembered'
 import { CookiesEditor } from './CustomFields'
+
+afterEach(forgetPages)
 
 it('says when the cookies can\'t be loaded, rather than loading forever', async () => {
   vi.spyOn(qbitClient, 'getCookies').mockRejectedValue(new Error('gone'))
@@ -93,4 +96,24 @@ it('keeps the date while its year is typed', async () => {
   // Browsers report the year 0002 after its first digit.
   fireEvent.change(screen.getByLabelText('Cookie expiry date'), { target: { value: '0002-12-24' } })
   expect(screen.getByLabelText('Cookie expiry date')).toHaveValue('0002-12-24')
+})
+
+it('keeps an unsaved cookie while another section shows, until it is saved', async () => {
+  vi.spyOn(qbitClient, 'getCookies').mockResolvedValue([])
+  const setCookies = vi.spyOn(qbitClient, 'setCookies').mockResolvedValue(undefined)
+  setCookies.mockClear()
+  const show = () => render(<QueryClientProvider client={new QueryClient()}><CookiesEditor /></QueryClientProvider>)
+  const first = show()
+  fireEvent.click(await screen.findByRole('button', { name: 'Add cookie' }))
+  fireEvent.change(screen.getByLabelText('Cookie name'), { target: { value: 'session' } })
+  fireEvent.change(screen.getByLabelText('Cookie domain'), { target: { value: 'a.test' } })
+  first.unmount()
+  const second = show()
+  expect(await screen.findByLabelText('Cookie name')).toHaveValue('session')
+  fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
+  await waitFor(() => expect(setCookies).toHaveBeenCalledOnce())
+  await waitFor(() => expect(screen.queryByLabelText('Cookie name')).toBeNull())
+  second.unmount()
+  show()
+  expect(await screen.findByText('No cookies')).toBeInTheDocument()
 })

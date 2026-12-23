@@ -28,6 +28,9 @@ export const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'trackerWarning', get label() { return t('Tracker warning') } },
 ]
 
+// These need what qBittorrent says about each torrent's trackers since 5.2. Before, none would ever match.
+export const TRACKER_STATUSES: ReadonlySet<StatusFilter> = new Set<StatusFilter>(['trackerError', 'unregistered', 'trackerDown', 'trackerWarning'])
+
 // The lists the sidebar can toggle choices in.
 export type FilterList = 'statuses' | 'categories' | 'tags' | 'trackers'
 
@@ -312,6 +315,8 @@ export interface FilterCounts {
   tag: Record<string, number>
   tracker: Record<string, number>
   trackerless: number
+  // False when this qBittorrent doesn't say how a torrent's trackers are doing.
+  trackerStatesKnown: boolean
 }
 
 // How many torrents each filter choice would show on its own, like qBittorrent's sidebar.
@@ -324,6 +329,7 @@ export function countFilterOptions(torrents: Torrent[], hosts: Map<string, Set<s
     tag: Object.create(null) as Record<string, number>,
     tracker: Object.fromEntries([...hosts].map(([host, hashes]) => [host, hashes.size])),
     trackerless: 0,
+    trackerStatesKnown: !torrents.length || torrents.some(torrent => torrent.has_tracker_error !== undefined),
   }
   const tracked = new Set([...hosts.values()].flatMap(hashes => [...hashes]))
   for (const torrent of torrents) {

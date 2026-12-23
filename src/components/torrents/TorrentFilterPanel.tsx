@@ -15,7 +15,7 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { readStored, writeStored } from '@/lib/storage'
 import { renameCategory, renameTag } from '@/lib/renameLabels'
-import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STATUS_FILTERS, TRACKERLESS, UNCATEGORIZED, UNTAGGED, type FilterList } from '@/lib/torrentFilters'
+import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STATUS_FILTERS, TRACKER_STATUSES, TRACKERLESS, UNCATEGORIZED, UNTAGGED, type FilterList } from '@/lib/torrentFilters'
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
@@ -42,7 +42,7 @@ function choicesFor(key: FilterList, list: TorrentList, categories: Record<strin
   const named = (value: string, icon: LucideIcon, count: number): Choice => ({ value, label: choiceLabel(value), icon, count })
   const sorted = (names: string[]) => [...names].sort((a, b) => a.localeCompare(b))
   switch (key) {
-    case 'statuses': return STATUS_FILTERS.map(({ value, label }) => ({ value, label, icon: STATUS_ICONS[value], count: counts.status[value] }))
+    case 'statuses': return STATUS_FILTERS.filter(({ value }) => counts.trackerStatesKnown || !TRACKER_STATUSES.has(value) || choiceState(list.filters, 'statuses', value)).map(({ value, label }) => ({ value, label, icon: STATUS_ICONS[value], count: counts.status[value] }))
     case 'categories': return [named(UNCATEGORIZED, FolderX, counts.category[UNCATEGORIZED] ?? 0), ...sorted(Object.keys(categories)).map(name => named(name, Folder, counts.category[name] ?? 0))]
     case 'tags': return [named(UNTAGGED, CircleOff, counts.tag[UNTAGGED] ?? 0), ...sorted(tags).map(name => named(name, Tag, counts.tag[name] ?? 0))]
     case 'trackers': return [named(TRACKERLESS, CircleOff, counts.trackerless), ...trackerHosts.map(host => named(host, Globe, counts.tracker[host] ?? 0))]

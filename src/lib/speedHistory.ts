@@ -9,7 +9,7 @@ export interface SpeedSample {
   up: number
 }
 
-// Ten minutes, however often samples come.
+// Ten minutes, however often samples come. Those from before the clock was set back are dropped too.
 export const HISTORY_TIME = 10 * 60_000
 
 let samples: SpeedSample[] = []
@@ -17,7 +17,7 @@ const changes = createSignal()
 
 const withSample = (list: SpeedSample[], sample: SpeedSample, replace: boolean) => {
   const last = list.at(-1)
-  return replace && last ? [...list.slice(0, -1), { ...sample, time: last.time }] : [...list.filter(s => sample.time - s.time < HISTORY_TIME), sample]
+  return replace && last ? [...list.slice(0, -1), { ...sample, time: last.time }] : [...list.filter(s => s.time <= sample.time && sample.time - s.time < HISTORY_TIME), sample]
 }
 
 export function recordSpeeds(sample: SpeedSample, replace = false) {

@@ -68,6 +68,12 @@ export function defaultSavePath(prefs: Record<string, unknown> | undefined, cate
   return `${base.replace(/[/\\]+$/, '')}${separator}${categoryPath || category}`
 }
 
+// Whether qBittorrent will pick the folders itself: told to, or by its own default as long as no folder is given.
+export function picksFolders({ autoTMM, savePath, useDownloadPath, downloadPath }: AddTorrentOptions, prefs: Record<string, unknown> | undefined): boolean {
+  if (autoTMM) return autoTMM === 'true'
+  return prefs?.auto_tmm_enabled === true && !savePath.trim() && !(useDownloadPath === 'true' && downloadPath.trim())
+}
+
 // Builds torrents/add's text fields. Returns a message instead when an option can't be used.
 export function buildAddParams(options: AddTorrentOptions, links: string[], sourceCount: number): Record<string, string> | string {
   const params: Record<string, string> = {}

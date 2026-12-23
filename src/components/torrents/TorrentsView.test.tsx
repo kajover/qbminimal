@@ -109,6 +109,14 @@ describe('the torrent list', () => {
     expect(selectedNames()).toEqual([])
   })
 
+  it('starts a Shift range at the row the keyboard is on when nothing is selected', async () => {
+    await renderView()
+    const user = userEvent.setup()
+    row('alpha').focus()
+    await user.keyboard('{Shift>}{ArrowDown}{/Shift}')
+    expect(selectedNames()).toEqual(['alpha', 'bravo'])
+  })
+
   it('unselects all with Ctrl+Shift+A and swaps the selection with Ctrl+I', async () => {
     await renderView()
     const user = userEvent.setup()

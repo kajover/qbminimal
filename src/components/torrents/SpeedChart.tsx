@@ -20,9 +20,21 @@ function ago(ms: number) {
   return t('{minutes} min ago', { minutes: Math.round(seconds / 60) })
 }
 
+// Where a sample is between the first (0) and the latest (1), by its time: they don't come evenly, as
+// none do while the details are closed or the tab is hidden.
+const placeOf = (samples: SpeedSample[], sample: SpeedSample) =>
+  (sample.time - samples[0].time) / Math.max(1, samples[samples.length - 1].time - samples[0].time)
+
+// Longer than this without a sample, nothing is known, and the line stops and starts again: half a
+// minute, or more where qBittorrent is set to refresh more rarely.
+function longestStep(samples: SpeedSample[]) {
+  const steps = samples.slice(1).map((sample, i) => sample.time - samples[i].time).sort((a, b) => a - b)
+  return Math.max(30_000, 3 * steps[Math.floor(steps.length / 2)])
+}
+
 function linePath(samples: SpeedSample[], key: 'down' | 'up', top: number) {
-  const step = WIDTH / Math.max(1, samples.length - 1)
-  return samples.map((sample, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)},${(HEIGHT - (sample[key] / top) * HEIGHT).toFixed(1)}`).join('')
+  const longest = longestStep(samples)
+  return samples.map((sample, i) => `${i && sample.time - samples[i - 1].time <= longest ? 'L' : 'M'}${(placeOf(samples, sample) * WIDTH).toFixed(1)},${(HEIGHT - (sample[key] / top) * HEIGHT).toFixed(1)}`).join('')
 }
 
 // Download and upload speed since the page opened, up to ten minutes back: all torrents together,
@@ -36,12 +48,14 @@ export function SpeedChart({ hash }: { hash?: string } = {}) {
   const peak = Math.max(...samples.map(s => Math.max(s.down, s.up)))
   const top = niceCeiling(peak)
   const latest = samples[samples.length - 1]
-  const point = hover === null ? null : samples[hover]
+  const point = hover === null ? undefined : samples[hover]
+  const place = point ? placeOf(samples, point) : 0
 
   const track = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width))
-    setHover(Math.round(ratio * (samples.length - 1)))
+    const off = (i: number) => Math.abs(placeOf(samples, samples[i]) - ratio)
+    setHover(samples.reduce((nearest, _, i) => (off(i) < off(nearest) ? i : nearest), 0))
   }
 
   return (
@@ -76,14 +90,14 @@ export function SpeedChart({ hash }: { hash?: string } = {}) {
             {SERIES.map(series => (
               <path key={series.key} d={linePath(samples, series.key, top)} fill="none" className={series.stroke} strokeWidth={2} strokeDasharray={series.dash} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             ))}
-            {hover !== null && (
-              <line x1={(hover / (samples.length - 1)) * WIDTH} x2={(hover / (samples.length - 1)) * WIDTH} y1={0} y2={HEIGHT} className="stroke-foreground/40" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            {point && (
+              <line x1={place * WIDTH} x2={place * WIDTH} y1={0} y2={HEIGHT} className="stroke-foreground/40" strokeWidth={1} vectorEffect="non-scaling-stroke" />
             )}
           </svg>
-          {point && hover !== null && (
+          {point && (
             <div
               className="pointer-events-none absolute top-0 z-10 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground "
-              style={{ left: `${(hover / (samples.length - 1)) * 100}%`, transform: hover > samples.length / 2 ? 'translateX(calc(-100% - 8px))' : 'translateX(8px)' }}
+              style={{ left: `${place * 100}%`, transform: place > 0.5 ? 'translateX(calc(-100% - 8px))' : 'translateX(8px)' }}
             >
               <p className="text-muted-foreground">{ago(latest.time - point.time)}</p>
               {SERIES.map(series => (
