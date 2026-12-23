@@ -1,5 +1,6 @@
 import { foldCase } from '@/lib/collate'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Download, Plus, Save, Trash2, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -15,7 +16,7 @@ import { SwitchedOffNote } from './SwitchedOffNote'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS } from './rssActions'
 import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
-import { episodeFilter, ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
+import { changedOnTop, episodeFilter, ruleAdding, withRuleAdding, type Choice3, type ContentLayout, type RuleAdding } from '@/lib/rssRuleOptions'
 import { qbitClient } from '@/lib/api'
 import { formatDateTime } from '@/lib/format'
 import { t } from '@/i18n'
@@ -43,6 +44,7 @@ export function RSSRules() {
   const { data: rules, isLoading } = useRSSRules()
   const { data: feedsData, isError: feedsFailed } = useRSSFeeds()
   const { data: categories } = useCategories()
+  const queryClient = useQueryClient()
   const setRule = useSetRSSRule()
   const removeRule = useRemoveRSSRule()
   const [editing, setEditing] = useState<Editing | null>(null)
@@ -128,12 +130,21 @@ export function RSSRules() {
         toast.error(t('A rule with this name already exists'))
         return
       }
+      // Deleted or renamed elsewhere: saving would bring it back, to download the same things again.
+      if (!editing.isNew && !now) {
+        toast.error(t('Failed to save rule'))
+        void queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
+        return
+      }
       // Only what was changed here goes on top of the rule as it is now: it may have been changed
       // elsewhere since, such as switched off.
       if (now && before) {
         const old: RSSRule = withRuleAdding(before.rule, before.adding)
         const kept = (Object.keys(def) as (keyof RSSRule)[]).filter(key => key in now && JSON.stringify(def[key]) === JSON.stringify(old[key]))
+        const params = now.torrentParams && changedOnTop(now.torrentParams, old.torrentParams ?? {}, def.torrentParams ?? {})
         Object.assign(def, Object.fromEntries(kept.map(key => [key, now[key]])))
+        // Its category, tags and the like are one setting to qBittorrent, but not to whoever changed them.
+        if (params) def.torrentParams = params
       }
       if (now) Object.assign(def, { lastMatch: now.lastMatch, previouslyMatchedEpisodes: now.previouslyMatchedEpisodes })
       await setRule.mutateAsync({ name, rule: def })

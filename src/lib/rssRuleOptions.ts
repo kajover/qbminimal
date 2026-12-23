@@ -59,3 +59,14 @@ export function withRuleAdding(rule: RSSRule, adding: RuleAdding): RSSRule {
     },
   }
 }
+
+// `now` with what differs between `before` and `after`: a key changed or added takes its new value, one left out goes.
+export function changedOnTop<T extends object>(now: T, before: T, after: T): T {
+  const result = { ...now }
+  for (const key of new Set([...Object.keys(before), ...Object.keys(after)]) as Set<keyof T>) {
+    if (JSON.stringify(before[key]) === JSON.stringify(after[key])) continue
+    if (key in after) result[key] = after[key]
+    else delete result[key]
+  }
+  return result
+}
