@@ -8,9 +8,10 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { NativeSelect } from '@/components/NativeSelect'
 import { SearchInput } from '@/components/SearchInput'
 import {
-  describeFilter, fromDateInput, isActive, NONE, TEXT_OPERATORS, toDateInput, UNITS,
+  describeFilter, fromDateInput, isActive, NONE, TEXT_OPERATORS, toDateInput, typedNumber, UNITS,
   type ColumnFilter, type ColumnFilters, type FilterKind, type TextOperator,
 } from '@/lib/columnFilters'
+import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
@@ -49,7 +50,11 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
   const [min, setMin] = useState(() => (filter?.type === 'range' ? bound(filter.min) : ''))
   const [max, setMax] = useState(() => (filter?.type === 'range' ? bound(filter.max) : ''))
   const [chosen, setChosen] = useState<string[]>(filter?.type === 'set' ? filter.values : [])
-  const [options] = useState(() => target.options?.() ?? [])
+  // A chosen value no row has any more is listed too, so it can be let go.
+  const [options] = useState(() => {
+    const found = target.options?.() ?? []
+    return [...found, ...chosen.filter(value => !found.some(option => option.value === value)).map(value => ({ value, count: 0 }))]
+  })
   const [search, setSearch] = useState('')
 
   const submit = (e: FormEvent) => {
@@ -59,11 +64,11 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
     const read = (value: string, end: boolean) => {
       if (value.trim() === '') return undefined
       if (kind === 'date') return fromDateInput(value, end)
-      const n = Number(value.replace(',', '.'))
-      return Number.isFinite(n) ? n * unit : undefined
+      return typedNumber(value) * unit
     }
     let low = read(min, false)
     let high = read(max, true)
+    if ([low, high].some(value => value !== undefined && !Number.isFinite(value))) return void toast.error(t('Enter 0 or a higher number'))
     // Typed the wrong way round. Read again, as a day counts from its start as From and to its end as To.
     if (low !== undefined && high !== undefined && low > high) [low, high] = [read(max, false), read(min, true)]
     onApply({ type: 'range', ...(low !== undefined && { min: low }), ...(high !== undefined && { max: high }) })

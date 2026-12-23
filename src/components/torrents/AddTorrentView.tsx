@@ -35,6 +35,7 @@ import { submitOnModEnter } from '@/lib/shortcutKeys'
 import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
 import { useRemembered } from '@/hooks/useRemembered'
+import { createSignal } from '@/lib/signal'
 import { useWhileShown } from '@/hooks/useWhileShown'
 import { t } from '@/i18n'
 
@@ -116,6 +117,8 @@ const rememberPlace = ({ savePath, category }: AddTorrentOptions) =>
 // What was entered stays while other pages are open, until it's added or cleared.
 const EMPTY_DRAFT = { links: '', files: [] as File[], options: { ...DEFAULT_ADD_OPTIONS, ...lastPlace() }, showOptions: false, metadata: null as TorrentMetadata | null, metadataSource: null as string | null, priorities: [] as number[] }
 let draft = EMPTY_DRAFT
+// The form that added something may be closed by the time qBittorrent answers, and another one open.
+const draftCleared = createSignal()
 
 // The fields and options for adding torrents, on the Add page and in the dialog the torrent list's
 // + button opens. Both share what was entered (see draft above). `onAdded` runs after a success.
@@ -171,6 +174,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     if (fileInputRef.current) fileInputRef.current.value = ''
     // Cleared at once too: the dialog closes after adding, before the effect above would run.
     draft = { ...draft, links: '', files: [], options: { ...draft.options, rename: '' }, metadata: null, metadataSource: null, priorities: [] }
+    draftCleared.notify()
   }
 
   // Clears what was just added. A link or file put in while qBittorrent was still answering stays.
@@ -183,7 +187,13 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     // The new name was for the torrent just added.
     setOptions(prev => ({ ...prev, rename: '' }))
     draft = { ...draft, links, files: left, options: { ...draft.options, rename: '' } }
+    draftCleared.notify()
   }
+  useEffect(() => draftCleared.subscribe(() => {
+    setLinks(draft.links)
+    setFiles(draft.files)
+    setOptions(draft.options)
+  }), [])
 
   const set = <K extends keyof AddTorrentOptions>(key: K, value: AddTorrentOptions[K]) => setOptions(prev => ({ ...prev, [key]: value }))
 

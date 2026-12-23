@@ -67,3 +67,26 @@ describe('growingLog', () => {
     expect(await read()).toEqual(server.log)
   })
 })
+
+describe('signing in', () => {
+  const answer = (body: string | null, status: number) => vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })))
+  it('takes only a refused password for one', async () => {
+    answer('Fails.', 200)
+    expect(await qbitClient.login('u', 'p')).toBe(false)
+    answer('Unauthorized', 401)
+    expect(await qbitClient.login('u', 'p')).toBe(false)
+    answer(null, 204)
+    expect(await qbitClient.login('u', 'p')).toBe(true)
+  })
+  it('says when the address is banned, or a proxy can\'t reach qBittorrent', async () => {
+    answer('Your IP address has been banned after too many failed authentication attempts.', 403)
+    await expect(qbitClient.login('u', 'p')).rejects.toThrow('banned')
+    answer('<html><body>502 Bad Gateway</body></html>', 502)
+    await expect(qbitClient.login('u', 'p')).rejects.toThrow('qBittorrent answered with status 502')
+  })
+})
+
+it('shows no web page as the reason a request failed', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('\n<!DOCTYPE html><html><body>504</body></html>', { status: 504 })))
+  await expect(qbitClient.getTags()).rejects.toThrow('qBittorrent answered with status 504')
+})

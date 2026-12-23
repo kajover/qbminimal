@@ -197,3 +197,16 @@ export const loadColumnFilters = (table: string): ColumnFilters => {
 }
 export const saveColumnFilters = (table: string, filters: ColumnFilters) =>
   writeStored(storageKey(table), Object.keys(filters).length ? JSON.stringify(filters) : null)
+
+// The zeros of the digits other keyboards type: Arabic, Persian, Devanagari, Bengali and full width.
+const ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xff10]
+
+// A number as typed, with a point or a comma, in any of those digits. NaN when it isn't one.
+export function typedNumber(text: string): number {
+  const digits = text.trim().replace(/\p{Nd}/gu, digit => {
+    const code = digit.codePointAt(0)!
+    const zero = ZEROS.find(start => code >= start && code < start + 10)
+    return zero === undefined ? digit : String(code - zero)
+  })
+  return digits ? Number(digits.replace(/[,\u066b\uff0c\uff0e]/, '.')) : NaN
+}

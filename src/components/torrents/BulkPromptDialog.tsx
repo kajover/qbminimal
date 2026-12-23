@@ -15,6 +15,7 @@ import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { getShareLimitForm, parseShareLimits, type ShareLimitForm, type ShareLimitMode } from '@/lib/shareLimits'
 import { ShareModeOptions } from './ShareLimitsForm'
+import { toKiB } from '@/lib/format'
 import { parseTags } from '@/lib/torrentFilters'
 import type { Torrent } from '@/types'
 import type { BulkPrompt } from './bulkActions'
@@ -77,7 +78,7 @@ function PickList({ options, picked, mixed = [], multiple, onPick, query, onQuer
 // each torrent's limit as it is.
 function sharedKiB(torrents: readonly Torrent[], pick: (torrent: Torrent) => number): string {
   const limits = new Set(torrents.map(torrent => Math.max(pick(torrent), 0)))
-  return limits.size === 1 ? String(Math.round([...limits][0] / 1024)) : ''
+  return limits.size === 1 ? toKiB([...limits][0]) : ''
 }
 
 

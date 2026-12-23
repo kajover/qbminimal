@@ -41,6 +41,13 @@ export function hasStatus(error: unknown, status: number): boolean {
   return error instanceof ApiError && error.status === status
 }
 
+// What qBittorrent says about a refusal. A proxy in front of it answers with a web page, which says
+// nothing worth showing.
+function refusal(status: number, text: string): ApiError {
+  const reason = text.trim()
+  return new ApiError(status, reason && !reason.startsWith('<') ? reason : t('qBittorrent answered with status {status}', { status }))
+}
+
 type Params = Record<string, string | number | boolean | undefined>
 
 function encode(params: Params): URLSearchParams {
@@ -116,7 +123,7 @@ class QbitClient {
       this.sessionEnded?.()
       throw new ApiError(response.status, t('Your session has ended. Sign in again.'))
     }
-    if (!response.ok) throw new ApiError(response.status, text.trim() || t('qBittorrent answered with status {status}', { status: response.status }))
+    if (!response.ok) throw refusal(response.status, text)
     if (!text) return undefined as T
     try {
       return JSON.parse(text) as T
@@ -182,11 +189,14 @@ class QbitClient {
   }
 
   // qBittorrent 5.2 answers a good login with 204 and no body. Older versions answer 200 with
-  // "Ok." or "Fails.".
+  // "Ok." or "Fails.". Anything but a refused password is an error of its own, such as an address
+  // banned after too many tries, which the right password doesn't help.
   async login(username: string, password: string): Promise<boolean> {
     const response = await fetch(`${API_ROOT}/auth/login`, { method: 'POST', credentials: 'same-origin', body: encode({ username, password }) })
     if (response.status === 204) return true
-    return response.ok && (await response.text()).trim() === 'Ok.'
+    const text = await response.text()
+    if (!response.ok && response.status !== 401) throw refusal(response.status, text)
+    return response.ok && text.trim() === 'Ok.'
   }
 
   async logout(): Promise<void> {
@@ -261,7 +271,7 @@ class QbitClient {
   // The .torrent file of a magnet link whose file list qBittorrent has fetched.
   async saveMetadata(source: string): Promise<Blob> {
     const response = await fetch(`${API_ROOT}/torrents/saveMetadata`, { method: 'POST', credentials: 'same-origin', body: encode({ source }) })
-    if (!response.ok) throw new ApiError(response.status, (await response.text()).trim() || t('qBittorrent answered with status {status}', { status: response.status }))
+    if (!response.ok) throw refusal(response.status, await response.text())
     return response.blob()
   }
 
