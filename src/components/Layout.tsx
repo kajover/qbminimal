@@ -332,7 +332,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
                 With the sidebar hidden it takes no room, so the content starts where the menu button does.
                 Its background is solid in both themes, so the edge line doesn't show through it. */}
             <div className={cn('group relative w-px bg-border', !sidebarShown && '-me-px')}>
-              <div aria-hidden className="absolute inset-y-0 -inset-x-1.5 z-10 cursor-col-resize" onPointerDown={startDrag} onDoubleClick={resetWidth} />
+              <div aria-hidden className="absolute inset-y-0 -inset-x-1.5 z-10 cursor-col-resize touch-none" onPointerDown={startDrag} onDoubleClick={resetWidth} />
               <Button
                 variant="outline"
                 size="icon"

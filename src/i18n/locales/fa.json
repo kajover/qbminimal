@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "رد کردن فایل‌های پنهان (نام‌های شروع‌شده با نقطه)",
   "Software": "نرم‌افزار",
   "Speed limits": "محدودیت‌های سرعت",
-  "Stalled": "متوقف شده",
+  "Stalled": "بدون پیشرفت",
   "Start seeding it right away": "بلافاصله شروع به سید کردن شود",
   "TV shows": "برنامه های تلویزیونی",
   "Connecting...": "در حال اتصال...",
@@ -1144,7 +1144,7 @@
   "How to match": "نحوه تطبیق",
   "Text": "متن",
   "From": "از",
-  "To": "به",
+  "To": "تا",
   "Unit": "واحد",
   "Search values": "جستجوی مقادیر",
   "Nothing to choose from": "چیزی برای انتخاب نیست",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "فقط تورنت‌های در صف قابل جابه‌جایی‌اند. صف‌بندی باید در تنظیم‌ها > بیت‌تورنت > صف‌بندی روشن باشد.",
   "Saves the one entry shown as {file}.": "تنها ورودی نمایش‌داده‌شده را با نام {file} ذخیره می‌کند.",
   "Its subcategories are deleted too: {names}": "زیردسته‌های آن هم حذف می‌شوند: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "یک فصل، سپس قسمت‌ها: 1x2;8-15;30-; یعنی فصل 1، قسمت‌های 2، 8 تا 15 و از 30 به بعد، به‌علاوهٔ همهٔ فصل‌های بعدی."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "یک فصل، سپس قسمت‌ها: 1x2;8-15;30-; یعنی فصل 1، قسمت‌های 2، 8 تا 15 و از 30 به بعد، به‌علاوهٔ همهٔ فصل‌های بعدی.",
+  "From address": "نشانی فرستنده",
+  "To address": "نشانی گیرنده"
 }

@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Seuls les torrents en file d'attente peuvent être déplacés. La file d'attente doit être activée dans Paramètres > BitTorrent > File d'attente.",
   "Saves the one entry shown as {file}.": "Enregistre la seule entrée affichée sous {file}.",
   "Its subcategories are deleted too: {names}": "Ses sous-catégories sont aussi supprimées : {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Une saison, puis des épisodes : 1x2;8-15;30-; signifie saison 1, épisodes 2, 8 à 15, et 30 et suivants, plus toutes les saisons suivantes."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Une saison, puis des épisodes : 1x2;8-15;30-; signifie saison 1, épisodes 2, 8 à 15, et 30 et suivants, plus toutes les saisons suivantes.",
+  "From address": "Adresse de l'expéditeur",
+  "To address": "Adresse du destinataire"
 }

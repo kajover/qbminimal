@@ -252,6 +252,11 @@ class DemoClient implements ApiClient {
   private limits = { down: 0, up: 0 }
   private sessionPaused = false
   private searches: { id: number; endsAt: number }[] = []
+  // Tags made in the filters, before any torrent has them.
+  private madeTags = new Set<string>()
+  private feeds = FEEDS
+  // The names of .torrent files read on Add, which sends only their hash when files are chosen.
+  private readNames = new Map<string, string>()
   private rules: Record<string, RSSRule> = MANY ? Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`Rule ${i + 1}`, { enabled: i % 3 > 0, mustContain: `show ${i + 1}` } as RSSRule])) : {}
   private creatorTasks: TorrentCreatorTask[] = []
   private lastTask = 0
@@ -385,8 +390,16 @@ class DemoClient implements ApiClient {
     this.banned = [...new Set([...this.banned, ...ips])]
   }
 
+  // What a link's torrent is called: as the search result, article or magnet link says.
+  private nameFor(url: string): string {
+    return SEARCH_HITS.find(hit => hit.fileUrl === url)?.fileName
+      ?? FEEDS.flatMap(f => f.articles).find(article => article.torrentUrl === url)?.title
+      ?? this.readNames.get(url)
+      ?? (/^magnet:/i.test(url) ? new URLSearchParams(url.slice(url.indexOf('?') + 1)).get('dn') || url : url.split('/').pop()?.replace(/\.torrent$/i, '') || url)
+  }
+
   async addTorrents(params: Record<string, string>, files: File[]) {
-    const names = [...(params.urls ?? '').split('\n').filter(Boolean).map(url => url.split('/').pop() || url), ...files.map(f => f.name.replace(/\.torrent$/, ''))]
+    const names = [...(params.urls ?? '').split('\n').filter(Boolean).map(url => this.nameFor(url)), ...files.map(f => f.name.replace(/\.torrent$/, ''))]
     for (const name of names) {
       if (!this.torrents.some(t => t.name === name)) {
         this.torrents.push({ name, size: 900 * MiB, progress: 0, down: 1_800_000, up: 20_000, category: params.category ?? '', tags: params.tags ?? '', tracker: 'udp://tracker.opentrackr.org:1337/announce', addedDaysAgo: 0, ratio: 0, stopped: params.stopped === 'true', savePath: params.savepath })
@@ -405,6 +418,7 @@ class DemoClient implements ApiClient {
   }
 
   async parseMetadata(files: File[]) {
+    for (const file of files) this.readNames.set(fakeHash(file.name), file.name.replace(/\.torrent$/, ''))
     return files.map(file => ({ hash: fakeHash(file.name), info: { name: file.name.replace(/\.torrent$/, ''), length: 2 * MiB, files: [{ path: 'Demo/video.mkv', length: 1.5 * MiB }, { path: 'Demo/readme.txt', length: 0.5 * MiB }] } }))
   }
 
@@ -587,9 +601,9 @@ class DemoClient implements ApiClient {
     }
   }
   async setCategory(hashes: string[], category: string) { this.each(hashes, t => { t.category = category }) }
-  async getTags() { return [...new Set(this.torrents.flatMap(t => parseTags(t.tags)))] }
-  async createTags() {}
-  async deleteTags(tags: string[]) { void this.removeTags(this.torrents.map(t => hashOf(t)), tags) }
+  async getTags() { return [...new Set([...this.madeTags, ...this.torrents.flatMap(t => parseTags(t.tags))])] }
+  async createTags(tags: string[]) { tags.forEach(tag => this.madeTags.add(tag)) }
+  async deleteTags(tags: string[]) { tags.forEach(tag => this.madeTags.delete(tag)); void this.removeTags(this.torrents.map(t => hashOf(t)), tags) }
   // Tags change on the torrents, so renaming one in the filters shows in the demo.
   async addTags(hashes: string[], tags: string[]) {
     this.each(hashes, t => { t.tags = [...new Set([...parseTags(t.tags), ...tags])].join(', ') })
@@ -607,7 +621,7 @@ class DemoClient implements ApiClient {
   async getTorrentCreatorTasks() { return this.creatorTasks }
   async deleteTorrentCreatorTask(taskID: string) { this.creatorTasks = this.creatorTasks.filter(task => task.taskID !== taskID) }
 
-  async getRSS() { return { feeds: FEEDS.map(f => f.feed), folders: [], articles: Object.fromEntries(FEEDS.map(f => [f.feed.uid, f.articles])) } }
+  async getRSS() { return { feeds: this.feeds.map(f => f.feed), folders: [], articles: Object.fromEntries(this.feeds.map(f => [f.feed.uid, f.articles])) } }
   async addRSSFeed() {}
   async addRSSFolder() {}
   async removeRSSFeed() {}
@@ -615,7 +629,13 @@ class DemoClient implements ApiClient {
   async refreshRSSItem() {}
   async setRSSFeedURL() {}
   async setRSSFeedRefreshInterval() {}
-  async markAsRead() {}
+  async markAsRead(itemPath: string, articleId?: string) {
+    this.feeds = this.feeds.map(({ feed, articles }) => {
+      if (itemPath && feed.path !== itemPath) return { feed, articles }
+      const read = articles.map(article => (articleId === undefined || article.id === articleId ? { ...article, isRead: true } : article))
+      return { feed: { ...feed, unreadCount: read.filter(article => !article.isRead).length }, articles: read }
+    })
+  }
   async getRSSRules() { return { ...this.rules } }
   async setRSSRule(name: string, rule: RSSRule) { this.rules = { ...this.rules, [name]: rule } }
 
@@ -646,7 +666,7 @@ class DemoClient implements ApiClient {
     const search = this.searches.find(s => s.id === id)
     return { results: SEARCH_HITS, status: search && Date.now() < search.endsAt ? 'Running' : 'Stopped' }
   }
-  async downloadSearchTorrent() {}
+  async downloadSearchTorrent(url: string) { await this.addTorrents({ urls: url }, []) }
   async searchPlugins() { return this.plugins }
   async installSearchPlugin() {}
   async uninstallSearchPlugin(names: string[]) { this.plugins = this.plugins.filter(p => !names.includes(p.name)) }

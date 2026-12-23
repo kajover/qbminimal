@@ -1143,7 +1143,7 @@
   "Filter {label}": "Фільтр: {label}",
   "How to match": "Спосіб зіставлення",
   "Text": "Текст",
-  "From": "З",
+  "From": "Від",
   "To": "До",
   "Unit": "Одиниця",
   "Search values": "Пошук значень",
@@ -1171,7 +1171,7 @@
   "Couldn't copy {label}": "Не вдалося скопіювати: {label}",
   "Menu": "Меню",
   "Magnet link": "Magnet-посилання",
-  "Reset": "Забрати",
+  "Reset": "Скинути",
   "Choose actions for the bar": "Вибрати дії для панелі",
   "Sort by": "Сортувати за",
   "Deleted {name} and its files": "Видалено: {name} та його файли",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Переміщувати можна лише торенти в черзі. Черга має бути ввімкнена в Налаштування > BitTorrent > Черга.",
   "Saves the one entry shown as {file}.": "Зберігає єдиний показаний запис як {file}.",
   "Its subcategories are deleted too: {names}": "Її підкатегорії теж видаляються: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, потім серії: 1x2;8-15;30-; — це сезон 1, серії 2, з 8 по 15 і від 30 далі, а також усі наступні сезони."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, потім серії: 1x2;8-15;30-; — це сезон 1, серії 2, з 8 по 15 і від 30 далі, а також усі наступні сезони.",
+  "From address": "Адреса відправника",
+  "To address": "Адреса отримувача"
 }

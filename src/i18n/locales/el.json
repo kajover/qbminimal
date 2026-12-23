@@ -1144,7 +1144,7 @@
   "How to match": "Τρόπος αντιστοίχισης",
   "Text": "Κείμενο",
   "From": "Από",
-  "To": "Προς",
+  "To": "Έως",
   "Unit": "Μονάδα",
   "Search values": "Αναζήτηση τιμών",
   "Nothing to choose from": "Δεν υπάρχουν επιλογές",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Μπορούν να μετακινηθούν μόνο torrents στην ουρά. Η ουρά πρέπει να είναι ενεργή στις Ρυθμίσεις > BitTorrent > Ουρά.",
   "Saves the one entry shown as {file}.": "Αποθηκεύει τη μία εμφανιζόμενη εγγραφή ως {file}.",
   "Its subcategories are deleted too: {names}": "Διαγράφονται και οι υποκατηγορίες της: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Μια σεζόν, μετά επεισόδια: 1x2;8-15;30-; σημαίνει σεζόν 1, επεισόδια 2, 8 έως 15 και από το 30 και μετά, καθώς και όλες οι επόμενες σεζόν."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Μια σεζόν, μετά επεισόδια: 1x2;8-15;30-; σημαίνει σεζόν 1, επεισόδια 2, 8 έως 15 και από το 30 και μετά, καθώς και όλες οι επόμενες σεζόν.",
+  "From address": "Διεύθυνση αποστολέα",
+  "To address": "Διεύθυνση παραλήπτη"
 }

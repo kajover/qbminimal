@@ -1144,7 +1144,7 @@
   "How to match": "Cum se potrivește",
   "Text": "Text",
   "From": "De la",
-  "To": "Către",
+  "To": "Până la",
   "Unit": "Unitate",
   "Search values": "Caută valori",
   "Nothing to choose from": "Nimic de ales",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Pot fi mutate doar torentele aflate în coadă. Coada trebuie activată în Setări > BitTorrent > Coadă.",
   "Saves the one entry shown as {file}.": "Salvează singura intrare afișată ca {file}.",
   "Its subcategories are deleted too: {names}": "Se șterg și subcategoriile ei: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Un sezon, apoi episoade: 1x2;8-15;30-; înseamnă sezonul 1, episoadele 2, de la 8 la 15 și de la 30 încolo, plus toate sezoanele următoare."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Un sezon, apoi episoade: 1x2;8-15;30-; înseamnă sezonul 1, episoadele 2, de la 8 la 15 și de la 30 încolo, plus toate sezoanele următoare.",
+  "From address": "Adresa expeditorului",
+  "To address": "Adresa destinatarului"
 }

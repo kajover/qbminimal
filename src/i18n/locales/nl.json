@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "Verborgen bestanden overslaan (namen die met een punt beginnen)",
   "Software": "Software",
   "Speed limits": "Sneheidsbegrenzing",
-  "Stalled": "Onderbroken",
+  "Stalled": "Vastgelopen",
   "Start seeding it right away": "Meteen beginnen met seeden",
   "TV shows": "Tv-shows",
   "Connecting...": "Verbinden...",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Alleen torrents in de wachtrij kunnen worden verplaatst. De wachtrij moet aan staan in Instellingen > BitTorrent > Wachtrij.",
   "Saves the one entry shown as {file}.": "Slaat de ene getoonde regel op als {file}.",
   "Its subcategories are deleted too: {names}": "De subcategorieën worden ook verwijderd: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Een seizoen, dan afleveringen: 1x2;8-15;30-; is seizoen 1, afleveringen 2, 8 tot en met 15, en vanaf 30, plus alle latere seizoenen."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Een seizoen, dan afleveringen: 1x2;8-15;30-; is seizoen 1, afleveringen 2, 8 tot en met 15, en vanaf 30, plus alle latere seizoenen.",
+  "From address": "Adres van afzender",
+  "To address": "Adres van ontvanger"
 }

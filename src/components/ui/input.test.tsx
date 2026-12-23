@@ -89,3 +89,12 @@ describe('a field with a clear button of its own', () => {
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull()
   })
 })
+
+it('leaves the note on a bad number to the browser, as the field has no frame for one', () => {
+  render(<><Input aria-label="Limit" type="number" min={0} defaultValue="-1" /><Input aria-label="Name" required /></>)
+  const note = (name: string) => fireEvent.invalid(screen.getByLabelText(name))
+  // false: the browser's own note was called off.
+  expect(note('Limit')).toBe(true)
+  expect(note('Name')).toBe(false)
+  expect(screen.getByRole('alert')).toBeInTheDocument()
+})

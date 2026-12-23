@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "Přeskočit skryté soubory (názvy začínající tečkou)",
   "Software": "Software",
   "Speed limits": "Limity rychlosti",
-  "Stalled": "Pozastaveno",
+  "Stalled": "Uvízlo",
   "Start seeding it right away": "Okamžitě zahájit seedování",
   "TV shows": "TV seriály",
   "Connecting...": "Připojování...",
@@ -1273,8 +1273,8 @@
   "Show empty statuses": "Zobrazit prázdné stavy",
   "Running": "Běží",
   "Inactive": "Neaktivní",
-  "Stalled uploading": "Zastavené odesílání",
-  "Stalled downloading": "Zastavené stahování",
+  "Stalled uploading": "Uvízlé odesílání",
+  "Stalled downloading": "Uvízlé stahování",
   "Tracker error": "Chyba trackeru",
   "Tracker down": "Tracker nedostupný",
   "Tracker warning": "Varování trackeru",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Přesouvat lze jen torrenty ve frontě. Fronta musí být zapnutá v Nastavení > BitTorrent > Fronta.",
   "Saves the one entry shown as {file}.": "Uloží jediný zobrazený záznam jako {file}.",
   "Its subcategories are deleted too: {names}": "Smažou se i její podkategorie: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Řada, pak díly: 1x2;8-15;30-; je řada 1, díly 2, 8 až 15 a od 30 dál, plus všechny pozdější řady."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Řada, pak díly: 1x2;8-15;30-; je řada 1, díly 2, 8 až 15 a od 30 dál, plus všechny pozdější řady.",
+  "From address": "Adresa odesílatele",
+  "To address": "Adresa příjemce"
 }

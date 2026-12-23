@@ -35,3 +35,37 @@ it('keeps a torrent\'s hash when it is renamed, as qBittorrent does', async () =
   expect((await demoClient.getTorrentsInfo()).find(torrent => torrent.hash === first.hash)?.name).toBe('renamed again')
   await demoClient.renameTorrent(first.hash, first.name)
 })
+
+// The demo says "Added", "Tag created" and so on, so the change has to show.
+describe('what the demo keeps', () => {
+  const names = async () => (await demoClient.getTorrentsInfo()).map(torrent => torrent.name)
+
+  it('adds a search result, an article and a magnet link by their names', async () => {
+    const { results } = await demoClient.getSearchResults(1)
+    const hit = results[0]
+    await demoClient.deleteTorrents((await demoClient.getTorrentsInfo()).filter(torrent => torrent.name === hit.fileName).map(torrent => torrent.hash))
+    expect(await names()).not.toContain(hit.fileName)
+    await demoClient.downloadSearchTorrent(hit.fileUrl)
+    expect(await names()).toContain(hit.fileName)
+    const article = Object.values((await demoClient.getRSS()).articles).flat()[0]
+    await demoClient.addTorrentUrl(article.torrentUrl!)
+    await demoClient.addTorrentUrl(`magnet:?xt=urn:btih:${'a'.repeat(40)}&dn=Some+name`)
+    expect(await names()).toEqual(expect.arrayContaining([article.title, 'Some name']))
+  })
+
+  it('lists a new tag until it is deleted', async () => {
+    await demoClient.createTags(['brand new'])
+    expect(await demoClient.getTags()).toContain('brand new')
+    await demoClient.deleteTags(['brand new'])
+    expect(await demoClient.getTags()).not.toContain('brand new')
+  })
+
+  it('marks one article, then a whole feed, as read', async () => {
+    const { feeds: [feed], articles } = await demoClient.getRSS()
+    const unread = articles[feed.uid].filter(article => !article.isRead)
+    await demoClient.markAsRead(feed.path, unread[0].id)
+    expect((await demoClient.getRSS()).feeds[0].unreadCount).toBe(unread.length - 1)
+    await demoClient.markAsRead(feed.path)
+    expect((await demoClient.getRSS()).feeds[0].unreadCount).toBe(0)
+  })
+})

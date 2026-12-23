@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Si possono spostare solo i torrent in coda. La coda deve essere attiva in Impostazioni > BitTorrent > Coda.",
   "Saves the one entry shown as {file}.": "Salva l'unica voce mostrata come {file}.",
   "Its subcategories are deleted too: {names}": "Vengono eliminate anche le sue sottocategorie: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Una stagione, poi gli episodi: 1x2;8-15;30-; indica la stagione 1, episodi 2, da 8 a 15 e dal 30 in poi, più tutte le stagioni successive."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Una stagione, poi gli episodi: 1x2;8-15;30-; indica la stagione 1, episodi 2, da 8 a 15 e dal 30 in poi, più tutte le stagioni successive.",
+  "From address": "Indirizzo del mittente",
+  "To address": "Indirizzo del destinatario"
 }

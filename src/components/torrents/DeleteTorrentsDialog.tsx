@@ -100,7 +100,8 @@ export function DeleteTorrentsDialog({ torrents, open, onOpenChange, onConfirm, 
             </div>
             {later && (
               <>
-                <div className="grid grid-cols-2 gap-2">
+                {/* Enter accepts, as anywhere else in the dialog. */}
+                <div className="grid grid-cols-2 gap-2" onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); submit() } }}>
                   <div className="space-y-1">
                     <Label htmlFor="delete-later-days" className="text-xs text-muted-foreground">{t('After seeding (days)')}</Label>
                     {/* Text, as a number field reports nothing for "7,5" where it wants a dot, which would mean no limit. */}

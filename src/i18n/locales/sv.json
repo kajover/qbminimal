@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Bara köade torrenter kan flyttas. Köhantering måste vara på i Inställningar > BitTorrent > Köhantering.",
   "Saves the one entry shown as {file}.": "Sparar den enda visade posten som {file}.",
   "Its subcategories are deleted too: {names}": "Dess underkategorier tas också bort: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "En säsong, sedan avsnitt: 1x2;8-15;30-; är säsong 1, avsnitt 2, 8 till 15 och 30 och framåt, plus alla senare säsonger."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "En säsong, sedan avsnitt: 1x2;8-15;30-; är säsong 1, avsnitt 2, 8 till 15 och 30 och framåt, plus alla senare säsonger.",
+  "From address": "Avsändaradress",
+  "To address": "Mottagaradress"
 }

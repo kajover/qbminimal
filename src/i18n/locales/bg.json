@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Могат да се местят само торенти на опашка. Опашката трябва да е включена в Настройки > BitTorrent > Опашка.",
   "Saves the one entry shown as {file}.": "Записва единствения показан запис като {file}.",
   "Its subcategories are deleted too: {names}": "Подкатегориите ѝ също се изтриват: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, после епизоди: 1x2;8-15;30-; е сезон 1, епизоди 2, от 8 до 15 и от 30 нататък, плюс всички следващи сезони."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, после епизоди: 1x2;8-15;30-; е сезон 1, епизоди 2, от 8 до 15 и от 30 нататък, плюс всички следващи сезони.",
+  "From address": "Адрес на подателя",
+  "To address": "Адрес на получателя"
 }

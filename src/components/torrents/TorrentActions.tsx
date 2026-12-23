@@ -269,7 +269,8 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
             </Button>
           ))}
           {/* Or a position, typed in: applied with Enter, or on leaving the field. */}
-          <form className="flex" onSubmit={(e) => { e.preventDefault(); applyPosition() }}>
+          {/* Not checked by the browser: past the end means last, and Enter did nothing then. */}
+          <form className="flex" noValidate onSubmit={(e) => { e.preventDefault(); applyPosition() }}>
             <Input aria-label={t('Queue position')} title={queued ? t('Set queue position') : undefined} type="number" inputMode="numeric" enterKeyHint="done" min={1} max={length} step={1} className="h-7 w-20 text-xs" disabled={!queued} readOnly={action.isPending} value={queued ? position : ''} placeholder="-" onChange={(e) => setPosition(e.target.value)} onBlur={applyPosition} />
           </form>
         </div>

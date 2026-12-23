@@ -1,5 +1,5 @@
 import { useRef, useState, type DragEvent, type KeyboardEvent, type PointerEvent } from 'react'
-import { holdCursor } from '@/lib/dragCursor'
+import { useHeldCursor } from '@/hooks/useHeldCursor'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
@@ -75,14 +75,13 @@ export function useColumnResize<K extends string>({ widthOf, minWidthOf, onResiz
   const [resizing, setResizing] = useState<{ key: K; width: number } | null>(null)
   // sign is -1 right to left, where a column's resizing edge is on its left.
   const start = useRef<{ x: number; width: number; sign: number } | null>(null)
-  const release = useRef<(() => void) | null>(null)
+  const cursor = useHeldCursor('col-resize')
   const width = (key: K) => (resizing?.key === key ? resizing.width : widthOf(key))
   const end = () => {
     // A click without a drag keeps the width as it is, also one that adapts to the window.
     if (resizing && resizing.width !== start.current?.width) onResize(resizing.key, resizing.width)
     start.current = null
-    release.current?.()
-    release.current = null
+    cursor.letGo()
     setResizing(null)
   }
   const handle = (key: K, label: string) => (
@@ -96,7 +95,7 @@ export function useColumnResize<K extends string>({ widthOf, minWidthOf, onResiz
         e.stopPropagation()
         e.currentTarget.setPointerCapture(e.pointerId)
         start.current = { x: e.clientX, width: width(key), sign: getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1 }
-        release.current = holdCursor('col-resize')
+        cursor.hold()
         setResizing({ key, width: width(key) })
       }}
       onPointerMove={(e: PointerEvent<HTMLSpanElement>) => {

@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "Lewati berkas tersembunyi (nama diawali titik)",
   "Software": "Software",
   "Speed limits": "Batas kecepatan",
-  "Stalled": "Terhenti",
+  "Stalled": "Macet",
   "Start seeding it right away": "Langsung mulai seeding",
   "TV shows": "TV show",
   "Connecting...": "Menyambung...",
@@ -1144,7 +1144,7 @@
   "How to match": "Cara mencocokkan",
   "Text": "Teks",
   "From": "Dari",
-  "To": "Ke",
+  "To": "Hingga",
   "Unit": "Satuan",
   "Search values": "Cari nilai",
   "Nothing to choose from": "Tidak ada yang bisa dipilih",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Hanya torrent dalam antrean yang dapat dipindahkan. Antrean harus aktif di Pengaturan > BitTorrent > Antrean.",
   "Saves the one entry shown as {file}.": "Menyimpan satu entri yang ditampilkan sebagai {file}.",
   "Its subcategories are deleted too: {names}": "Subkategorinya juga dihapus: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Musim, lalu episode: 1x2;8-15;30-; berarti musim 1, episode 2, 8 sampai 15, dan 30 seterusnya, ditambah semua musim berikutnya."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Musim, lalu episode: 1x2;8-15;30-; berarti musim 1, episode 2, 8 sampai 15, dan 30 seterusnya, ditambah semua musim berikutnya.",
+  "From address": "Alamat pengirim",
+  "To address": "Alamat penerima"
 }

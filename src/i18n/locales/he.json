@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "דילוג על קבצים מוסתרים (שמות שמתחילים בנקודה)",
   "Software": "תוכנות",
   "Speed limits": "מגבלות מהירות",
-  "Stalled": "ממתין",
+  "Stalled": "תקוע",
   "Start seeding it right away": "התחלת זריעה מיד",
   "TV shows": "סדרות",
   "Connecting...": "מתחבר...",
@@ -1101,7 +1101,7 @@
   "Last activity": "פעילות אחרונה",
   "Queue": "תור",
   "Remaining": "נותר",
-  "Status": "מיצב",
+  "Status": "מצב",
   "Time active": "זמן פעילות",
   "Tracker": "עוקבן",
   "Up limit": "מגבלת העלאה",
@@ -1143,8 +1143,8 @@
   "Filter {label}": "סינון {label}",
   "How to match": "אופן ההתאמה",
   "Text": "טקסט",
-  "From": "מן",
-  "To": "אל",
+  "From": "מ-",
+  "To": "עד",
   "Unit": "יחידה",
   "Search values": "חיפוש ערכים",
   "Nothing to choose from": "אין מה לבחור",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ניתן להזיז רק טורנטים שנמצאים בתור. יש להפעיל את התור בהגדרות > ביטורנט > תור.",
   "Saves the one entry shown as {file}.": "שומר את הרשומה היחידה המוצגת בשם {file}.",
   "Its subcategories are deleted too: {names}": "גם תת-הקטגוריות שלה נמחקות: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "עונה ואז פרקים: 1x2;8-15;30-; פירושו עונה 1, פרקים 2, 8 עד 15, ו-30 והלאה, וגם כל העונות הבאות."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "עונה ואז פרקים: 1x2;8-15;30-; פירושו עונה 1, פרקים 2, 8 עד 15, ו-30 והלאה, וגם כל העונות הבאות.",
+  "From address": "כתובת השולח",
+  "To address": "כתובת הנמען"
 }

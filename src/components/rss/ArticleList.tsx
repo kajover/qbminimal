@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { Download, ExternalLink, Rss } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -33,6 +33,11 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
     }
     return title
   }
+  // A middle click opens it in a new tab without a click event, and counts as opened too.
+  const opens = (article: RSSItem) => ({
+    onClick: () => onOpened(article),
+    onAuxClick: (e: MouseEvent) => { if (e.button === 1) onOpened(article) },
+  })
   return (
     <ul className="divide-y">
       {articles.map(article => {
@@ -45,7 +50,7 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
             <Rss className={cn('mt-0.5 size-4 shrink-0', article.isRead ? 'text-muted-foreground' : 'text-primary')} aria-label={article.isRead ? t('Read') : t('Unread')} />
             <div className="min-w-0 flex-1">
               {link ? (
-                <a href={link} target="_blank" rel="noopener noreferrer" className={cn('text-sm hover:underline', !article.isRead && 'font-semibold')} title={title} onClick={() => onOpened(article)}>{shown(title)}</a>
+                <a href={link} target="_blank" rel="noopener noreferrer" className={cn('text-sm hover:underline', !article.isRead && 'font-semibold')} title={title} {...opens(article)}>{shown(title)}</a>
               ) : (
                 <p className={cn('text-sm', !article.isRead && 'font-semibold')} title={title}>{shown(title)}</p>
               )}
@@ -59,7 +64,7 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
             )}
             {link && (
               <Button variant="ghost" size="icon" className="size-8" asChild>
-                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={t('Open {title}', { title })} title={t('Open article')} onClick={() => onOpened(article)}><ExternalLink className="size-4" /></a>
+                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={t('Open {title}', { title })} title={t('Open article')} {...opens(article)}><ExternalLink className="size-4" /></a>
               </Button>
             )}
           </li>

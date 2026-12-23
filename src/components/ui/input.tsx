@@ -37,6 +37,8 @@ function useFieldExtras<T extends HTMLInputElement | HTMLTextAreaElement>(props:
   value?: React.ComponentProps<"input">["value"]
   defaultValue?: React.ComponentProps<"input">["defaultValue"]
   onChange?: React.ChangeEventHandler<T>
+  // The field has no frame to show the note in, so the browser shows its own.
+  ownNote?: boolean
   onInvalid?: React.FormEventHandler<T>
   onBlur?: React.FocusEventHandler<T>
   ref?: React.Ref<T>
@@ -61,7 +63,7 @@ function useFieldExtras<T extends HTMLInputElement | HTMLTextAreaElement>(props:
         props.onChange?.(e)
       },
       onInvalid: (e: React.FormEvent<T>) => {
-        e.preventDefault()
+        if (!props.ownNote) e.preventDefault()
         const target = e.currentTarget
         setInvalid(target.validity.valueMissing ? t("Fill in this field") : target.validationMessage)
         target.focus()
@@ -105,8 +107,8 @@ type FieldOptions = { wrapperClassName?: string; clearable?: boolean; icon?: Rea
 
 // `icon` shows at the field's start, such as a search field's magnifying glass.
 function Input({ className, wrapperClassName, clearable: allowClear = true, icon, type, ref, ...props }: React.ComponentProps<"input"> & FieldOptions) {
-  const { filled, invalid, fieldProps, clear } = useFieldExtras<HTMLInputElement>({ ...props, ref })
   const kind = type ?? "text"
+  const { filled, invalid, fieldProps, clear } = useFieldExtras<HTMLInputElement>({ ...props, ref, ownNote: UNWRAPPED.has(kind) })
   const withClear = allowClear && CLEARABLE.has(kind)
   const clearable = withClear && !props.disabled && !props.readOnly
   const input = (

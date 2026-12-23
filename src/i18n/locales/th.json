@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "ข้ามไฟล์ที่ซ่อน (ชื่อที่ขึ้นต้นด้วยจุด)",
   "Software": "ซอฟต์แวร์",
   "Speed limits": "จำกัดการส่งต่อ",
-  "Stalled": "ทำให้หยุด",
+  "Stalled": "หยุดชะงัก",
   "Start seeding it right away": "เริ่มซีดทันที",
   "TV shows": "รายการทีวี",
   "Connecting...": "กำลังเชื่อมต่อ...",
@@ -1118,7 +1118,7 @@
   "Port": "พอร์ต",
   "Flags": "ธง",
   "Relevance": "ความเกี่ยวข้อง",
-  "Client": "ลูกค้า",
+  "Client": "ไคลเอนต์",
   "Peer ID client": "ไคลเอนต์ตามรหัสเพียร์",
   "Files": "ไฟล์",
   "Popularity": "ความนิยม",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ย้ายได้เฉพาะทอร์เรนต์ที่อยู่ในคิว ต้องเปิดการจัดคิวใน การตั้งค่า > บิตทอร์เรนต์ > การจัดคิว",
   "Saves the one entry shown as {file}.": "บันทึกรายการเดียวที่แสดงเป็น {file}",
   "Its subcategories are deleted too: {names}": "หมวดหมู่ย่อยจะถูกลบด้วย: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "ซีซัน แล้วตามด้วยตอน: 1x2;8-15;30-; คือซีซัน 1 ตอนที่ 2, 8 ถึง 15 และตั้งแต่ 30 เป็นต้นไป รวมถึงซีซันถัดไปทั้งหมด"
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "ซีซัน แล้วตามด้วยตอน: 1x2;8-15;30-; คือซีซัน 1 ตอนที่ 2, 8 ถึง 15 และตั้งแต่ 30 เป็นต้นไป รวมถึงซีซันถัดไปทั้งหมด",
+  "From address": "ที่อยู่ผู้ส่ง",
+  "To address": "ที่อยู่ผู้รับ"
 }

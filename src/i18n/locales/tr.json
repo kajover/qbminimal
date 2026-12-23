@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "Gizli dosyaları atla (adı nokta ile başlayanlar)",
   "Software": "Yazılım",
   "Speed limits": "Hız sınırları",
-  "Stalled": "Durdu",
+  "Stalled": "Duraksadı",
   "Start seeding it right away": "Hemen göndermeye başla",
   "TV shows": "TV programları",
   "Connecting...": "Bağlanılıyor...",
@@ -1143,8 +1143,8 @@
   "Filter {label}": "{label} filtresi",
   "How to match": "Eşleştirme yöntemi",
   "Text": "Metin",
-  "From": "Bu saatten",
-  "To": "Bu saate",
+  "From": "Alt sınır",
+  "To": "Üst sınır",
   "Unit": "Birim",
   "Search values": "Değerlerde ara",
   "Nothing to choose from": "Seçilecek bir şey yok",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Yalnızca kuyruğa alınmış torrentler taşınabilir. Ayarlar > BitTorrent > Kuyruk bölümünde kuyruğa alma açık olmalıdır.",
   "Saves the one entry shown as {file}.": "Gösterilen tek kaydı {file} adıyla kaydeder.",
   "Its subcategories are deleted too: {names}": "Alt kategorileri de silinir: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Önce sezon, sonra bölümler: 1x2;8-15;30-; sezon 1, bölüm 2, 8 ile 15 arası, 30 ve sonrası ile sonraki tüm sezonlar demektir."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Önce sezon, sonra bölümler: 1x2;8-15;30-; sezon 1, bölüm 2, 8 ile 15 arası, 30 ve sonrası ile sonraki tüm sezonlar demektir.",
+  "From address": "Gönderen adresi",
+  "To address": "Alıcı adresi"
 }

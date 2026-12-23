@@ -145,3 +145,16 @@ it('says that a started torrent waits while all transfers are paused', async () 
   await waitFor(() => expect(warning).toHaveBeenCalledTimes(2))
   expect(success).not.toHaveBeenCalled()
 })
+
+it('takes Enter for a queue position past the end', async () => {
+  const moveInQueue = vi.spyOn(qbitClient, 'moveInQueue').mockReset().mockResolvedValue(undefined)
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  const queued = { ...torrent, priority: 2 }
+  client.setQueryData(['torrents', 'maindata'], { rid: 1, trackers: {}, serverState: {}, torrents: { a: { ...torrent, hash: 'a', priority: 1 }, h: queued, c: { ...torrent, hash: 'c', priority: 3 } } })
+  render(<QueryClientProvider client={client}><TorrentActions torrent={queued} /></QueryClientProvider>)
+  const field = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Queue position' })
+  fireEvent.change(field, { target: { value: '99' } })
+  // As Enter does in a browser: the fields are checked first.
+  act(() => field.form!.requestSubmit())
+  await waitFor(() => expect(moveInQueue).toHaveBeenCalledTimes(1))
+})

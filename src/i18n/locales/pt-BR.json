@@ -36,7 +36,7 @@
   "Skip hidden files (names starting with a dot)": "Ignorar arquivos ocultos (nomes que começam com ponto)",
   "Software": "Softwares",
   "Speed limits": "Limites de velocidade",
-  "Stalled": "Parado",
+  "Stalled": "Travado",
   "Start seeding it right away": "Começar a semear imediatamente",
   "TV shows": "Shows de TV",
   "Connecting...": "Conectando...",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Só é possível mover torrents na fila. A fila precisa estar ativada em Configurações > BitTorrent > Fila.",
   "Saves the one entry shown as {file}.": "Salva a única entrada exibida como {file}.",
   "Its subcategories are deleted too: {names}": "As subcategorias dela também são excluídas: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Uma temporada, depois episódios: 1x2;8-15;30-; é a temporada 1, episódios 2, 8 a 15 e 30 em diante, além de todas as temporadas posteriores."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Uma temporada, depois episódios: 1x2;8-15;30-; é a temporada 1, episódios 2, 8 a 15 e 30 em diante, além de todas as temporadas posteriores.",
+  "From address": "Endereço do remetente",
+  "To address": "Endereço do destinatário"
 }

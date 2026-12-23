@@ -1079,7 +1079,7 @@
   "Watched folders": "المجلدات المراقَبة",
   "Web UI": "Web UI",
   "Wednesday": "الأربعاء",
-  "Weekdays": "نهاية اليوم",
+  "Weekdays": "أيام العمل",
   "Weekends": "نهاية الأسبوع",
   "When a category's save path changes": "عند تغيّر مسار حفظ التصنيف",
   "When a torrent finishes": "عند اكتمال تورنت",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "يمكن نقل التورنتات التي في قائمة الانتظار فقط. يجب تفعيل قائمة الانتظار في الإعدادات > بت تورنت > قائمة الانتظار.",
   "Saves the one entry shown as {file}.": "يحفظ الإدخال الوحيد المعروض باسم {file}.",
   "Its subcategories are deleted too: {names}": "تُحذف فئاته الفرعية أيضًا: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "موسم ثم حلقات: 1x2;8-15;30-; تعني الموسم 1، الحلقات 2 و8 إلى 15 و30 فما بعد، بالإضافة إلى كل المواسم اللاحقة."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "موسم ثم حلقات: 1x2;8-15;30-; تعني الموسم 1، الحلقات 2 و8 إلى 15 و30 فما بعد، بالإضافة إلى كل المواسم اللاحقة.",
+  "From address": "عنوان المرسل",
+  "To address": "عنوان المستلم"
 }

@@ -117,8 +117,8 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         get title() { return t('Email when a download finishes') },
         prefs: [
           bool('mail_notification_enabled', () => t('Send an email')),
-          text('mail_notification_sender', () => t('From'), { dependsOn: 'mail_notification_enabled' }),
-          text('mail_notification_email', () => t('To'), { dependsOn: 'mail_notification_enabled' }),
+          text('mail_notification_sender', () => t('From address'), { dependsOn: 'mail_notification_enabled' }),
+          text('mail_notification_email', () => t('To address'), { dependsOn: 'mail_notification_enabled' }),
           text('mail_notification_smtp', () => t('SMTP server'), { dependsOn: 'mail_notification_enabled' }),
           bool('mail_notification_ssl_enabled', () => t('Use a secure connection (SSL)'), { dependsOn: 'mail_notification_enabled' }),
           select('mail_notification_encryption_type', () => t('Encryption'), [{ value: 'None', get label() { return t('None (port 25)') } }, { value: 'STARTTLS', get label() { return t('STARTTLS (port 587)') } }, { value: 'SMTPS', get label() { return t('SMTPS (port 465)') } }], { dependsOn: 'mail_notification_enabled' }),

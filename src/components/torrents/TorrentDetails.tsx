@@ -3,7 +3,8 @@ import { FolderTree, Info, RadioTower, SlidersHorizontal, Users, X } from 'lucid
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { usePrefetchDetails } from '@/hooks/useApi'
-import { holdCursor, swallowClick } from '@/lib/dragCursor'
+import { useHeldCursor } from '@/hooks/useHeldCursor'
+import { swallowClick } from '@/lib/dragCursor'
 import { isRemembered, useRemembered } from '@/hooks/useRemembered'
 import { watchTorrentSpeeds } from '@/lib/speedHistory'
 import { useRoomFor } from '@/hooks/useRoomFor'
@@ -130,7 +131,7 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
     return () => window.removeEventListener('resize', keepInside)
   }, [])
   const drag = useRef<{ y: number; height: number; wasFull: boolean; moved: boolean; raw: number } | null>(null)
-  const release = useRef<(() => void) | null>(null)
+  const cursor = useHeldCursor('row-resize')
   // Maximized, the panel covers the whole list, from its top down. As on phones, a click on its
   // pill, or dragging it to the top, maximizes it; a click or a drag down steps back.
   const [full, setFull] = useRemembered('details.full', false)
@@ -159,7 +160,7 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
     // Maximized, a drag starts from the height it has on screen.
     const start = full ? clampHeight(section.current?.offsetHeight ?? height) : height
     drag.current = { y, height: start, wasFull: full, moved: false, raw: start }
-    release.current = holdCursor('row-resize')
+    cursor.hold()
   }
   const startDrag = (e: PointerEvent<HTMLDivElement>) => {
     e.preventDefault()
@@ -200,8 +201,7 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
   const endDrag = () => {
     const current = drag.current
     drag.current = null
-    release.current?.()
-    release.current = null
+    cursor.letGo()
     if (!current) return
     setSink(0)
     if (!current.moved) return setFull(!current.wasFull)

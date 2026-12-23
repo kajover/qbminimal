@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Chỉ torrent trong hàng đợi mới có thể di chuyển. Phải bật hàng đợi trong Cài đặt > BitTorrent > Hàng đợi.",
   "Saves the one entry shown as {file}.": "Lưu một mục đang hiển thị thành {file}.",
   "Its subcategories are deleted too: {names}": "Các danh mục con của nó cũng bị xóa: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Một mùa, rồi các tập: 1x2;8-15;30-; là mùa 1, tập 2, từ 8 đến 15, và từ 30 trở đi, cùng tất cả các mùa sau."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Một mùa, rồi các tập: 1x2;8-15;30-; là mùa 1, tập 2, từ 8 đến 15, và từ 30 trở đi, cùng tất cả các mùa sau.",
+  "From address": "Địa chỉ người gửi",
+  "To address": "Địa chỉ người nhận"
 }

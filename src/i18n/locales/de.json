@@ -1144,7 +1144,7 @@
   "How to match": "Art des Abgleichs",
   "Text": "Text",
   "From": "Von",
-  "To": "An",
+  "To": "Bis",
   "Unit": "Einheit",
   "Search values": "Werte durchsuchen",
   "Nothing to choose from": "Nichts zur Auswahl",
@@ -1563,5 +1563,7 @@
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Nur Torrents in der Warteschlange lassen sich verschieben. Die Warteschlange muss unter Einstellungen > BitTorrent > Warteschlange an sein.",
   "Saves the one entry shown as {file}.": "Speichert den einen angezeigten Eintrag als {file}.",
   "Its subcategories are deleted too: {names}": "Ihre Unterkategorien werden auch gelöscht: {names}",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Eine Staffel, dann Folgen: 1x2;8-15;30-; ist Staffel 1, Folgen 2, 8 bis 15 und ab 30, dazu alle späteren Staffeln."
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Eine Staffel, dann Folgen: 1x2;8-15;30-; ist Staffel 1, Folgen 2, 8 bis 15 und ab 30, dazu alle späteren Staffeln.",
+  "From address": "Absenderadresse",
+  "To address": "Empfängeradresse"
 }

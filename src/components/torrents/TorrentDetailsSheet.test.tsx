@@ -50,3 +50,28 @@ it('gives the focus back to the row it was opened from, and the panel to the row
     unmount()
   }
 })
+
+it('goes back to its place when a second finger lands while it is pulled down', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  render(<QueryClientProvider client={client}><TorrentDetailsDialog torrent={torrent} onClose={() => {}} onDelete={() => {}} /></QueryClientProvider>)
+  const sheet = screen.getByRole('dialog')
+  const inside = screen.getByRole('button', { name: 'Close details' })
+  const finger = (clientY: number) => ({ clientX: 100, clientY })
+  fireEvent.touchStart(inside, { touches: [finger(100)] })
+  fireEvent.touchMove(inside, { touches: [finger(110)] })
+  expect(document.documentElement.dataset.dragCursor).toBe('')
+  fireEvent.touchStart(inside, { touches: [finger(110), finger(300)] })
+  fireEvent.touchEnd(inside, { touches: [], changedTouches: [finger(110), finger(300)] })
+  expect(document.documentElement.dataset.dragCursor).toBeUndefined()
+  expect(sheet.style.translate).toBe('')
+})
+
+it('lets go of the resize cursor when the panel closes in the middle of a drag', () => {
+  HTMLElement.prototype.setPointerCapture ??= () => {}
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  const { container, unmount } = render(<QueryClientProvider client={client}><TorrentDetailsPanel torrent={torrent} onClose={() => {}} onDelete={() => {}} /></QueryClientProvider>)
+  fireEvent.pointerDown(container.querySelector('.cursor-row-resize')!, { clientY: 300, pointerId: 1 })
+  expect(document.documentElement.dataset.dragCursor).toBe('')
+  unmount()
+  expect(document.documentElement.dataset.dragCursor).toBeUndefined()
+})

@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { X } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Button } from '@/components/ui/button'
-import { holdCursor, swallowClick } from '@/lib/dragCursor'
+import { useHeldCursor } from '@/hooks/useHeldCursor'
+import { swallowClick } from '@/lib/dragCursor'
 import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { useRemembered } from '@/hooks/useRemembered'
 import { PAGE_SCROLL_ID } from '@/lib/pageScroll'
@@ -104,7 +105,7 @@ function showListBehind(show: boolean) {
 // from scrolling (and, maximized, Safari from reloading the page). Sideways or upward moves scroll.
 // At medium height the tab row moves the sheet up and down like the handle, and a move that
 // nothing in the sheet can scroll goes nowhere, so the list behind never scrolls through it.
-type SwipeCalls = { start: (y: number, time: number) => void; move: (y: number) => void; end: (e: { clientY: number; timeStamp: number }) => void }
+type SwipeCalls = { start: (y: number, time: number) => void; move: (y: number) => void; end: (e: { clientY: number; timeStamp: number }) => void; cancel: () => void }
 function scrolledDown(target: EventTarget | null, sheet: HTMLElement, large: boolean) {
   if (large && window.scrollY > 0) return true
   for (let el = target instanceof Element ? target : null; el && el !== sheet; el = el.parentElement) {
@@ -130,6 +131,8 @@ function useSwipeDown(sheet: RefObject<HTMLDivElement | null>, large: boolean, c
     let target: EventTarget | null = null
     let inBar = false
     const down = (e: TouchEvent) => {
+      // A second finger ends a pull: without this the sheet stayed where it had been pulled to.
+      if (state === 'pulling') latest.current.cancel()
       const touch = e.touches[0]
       const element = sheet.current
       if (!element || !(e.target instanceof Node) || !element.contains(e.target)) { state = 'off'; return }
@@ -307,15 +310,14 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
     drag.current = { y, time, from: element.getBoundingClientRect().top, closeAt: closeDistance(element), growTo: growDistance(element) }
     // Only the sheet moves: no text in it or in the cards behind gets selected on the way.
     window.getSelection()?.removeAllRanges()
-    hold.current = holdCursor('grabbing')
+    cursor.hold()
     element.style.transition = 'none'
     if (large) showListBehind(true)
     Object.assign(element.style, dragStyle(large, drag.current.from, 0))
   }
-  const hold = useRef<(() => void) | null>(null)
+  const cursor = useHeldCursor('grabbing')
   const endHold = () => {
-    hold.current?.()
-    hold.current = null
+    cursor.letGo()
     swallowClick()
   }
   const cancelDrag = () => {
@@ -375,7 +377,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
     }
     wasLarge.current = large
   }, [large])
-  useSwipeDown(sheet, large, { start: begin, move: (y) => { if (drag.current) follow(y - drag.current.y) }, end: endDrag })
+  useSwipeDown(sheet, large, { start: begin, move: (y) => { if (drag.current) follow(y - drag.current.y) }, end: endDrag, cancel: cancelDrag })
   // Maximized, the handle and the tabs stay at the top while the page scrolls under them.
   const pinned = large && 'sticky z-10 bg-card'
   return (

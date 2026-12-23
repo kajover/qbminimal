@@ -130,3 +130,11 @@ it('says when logging out did not reach qBittorrent, but not when the session wa
   vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 403 })))
   await expect(qbitClient.logout()).resolves.toBeUndefined()
 })
+
+it('takes a search that is gone already for deleted, but no other failure', async () => {
+  const answer = (status: number) => vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status })))
+  answer(404)
+  await expect(qbitClient.deleteSearch(1)).resolves.toBeUndefined()
+  answer(500)
+  await expect(qbitClient.deleteSearch(1)).rejects.toThrow()
+})

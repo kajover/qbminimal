@@ -401,7 +401,8 @@ class QbitClient {
 
   startSearch = (pattern: string, plugins = 'enabled', category = 'all') => this.post<{ id: number }>('search/start', { pattern, plugins, category })
   stopSearch = (id: number) => this.post('search/stop', { id })
-  deleteSearch = (id: number) => this.post('search/delete', { id })
+  // One that's gone already (deleted twice, or elsewhere) is as good as deleted.
+  deleteSearch = (id: number) => this.post('search/delete', { id }).catch((error: unknown) => { if (!hasStatus(error, 404)) throw error })
   getSearchStatus = () => this.get<SearchJob[]>('search/status')
   getSearchResults = (id: number) => this.get<{ results: SearchResult[]; status: string }>('search/results', { id })
   // Lets the plugin download the .torrent itself, for sites that need its login.
