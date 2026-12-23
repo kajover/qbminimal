@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
   searchPlugins: vi.fn(),
   startSearch: vi.fn(),
   getSearchStatus: vi.fn(),
+  deleteSearch: vi.fn(async () => undefined),
   addTorrentUrl: vi.fn(),
   downloadSearchTorrent: vi.fn(),
 }))
@@ -110,4 +111,24 @@ it('ticks a range with Shift, instead of selecting the text in between', async (
   // False: the browser's own selecting is stopped.
   expect(fireEvent.mouseDown(row, { shiftKey: true })).toBe(false)
   expect(fireEvent.mouseDown(row)).toBe(true)
+})
+
+it('searches in the category picked while the first search was still starting', async () => {
+  const answers: ((job: { id: number }) => void)[] = []
+  api.startSearch.mockImplementation(() => new Promise((resolve) => { answers.push(resolve) }))
+  api.found = { 3: ['anywhere'], 4: ['a-movie'] }
+  api.searchPlugins.mockResolvedValue([{ name: 'demo', enabled: true, version: '1', supportedCategories: [{ id: 'movies', name: 'Movies' }] }])
+  renderView()
+  await userEvent.type(await screen.findByRole('searchbox', { name: 'Search for' }), 'third{Enter}')
+  await waitFor(() => expect(answers).toHaveLength(1))
+  await userEvent.click(screen.getByRole('button', { name: 'Categories' }))
+  await userEvent.click(await screen.findByRole('checkbox', { name: /^Movies/ }))
+  await waitFor(() => expect(answers).toHaveLength(2))
+  expect(api.startSearch.mock.lastCall?.[2]).toBe('movies')
+  // The first one's answer comes last, and doesn't bring its results back.
+  answers[1]({ id: 4 })
+  await screen.findAllByText('a-movie')
+  answers[0]({ id: 3 })
+  await waitFor(() => expect(api.deleteSearch).toHaveBeenCalledWith(3))
+  expect(screen.queryByText('anywhere')).toBeNull()
 })

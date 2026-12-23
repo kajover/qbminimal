@@ -23,9 +23,13 @@ interface Job {
 // keeps its time limit.
 let shown: { job: Job; pattern: string; category: string } | null = null
 const startTimes = new Map<number, number>()
+// The latest search asked for, and whether qBittorrent has yet to answer. An earlier one still on its
+// way then no longer counts.
+let lastStart = 0
+let starting = false
 // Signing out forgets the search shown, its text and its results, as do tests, which each start
 // without one.
-export const forgetShownSearch = () => { shown = null; startTimes.clear() }
+export const forgetShownSearch = () => { shown = null; startTimes.clear(); lastStart++; starting = false }
 
 // Runs a qBittorrent search: starts it and polls its results every second until it finishes or
 // times out. Plugin errors aren't repeated here: qBittorrent writes them to its log.
@@ -102,14 +106,28 @@ export function useSearchJob() {
 
   // Says whether the search started.
   const start = async (pattern: string, plugins: string, category: string) => {
+    const turn = ++lastStart
+    starting = true
+    try {
+      return await begin(turn, pattern, plugins, category)
+    } finally {
+      if (turn === lastStart) starting = false
+    }
+  }
+  const begin = async (turn: number, pattern: string, plugins: string, category: string) => {
     // Checked first only to explain a search that can't find anything.
     const installed = await qbitClient.searchPlugins().catch(() => null)
+    if (turn !== lastStart) return false
     if (installed && !installed.some(plugin => plugin.enabled)) {
       toast.error(installed.length ? t('Every search plugin is turned off. Turn one on under Manage plugins.') : t('No search plugins are installed. Add one under Manage plugins.'))
       return false
     }
     try {
       const { id } = await qbitClient.startSearch(pattern, plugins, category)
+      if (turn !== lastStart) {
+        void qbitClient.deleteSearch(id).catch(() => undefined)
+        return false
+      }
       rememberSearch(id, { pattern, plugins, category })
       startTimes.set(id, Date.now())
       setJob({ id, running: true, startedAt: Date.now() }, { pattern, category })
@@ -165,6 +183,7 @@ export function useSearchJob() {
     cancel,
     open,
     close,
+    isStarting: () => starting,
     justEnded: () => Date.now() - endedAt.current < STOP_GRACE_MS,
   }
 }
