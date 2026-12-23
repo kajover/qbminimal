@@ -8,7 +8,7 @@ export async function changeTags(hashes: string[], added: string[], removed: str
 }
 
 // Names typed in the tags' search, as tags: one naming a tag, in any case, is that tag, and any
-// other a new one.
+// other a new one. Two tags may differ only in case, so the exact one comes first.
 export function typedTags(query: string, existing: readonly string[]): string[] {
-  return parseTags(query).map(name => existing.find(tag => tag.toLowerCase() === name.toLowerCase()) ?? name)
+  return parseTags(query).map(name => existing.find(tag => tag === name) ?? existing.find(tag => tag.toLowerCase() === name.toLowerCase()) ?? name)
 }

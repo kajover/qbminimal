@@ -89,7 +89,7 @@ export function RSSView() {
         <CardContent className="flex min-h-0 flex-1 flex-col gap-3">
           {section === 'articles' && (
             <>
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 <SearchInput className={RSS_SEARCH} aria-label={t('Filter articles')} placeholder={t('Search')} title={withKeys(t('Search'), 'S')} data-key="s" value={articleSearch} onValueChange={setArticleSearch} />
                 <div className={RSS_TOOLS}>
                 <NativeSelect className="min-w-0 flex-1 sm:w-56 sm:flex-none" aria-label={t('Feed')} value={feed?.uid ?? ''} disabled={feeds.length === 0} onChange={(e) => setChosenFeed(e.target.value)}>
@@ -112,7 +112,7 @@ export function RSSView() {
           )}
           {section === 'feeds' && (
             <>
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 <SearchInput className={RSS_SEARCH} aria-label={t('Filter feeds')} placeholder={t('Search')} title={withKeys(t('Search'), 'S')} data-key="s" value={feedSearch} onValueChange={setFeedSearch} />
                 <div className={RSS_TOOLS}>
                 <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Refresh all feeds')} title={t('Refresh all feeds')} disabled={feeds.length === 0} onClick={() => refresh('', t('Refreshing all feeds'))}><RefreshCw /></Button>

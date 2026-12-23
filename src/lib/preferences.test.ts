@@ -140,3 +140,14 @@ it('turns a setting off with the switch above its own switch', () => {
   values.dont_count_slow_torrents = false
   expect(off()).toBe(true)
 })
+
+it('shows a password qBittorrent takes but no longer tells, and leaves it when its box is cleared', () => {
+  const reported = { proxy_auth_enabled: true }
+  expect(getSupportedPrefs([def('proxy_password')], reported)).toHaveLength(1)
+  expect(getSupportedPrefs([def('proxy_password')], {})).toHaveLength(0)
+  expect(getChangedPreferences(reported, { proxy_password: '' })).toMatchObject({ changes: {}, edited: [] })
+  expect(getChangedPreferences(reported, { proxy_password: 'x' }).changes).toHaveProperty('proxy_password', 'x')
+  // Told, as before 2.17: emptied means none.
+  expect(getChangedPreferences({ ...reported, proxy_password: 'x' }, { proxy_password: '' }).changes).toHaveProperty('proxy_password', '')
+  expect(getChangedPreferences({}, { web_ui_password: '' }).edited).toEqual([])
+})

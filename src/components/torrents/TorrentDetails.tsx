@@ -6,6 +6,7 @@ import { usePrefetchDetails } from '@/hooks/useApi'
 import { holdCursor, swallowClick } from '@/lib/dragCursor'
 import { isRemembered, useRemembered } from '@/hooks/useRemembered'
 import { watchTorrentSpeeds } from '@/lib/speedHistory'
+import { useRoomFor } from '@/hooks/useRoomFor'
 import { cn } from '@/lib/utils'
 import { filesFolder } from '@/lib/filePaths'
 import { textWidth } from '@/components/TableColumns'
@@ -49,6 +50,9 @@ const initialHeight = () => clampHeight(knownReach() ?? window.innerHeight * 0.4
 // their width whichever tab is open.
 const openTabWidth = () => Math.ceil(Math.max(...TABS.map(tab => textWidth(tab.label, 12 * textScale()))) + 14 + 4 + 16 + 4)
 
+// What all five names need side by side, in rem: each with its icon and padding, and the bar's own.
+const namesWidth = () => TABS.reduce((sum, tab) => sum + (textWidth(tab.label, 12) + 14 + 4 + 24 + 2) / 16, 0.5)
+
 export function DetailsTabs({ torrent, listClassName, barClassName, barProps, end, onDelete }: { torrent: Torrent; listClassName?: string; barClassName?: string; barProps?: HTMLAttributes<HTMLDivElement>; end?: ReactNode; onDelete?: () => void }) {
   // Its speeds are recorded while the details are open, whichever tab shows, for the Details graph.
   useEffect(() => watchTorrentSpeeds(torrent.hash), [torrent.hash])
@@ -62,20 +66,20 @@ export function DetailsTabs({ torrent, listClassName, barClassName, barProps, en
     if (!isTabId(value)) return
     setTab(value)
   }
+  const [list, named] = useRoomFor(namesWidth())
   return (
     <Tabs value={tab} onValueChange={choose} className="relative min-h-0 flex-1">
       {/* The tabs take the row's whole width, apart from a gap before the close button. */}
       <div data-sheet-bar {...barProps} className={cn('flex items-center gap-3', barClassName)}>
-        <TabsList className={cn('flex min-w-0 flex-1', listClassName)} style={{ '--open-tab': `${openTabWidth()}px` } as CSSProperties}>
-          {/* Icons and names where there's room. On phones five names don't fit in every language,
-              so the tabs show their icons and the open one its name too; the others' names are
+        <TabsList ref={list} className={cn('flex min-w-0 flex-1', listClassName)} style={{ '--open-tab': `${openTabWidth()}px` } as CSSProperties}>
+          {/* Icons and names where there's room, which depends on the language. Elsewhere the tabs show their icons and the open one its name too; the others' names are
               still read out. There the open tab has one width for every tab, and the others share
               the rest of the bar, which always reaches the close button: nothing changes size on a
               switch. */}
           {TABS.map(({ id, label, icon: Icon }) => (
-            <TabsTrigger key={id} value={id} className="gap-1 px-2 text-xs max-sm:data-[state=active]:w-(--open-tab) max-sm:data-[state=active]:flex-none max-sm:data-[state=inactive]:px-0 sm:px-3">
+            <TabsTrigger key={id} value={id} title={named ? undefined : label} className={cn('gap-1 text-xs', named ? 'px-3' : 'px-2 data-[state=active]:w-(--open-tab) data-[state=active]:flex-none data-[state=inactive]:px-0')}>
               <Icon className="size-3.5" />
-              <span className="max-sm:in-data-[state=inactive]:sr-only">{label}</span>
+              <span className={named ? undefined : 'in-data-[state=inactive]:sr-only'}>{label}</span>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -246,6 +250,8 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
           aria-orientation="horizontal"
           aria-label={t('Resize details')}
           aria-valuenow={height}
+          aria-valuemin={MIN_HEIGHT}
+          aria-valuemax={Math.max(height, window.innerHeight - LIST_ROOM)}
           tabIndex={0}
           title={t('Drag to resize')}
           onPointerDown={startDrag}

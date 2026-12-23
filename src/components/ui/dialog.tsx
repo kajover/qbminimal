@@ -116,6 +116,10 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 outline-hidden sm:max-w-lg",
+          // On a phone held sideways, a taller one would hide its title and its buttons.
+          "max-h-[calc(100dvh-2rem)] overflow-y-auto",
+          // Long words, as German has, break rather than make the dialog wider than its frame.
+          "grid-cols-1 wrap-anywhere",
           className
         )}
         onKeyDown={(event) => { onKeyDown?.(event); acceptOnEnter(event) }}
@@ -186,7 +190,8 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      // Clear of the close button in the corner: on both sides where the title is centered.
+      className={cn("text-lg leading-none font-semibold hyphens-auto max-sm:px-7 sm:pe-7", className)}
       {...props}
     />
   )

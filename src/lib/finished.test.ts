@@ -26,6 +26,10 @@ describe('finishFinder', () => {
   it('leaves out one added with its files already there', () => {
     expect(finishedAt(at(0, 'stalledDL', 0), at(0.5, 'checkingDL', 0), at(1, 'stalledUP', 0))).toEqual([])
   })
+  it('leaves out a finished one whose missing files are back', () => {
+    expect(finishedAt(at(0, 'missingFiles'), at(0.5, 'checkingUP'), at(1, 'uploading'))).toEqual([])
+    expect(finishedAt(at(0, 'missingFiles'), at(0.5, 'checkingDL'), at(0.8), at(1, 'uploading'))).toEqual([3])
+  })
   it('says nothing on the first load', () => {
     expect(finishFinder()(undefined, at(1))).toEqual([])
   })

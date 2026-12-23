@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { isStartable, isStoppedState } from '@/lib/torrentState'
+import { getStateLabel, isReannounceable, isStartable, isStoppedState } from '@/lib/torrentState'
 import { useApiFeature, useCategories, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
@@ -98,6 +98,7 @@ function FieldForm({ id, label, value, onChange, onSave, type = 'text', placehol
 export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDelete?: () => void }) {
   const hashes = [torrent.hash]
   const stopped = isStoppedState(torrent.state)
+  const reannounceable = isReannounceable(torrent.state)
   const action = useTorrentAction()
   const { data: categories } = useCategories()
   const canComment = useApiFeature('setComment')
@@ -208,14 +209,16 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
           <Pause />{t('Stop')}
         </Button>
         <OptionButton label={t('Force start')} icon={Zap} on={isOn('force_start')} onFlip={() => flip('force_start', on => qbitClient.setForceStart(hashes, on), t('Failed to change force start'))} />
-        <ConfirmAction
-          label={t('Recheck')} buttonLabel={t('Recheck')} buttonIcon={FileCheck} buttonClassName={SMALL} safe
-          title={t('Recheck the data?')} message={recheckMessage(1)} confirmLabel={t('Recheck')}
-          onConfirm={() => run(() => qbitClient.recheckTorrents(hashes), t('Recheck started'), t('Failed to start recheck'))}
-        />
+        <span className={torrent.has_metadata === false ? 'inline-flex cursor-not-allowed' : 'inline-flex'} title={torrent.has_metadata === false ? t('Available once qBittorrent has this torrent\'s metadata') : undefined}>
+          <ConfirmAction
+            label={t('Recheck')} disabled={torrent.has_metadata === false} buttonLabel={t('Recheck')} buttonIcon={FileCheck} buttonClassName={SMALL} safe
+            title={t('Recheck the data?')} message={recheckMessage(1)} confirmLabel={t('Recheck')}
+            onConfirm={() => run(() => qbitClient.recheckTorrents(hashes), t('Recheck started'), t('Failed to start recheck'))}
+          />
+        </span>
         {/* A disabled button shows no tooltip, so the wrapper carries it. */}
-        <span className={stopped ? 'cursor-not-allowed' : undefined} title={stopped ? t('Start the torrent first: stopped torrents don\'t contact trackers') : t('Ask the trackers for more peers now')}>
-          <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.reannounceTorrents(hashes), t('Reannounce sent'), t('Failed to reannounce'))}>
+        <span className={reannounceable ? undefined : 'cursor-not-allowed'} title={stopped ? t('Start the torrent first: stopped torrents don\'t contact trackers') : !reannounceable ? getStateLabel(torrent.state, torrent.completion_on) : t('Ask the trackers for more peers now')}>
+          <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!reannounceable} onClick={() => run(() => qbitClient.reannounceTorrents(hashes), t('Reannounce sent'), t('Failed to reannounce'))}>
             <Megaphone />{t('Reannounce')}
           </Button>
         </span>
@@ -255,14 +258,15 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
             ['up', 'Move up', ArrowUp],
             ['down', 'Move down', ArrowDown],
             ['bottom', 'Move to bottom', ArrowDownToLine],
+          // Not greyed out while one is sent: the keyboard would lose its place.
           ] as [QueueMove, string, typeof ArrowUp][]).map(([direction, label, Icon]) => (
-            <Button key={direction} type="button" size="icon" variant="outline" className="size-7" aria-label={t(label)} title={queued ? t(label) : undefined} disabled={action.isPending || !queued} onClick={() => run(() => qbitClient.moveInQueue(hashes, direction), t('Queue order changed'), t('Failed to change queue order'))}>
+            <Button key={direction} type="button" size="icon" variant="outline" className="size-7" aria-label={t(label)} title={queued ? t(label) : undefined} disabled={!queued} onClick={() => !action.isPending && run(() => qbitClient.moveInQueue(hashes, direction), t('Queue order changed'), t('Failed to change queue order'))}>
               <Icon className="size-4" />
             </Button>
           ))}
           {/* Or a position, typed in: applied with Enter, or on leaving the field. */}
           <form className="flex" onSubmit={(e) => { e.preventDefault(); applyPosition() }}>
-            <Input aria-label={t('Queue position')} title={queued ? t('Set queue position') : undefined} type="number" inputMode="numeric" enterKeyHint="done" min={1} max={length} step={1} className="h-7 w-20 text-xs" disabled={!queued || action.isPending} value={queued ? position : ''} placeholder="-" onChange={(e) => setPosition(e.target.value)} onBlur={applyPosition} />
+            <Input aria-label={t('Queue position')} title={queued ? t('Set queue position') : undefined} type="number" inputMode="numeric" enterKeyHint="done" min={1} max={length} step={1} className="h-7 w-20 text-xs" disabled={!queued} readOnly={action.isPending} value={queued ? position : ''} placeholder="-" onChange={(e) => setPosition(e.target.value)} onBlur={applyPosition} />
           </form>
         </div>
       </Section>
@@ -276,7 +280,6 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
         <select
           id="torrent-category"
           value={torrent.category}
-          disabled={action.isPending}
           onChange={(e) => {
             // Read now: the controlled select goes back to the current category until the refresh.
             const category = e.target.value

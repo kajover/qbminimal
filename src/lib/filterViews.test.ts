@@ -29,5 +29,8 @@ describe('filter views', () => {
     const updated = { ...movies, filters: { ...movies.filters, statuses: ['seeding' as const] } }
     expect(upsertView([movies], { ...updated, name: 'movies' })).toEqual([{ ...updated, name: 'movies' }])
     expect(upsertView([movies], { ...movies, name: 'Other' })).toHaveLength(2)
+    // Of two that differ only in case, the one meant.
+    const both = [{ ...movies, name: 'Linux' }, { ...movies, name: 'linux' }]
+    expect(upsertView(both, { ...updated, name: 'linux' })).toEqual([both[0], { ...updated, name: 'linux' }])
   })
 })

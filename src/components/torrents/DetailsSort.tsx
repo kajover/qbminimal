@@ -12,6 +12,9 @@ export interface ListSort<F extends string> {
   descending: boolean
 }
 
+// For screen readers, on the column's title.
+export const ariaSort = <F extends string>(sort: ListSort<F> | null, field: F) => (sort?.field !== field ? undefined : sort.descending ? 'descending' : 'ascending')
+
 export function nextSort<F extends string>(sort: ListSort<F>, field: F, descendingFirst = false): ListSort<F> {
   return { field, descending: field === sort.field ? !sort.descending : descendingFirst }
 }

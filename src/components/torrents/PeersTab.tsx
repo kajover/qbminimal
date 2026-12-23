@@ -9,12 +9,12 @@ import { qbitClient } from '@/lib/api'
 import { parsePeerAddresses } from '@/lib/peers'
 import { formatBytes, wholePercent } from '@/lib/format'
 import { useIncognito } from '@/lib/incognito'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useRoomFor } from '@/hooks/useRoomFor'
 import { cn } from '@/lib/utils'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import type { TorrentPeer } from '@/types'
 import { SearchInput } from '@/components/SearchInput'
-import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
+import { ariaSort, nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
 import { PeerFlag } from './PeerFlag'
 import { t } from '@/i18n'
 
@@ -237,7 +237,7 @@ export function PeersTab({ hash }: { hash: string }) {
   const sortBy = (field: SortField) => setPicked(nextSort(picked ?? noSort, field))
 
   // Hundreds of peers can be connected, so only the list that shows is drawn (Tailwind's sm).
-  const roomy = useMediaQuery('(min-width: 40rem)')
+  const [room, roomy] = useRoomFor(40)
 
   const status = (text: string) => <p className="py-6 text-center text-xs text-muted-foreground">{text}</p>
   const headCell = 'truncate px-2 py-1 text-start text-xs font-medium tracking-wide whitespace-nowrap text-muted-foreground uppercase'
@@ -262,7 +262,7 @@ export function PeersTab({ hash }: { hash: string }) {
 
 
   return (
-    <div className="space-y-4 pt-1 pb-3">
+    <div ref={room} className="space-y-4 pt-1 pb-3">
       <section>
         {/* The search, how many peers there are, and the sorting, on one row, as in Content. */}
         <div className="flex items-center gap-2 px-2 pb-1.5">
@@ -276,12 +276,14 @@ export function PeersTab({ hash }: { hash: string }) {
           : entries.length === 0 ? status(t('Nothing matches'))
           : (
             <>
-              {/* Phones: titles over the cards, as Content has over its rows. */}
-              <div className="flex items-center gap-2 border-b px-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:hidden">
+              {/* Narrow: titles over the cards, as Content has over its rows. */}
+              {!roomy && (
+              <div className="flex items-center gap-2 border-b px-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 <span className="min-w-0 flex-1 truncate">{t('IP address')}</span>
                 <span className="shrink-0">{t('Speed')}</span>
                 <span aria-hidden className="w-[3.25rem] shrink-0" />
               </div>
+              )}
               {!roomy && (
               <ul>
                 {entries.map(([id, peer]) => <PeerCard key={id} id={id} peer={peer}>{banButton(id, peer)}</PeerCard>)}
@@ -293,11 +295,11 @@ export function PeersTab({ hash }: { hash: string }) {
                 <table className="w-full table-fixed text-xs">
                   <thead>
                     <tr className="border-b">
-                      <th className={headCell}><SortTitle field="ip" sort={picked ?? noSort} onSort={sortBy}>{t('IP address')}</SortTitle></th>
-                      <th className={cn(headCell, 'w-34')}><SortTitle field="client" sort={picked ?? noSort} onSort={sortBy}>{t('Client')}</SortTitle></th>
-                      <th className={cn(headCell, 'w-24')}><SortTitle field="progress" sort={picked ?? noSort} onSort={sortBy}>{t('Progress')}</SortTitle></th>
-                      <th className={cn(headCell, 'w-28')}><SortTitle field="dl_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Down speed')}</SortTitle></th>
-                      <th className={cn(headCell, 'w-28')}><SortTitle field="up_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Up speed')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'ip')} className={headCell}><SortTitle field="ip" sort={picked ?? noSort} onSort={sortBy}>{t('IP address')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'client')} className={cn(headCell, 'w-34')}><SortTitle field="client" sort={picked ?? noSort} onSort={sortBy}>{t('Client')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'progress')} className={cn(headCell, 'w-24')}><SortTitle field="progress" sort={picked ?? noSort} onSort={sortBy}>{t('Progress')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'dl_speed')} className={cn(headCell, 'w-28')}><SortTitle field="dl_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Down speed')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'up_speed')} className={cn(headCell, 'w-28')}><SortTitle field="up_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Up speed')}</SortTitle></th>
                       <th className={cn(headCell, 'w-14')}><span className="sr-only">{t('Show more')}</span></th>
                     </tr>
                   </thead>

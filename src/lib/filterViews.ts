@@ -68,7 +68,9 @@ export function sameFilters(a: TorrentFilters, b: TorrentFilters) {
 
 // A view with the same name is replaced, so saving again updates it.
 export function upsertView(views: FilterView[], view: FilterView): FilterView[] {
-  const index = views.findIndex(existing => existing.name.toLowerCase() === view.name.toLowerCase())
+  // The very same name first: two browsers may have brought "Linux" and "linux".
+  const exact = views.findIndex(existing => existing.name === view.name)
+  const index = exact >= 0 ? exact : views.findIndex(existing => existing.name.toLowerCase() === view.name.toLowerCase())
   if (index < 0) return [...views, view]
   return views.map((existing, i) => (i === index ? view : existing))
 }

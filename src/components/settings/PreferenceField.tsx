@@ -122,6 +122,7 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
           type={def.type === 'password' ? 'password' : def.type === 'int' || def.type === 'number' ? 'number' : 'text'}
           {...NO_AUTOFILL}
           autoComplete={def.type === 'password' ? 'new-password' : 'off'}
+          placeholder={def.type === 'password' && value === undefined ? t('Leave blank to keep the current one') : undefined}
           min={def.min}
           max={def.max}
           step={def.type === 'number' || def.scale ? 'any' : def.type === 'int' ? 1 : undefined}

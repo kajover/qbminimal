@@ -19,3 +19,18 @@ it('goes on looking for a plugin being installed after the dialog was closed', a
   const before = list.mock.calls.length
   await waitFor(() => expect(list.mock.calls.length).toBeGreaterThan(before), { timeout: 3500 })
 })
+
+it('keeps the focus on a plugin while it is switched on or off', async () => {
+  vi.spyOn(qbitClient, 'searchPlugins').mockResolvedValue([{ name: 'a', fullName: 'A', enabled: true, version: '1', supportedCategories: [] }])
+  let answer = () => {}
+  const enable = vi.spyOn(qbitClient, 'enableSearchPlugin').mockReturnValue(new Promise<void>(resolve => { answer = resolve }))
+  render(<QueryClientProvider client={new QueryClient()}><SearchPluginsDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  const box = await screen.findByRole('checkbox', { name: 'Enable A' })
+  box.focus()
+  await userEvent.keyboard(' ')
+  await waitFor(() => expect(enable).toHaveBeenCalledOnce())
+  await userEvent.keyboard(' ')
+  expect(enable).toHaveBeenCalledOnce()
+  expect(box).toBeEnabled()
+  answer()
+})

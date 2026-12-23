@@ -1,6 +1,6 @@
 import { Ban, CircleArrowDown, CircleArrowUp, CircleCheck, CircleExclamationPoint, CirclePause, CirclePlay, CircleQuestionMark, Clock, type LucideIcon } from 'lucide-react'
 import { CircleActivity, CircleFileX, CircleFlat, CircleFolderInput, CircleHardDrive, CircleHourglass, CircleListChecks, CircleServerAlert, CircleServerCrash, CircleServerOff } from './circledIcons'
-import { isStoppedState } from './torrentState'
+import { isStoppedComplete, isStoppedState } from './torrentState'
 import type { StatusFilter } from './torrentFilters'
 
 // The icons of the sidebar's statuses, which the table's status icons reuse, each inside a circle.
@@ -14,7 +14,7 @@ export const STATUS_ICONS: Record<StatusFilter, LucideIcon> = {
 
 // The icon for a torrent's own state, as in the table's status icon column.
 export function getStateIcon(state: string, completedOn: number): LucideIcon {
-  if (isStoppedState(state)) return completedOn > 0 ? STATUS_ICONS.completed : STATUS_ICONS.stopped
+  if (isStoppedState(state)) return isStoppedComplete(state, completedOn) ? STATUS_ICONS.completed : STATUS_ICONS.stopped
   switch (state) {
     case 'downloading': case 'forcedDL': case 'metaDL': case 'forcedMetaDL': return STATUS_ICONS.downloading
     case 'uploading': case 'forcedUP': return STATUS_ICONS.seeding

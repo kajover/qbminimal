@@ -413,7 +413,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
               className={`space-y-2 rounded-md border border-dashed p-3 text-sm ${dragging ? 'border-primary bg-muted' : ''}`}
             >
               <div className="flex flex-wrap items-center gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                <Button type="button" size="sm" variant="outline" className="h-auto min-h-8 max-w-full whitespace-normal" onClick={() => fileInputRef.current?.click()}>
                   <Upload className="me-2 size-4" />
                   {t('Choose .torrent files')}
                 </Button>

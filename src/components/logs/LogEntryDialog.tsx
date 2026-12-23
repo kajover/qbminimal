@@ -52,14 +52,15 @@ export function LogEntryDialog({ row, onClose, onHide }: { row: LogRow; onClose:
             <LogBadge row={row} />
             <span className="text-xs tabular-nums text-muted-foreground">{formatLogTime(row.timestamp)}</span>
           </div>
-          <DialogTitle className="break-words text-start leading-snug">{row.summary || row.message}</DialogTitle>
+          <DialogTitle className="px-0! break-words text-start leading-snug">{row.summary || row.message}</DialogTitle>
         </DialogHeader>
 
         {row.fields.length > 0 && (
           <dl className="min-w-0 divide-y rounded-md border text-sm">
+            {/* On phones the name goes above its value, which would get no room beside it. */}
             {row.fields.map((field, index) => (
-              <div key={index} className="flex items-center gap-3 py-1 ps-3 pe-1">
-                <dt className="w-32 shrink-0 text-muted-foreground">{field.key}</dt>
+              <div key={index} className="items-center gap-x-3 py-1 ps-3 pe-1 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] sm:flex max-sm:*:last:col-start-2 max-sm:*:last:row-span-2 max-sm:*:last:row-start-1">
+                <dt className="text-muted-foreground sm:w-32 sm:shrink-0">{field.key}</dt>
                 <dd className="min-w-0 flex-1 font-mono text-xs [overflow-wrap:anywhere]">{field.value}</dd>
                 <CopyButton text={field.value} label={field.key} />
               </div>

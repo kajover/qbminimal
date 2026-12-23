@@ -9,7 +9,7 @@ describe('getStateIcon', () => {
       ['downloading', 0, STATUS_ICONS.downloading], ['forcedDL', 0, STATUS_ICONS.downloading], ['metaDL', 0, STATUS_ICONS.downloading], ['forcedMetaDL', 0, STATUS_ICONS.downloading],
       ['uploading', 1, STATUS_ICONS.seeding], ['forcedUP', 1, STATUS_ICONS.seeding],
       ['stalledDL', 0, STATUS_ICONS.stalled], ['stalledUP', 1, STATUS_ICONS.stalled],
-      ['stoppedDL', 0, STATUS_ICONS.stopped], ['pausedDL', 0, STATUS_ICONS.stopped], ['stoppedUP', 1, STATUS_ICONS.completed], ['pausedUP', 1, STATUS_ICONS.completed],
+      ['stoppedDL', 0, STATUS_ICONS.stopped], ['stoppedDL', 1, STATUS_ICONS.stopped], ['pausedDL', 0, STATUS_ICONS.stopped], ['stoppedUP', 1, STATUS_ICONS.completed], ['pausedUP', 1, STATUS_ICONS.completed],
       ['queuedDL', 0, Clock], ['queuedUP', 1, Clock],
       ['checkingDL', 0, STATUS_ICONS.checking], ['checkingUP', 1, STATUS_ICONS.checking], ['checkingResumeData', 0, STATUS_ICONS.checking],
       ['moving', 0, STATUS_ICONS.moving], ['error', 0, STATUS_ICONS.errored], ['missingFiles', 0, CircleFileX], ['allocating', 0, CircleHardDrive],

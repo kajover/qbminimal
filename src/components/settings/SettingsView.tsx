@@ -304,12 +304,9 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 
   const valueFor = (def: PrefDef) => (def.key in edits ? edits[def.key] : toFormValue(def, original[def.key]))
   const getValue = (key: string) => (key in edits ? edits[key] : original[key])
-  const { changes: allChanges, invalid, edited } = getChangedPreferences(original, edits)
-  // A cleared password box means "keep the current password".
-  const keepsPassword = allChanges.web_ui_password === ''
-  const changes = Object.fromEntries(Object.entries(allChanges).filter(([key]) => !(key === 'web_ui_password' && keepsPassword)))
+  const { changes, invalid, edited } = getChangedPreferences(original, edits)
   // Those that can't be saved yet count too.
-  const changeCount = edited.filter(key => !(key === 'web_ui_password' && keepsPassword)).length
+  const changeCount = edited.length
 
   const submit = () => {
     if (invalid.length) {

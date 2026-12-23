@@ -18,7 +18,7 @@ import { MultiRenameDialog } from './MultiRenameDialog'
 import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
 import { formatBytes, wholePercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useRoomFor } from '@/hooks/useRoomFor'
 import type { TorrentFile } from '@/types'
 import { perLanguage, t } from '@/i18n'
 
@@ -29,8 +29,8 @@ const DEFAULT_SORT: ListSort<FileSortField> = { field: 'name', descending: false
 // Numbers start at the start edge of their column, like the other tabs' tables. Phones show
 // progress, size and priority under the name instead, which leaves the name room to show whole.
 // A gap after the percentage, before the size.
-const PROGRESS_COL = 'w-52 shrink-0 pe-4 tabular-nums max-sm:hidden'
-const SIZE_COL = 'w-28 shrink-0 truncate tabular-nums max-sm:hidden'
+const PROGRESS_COL = 'w-52 shrink-0 pe-4 tabular-nums @max-[42rem]:hidden'
+const SIZE_COL = 'w-28 shrink-0 truncate tabular-nums @max-[42rem]:hidden'
 const PRIORITY_COL = 'w-40 shrink-0'
 
 // qBittorrent's file priorities, as its own file list offers them.
@@ -145,7 +145,9 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   const allFolders = useMemo(() => folderPaths(tree), [tree])
   // Opening or closing everything. On phones it goes a step at a time: expanding opens every folder,
   // then every row's details; collapsing closes the details, then the folders.
-  const phone = !useMediaQuery('(min-width: 640px)')
+  // By the room in the panel, which shares the window with the menu and the filters.
+  const [room, roomy] = useRoomFor(42)
+  const phone = !roomy
   const [collapsing, setCollapsing] = useState(false)
   const allPaths = useMemo(() => allNodePaths(tree), [tree])
   const foldersOpen = shut.size === 0
@@ -223,7 +225,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   // Right after the name: rename, copy its path, and for a file download. On phones they're in the
   // row's opened part instead.
   const nameButtons = (node: FileTreeNode, download?: ReactNode) => (
-    <span className="ms-1 inline-flex align-middle font-normal max-sm:hidden">
+    <span className="ms-1 inline-flex align-middle font-normal @max-[42rem]:hidden">
       {renameButton(node)}
       {copyPath(node)}
       {download}
@@ -239,15 +241,15 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
     return (
       <>
       {/* The percentage beside the arrow, so it shows while the row is closed. */}
-      <span className="shrink-0 font-normal text-muted-foreground tabular-nums sm:hidden">{wholePercent(progress)}%</span>
-      <Button type="button" variant="ghost" size="icon" className="-my-1 size-6 shrink-0 font-normal sm:hidden" aria-expanded={open} aria-label={label} title={label} onClick={(e) => { e.stopPropagation(); toggleDetails(node.path) }}>
+      <span className="shrink-0 font-normal text-muted-foreground tabular-nums @min-[42rem]:hidden">{wholePercent(progress)}%</span>
+      <Button type="button" variant="ghost" size="icon" className="-my-1 size-6 shrink-0 font-normal @min-[42rem]:hidden" aria-expanded={open} aria-label={label} title={label} onClick={(e) => { e.stopPropagation(); toggleDetails(node.path) }}>
         <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />
       </Button>
       </>
     )
   }
   const phoneDetails = (node: FileTreeNode, progress: number, size: number, priority: ReactNode, download?: ReactNode) => details.has(node.path) && (
-    <div className="mt-1.5 space-y-2 rounded-md bg-muted/30 p-2 font-normal sm:hidden">
+    <div className="mt-1.5 space-y-2 rounded-md bg-muted/30 p-2 font-normal @min-[42rem]:hidden">
       <div className="flex items-center gap-3 text-muted-foreground tabular-nums">
         <ProgressCell value={progress} className="min-w-0 flex-1" />
         <span className="shrink-0">{formatBytes(size)}</span>
@@ -265,7 +267,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
 
   const render = ({ node, depth, open }: FileRow) => {
     if (renaming === node.path) return <RenameRow key={node.path} path={node.path} depth={depth} onSave={name => rename(node, name)} onCancel={() => setRenaming(null)} />
-    const row = 'flex items-center gap-2 px-2 py-1 text-xs hover:bg-muted/50 max-sm:items-start'
+    const row = 'flex items-center gap-2 px-2 py-1 text-xs hover:bg-muted/50 @max-[42rem]:items-start'
     const pad = { paddingInlineStart: 8 + depth * INDENT }
     // Names wrap rather than being cut off, so long ones can still be read.
     const nameClass = 'block wrap-anywhere'
@@ -283,7 +285,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
           {moreButton(node)}
           <ProgressCell value={file.progress} className={PROGRESS_COL} />
           <span className={cn(SIZE_COL, 'text-muted-foreground')}>{formatBytes(file.size)}</span>
-          {prioritySelect(node.name, file.priority, [file.index], 'max-sm:hidden')}
+          {prioritySelect(node.name, file.priority, [file.index], '@max-[42rem]:hidden')}
         </div>
       )
     }
@@ -303,7 +305,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
         {moreButton(node)}
         <ProgressCell value={node.size > 0 ? node.done / node.size : 0} className={cn(PROGRESS_COL, 'font-normal')} />
         <span className={cn(SIZE_COL, 'font-normal text-muted-foreground')}>{formatBytes(node.size)}</span>
-        {prioritySelect(node.name, folderPriority(node.indexes), node.indexes, 'max-sm:hidden')}
+        {prioritySelect(node.name, folderPriority(node.indexes), node.indexes, '@max-[42rem]:hidden')}
       </div>
     )
   }
@@ -314,10 +316,10 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   const titleCell = 'text-xs font-medium tracking-wide text-muted-foreground uppercase'
 
   return (
-    <div className="flex min-h-0 flex-col pt-1">
+    <div ref={room} className="@container flex min-h-0 flex-col pt-1">
       {/* The search, how many files there are and their size, and the sorting, on one row. */}
-      <div className="flex items-center gap-2 px-2 pb-1.5">
-        <SearchInput aria-label={t('Search')} placeholder={t('Search')} value={search} onValueChange={setSearch} className="w-40 min-w-0 shrink sm:w-64" inputClassName="h-7 text-xs" />
+      <div className="flex flex-wrap items-center gap-2 px-2 pb-1.5">
+        <SearchInput aria-label={t('Search')} placeholder={t('Search')} value={search} onValueChange={setSearch} className="max-w-40 min-w-0 flex-1 basis-24 sm:max-w-64" inputClassName="h-7 text-xs" />
         <Button type="button" variant="ghost" size="icon" className="size-7 shrink-0" disabled={incognito || !all.length} aria-label={t('Rename files')} title={incognito ? t('Renaming is off in incognito mode') : t('Rename files')} onClick={() => setMultiRename(true)}>
           <Replace className="size-3.5" />
         </Button>
@@ -336,7 +338,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
         <span className={cn('min-w-0 flex-1', titleCell)}><SortTitle field="name" sort={picked ?? noSort} onSort={sortBy}>{t('Name')}</SortTitle></span>
         <span className={cn(PROGRESS_COL, titleCell)}><SortTitle field="progress" sort={picked ?? noSort} onSort={sortBy}>{t('Progress')}</SortTitle></span>
         <span className={cn(SIZE_COL, titleCell)}><SortTitle field="size" sort={picked ?? noSort} onSort={sortBy}>{t('Size')}</SortTitle></span>
-        <span className={cn(PRIORITY_COL, titleCell, 'max-sm:hidden')}><SortTitle field="priority" sort={picked ?? noSort} onSort={sortBy}>{t('Priority')}</SortTitle></span>
+        <span className={cn(PRIORITY_COL, titleCell, '@max-[42rem]:hidden')}><SortTitle field="priority" sort={picked ?? noSort} onSort={sortBy}>{t('Priority')}</SortTitle></span>
       </div>
       <div className="flex-1 overflow-y-auto pb-[calc(0.25rem+var(--details-end,0px))]">
         {isLoading ? <p className="py-8 text-center text-xs text-muted-foreground">{t('Loading files...')}</p>

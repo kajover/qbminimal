@@ -84,8 +84,8 @@ export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onO
                   <Checkbox
                     aria-label={t('Enable {value}', { value: plugin.fullName || plugin.name })}
                     checked={plugin.enabled}
-                    disabled={action.isPending}
-                    onCheckedChange={(checked) => action.mutate({
+                    // Not greyed out meanwhile: the keyboard would lose its place.
+                    onCheckedChange={(checked) => !action.isPending && action.mutate({
                       work: () => qbitClient.enableSearchPlugin([plugin.name], !!checked),
                       failed: t('Failed to change plugin'),
                     })}

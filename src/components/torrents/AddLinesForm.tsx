@@ -24,12 +24,12 @@ export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit
   return (
     <form onSubmit={onSubmit} className={cn('space-y-1', className)}>
       <Label htmlFor={id} className="text-xs text-muted-foreground">{label}</Label>
-      <div className="flex max-w-3xl items-start gap-2">
+      <div className="flex max-w-3xl flex-wrap items-start gap-2">
         <Textarea
           id={id}
           disabled={disabled}
           rows={2}
-          wrapperClassName="min-w-0 flex-1"
+          wrapperClassName="min-w-0 flex-1 basis-40"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={submitOnModEnter}

@@ -64,8 +64,8 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
       aria-pressed={on}
       aria-label={t('Alternative speed limits')}
       title={rates ? `${label}: ${rates}` : label}
-      disabled={pending}
-      onClick={toggle}
+      // Not greyed out while it's sent: the keyboard would lose its place.
+      onClick={() => { if (!pending) void toggle() }}
       className={cn('h-auto min-h-11 grow justify-start gap-3 px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
     >
       {/* A rabbit at full speed, a turtle while the slower limits apply. */}

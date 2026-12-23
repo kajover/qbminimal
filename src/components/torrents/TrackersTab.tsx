@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { disguiseText, useIncognito } from '@/lib/incognito'
 import { useTorrentAction, useTorrentTrackers } from '@/hooks/useApi'
 import { SearchInput } from '@/components/SearchInput'
-import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
+import { ariaSort, nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
 import { cn } from '@/lib/utils'
 import { AddButtonLabel, WebSeedsSection } from './WebSeedsSection'
 import { toast } from '@/hooks/use-toast'
@@ -169,10 +169,10 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
         {message && <p className="mt-0.5 text-muted-foreground">{message}</p>}
       </td>
       <td className={cn('truncate px-2 py-1.5 whitespace-nowrap', statusClass)} title={statusLabel}>{statusLabel}</td>
-      <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{tracker.tier}</td>
+      <td className="px-2 py-1.5 tabular-nums">{tracker.tier}</td>
       <td className="px-2 py-1.5 tabular-nums">{seeds}</td>
       <td className="px-2 py-1.5 tabular-nums">{peers}</td>
-      <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{countText(tracker.num_downloaded)}</td>
+      <td className="px-2 py-1.5 tabular-nums">{countText(tracker.num_downloaded)}</td>
       <td className="px-2 py-0.5">
         {buttons}
       </td>
@@ -224,7 +224,8 @@ export function TrackersTab({ hash }: { hash: string }) {
   const headCell = 'truncate px-2 py-1 text-start text-xs font-medium tracking-wide whitespace-nowrap text-muted-foreground uppercase'
 
   return (
-    <div className="space-y-4 px-0 pt-1 pb-3">
+    // By the room in the panel, which shares the window with the menu and the filters.
+    <div className="@container space-y-4 px-0 pt-1 pb-3">
       <section>
         {/* The search, how many trackers there are, and the sorting, on one row, as in Content. */}
         <div className="flex items-center gap-2 px-2 pb-1.5">
@@ -238,23 +239,23 @@ export function TrackersTab({ hash }: { hash: string }) {
           : real.length === 0 ? status(t('Nothing matches'))
           : (
             <>
-            {/* Phones: a title over the cards, as Content has over its rows. */}
-            <div className="flex items-center gap-2 border-b px-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:hidden">
+            {/* Narrow: a title over the cards, as Content has over its rows. */}
+            <div className="flex items-center gap-2 border-b px-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase @min-[40rem]:hidden">
               <span className="min-w-0 flex-1 truncate">{t('Tracker')}</span>
             </div>
-            <ul className="sm:hidden">
+            <ul className="@min-[40rem]:hidden">
               {real.map(tracker => <TrackerRow key={tracker.url} hash={hash} tracker={tracker} card />)}
             </ul>
-            {/* Widths are set on the titles, so a column hidden on phones takes no room. */}
-            <table className="w-full table-fixed text-xs max-sm:hidden">
+            {/* Widths are set on the titles, so the address gets the rest. */}
+            <table className="w-full table-fixed text-xs @max-[40rem]:hidden">
               <thead>
                 <tr className="border-b">
-                  <th className={headCell}>{title('url', t('Tracker'))}</th>
-                  <th className={cn(headCell, 'w-34')}>{title('status', t('Status'))}</th>
-                  <th className={cn(headCell, 'w-14 max-sm:hidden')}>{title('tier', t('Tier'))}</th>
-                  <th className={cn(headCell, 'w-18')}>{title('seeds', t('Seeds'))}</th>
-                  <th className={cn(headCell, 'w-18')}>{title('peers', t('Peers'))}</th>
-                  <th className={cn(headCell, 'w-28 max-sm:hidden')} title={t('How many have downloaded it in full, as the tracker says')}>{title('downloaded', t('Downloaded'))}</th>
+                  <th aria-sort={ariaSort(sort, 'url')} className={headCell}>{title('url', t('Tracker'))}</th>
+                  <th aria-sort={ariaSort(sort, 'status')} className={cn(headCell, 'w-34')}>{title('status', t('Status'))}</th>
+                  <th aria-sort={ariaSort(sort, 'tier')} className={cn(headCell, 'w-14')}>{title('tier', t('Tier'))}</th>
+                  <th aria-sort={ariaSort(sort, 'seeds')} className={cn(headCell, 'w-18')}>{title('seeds', t('Seeds'))}</th>
+                  <th aria-sort={ariaSort(sort, 'peers')} className={cn(headCell, 'w-18')}>{title('peers', t('Peers'))}</th>
+                  <th aria-sort={ariaSort(sort, 'downloaded')} className={cn(headCell, 'w-28')} title={t('How many have downloaded it in full, as the tracker says')}>{title('downloaded', t('Downloaded'))}</th>
                   <th className={cn(headCell, 'w-16')}><span className="sr-only">{t('Edit tracker')}</span></th>
                 </tr>
               </thead>

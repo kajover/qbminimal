@@ -85,7 +85,7 @@ export function DeleteTorrentsDialog({ torrents, open, onOpenChange, onConfirm, 
             size="icon"
             className={locked ? 'size-8 text-foreground' : 'size-8 text-muted-foreground'}
             aria-pressed={locked}
-            aria-label={locked ? t('Stop remembering this choice') : t('Remember this choice')}
+            aria-label={t('Remember this choice')}
             title={locked ? t('Remembered for next time. Click to stop remembering.') : t('Remember this choice for next time')}
             onClick={toggleLock}
           >

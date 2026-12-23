@@ -1,4 +1,4 @@
-import { isStoppedState } from '@/lib/torrentState'
+import { isReannounceable } from '@/lib/torrentState'
 import { ArrowDown, ArrowDownToLine, ArrowLeftRight, ArrowUp, ArrowUpToLine, FileCheck, FileDown, Fingerprint, Folder, FolderInput, Gauge, List, ListOrdered, Magnet, Megaphone, MessageSquare, Rocket, Sprout, Tag, Type, WandSparkles, Zap, type LucideIcon } from 'lucide-react'
 import { useApiFeature, useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
@@ -122,10 +122,10 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
       icons: true,
       entries: [
         { ...run('forceStart', t('Force start'), h => qbitClient.setForceStart(h, !allForced), allForced ? t('Force start off') : t('Force start on'), t('Failed to change force start'), Zap), checked: allForced },
-        // Always asked first: it reads every file again.
-        prompt('recheck', t('Recheck'), 'recheck', FileCheck),
+        // Always asked first: it reads every file again. Without its details, a torrent has no files yet.
+        { ...prompt('recheck', t('Recheck'), 'recheck', FileCheck), disabled: !exportable.length },
         // Stopped torrents don't talk to their trackers.
-        { ...run('reannounce', t('Reannounce'), h => qbitClient.reannounceTorrents(h), t('Reannounce sent'), t('Failed to reannounce'), Megaphone), disabled: torrents.every(torrent => isStoppedState(torrent.state)) },
+        { ...run('reannounce', t('Reannounce'), h => qbitClient.reannounceTorrents(h), t('Reannounce sent'), t('Failed to reannounce'), Megaphone), disabled: !torrents.some(torrent => isReannounceable(torrent.state)) },
       ],
     },
     {

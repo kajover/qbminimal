@@ -96,3 +96,26 @@ it('keeps a queue position being typed while the torrent moves by itself', async
   rerender(view(2))
   expect(field()).toHaveValue(2)
 })
+
+it('keeps the focus on the category and the queue buttons while a change is sent', async () => {
+  let answer = () => {}
+  const set = vi.spyOn(qbitClient, 'setCategory').mockReturnValue(new Promise<void>(resolve => { answer = resolve }))
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  client.setQueryData(['categories'], { iso: { name: 'iso', savePath: '' } })
+  render(<QueryClientProvider client={client}><TorrentActions torrent={{ ...torrent, priority: 2 }} /></QueryClientProvider>)
+  const field = screen.getByLabelText('Category')
+  fireEvent.change(field, { target: { value: 'iso' } })
+  await waitFor(() => expect(set).toHaveBeenCalled())
+  expect(field).toBeEnabled()
+  expect(screen.getByRole('button', { name: 'Move up' })).toBeEnabled()
+  expect(screen.getByRole('spinbutton', { name: 'Queue position' })).toBeEnabled()
+  await act(async () => answer())
+})
+
+it('offers no recheck or reannounce that qBittorrent would ignore', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  render(<QueryClientProvider client={client}><TorrentActions torrent={{ ...torrent, state: 'queuedDL', has_metadata: false }} /></QueryClientProvider>)
+  expect(screen.getByRole('button', { name: 'Recheck' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Reannounce' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Reannounce' }).parentElement).toHaveAttribute('title', 'Queued')
+})

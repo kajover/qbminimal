@@ -1,3 +1,4 @@
+import { areNetworks } from './networks'
 import { t } from '@/i18n'
 import type { CustomPref, PrefDef, PrefOption, PrefSection } from './preferences'
 
@@ -340,7 +341,7 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           custom('web_ui_password', () => t('New password'), 'webUiPassword'),
           bool('bypass_local_auth', () => t('Skip the login for clients on localhost')),
           bool('bypass_auth_subnet_whitelist_enabled', () => t('Skip the login for these networks')),
-          { key: 'bypass_auth_subnet_whitelist', get label() { return t('Networks, one per line (such as 192.168.0.0/24)') }, type: 'textarea', dependsOn: 'bypass_auth_subnet_whitelist_enabled' },
+          { key: 'bypass_auth_subnet_whitelist', get label() { return t('Networks, one per line (such as 192.168.0.0/24)') }, type: 'textarea', dependsOn: 'bypass_auth_subnet_whitelist_enabled', accepts: areNetworks },
           int('web_ui_max_auth_fail_count', () => t('Ban a client after this many failed logins')),
           int('web_ui_ban_duration', () => t('Ban for'), { get unit() { return t('seconds') } }),
           int('web_ui_session_timeout', () => t('Sign out after'), { get unit() { return t('seconds') } }),

@@ -87,11 +87,11 @@ function ShortcutsList() {
           <dl className={cn('grid gap-x-8 gap-y-1 text-sm', group.keys.length > 8 && 'sm:grid-cols-2')}>
             {group.keys.map(([keys, what]) => (
               <div key={what + keys.join()} className="flex items-center justify-between gap-4">
-                <dt className="flex shrink-0 items-center gap-1">
+                <dt className="flex max-w-1/2 shrink-0 flex-wrap items-center gap-1">
                   {/* A slash between two ways to do the same. */}
-                  {keys.map(key => (key === '/' ? <span key={key} className="text-muted-foreground">/</span> : <kbd key={key} className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">{key}</kbd>))}
+                  {keys.map(key => (key === '/' ? <span key={key} className="text-muted-foreground">/</span> : <kbd key={key} className="whitespace-nowrap rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">{key}</kbd>))}
                 </dt>
-                <dd className="text-end text-muted-foreground">{what}</dd>
+                <dd className="hyphens-auto text-end text-muted-foreground">{what}</dd>
               </div>
             ))}
           </dl>

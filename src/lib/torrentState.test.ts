@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEta, getStateLabel, isStoppedState } from './torrentState'
+import { formatEta, getStateLabel, isReannounceable, isStoppedState } from './torrentState'
 
 describe('torrent state helpers', () => {
   it('shortens an ETA to its largest unit', () => {
@@ -19,4 +19,16 @@ describe('torrent state helpers', () => {
     expect(getStateLabel('stoppedUP', 1700000000)).toBe('Completed')
     expect(getStateLabel('stoppedDL', 0)).toBe('Stopped')
   })
+})
+
+it('says Completed only for a stopped torrent with nothing missing', () => {
+  expect(getStateLabel('stoppedUP', 1)).toBe('Completed')
+  expect(getStateLabel('pausedUP', 1)).toBe('Completed')
+  // Finished once, then more of its files were picked.
+  expect(getStateLabel('stoppedDL', 1)).toBe('Stopped')
+})
+
+it('asks trackers only for torrents that contact them', () => {
+  for (const state of ['downloading', 'stalledUP', 'forcedDL', 'metaDL']) expect(isReannounceable(state), state).toBe(true)
+  for (const state of ['stoppedDL', 'pausedUP', 'queuedDL', 'queuedUP', 'checkingUP', 'checkingResumeData']) expect(isReannounceable(state), state).toBe(false)
 })

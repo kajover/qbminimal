@@ -183,7 +183,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         // Theirs differ and none was picked.
         if (!wanted && !picked.length) return onClose()
         const matches = names.filter(name => foldCase(name).includes(foldCase(wanted)))
-        const category = wanted ? names.find(name => same(name, wanted)) ?? (matches.length === 1 ? matches[0] : wanted) : picked[0] ?? ''
+        const category = wanted ? names.find(name => name === wanted) ?? names.find(name => same(name, wanted)) ?? (matches.length === 1 ? matches[0] : wanted) : picked[0] ?? ''
         const isNew = category !== '' && !names.includes(category)
         return apply(async () => {
           if (isNew) await qbitClient.createCategory(category, '')

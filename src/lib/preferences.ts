@@ -101,6 +101,8 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       edited.push(key)
       continue
     }
+    // A password qBittorrent doesn't tell stays as it is when its box is cleared again.
+    if (value === '' && !(key in original) && (def.type === 'password' || def.custom === 'webUiPassword')) continue
     const stored = def.type === 'custom' ? value : toStoredValue(def, value)
     const number = Number(value)
     // What qBittorrent has already can stay, whatever it is.
@@ -178,7 +180,7 @@ export function switchedOff(def: PrefDef, getValue: (key: string) => unknown): b
 
 // Leaves out preferences this qBittorrent doesn't report, such as 5.3's options on 5.2, or ones
 // a newer version removed. The app's own fields that aren't stored preferences stay, unless
-// the switch they belong to is missing.
+// the switch they belong to is missing. So do passwords: Web API 2.17 takes them but no longer tells them.
 export function getSupportedPrefs(prefs: PrefDef[], reported: Record<string, unknown>): PrefDef[] {
-  return prefs.filter(def => (def.type === 'custom' ? !def.dependsOn || def.dependsOn in reported : def.key in reported))
+  return prefs.filter(def => def.key in reported || ((def.type === 'custom' || def.type === 'password') && (!def.dependsOn || def.dependsOn in reported)))
 }

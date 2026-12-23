@@ -7,10 +7,17 @@ export const isStoppedState = (state: string): boolean => /^(paused|stopped)/.te
 // What starting changes: stopped torrents, and failed ones, which qBittorrent then tries again.
 export const isStartable = (state: string): boolean => isStoppedState(state) || state === 'error' || state === 'missingFiles'
 
+// Queued and checking torrents don't contact trackers either, and qBittorrent ignores the request.
+export const isReannounceable = (state: string): boolean => !isStoppedState(state) && !/^(queued|checking)/.test(state)
+
+// Stopped with everything downloaded. One finished before may miss something again, after more of its
+// files were picked or a check: qBittorrent then says stoppedDL, but keeps the date.
+export const isStoppedComplete = (state: string, completedOn: number): boolean => isStoppedState(state) && !state.endsWith('DL') && completedOn > 0
+
 type Tone = 'blue' | 'green' | 'yellow' | 'red' | 'muted'
 
 function stateTone(state: string, completedOn: number): Tone {
-  if (isStoppedState(state) && completedOn > 0) return 'green'
+  if (isStoppedComplete(state, completedOn)) return 'green'
   if (state === 'downloading' || state === 'forcedDL' || state === 'metaDL' || state === 'forcedMetaDL') return 'blue'
   if (state === 'uploading' || state === 'forcedUP' || state === 'checkingUP' || state === 'completed' || state === 'seeding') return 'green'
   if (isStoppedState(state)) return 'yellow'
@@ -119,7 +126,7 @@ const LABELS: Record<string, string> = {
 export const stateLabels = (): string[] => [...new Set([...Object.values(LABELS), 'Completed'])].map(label => t(label))
 
 export function getStateLabel(state: string, completedOn: number): string {
-  if (isStoppedState(state) && completedOn > 0) return t('Completed')
+  if (isStoppedComplete(state, completedOn)) return t('Completed')
   return LABELS[state] ? t(LABELS[state]) : state
 }
 

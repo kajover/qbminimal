@@ -153,7 +153,7 @@ export function RSSRules() {
   return (
     // The page's rules section: a toolbar and the list, as on the Logs page.
     <>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <SearchInput className={RSS_SEARCH} aria-label={t('Filter rules')} placeholder={t('Search')} title={withKeys(t('Search'), 'S')} data-key="s" value={search} onValueChange={setSearch} />
         <input ref={importInput} type="file" accept=".json,application/json" className="hidden" onChange={importFile} />
         <div className={RSS_TOOLS}>

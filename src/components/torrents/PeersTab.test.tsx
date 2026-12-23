@@ -30,3 +30,15 @@ it('offers to ban only peers with an IP address, as qBittorrent bans no others',
   await screen.findByText(/i2p-client/)
   expect(screen.getAllByRole('button', { name: /^Ban / }).map(button => button.getAttribute('aria-label'))).toEqual(['Ban 203.0.113.5'])
 })
+
+it('says which column the peers are sorted by', async () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {} }))
+  render(<QueryClientProvider client={new QueryClient()}><PeersTab hash="h" /></QueryClientProvider>)
+  const title = await screen.findByRole('button', { name: 'Client' })
+  expect(title.closest('th')).not.toHaveAttribute('aria-sort')
+  fireEvent.click(title)
+  expect(title.closest('th')).toHaveAttribute('aria-sort', 'ascending')
+  fireEvent.click(title)
+  expect(title.closest('th')).toHaveAttribute('aria-sort', 'descending')
+  vi.unstubAllGlobals()
+})
