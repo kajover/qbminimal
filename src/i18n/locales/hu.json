@@ -1190,7 +1190,7 @@
   "Menu bar": "Menüsor",
   "The speed graph fills in while the details stay open.": "A sebességgrafikon feltöltődik, amíg a részletek nyitva maradnak.",
   "{selected}/{total} selected": "{selected}/{total} kijelölve",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} minden torrentből ki lesz tiltva, nem csak ebből. Visszavonhatod a Beállítások > Kapcsolat > Tiltott peerek menüben.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} minden torrentből ki lesz tiltva, nem csak ebből. Visszavonhatod a Beállítások > Kapcsolat > Tiltott partnerek menüben.",
   "Add peers": "Peerek hozzáadása",
   "Priority of {name}": "{name} prioritása",
   "Mixed": "Kevert",

@@ -1190,7 +1190,7 @@
   "Menu bar": "Barra dei menu",
   "The speed graph fills in while the details stay open.": "Il grafico della velocità si riempie finché i dettagli restano aperti.",
   "{selected}/{total} selected": "{selected}/{total} selezionati",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} verrà bannato da tutti i torrent, non solo da questo. Puoi annullare in Impostazioni > Connessione > Peer bannati.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} verrà bannato da tutti i torrent, non solo da questo. Puoi annullare in Impostazioni > Connessione > Nodi esclusi.",
   "Add peers": "Aggiungi peers",
   "Priority of {name}": "Priorità di {name}",
   "Mixed": "Misto",

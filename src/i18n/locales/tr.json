@@ -1190,7 +1190,7 @@
   "Menu bar": "Menü çubuğu",
   "The speed graph fills in while the details stay open.": "Ayrıntılar açık kaldıkça hız grafiği dolar.",
   "{selected}/{total} selected": "{selected}/{total} seçildi",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} yalnızca bu torrent'ten değil, tüm torrent'lerden yasaklanacak. Ayarlar > Bağlantı > Yasaklı eşler bölümünden geri alabilirsin.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} yalnızca bu torrent'ten değil, tüm torrent'lerden yasaklanacak. Ayarlar > Bağlantı > Yasaklı kişiler bölümünden geri alabilirsin.",
   "Add peers": "Kişileri ekle",
   "Priority of {name}": "{name} önceliği",
   "Mixed": "Karışık",

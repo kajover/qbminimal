@@ -1190,7 +1190,7 @@
   "Menu bar": "メニューバー",
   "The speed graph fills in while the details stay open.": "詳細を開いている間、速度グラフが蓄積されます。",
   "{selected}/{total} selected": "{selected}/{total} 件選択中",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} はこのトレントだけでなく、すべてのトレントでブロックされます。設定 > 接続 > ブロックしたピア で元に戻せます。",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} はこのトレントだけでなく、すべてのトレントでブロックされます。設定 > 接続 > 禁止したピア で元に戻せます。",
   "Add peers": "ピアを追加",
   "Priority of {name}": "{name} の優先度",
   "Mixed": "混在",

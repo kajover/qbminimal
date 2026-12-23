@@ -1190,7 +1190,7 @@
   "Menu bar": "شريط القوائم",
   "The speed graph fills in while the details stay open.": "يمتلئ الرسم البياني للسرعة أثناء بقاء التفاصيل مفتوحة.",
   "{selected}/{total} selected": "{selected}/{total} محدد",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "سيتم حظر {value} من جميع التورنتات، وليس هذا فقط. يمكنك التراجع من الإعدادات > الاتصال > النظراء المحظورون.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "سيتم حظر {value} من جميع التورنتات، وليس هذا فقط. يمكنك التراجع من الإعدادات > الاتصال > القرناء المحظورون.",
   "Add peers": "إضافة قرناء",
   "Priority of {name}": "أولوية {name}",
   "Mixed": "مختلط",

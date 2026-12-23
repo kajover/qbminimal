@@ -1190,7 +1190,7 @@
   "Menu bar": "Bară de meniu",
   "The speed graph fills in while the details stay open.": "Graficul vitezei se completează cât timp detaliile rămân deschise.",
   "{selected}/{total} selected": "{selected}/{total} selectate",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} va fi blocat pentru toate torrentele, nu doar pentru acesta. Poți anula din Setări > Conexiune > Parteneri blocați.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} va fi blocat pentru toate torrentele, nu doar pentru acesta. Poți anula din Setări > Conexiune > Parteneri interziși.",
   "Add peers": "Adăugare parteneri",
   "Priority of {name}": "Prioritatea pentru {name}",
   "Mixed": "Mixtă",

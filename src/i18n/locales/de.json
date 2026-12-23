@@ -472,7 +472,7 @@
   "Peer added": "Peer hinzugefügt",
   "Peer banned": "Peer gesperrt",
   "The Logs page may say why.": "Die Seite Protokoll nennt vielleicht den Grund.",
-  "To see each peer's country, turn on Resolve peer countries in Settings, Advanced.": "Um das Land jedes Peers zu sehen, schalte unter Einstellungen, Erweitert die Option Länder der Peers ermitteln ein.",
+  "To see each peer's country, turn on Resolve peer countries in Settings, Advanced.": "Um das Land jedes Peers zu sehen, schalte unter Einstellungen, Erweitert die Option Herkunftsländer der Peers auflösen ein.",
   "Unknown client": "Unbekannter Client",
   "1 piece isn't available from connected peers": "1 Teil ist bei verbundenen Peers nicht verfügbar",
   "Couldn't load this torrent's pieces.": "Die Teile dieses Torrents konnten nicht geladen werden.",

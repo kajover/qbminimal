@@ -321,6 +321,8 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
     swallowClick()
   }
   const cancelDrag = () => {
+    // Pulled past the point where it closes, it's on its way out.
+    if (!drag.current) return
     drag.current = null
     endHold()
     if (large) showListBehind(false)

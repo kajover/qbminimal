@@ -1190,7 +1190,7 @@
   "Menu bar": "Menyrad",
   "The speed graph fills in while the details stay open.": "Hastighetsdiagrammet fylls på medan detaljerna är öppna.",
   "{selected}/{total} selected": "{selected}/{total} markerade",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} blockeras från alla torrenter, inte bara denna. Du kan ångra det under Inställningar > Anslutning > Blockerade peers.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "{value} blockeras från alla torrenter, inte bara denna. Du kan ångra det under Inställningar > Anslutning > Bannlysta jämlikar.",
   "Add peers": "Lägg till jämlikar",
   "Priority of {name}": "Prioritet för {name}",
   "Mixed": "Blandad",

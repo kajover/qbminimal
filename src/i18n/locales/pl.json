@@ -989,7 +989,7 @@
   "Remove torrent": "Usuń torrent",
   "Remove torrent and its files": "Usuń torrent i jego pliki",
   "Require encryption": "Wymagaj szyfrowania",
-  "Resolve peer countries": "Uzgodnij państwa partnera",
+  "Resolve peer countries": "Rozpoznawaj kraje peerów",
   "Resolve peer host names": "Odczytuj nazwy hostów partnerów",
   "Resume data storage (needs a restart)": "Przechowywanie danych wznawiania (wymaga restartu)",
   "Round-robin": "Karuzela",

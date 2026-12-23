@@ -1190,7 +1190,7 @@
   "Menu bar": "Γραμμή μενού",
   "The speed graph fills in while the details stay open.": "Το γράφημα ταχύτητας συμπληρώνεται όσο τα στοιχεία παραμένουν ανοιχτά.",
   "{selected}/{total} selected": "{selected}/{total} επιλεγμένα",
-  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "Το {value} θα αποκλειστεί από όλα τα torrent, όχι μόνο από αυτό. Μπορείτε να το αναιρέσετε στις Ρυθμίσεις > Σύνδεση > Αποκλεισμένοι peers.",
+  "{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.": "Το {value} θα αποκλειστεί από όλα τα torrent, όχι μόνο από αυτό. Μπορείτε να το αναιρέσετε στις Ρυθμίσεις > Σύνδεση > Αποκλεισμένοι διασυνδέτες.",
   "Add peers": "Προσθήκη peers",
   "Priority of {name}": "Προτεραιότητα του {name}",
   "Mixed": "Μικτά",

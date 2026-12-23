@@ -97,13 +97,19 @@ export interface LogLevels {
 async function appendTorrents(form: FormData, files: File[]) {
   // Bound the copies to qBittorrent's 64 MiB request limit.
   let remaining = 64 * 1024 * 1024
+  // qBittorrent files them by name, up to a semicolon, so of two download.torrent only the last was added.
+  const names = new Set<string>()
   for (const file of files) {
     const type = 'application/x-bittorrent'
     const content = file.size <= remaining
       ? new Blob([await file.arrayBuffer()], { type })
       : file.slice(0, file.size, type)
     remaining -= file.size
-    form.append('torrents', content, file.name)
+    const plain = file.name.replace(/;/g, '_')
+    let name = plain
+    for (let copy = 2; names.has(name); copy++) name = `${copy}-${plain}`
+    names.add(name)
+    form.append('torrents', content, name)
   }
 }
 
