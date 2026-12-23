@@ -1,6 +1,5 @@
 import type { Torrent } from '@/types'
-import { trackerHost } from './torrentColumns'
-import { countFilterOptions } from './torrentFilters'
+import { countFilterOptions, groupTrackersByHost } from './torrentFilters'
 
 // Figures across every torrent for Statistics, worked out from the torrent list already loaded.
 export interface TorrentOverview {
@@ -25,12 +24,11 @@ export interface TorrentOverview {
 }
 
 
-export function torrentOverview(torrents: Torrent[], downloadSpeed: number): TorrentOverview {
+export function torrentOverview(torrents: Torrent[], downloadSpeed: number, trackerMap: Record<string, string[]>): TorrentOverview {
   const status = countFilterOptions(torrents, new Map()).status
   const remaining = torrents.reduce((sum, torrent) => sum + (torrent.progress < 1 ? Math.max(torrent.amount_left ?? 0, 0) : 0), 0)
   const downloaded = torrents.reduce((sum, torrent) => sum + Math.max(torrent.downloaded ?? torrent.total_downloaded ?? 0, 0), 0)
   const uploaded = torrents.reduce((sum, torrent) => sum + Math.max(torrent.uploaded ?? 0, 0), 0)
-  const trackers = new Set(torrents.map(torrent => trackerHost(torrent.tracker)).filter(Boolean))
   return {
     total: torrents.length,
     size: torrents.reduce((sum, torrent) => sum + Math.max(torrent.size ?? 0, 0), 0),
@@ -45,6 +43,7 @@ export function torrentOverview(torrents: Torrent[], downloadSpeed: number): Tor
     downloaded,
     uploaded,
     ratio: downloaded > 0 || uploaded > 0 ? uploaded / downloaded : null,
-    trackers: trackers.size,
+    // As the filters list them: a torrent itself only names the tracker that works.
+    trackers: groupTrackersByHost(trackerMap).size,
   }
 }

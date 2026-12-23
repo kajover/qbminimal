@@ -1,6 +1,6 @@
 import { isReannounceable } from '@/lib/torrentState'
 import { ArrowDown, ArrowDownToLine, ArrowLeftRight, ArrowUp, ArrowUpToLine, FileCheck, FileDown, Fingerprint, Folder, FolderInput, Gauge, List, ListOrdered, Magnet, Megaphone, MessageSquare, Rocket, Sprout, Tag, Type, WandSparkles, Zap, type LucideIcon } from 'lucide-react'
-import { useApiFeature, useTorrentAction } from '@/hooks/useApi'
+import { useApiFeature, useSessionPausedWarning, useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { getTorrentExportUrl, qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
@@ -75,17 +75,19 @@ export function actionKeyName(code: string): string | null {
 // Everything that can be done to a set of torrents besides starting, stopping, and deleting them.
 export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) => void): MenuGroup[] {
   const action = useTorrentAction()
+  const warnIfPaused = useSessionPausedWarning()
   // In incognito mode the comment shown is blank, and saving that would erase the real one.
   const incognito = useIncognito()
   const canComment = useApiFeature('setComment') && !incognito
   const hashes = torrents.map(t => t.hash)
   const one = torrents.length === 1
 
-  const run = (id: string, label: string, work: (hashes: string[]) => Promise<unknown>, done: string, failed: string, icon?: LucideIcon): MenuEntry => ({
+  // `instead` may say something else than that it's done.
+  const run = (id: string, label: string, work: (hashes: string[]) => Promise<unknown>, done: string, failed: string, icon?: LucideIcon, instead?: () => boolean): MenuEntry => ({
     id,
     label,
         icon,
-    onSelect: () => void action.mutateAsync({ work: () => work(hashes), failed }).then(() => toast.success(done), () => undefined),
+    onSelect: () => void action.mutateAsync({ work: () => work(hashes), failed }).then(() => { if (!instead?.()) toast.success(done) }, () => undefined),
   })
   const prompt = (id: string, label: string, kind: BulkPrompt, icon?: LucideIcon): MenuEntry => ({ id, label, icon, onSelect: () => ask(kind) })
   const copy = (id: string, label: string, lines: string[], copiedMessage: string, failedMessage: string, icon?: LucideIcon): MenuEntry => ({
@@ -121,7 +123,7 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
       name: 'Transfer',
       icons: true,
       entries: [
-        { ...run('forceStart', t('Force start'), h => qbitClient.setForceStart(h, !allForced), allForced ? t('Force start off') : t('Force start on'), t('Failed to change force start'), Zap), checked: allForced },
+        { ...run('forceStart', t('Force start'), h => qbitClient.setForceStart(h, !allForced), allForced ? t('Force start off') : t('Force start on'), t('Failed to change force start'), Zap, () => !allForced && warnIfPaused()), checked: allForced },
         // Always asked first: it reads every file again. Without its details, a torrent has no files yet.
         { ...prompt('recheck', t('Recheck'), 'recheck', FileCheck), disabled: !exportable.length },
         // Stopped torrents don't talk to their trackers.

@@ -1,3 +1,4 @@
+import { fromKiB } from './format'
 import { NO_LIMIT, parseShareLimits, type ShareLimitForm } from './shareLimits'
 import { parseTags } from './torrentFilters'
 import { t } from '@/i18n'
@@ -103,7 +104,7 @@ export function buildAddParams(options: AddTorrentOptions, links: string[], sour
     const kib = Number(text)
     if (!Number.isFinite(kib) || kib < 0) return t('Speed limits must be 0 or higher')
     // qBittorrent takes bytes per second, and 0 or less means no limit.
-    params[key] = kib > 0 ? String(Math.round(kib * 1024)) : String(NO_LIMIT)
+    params[key] = kib > 0 ? String(fromKiB(kib)) : String(NO_LIMIT)
   }
 
   if (options.shareLimits.mode !== 'global') {

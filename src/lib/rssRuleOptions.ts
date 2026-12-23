@@ -49,6 +49,8 @@ export function withRuleAdding(rule: RSSRule, adding: RuleAdding): RSSRule {
       // A rule saved before had its location decide this; a set save location means manual mode.
       ...(!rule.torrentParams && rule.savePath && { use_auto_tmm: false }),
       ...params,
+      // qBittorrent ignores the location with automatic management, so entering another turns that off.
+      ...(rule.savePath && rule.torrentParams && rule.savePath !== rule.torrentParams.save_path && { use_auto_tmm: false }),
       category: rule.assignedCategory,
       save_path: rule.savePath,
       tags: parseTags(adding.tags),

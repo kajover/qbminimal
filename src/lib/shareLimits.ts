@@ -77,7 +77,8 @@ function parseLimit(text: string, wholeNumber: boolean, inherited = false): numb
   const trimmed = text.trim()
   if (!trimmed) return inherited ? USE_GLOBAL_LIMIT : NO_LIMIT
   const value = Number(trimmed)
-  if (!Number.isFinite(value) || value < 0 || (wholeNumber && !Number.isInteger(value))) return null
+  // qBittorrent reads more minutes than fit in 32 bits as 0, which is reached at once.
+  if (!Number.isFinite(value) || value < 0 || (wholeNumber && (!Number.isInteger(value) || value >= 2 ** 31))) return null
   return value
 }
 

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/PageHeader'
 import { Card, CardContent } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { usePreferences, useTorrents, useTransferInfo } from '@/hooks/useApi'
+import { usePreferences, useTorrents, useTrackerMap, useTransferInfo } from '@/hooks/useApi'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -110,10 +110,11 @@ export function StatisticsDialog({ open, onOpenChange }: { open: boolean; onOpen
 function Statistics() {
   const { data: state } = useTransferInfo()
   const { data: torrents } = useTorrents()
+  const { data: trackerMap } = useTrackerMap()
   const sessionPaused = state?.session_state === true
   const connection = CONNECTION_LABELS[state?.connection_status ?? '']
 
-  const overview = useMemo(() => (torrents ? torrentOverview(torrents, state?.dl_info_speed ?? 0) : null), [torrents, state?.dl_info_speed])
+  const overview = useMemo(() => (torrents ? torrentOverview(torrents, state?.dl_info_speed ?? 0, trackerMap ?? {}) : null), [torrents, state?.dl_info_speed, trackerMap])
   const allGroups: { title: string; icon: LucideIcon; rows: [string, string][] }[] = state ? [
     {
       title: t('Storage'),

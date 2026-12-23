@@ -8,11 +8,11 @@ import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { getStateLabel, isReannounceable, isStartable, isStoppedState } from '@/lib/torrentState'
-import { useApiFeature, useCategories, useTorrentAction, useTorrents } from '@/hooks/useApi'
+import { useApiFeature, useCategories, useSessionPausedWarning, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
 import { useIncognito } from '@/lib/incognito'
-import { toKiB } from '@/lib/format'
+import { fromKiB, toKiB } from '@/lib/format'
 import { parseTags } from '@/lib/torrentFilters'
 import { toast } from '@/hooks/use-toast'
 import { useFollowedField } from '@/hooks/useFollowedField'
@@ -100,6 +100,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   const stopped = isStoppedState(torrent.state)
   const reannounceable = isReannounceable(torrent.state)
   const action = useTorrentAction()
+  const warnIfPaused = useSessionPausedWarning()
   const { data: categories } = useCategories()
   const canComment = useApiFeature('setComment')
   // The name and comment shown are stand-ins then, and saving them would replace the real ones.
@@ -143,8 +144,9 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       .then(() => { toast.success(t('Queue order changed')) }, () => setSent(null))
   }
 
-  const run = (work: () => Promise<unknown>, done: string, failed: string, after?: () => void) =>
-    action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.() }, () => undefined)
+  // `instead` may say something else than that it's done.
+  const run = (work: () => Promise<unknown>, done: string, failed: string, after?: () => void, instead?: () => boolean) =>
+    action.mutateAsync({ work, failed }).then(() => { if (!instead?.()) toast.success(done); after?.() }, () => undefined)
 
   // Saves what a field holds, which follows the torrent again once that has been fetched anew.
   const saveField = (field: ReturnType<typeof useFollowedField<string>>, work: () => Promise<unknown>, done: string, failed: string) => {
@@ -167,7 +169,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   const flip = (key: Flag, work: (on: boolean) => Promise<unknown>, failed: string) => {
     const on = !isOn(key)
     setSwitched(current => ({ ...current, [key]: on }))
-    void optionAction.mutateAsync({ work: () => work(on), failed }).then(() => toast.success(on ? FLAG_DONE()[key][0] : FLAG_DONE()[key][1]), () => undefined).finally(() => forget(key))
+    void optionAction.mutateAsync({ work: () => work(on), failed }).then(() => { if (!(key === 'force_start' && on && warnIfPaused())) toast.success(on ? FLAG_DONE()[key][0] : FLAG_DONE()[key][1]) }, () => undefined).finally(() => forget(key))
   }
   const [confirmAuto, setConfirmAuto] = useState(false)
 
@@ -184,7 +186,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       toast.success(done)
       return Promise.resolve()
     }
-    return saveField(field, () => set.call(qbitClient, hashes, Math.round(kib * 1024)), done, failed)
+    return saveField(field, () => set.call(qbitClient, hashes, fromKiB(kib)), done, failed)
   }
 
   const saveTags = () => {
@@ -202,7 +204,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Transfer')} first>
       {/* In the same order as the torrent menus: Start, Stop, Force start, Recheck, Reannounce. */}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'))}>
+        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'), undefined, warnIfPaused)}>
           <Play />{t('Start')}
         </Button>
         <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: torrent.name }), t('Failed to pause'))}>

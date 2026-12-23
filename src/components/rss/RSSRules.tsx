@@ -114,7 +114,7 @@ export function RSSRules() {
     }
     const opened = opening.current
     setSaving(true)
-    const def = withRuleAdding({ ...editing.rule, episodeFilter: episodes }, editing.adding)
+    const def = withRuleAdding({ ...editing.rule, savePath: editing.rule.savePath?.trim(), episodeFilter: episodes }, editing.adding)
     try {
       // The rule may have added torrents since the page read it. What it noted about them stays, or
       // it would add the same episodes again.

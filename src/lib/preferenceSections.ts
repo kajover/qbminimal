@@ -25,6 +25,8 @@ const KIB_PER_SECOND = { unit: 'KiB/s', scale: 1024, min: 0 }
 // The values qBittorrent's own settings page accepts. qBittorrent itself takes any number and makes
 // something else of it: Web UI port 70000 becomes 4464, where nobody finds this app.
 const PORT = { min: 0, max: 65535 }
+// qBittorrent takes 0 as no limit here.
+const LIMIT = { accepts: (value: unknown) => Number(value) !== 0, get help() { return t('-1 means no limit.') } }
 const HOUR = { min: 0, max: 23 }
 const MINUTE = { min: 0, max: 59 }
 
@@ -51,9 +53,9 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           bool('file_log_enabled', () => t('Save the log to a file')),
           path('file_log_path', () => t('Log folder'), { dependsOn: 'file_log_enabled' }),
           bool('file_log_backup_enabled', () => t('Back up the log after it reaches'), { dependsOn: 'file_log_enabled' }),
-          int('file_log_max_size', () => t('Maximum log size'), { unit: 'KiB', dependsOn: 'file_log_backup_enabled' }),
+          int('file_log_max_size', () => t('Maximum log size'), { min: 1, max: 1024000, unit: 'KiB', dependsOn: 'file_log_backup_enabled' }),
           bool('file_log_delete_old', () => t('Delete backups older than'), { dependsOn: 'file_log_enabled' }),
-          int('file_log_age', () => t('Backup age'), { dependsOn: 'file_log_delete_old' }),
+          int('file_log_age', () => t('Backup age'), { min: 1, max: 365, dependsOn: 'file_log_delete_old' }),
           select('file_log_age_type', () => t('Backup age unit'), [{ value: 0, get label() { return t('Days') } }, { value: 1, get label() { return t('Months') } }, { value: 2, get label() { return t('Years') } }], { dependsOn: 'file_log_delete_old' }),
         ],
       },
@@ -154,10 +156,10 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
       {
         get title() { return t('Connection limits') },
         prefs: [
-          int('max_connec', () => t('Global maximum connections'), { get help() { return t('-1 means no limit.') } }),
-          int('max_connec_per_torrent', () => t('Maximum connections per torrent')),
-          int('max_uploads', () => t('Global maximum upload slots')),
-          int('max_uploads_per_torrent', () => t('Maximum upload slots per torrent')),
+          int('max_connec', () => t('Global maximum connections'), LIMIT),
+          int('max_connec_per_torrent', () => t('Maximum connections per torrent'), LIMIT),
+          int('max_uploads', () => t('Global maximum upload slots'), LIMIT),
+          int('max_uploads_per_torrent', () => t('Maximum upload slots per torrent'), LIMIT),
         ],
       },
       {
@@ -302,7 +304,8 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
         get title() { return t('Reader') },
         prefs: [
           bool('rss_processing_enabled', () => t('Fetch RSS feeds')),
-          int('rss_refresh_interval', () => t('Refresh every'), { get unit() { return t('minutes') }, dependsOn: 'rss_processing_enabled' }),
+          // At 0, qBittorrent fetches the feeds over and over without a break.
+          int('rss_refresh_interval', () => t('Refresh every'), { min: 1, get unit() { return t('minutes') }, dependsOn: 'rss_processing_enabled' }),
           int('rss_fetch_delay', () => t('Wait between fetches from the same host'), { get unit() { return t('seconds') }, dependsOn: 'rss_processing_enabled' }),
           int('rss_max_articles_per_feed', () => t('Maximum articles per feed'), { dependsOn: 'rss_processing_enabled' }),
         ],

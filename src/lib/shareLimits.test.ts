@@ -71,6 +71,12 @@ describe('parseShareLimits', () => {
     })
   })
 
+  it('refuses more minutes than qBittorrent can hold, which it takes as 0', () => {
+    const form = { mode: 'custom' as const, ratio: '', seedingMinutes: '9999999999', inactiveMinutes: '', action: 'Remove' }
+    expect(parseShareLimits(form)).toBeNull()
+    expect(parseShareLimits({ ...form, seedingMinutes: '2147483647' })?.seedingTimeLimit).toBe(2147483647)
+  })
+
   it('accepts zero', () => {
     expect(parseShareLimits({ ...custom, ratio: '0' })?.ratioLimit).toBe(0)
   })

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '@/i18n'
 import { setCatalogForTests } from '@/i18n'
-import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, percentOf, wholePercent } from './format'
+import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, fromKiB, percentOf, wholePercent } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
   for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
@@ -76,4 +76,9 @@ describe('formatBytes', () => {
     [1000, '1 KB'],
     [999, '999 B'],
   ])('formats %d', (bytes, text) => expect(formatBytes(bytes)).toBe(text))
+})
+
+it('keeps a huge speed limit within what qBittorrent can hold', () => {
+  expect(fromKiB(1.5)).toBe(1536)
+  expect(fromKiB(4194304)).toBe(2147483647)
 })

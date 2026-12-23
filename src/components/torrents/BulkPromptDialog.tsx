@@ -16,7 +16,7 @@ import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { getShareLimitForm, parseShareLimits, type ShareLimitForm, type ShareLimitMode } from '@/lib/shareLimits'
 import { ShareModeOptions } from './ShareLimitsForm'
-import { toKiB } from '@/lib/format'
+import { fromKiB, toKiB } from '@/lib/format'
 import { parseTags } from '@/lib/torrentFilters'
 import type { Torrent } from '@/types'
 import type { BulkPrompt } from './bulkActions'
@@ -166,6 +166,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
   })
   const [limitsDiffer] = useState(!share)
   const pickMode = (mode: string) => setShare(mode ? { ...(share ?? { ratio: '', seedingMinutes: '', inactiveMinutes: '', action: 'Default' }), mode: mode as ShareLimitMode } : null)
+  const removal = share?.action === 'Remove' ? t('Remove the torrent, keep its files') : share?.action === 'RemoveWithContent' ? t('Remove the torrent and delete its files') : null
   const hashes = torrents.map(t => t.hash)
   const count = torrents.length
   const noun = count === 1 ? t('torrent') : t('torrents')
@@ -213,8 +214,8 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         if ((dl !== null && !(dl >= 0)) || (up !== null && !(up >= 0))) return toast.error(t('Enter 0 or a higher number'))
         if (dl === null && up === null) return onClose()
         return apply(async () => {
-          if (dl !== null) await qbitClient.setDownloadLimit(hashes, Math.round(dl * 1024))
-          if (up !== null) await qbitClient.setUploadLimit(hashes, Math.round(up * 1024))
+          if (dl !== null) await qbitClient.setDownloadLimit(hashes, fromKiB(dl))
+          if (up !== null) await qbitClient.setUploadLimit(hashes, fromKiB(up))
         }, t('Speed limits saved'), t('Failed to save speed limits'))
       }
       case 'shareLimits': {
@@ -301,6 +302,8 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
                 <Input aria-label={t('Inactive time (minutes)')} type="number" min={0} step={1} placeholder={t('Inactive minutes')} value={share.inactiveMinutes} onChange={(e) => setShare({ ...share, inactiveMinutes: e.target.value })} />
               </div>
             )}
+            {/* Their shared action isn't chosen here but stays, so one that removes torrents is named. */}
+            {share?.mode === 'custom' && removal && <p role="alert" className="text-xs text-destructive">{t('When a limit is reached')}: {removal}</p>}
           </div>
         )}
         <DialogFooter>

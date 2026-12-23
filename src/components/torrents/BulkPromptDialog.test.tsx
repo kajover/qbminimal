@@ -104,6 +104,11 @@ describe('torrents that differ', () => {
     await waitFor(() => expect(api.setShareLimits).toHaveBeenCalledWith(['a', 'b'], expect.objectContaining({ ratioLimit: -1, inactiveSeedingTimeLimit: -1 })))
   })
 
+  it('says when reaching the limits deletes files', () => {
+    show(differing.map(one => ({ ...one, ratio_limit: 2, seeding_time_limit: -1, inactive_seeding_time_limit: -1, share_limit_action: 'RemoveWithContent' })), 'shareLimits')
+    expect(screen.getByRole('alert')).toHaveTextContent('Remove the torrent and delete its files')
+  })
+
   it('still erases a comment they share', async () => {
     const { apply } = show(differing.map(one => ({ ...one, comment: 'same' })), 'comment')
     await userEvent.clear(screen.getByRole('textbox', { name: 'Comment' }))

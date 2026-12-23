@@ -2,6 +2,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, expect, it, vi } from 'vitest'
+import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { setIncognito } from '@/lib/incognito'
 import type { Torrent } from '@/types'
@@ -118,4 +119,19 @@ it('offers no recheck or reannounce that qBittorrent would ignore', () => {
   expect(screen.getByRole('button', { name: 'Recheck' })).toBeDisabled()
   expect(screen.getByRole('button', { name: 'Reannounce' })).toBeDisabled()
   expect(screen.getByRole('button', { name: 'Reannounce' }).parentElement).toHaveAttribute('title', 'Queued')
+})
+
+it('says that a started torrent waits while all transfers are paused', async () => {
+  vi.spyOn(qbitClient, 'resumeTorrents').mockResolvedValue()
+  vi.spyOn(qbitClient, 'setForceStart').mockResolvedValue()
+  const warning = vi.spyOn(toast, 'warning').mockReturnValue('')
+  const success = vi.spyOn(toast, 'success').mockReturnValue('')
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  client.setQueryData(['torrents', 'maindata'], { rid: 1, torrents: {}, trackers: {}, serverState: { session_state: true } })
+  render(<QueryClientProvider client={client}><TorrentActions torrent={{ ...torrent, state: 'stoppedDL' }} /></QueryClientProvider>)
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+  await waitFor(() => expect(warning).toHaveBeenCalledTimes(1))
+  fireEvent.click(screen.getByRole('button', { name: 'Force start' }))
+  await waitFor(() => expect(warning).toHaveBeenCalledTimes(2))
+  expect(success).not.toHaveBeenCalled()
 })

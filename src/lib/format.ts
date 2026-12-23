@@ -72,3 +72,5 @@ export const formatCount = (count: number) => count.toLocaleString(`${currentLan
 
 // A speed limit in whole KiB/s, for a field. At least 1 for any limit, as 0 means unlimited.
 export const toKiB = (bytes: number) => (bytes > 0 ? String(Math.max(1, Math.round(bytes / 1024))) : '0')
+// Back to the bytes to send. qBittorrent keeps them in 32 bits: a larger limit would start again from 0.
+export const fromKiB = (kib: number) => Math.min(Math.round(kib * 1024), 2 ** 31 - 1)
