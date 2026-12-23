@@ -85,7 +85,9 @@ function hide() {
 
 // The innermost box whose scrollbar strip is under the pointer.
 function stripAt(target: EventTarget | null, x: number, y: number): Active | null {
-  for (let element = target instanceof HTMLElement ? target : null; element; element = element.parentElement) {
+  // From an icon's drawing too, which isn't an HTML element itself.
+  for (let element = target instanceof Element ? target : null; element; element = element.parentElement) {
+    if (!(element instanceof HTMLElement)) continue
     for (const axis of ['y', 'x'] as const) {
       if (!scrollsAlong(element, axis)) continue
       const { track } = layout({ element, axis })

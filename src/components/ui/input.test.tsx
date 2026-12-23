@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { useState } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Input, Textarea } from './input'
@@ -97,4 +97,12 @@ it('leaves the note on a bad number to the browser, as the field has no frame fo
   expect(note('Limit')).toBe(true)
   expect(note('Name')).toBe(false)
   expect(screen.getByRole('alert')).toBeInTheDocument()
+})
+
+it('takes the focus to the first of the fields left empty, and says so there only', () => {
+  const { container } = render(<form><Input aria-label="Username" required /><Input aria-label="Password" type="password" required /></form>)
+  act(() => { container.querySelector('form')!.requestSubmit() })
+  expect(screen.getByLabelText('Username')).toHaveFocus()
+  expect(screen.getAllByRole('alert')).toHaveLength(1)
+  expect(screen.getByLabelText('Username').parentElement).toContainElement(screen.getByRole('alert'))
 })

@@ -1,7 +1,7 @@
 import { ratioValue, percentOf } from './format'
 import { CircleDot, ListOrdered, type LucideIcon } from 'lucide-react'
 import { readStored, writeStored } from '@/lib/storage'
-import { compareText } from '@/lib/collate'
+import { rankTexts } from '@/lib/collate'
 import type { Torrent } from '@/types'
 import { getTrackerHost, parseTags } from './torrentFilters'
 import { getStateLabel } from './torrentState'
@@ -255,20 +255,24 @@ function sortValue(torrent: Torrent, id: ColumnId): number | string {
   }
 }
 
-function compareValues(x: number | string, y: number | string): number {
-  if (typeof x === 'string' || typeof y === 'string') return compareText(String(x), String(y))
-  return x - y
-}
-
-export const compareTorrents = (a: Torrent, b: Torrent, id: ColumnId): number => compareValues(sortValue(a, id), sortValue(b, id))
+// The order of the texts last sorted, kept for the next refresh (rankTexts).
+let nameRanks: ReadonlyMap<string, number> = new Map()
+let valueRanks: ReadonlyMap<string, number> = new Map()
 
 // The list in a column's order, equal values by name so rows don't trade places on each refresh.
 // Each torrent's value is worked out once, not at every comparison: the list is sorted again with
 // every refresh, and a tracker's host or a ratio limit isn't free.
 export function sortTorrents(torrents: readonly Torrent[], id: ColumnId, direction: 'asc' | 'desc'): Torrent[] {
   const sign = direction === 'asc' ? 1 : -1
-  const keyed = torrents.map(torrent => ({ torrent, value: sortValue(torrent, id) }))
-  keyed.sort((a, b) => sign * (compareValues(a.value, b.value) || compareText(a.torrent.name, b.torrent.name)))
+  const values = torrents.map(torrent => sortValue(torrent, id))
+  nameRanks = rankTexts(torrents.map(torrent => torrent.name), nameRanks)
+  const texts = values.filter(value => typeof value === 'string')
+  valueRanks = rankTexts(texts, valueRanks)
+  const keyed = torrents.map((torrent, i) => {
+    const value = values[i]
+    return { torrent, value: typeof value === 'string' ? valueRanks.get(value)! : value, name: nameRanks.get(torrent.name)! }
+  })
+  keyed.sort((a, b) => sign * (a.value - b.value || a.name - b.name))
   return keyed.map(entry => entry.torrent)
 }
 

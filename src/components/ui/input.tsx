@@ -63,8 +63,11 @@ function useFieldExtras<T extends HTMLInputElement | HTMLTextAreaElement>(props:
         props.onChange?.(e)
       },
       onInvalid: (e: React.FormEvent<T>) => {
-        if (!props.ownNote) e.preventDefault()
         const target = e.currentTarget
+        // Every wrong field is told, one after the other. Only the first takes the focus and says why.
+        const first = [...target.form?.elements ?? []].find(field => "validity" in field && !(field as HTMLInputElement).validity.valid)
+        if (!props.ownNote || (first && first !== target)) e.preventDefault()
+        if (first && first !== target) return
         setInvalid(target.validity.valueMissing ? t("Fill in this field") : target.validationMessage)
         target.focus()
         props.onInvalid?.(e)

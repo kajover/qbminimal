@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, TORRENT_FILTER_COLUMNS, compareTorrents, sortTorrents, effectiveRatioLimit, moveColumn, ratioLimitShown, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns } from './torrentColumns'
+import { COLUMN_IDS, DEFAULT_COLUMN_LAYOUT, TORRENT_FILTER_COLUMNS, sortTorrents, effectiveRatioLimit, moveColumn, ratioLimitShown, parseColumnLayout, resizeColumn, toggleColumn, trackerHost, visibleColumns, type ColumnId } from './torrentColumns'
 import type { Torrent } from '@/types'
 
 describe('column layout', () => {
@@ -55,6 +55,8 @@ describe('column layout', () => {
 })
 
 describe('sorting', () => {
+  // Which of the two comes first: below 0 for the first, above for the second.
+  const compareTorrents = (a: Torrent, b: Torrent, id: ColumnId) => (sortTorrents([b, a], id, 'asc')[0] === a ? -1 : 1)
   const t = (fields: Partial<Torrent>) => ({ name: 'a', eta: 0, priority: 0, ...fields }) as Torrent
 
   it('sorts names naturally and numbers by value', () => {
@@ -127,6 +129,14 @@ describe('sorting the list', () => {
     expect(names(sortTorrents(list, 'size', 'asc'))).toEqual(['file 2', 'file 10', 'b', 'A'])
     expect(names(sortTorrents(list, 'size', 'desc'))).toEqual(['A', 'b', 'file 10', 'file 2'])
     expect(names(sortTorrents(list, 'name', 'asc'))).toEqual(['A', 'b', 'file 2', 'file 10'])
+  })
+  it('takes up names that are new, gone or changed since the last time', () => {
+    expect(names(sortTorrents([t('b', 0), t('d', 0)], 'name', 'asc'))).toEqual(['b', 'd'])
+    expect(names(sortTorrents([t('d', 0), t('c', 0), t('b', 0), t('a', 0)], 'name', 'asc'))).toEqual(['a', 'b', 'c', 'd'])
+    expect(names(sortTorrents([t('d', 0), t('b', 0)], 'name', 'desc'))).toEqual(['d', 'b'])
+  })
+  it('keeps the order given for names that differ only in capitals or accents', () => {
+    expect(names(sortTorrents([t('Été', 0), t('ete', 0), t('ETE', 0), t('a', 0)], 'name', 'asc'))).toEqual(['a', 'Été', 'ete', 'ETE'])
   })
   it('sorts trackers by host', () => {
     const list = [t('x', 0, 'https://zeta.org/announce'), t('y', 0, 'udp://alpha.net:80')]
