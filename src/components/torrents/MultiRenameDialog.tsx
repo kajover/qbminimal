@@ -9,7 +9,7 @@ import { useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
-import { planRenames, renameClashes, renameEntries, renameOrder, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
+import { planRenames, hasSlash, renameClashes, renameEntries, renameOrder, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
 import { cn } from '@/lib/utils'
 import type { TorrentFile } from '@/types'
 import { t } from '@/i18n'
@@ -114,7 +114,7 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
               )}
             </div>
           )}
-          {clashes.size > 0 && <p role="alert" className="text-xs text-destructive">{t('Can\'t rename: some names would be empty or the same as another. They are marked in red.')}</p>}
+          {clashes.size > 0 && <p role="alert" className="text-xs text-destructive">{plan.some(hasSlash) ? t('Names can\'t contain / or \\') : t('Can\'t rename: some names would be empty or the same as another. They are marked in red.')}</p>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{t('Cancel')}</Button>
             <Button type="submit" disabled={!plan.length || clashes.size > 0 || action.isPending}><Replace />{plan.length ? t('Rename {count}', { count: plan.length }) : t('Rename')}</Button>

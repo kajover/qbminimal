@@ -404,7 +404,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
       <SidebarHeader
         title={t('Filters')}
         count={torrents.length === 1 && list.matching.length === 1 ? t('1 torrent') : t('{count} torrents', { count: countOfAll(list.matching.length, torrents.length) })}
-        filterButton={<AddFilterButton targets={columnTargets} onChange={list.setColumnFilter} active={list.columnFiltered} />}
+        filterButton={<AddFilterButton targets={columnTargets} filters={list.filters.columns ?? {}} onChange={list.setColumnFilter} active={list.columnFiltered} />}
         sidebarFiltered={list.sidebarFiltered}
         columnFiltered={list.columnFiltered}
         onClearSidebar={list.clearSidebarFilters}

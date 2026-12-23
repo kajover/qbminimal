@@ -229,8 +229,9 @@ function FilterChip({ target, filter, onChange }: { target: FilterTarget; filter
 }
 
 // A funnel button that adds a column filter without the table: pick a column, then set it.
-export function AddFilterButton({ targets, onChange, active }: {
+export function AddFilterButton({ targets, filters, onChange, active }: {
   targets: FilterTarget[]
+  filters: ColumnFilters
   onChange: (id: string, filter: ColumnFilter | null) => void
   // Whether a column filter is on, shown as a dot like the filter button's.
   active?: boolean
@@ -253,7 +254,7 @@ export function AddFilterButton({ targets, onChange, active }: {
           <NativeSelect aria-label={t('Column')} className="h-8" value={target.id} onChange={(e) => setTargetId(e.target.value)}>
             {targets.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
           </NativeSelect>
-          {open && <ColumnFilterEditor key={target.id} target={target} onApply={(next) => { onChange(target.id, next); setOpen(false) }} />}
+          {open && <ColumnFilterEditor key={target.id} target={target} filter={filters[target.id]} onApply={(next) => { onChange(target.id, next); setOpen(false) }} />}
         </div>
       </PopoverContent>
     </Popover>

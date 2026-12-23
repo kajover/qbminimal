@@ -56,3 +56,10 @@ describe('multi-rename', () => {
     expect(planRenames(renameEntries(files), options({ search: '(', useRegex: true }))).toEqual([])
   })
 })
+
+it('refuses names with a slash, which would move the files', () => {
+  const entries = renameEntries(['ACDC 1.mp3', 'other.mp3'])
+  const plan = planRenames(entries, options({ search: 'ACDC', replacement: 'AC/DC' }))
+  expect(plan).toHaveLength(1)
+  expect([...renameClashes(entries, plan)]).toEqual(['ACDC 1.mp3'])
+})

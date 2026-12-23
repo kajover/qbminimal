@@ -90,8 +90,11 @@ export function parseScheduleFields(fields: ScheduleFields, withFiles: boolean):
   const days = read(fields.days)
   const ratio = read(fields.ratio)
   if (days === undefined || ratio === undefined || (days === null && ratio === null)) return null
-  // qBittorrent counts seeding time in whole minutes.
-  return { seedingMinutes: days === null ? null : Math.round(days * 1440), ratio, withFiles }
+  // qBittorrent counts seeding time in whole minutes. It reads more than fit in 32 bits as 0, and
+  // would delete at once.
+  const seedingMinutes = days === null ? null : Math.round(days * 1440)
+  if (seedingMinutes !== null && seedingMinutes >= 2 ** 31) return null
+  return { seedingMinutes, ratio, withFiles }
 }
 
 // Four decimals, so the minutes come back the same.

@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import { fromDateInput, type ColumnFilter } from '@/lib/columnFilters'
-import { ColumnFilterButton, SidebarFilterButton } from './ColumnFilters'
+import { AddFilterButton, ColumnFilterButton, SidebarFilterButton } from './ColumnFilters'
 
 const pick = (from: string, to: string) => {
   const onChange = vi.fn()
@@ -67,4 +67,15 @@ it('keeps a finger held in the popup from the title below it', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Filter Status' }))
   fireEvent.pointerDown(await screen.findByLabelText('Inside'), { pointerType: 'touch' })
   expect(below).not.toHaveBeenCalled()
+})
+
+it('starts from the filter a column has when it is picked in the sidebar', () => {
+  const onChange = vi.fn()
+  const state = { id: 'state', label: 'State', kind: 'set' as const, options: () => [{ value: 'a', count: 3 }, { value: 'b', count: 1 }] }
+  render(<AddFilterButton targets={[state]} filters={{ state: { type: 'set', values: ['a'] } }} onChange={onChange} active />)
+  fireEvent.click(screen.getByRole('button', { name: /^Column filter/ }))
+  expect(screen.getAllByRole('checkbox').map(box => box.getAttribute('aria-checked'))).toEqual(['true', 'false'])
+  fireEvent.click(screen.getAllByRole('checkbox')[1])
+  fireEvent.click(screen.getByRole('button', { name: 'Apply' }))
+  expect(onChange).toHaveBeenCalledWith('state', { type: 'set', values: ['a', 'b'] })
 })

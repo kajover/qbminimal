@@ -124,7 +124,10 @@ export function planRenames(entries: RenameEntry[], options: RenameOptions): Pla
   return planned
 }
 
-// The planned renames that can't be made: two names in one folder would be the same, one is
+// A slash would move the file into another folder.
+export const hasSlash = (entry: PlannedRename) => /[/\\]/.test(entry.newName)
+
+// The planned renames that can't be made: a name has a slash, two names in one folder would be the same, one is
 // empty, or files swap names, as each would need the other's name first.
 // qBittorrent refuses those, after making the renames before them.
 export function renameClashes(entries: RenameEntry[], plan: PlannedRename[]): Set<string> {
@@ -144,7 +147,7 @@ export function renameClashes(entries: RenameEntry[], plan: PlannedRename[]): Se
     }
     return path === entry.path
   }
-  return new Set(plan.filter(entry => !entry.newName.trim() || inCircle(entry) || counts.get(entry.newPath)! > 1).map(entry => entry.path))
+  return new Set(plan.filter(entry => !entry.newName.trim() || hasSlash(entry) || inCircle(entry) || counts.get(entry.newPath)! > 1).map(entry => entry.path))
 }
 
 // The order to make them in. Deepest first, so a folder is renamed after what's in it, whose paths

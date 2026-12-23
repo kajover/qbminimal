@@ -128,7 +128,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
       <SidebarHeader
         title={t('Filters')}
         count={foundCount === 1 && shownCount === 1 ? t('1 result') : t('{count} results', { count: countOfAll(shownCount, foundCount) })}
-        filterButton={<AddFilterButton targets={targets} onChange={onFilterChange} active={activeCount(filters) > 0} />}
+        filterButton={<AddFilterButton targets={targets} filters={filters} onChange={onFilterChange} active={activeCount(filters) > 0} />}
         sidebarFiltered={sidebarFiltered}
         columnFiltered={columnFiltered}
         // Another category searches again, so only when one was picked.
