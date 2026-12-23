@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { copyAndSay } from '@/components/CopyButton'
 import { CheckCheck, Clock, Copy, Folder, FolderInput, Link, MoreVertical, Pencil, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -100,9 +101,9 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
   )
 
   const note = (text: string) => <p className="py-8 text-center text-sm text-muted-foreground">{text}</p>
-  const needle = search.trim().toLowerCase()
+  const needle = foldCase(search.trim())
   if (needle) {
-    const found = feeds.filter(feed => feed.title.toLowerCase().includes(needle) || feed.url.toLowerCase().includes(needle))
+    const found = feeds.filter(feed => foldCase(feed.title).includes(needle) || feed.url.toLowerCase().includes(needle))
     return found.length ? <ul className="divide-y">{found.map(feed => feedRow(feed, 0))}</ul> : note(t('No matching entries'))
   }
   return <ul className="divide-y">{level('', 0)}</ul>

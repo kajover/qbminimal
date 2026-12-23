@@ -218,7 +218,11 @@ class QbitClient {
   // Web API 2.15.2 and newer: bytes free on the drive holding `path`.
   getFreeSpaceAtPath = async (path: string) => Number(await this.get<number | string>('app/getFreeSpaceAtPath', { path }))
   getCookies = () => this.get<Cookie[]>('app/cookies')
-  setCookies = (cookies: Cookie[]) => this.post('app/setCookies', { cookies: JSON.stringify(cookies) })
+  // A cookie that lasts until qBittorrent closes is listed with -1 (or 0) for its date. Sent back like
+  // that it would count as expired and no longer be used, so it goes without one.
+  setCookies = (cookies: Cookie[]) => this.post('app/setCookies', {
+    cookies: JSON.stringify(cookies.map(({ expirationDate, ...cookie }) => (expirationDate > 0 ? { ...cookie, expirationDate } : cookie))),
+  })
   rotateApiKey = async () => (await this.post<{ apiKey?: string }>('app/rotateAPIKey'))?.apiKey ?? ''
   deleteApiKey = () => this.post('app/deleteAPIKey')
   getNetworkInterfaces = () => this.get<{ name: string; value: string }[]>('app/networkInterfaceList')

@@ -19,7 +19,7 @@ import { describeAddResult } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
 import { activeCount, withFilter, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
 import { searchFilterTargets } from '@/lib/searchFilters'
-import type { SavedSearch } from '@/lib/searchPatterns'
+import { readSavedSearches, type SavedSearch } from '@/lib/searchPatterns'
 import { readStored, writeStored } from '@/lib/storage'
 import type { SearchResult } from '@/types'
 import { AddResultsDialog } from './AddResultsDialog'
@@ -116,7 +116,11 @@ export function SearchView() {
     event.preventDefault()
     // The same button stops a running search, and ignores a click that lands just after it ended.
     if (search.running) void search.cancel()
-    else if (pattern.trim() && !search.justEnded()) void search.start(pattern.trim(), 'enabled', category)
+    else if (pattern.trim() && !search.justEnded()) {
+      void search.start(pattern.trim(), 'enabled', category)
+      // A touchscreen's keyboard would cover half of the results.
+      if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('search-pattern')?.blur()
+    }
   }
 
   // A category is searched in, so picking one runs the search shown again with it.
@@ -133,6 +137,14 @@ export function SearchView() {
     setPattern(saved.pattern)
     setCategory(saved.category)
     return search.start(saved.pattern, 'enabled', saved.category)
+  }
+  // Its text and category show in the form and sidebar, as picking a category searches for that text again.
+  // One started in another browser has a text that isn't known here.
+  const openSaved = (id: number, running: boolean) => {
+    const saved = readSavedSearches()[id]
+    setPattern(saved?.pattern ?? '')
+    setCategory(saved?.category ?? 'all')
+    search.open(id, running)
   }
   const targets = useMemo(() => searchFilterTargets(search.results), [search.results])
   const pluginCounts = useMemo(() => {
@@ -211,7 +223,7 @@ export function SearchView() {
     <SearchSidebar
       activeId={search.jobId}
       running={search.running}
-      onOpen={(id, running) => search.open(id, running)}
+      onOpen={openSaved}
       onRun={runAgain}
       onStop={(id) => void (id === search.jobId ? search.cancel() : qbitClient.stopSearch(id).then(() => queryClient.invalidateQueries({ queryKey: ['search', 'status'] }), () => toast.error(t('Couldn\'t stop the search in qBittorrent'))))}
       onCleared={search.close}

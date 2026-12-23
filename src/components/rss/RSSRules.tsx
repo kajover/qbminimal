@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Download, Plus, Save, Trash2, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -145,8 +146,8 @@ export function RSSRules() {
     }
   }
 
-  const needle = search.trim().toLowerCase()
-  const shownRules = Object.entries(rules ?? {}).filter(([name, rule]) => !needle || name.toLowerCase().includes(needle) || rule.mustContain?.toLowerCase().includes(needle))
+  const needle = foldCase(search.trim())
+  const shownRules = Object.entries(rules ?? {}).filter(([name, rule]) => !needle || foldCase(name).includes(needle) || foldCase(rule.mustContain ?? '').includes(needle))
 
   return (
     // The page's rules section: a toolbar and the list, as on the Logs page.

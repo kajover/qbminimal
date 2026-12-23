@@ -1,7 +1,8 @@
+import { foldCase } from '@/lib/collate'
 import type { SearchResult, Torrent } from '@/types'
 import { magnetHash } from './addTorrent'
 
-const nameKey = (name: string) => name.trim().toLowerCase()
+const nameKey = (name: string) => foldCase(name.trim())
 
 // Whether a search result is a torrent already in the list: by the hash in its magnet link, or
 // else, for a link to a .torrent file, by the same name.

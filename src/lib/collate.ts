@@ -6,3 +6,7 @@
 export const compareText = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare
 // Numbers by value, letters exactly.
 export const compareNumbered = new Intl.Collator(undefined, { numeric: true }).compare
+
+// Text to search in or for: in lower case, and with letters such as ü as one character. Names made on
+// a Mac can have them as two (u and its dots), which typing ü wouldn't find.
+export const foldCase = (text: string) => text.normalize('NFC').toLowerCase()

@@ -141,7 +141,7 @@ export function useSearchJob() {
   // it ends; another search left running carries on in qBittorrent meanwhile.
   const open = (id: number, running = false) => {
     const saved = readSavedSearches()[id]
-    setJob({ id, running, startedAt: startTimes.get(id) ?? Date.now() }, saved && { pattern: saved.pattern, category: saved.category })
+    setJob({ id, running, startedAt: startTimes.get(id) ?? Date.now() }, { pattern: saved?.pattern ?? '', category: saved?.category ?? 'all' })
   }
   // Clears the results, for when their search was deleted or the Clear button was used.
   // With the ids deleted, only if the search shown is one of them: another may have been started since.

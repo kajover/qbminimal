@@ -16,6 +16,13 @@ export const withKeys = (label: string, keys: string) => `${label} (${keys})`
 // The keys that go to a page: G, then its place in the menu.
 export const pageKeys = (place: number) => `G ${place}`
 
+// The key pressed, as the shortcuts name it. A keyboard of another script (Russian, Greek, Arabic) types
+// its own letters and digits, so there it's the Latin one on the same key.
+export function pressedKey({ key, code }: { key: string; code: string }): string {
+  const latin = /^(?:Key|Digit)(\w)$/.exec(code)?.[1]
+  return (latin && key.length === 1 && key > '\u036f' ? latin : key).toLowerCase()
+}
+
 // Ctrl or ⌘ and Enter in a text box sends its form, where Enter alone starts a new line.
 export function submitOnModEnter(event: { key: string; ctrlKey: boolean; metaKey: boolean; preventDefault: () => void; currentTarget: { form: HTMLFormElement | null } }) {
   if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return

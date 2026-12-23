@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Filter, ListFilter, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -75,7 +76,7 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
   }
 
   const units = UNITS[kind]
-  const shownOptions = search.trim() ? options.filter(o => valueLabel(o.value).toLowerCase().includes(search.trim().toLowerCase())) : options
+  const shownOptions = search.trim() ? options.filter(o => foldCase(valueLabel(o.value)).includes(foldCase(search.trim()))) : options
   const rangeInput = (value: string, set: (value: string) => void, label: string, inputId: string) => (
     <div className="grid min-w-0 flex-1 gap-1">
       <Label htmlFor={inputId} className="text-xs text-muted-foreground">{label}</Label>

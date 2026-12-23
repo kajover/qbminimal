@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { readStored, writeStored } from './storage'
 import { formatBytes } from './format'
 import { t } from '@/i18n'
@@ -64,8 +65,8 @@ export const isActive = (filter: ColumnFilter | undefined): filter is ColumnFilt
 export function matchesFilter(value: number | string | string[], filter: ColumnFilter): boolean {
   switch (filter.type) {
     case 'text': {
-      const text = (Array.isArray(value) ? value.join(', ') : String(value)).toLowerCase()
-      const wanted = filter.value.trim().toLowerCase()
+      const text = foldCase(Array.isArray(value) ? value.join(', ') : String(value))
+      const wanted = foldCase(filter.value.trim())
       switch (filter.op) {
         case 'contains': return text.includes(wanted)
         case 'excludes': return !text.includes(wanted)

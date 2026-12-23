@@ -71,3 +71,17 @@ it('keeps a cookie typed while the ones before it are saved', async () => {
   await waitFor(() => expect(setCookies).toHaveBeenCalledTimes(2))
   expect(setCookies.mock.calls[1][0].map(cookie => cookie.name).sort()).toEqual(['first', 'two'])
 })
+
+it('shows no date for a cookie of this session, and an emptied date makes one', async () => {
+  const cookie = { name: 'a', domain: 'a.test', path: '/', value: '1' }
+  vi.spyOn(qbitClient, 'getCookies').mockResolvedValue([{ ...cookie, expirationDate: -1 }, { ...cookie, name: 'b', expirationDate: 2_000_000_000 }])
+  const setCookies = vi.spyOn(qbitClient, 'setCookies').mockResolvedValue(undefined)
+  render(<QueryClientProvider client={new QueryClient()}><CookiesEditor /></QueryClientProvider>)
+  const [session, dated] = await screen.findAllByLabelText('Cookie expiry date')
+  expect(session).toHaveValue('')
+  expect(dated).toHaveValue('2033-05-18')
+  fireEvent.change(dated, { target: { value: '' } })
+  expect(dated).toHaveValue('')
+  fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
+  await waitFor(() => expect(setCookies).toHaveBeenLastCalledWith([expect.objectContaining({ name: 'a', expirationDate: -1 }), expect.objectContaining({ name: 'b', expirationDate: -1 })]))
+})

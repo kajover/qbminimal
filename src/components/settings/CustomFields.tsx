@@ -213,8 +213,10 @@ export function TrackerUrlList({ value }: { value: unknown }) {
   return list ? <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-all rounded-md bg-muted p-2 text-xs">{list}</pre> : <p className="text-xs text-muted-foreground">{t('Nothing downloaded yet')}</p>
 }
 
-// An expiry out of a date's range shows an empty field instead of breaking the page.
+// An expiry out of a date's range shows an empty field instead of breaking the page, as does a cookie
+// that lasts until qBittorrent closes (-1).
 const dateOf = (seconds: number) => {
+  if (seconds <= 0) return ''
   const date = new Date(seconds * 1000)
   return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
 }
@@ -288,7 +290,7 @@ export function CookiesEditor() {
             aria-label={t('Cookie expiry date')}
             type="date"
             value={dateOf(row.expirationDate)}
-            onChange={(e) => update(i, { expirationDate: Math.floor(new Date(e.target.value).getTime() / 1000) || row.expirationDate })}
+            onChange={(e) => update(i, { expirationDate: Math.floor(new Date(e.target.value).getTime() / 1000) || -1 })}
             className="h-8 text-sm"
           />
           <Button type="button" size="sm" variant="ghost" onClick={() => setRows(rows.filter((_, j) => j !== i))}><Trash2 />{t('Remove')}</Button>

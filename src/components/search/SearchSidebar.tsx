@@ -86,9 +86,10 @@ export function SearchSidebar(props: SearchSidebarProps) {
   const clear = async (keepShown = false) => {
     const ids = searches.map(search => search.id).filter(id => !keepShown || id !== activeId)
     const outcomes = await Promise.allSettled(ids.map(id => qbitClient.deleteSearch(id)))
-    forgetSearches(ids.filter((_, i) => outcomes[i].status === 'fulfilled'))
+    const deleted = ids.filter((_, i) => outcomes[i].status === 'fulfilled')
+    forgetSearches(deleted)
     void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
-    onCleared(ids)
+    onCleared(deleted)
     if (outcomes.some(outcome => outcome.status === 'rejected')) toast.error(t('Couldn\'t delete every search'))
   }
   const matchingSearches = matching('saved', [...searches].reverse(), search => name(search.id))

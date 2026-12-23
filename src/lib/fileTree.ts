@@ -1,4 +1,4 @@
-import { compareNumbered } from '@/lib/collate'
+import { compareNumbered, foldCase } from '@/lib/collate'
 import type { TorrentFile } from '@/types'
 
 export interface FileTreeFolder {
@@ -96,10 +96,10 @@ export function sortFileTree(nodes: FileTreeNode[], field: FileSortField, descen
 // Only the files whose path holds the text, with the folders leading to them; a folder whose own
 // name matches keeps everything inside it.
 export function filterFileTree(nodes: FileTreeNode[], text: string): FileTreeNode[] {
-  const wanted = text.trim().toLowerCase()
+  const wanted = foldCase(text.trim())
   if (!wanted) return nodes
   return nodes.flatMap((node): FileTreeNode[] => {
-    if (node.name.toLowerCase().includes(wanted)) return [node]
+    if (foldCase(node.name).includes(wanted)) return [node]
     if (node.kind === 'file') return []
     const children = filterFileTree(node.children, wanted)
     return children.length ? [{ ...node, children }] : []

@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import type { Torrent } from '@/types'
 import type { ColumnFilters } from './columnFilters'
 import { t } from '@/i18n'
@@ -222,7 +223,7 @@ function hostsByHash(trackerHosts: Map<string, Set<string>>) {
 }
 
 // Dots, underscores, dashes and brackets count as spaces, so "breaking bad" finds Breaking.Bad.
-const words = (text: string) => text.toLowerCase().replace(/[._\-()[\]{}]+/g, ' ').split(/\s+/).filter(Boolean)
+const words = (text: string) => foldCase(text).replace(/[._\-()[\]{}]+/g, ' ').split(/\s+/).filter(Boolean)
 
 // Each value's words, kept: names, categories, tags and hosts come again with every refresh. Let
 // go when it grows past what any list needs, so renamed torrents don't pile up.
@@ -267,10 +268,10 @@ export function searchMatcher(search: string): ((value: string) => boolean) | nu
   const text = search.trim()
   if (!text) return null
   if (/[*?]/.test(text)) {
-    const pattern = globToRegExp(text)
+    const pattern = globToRegExp(text.normalize('NFC'))
     // Also what holds the text as it is, so a pasted name with a ? or [ ] of its own is found.
-    const plain = text.toLowerCase()
-    return value => !!pattern?.test(value) || value.toLowerCase().includes(plain)
+    const plain = foldCase(text)
+    return value => !!pattern?.test(value.normalize('NFC')) || foldCase(value).includes(plain)
   }
   const wanted = words(text)
   return value => {

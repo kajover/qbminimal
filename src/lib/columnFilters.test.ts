@@ -59,3 +59,8 @@ describe('column filters', () => {
     expect(fromDateInput('13.11.2026')).toBeUndefined()
   })
 })
+
+it('filters text with letters written as two characters', () => {
+  expect(matchesFilter('Mu\u0308ller.mkv', { type: 'text', op: 'contains', value: 'müller' })).toBe(true)
+  expect(matchesFilter('Mu\u0308ller.mkv', { type: 'text', op: 'excludes', value: 'müller' })).toBe(false)
+})

@@ -168,3 +168,9 @@ it('counts tags and categories named like an object\'s own fields', () => {
   expect(counts.category.toString).toBe(1)
   expect(counts.tag.valueOf).toBeUndefined()
 })
+
+it('finds letters written as two characters, as names made on a Mac have them', () => {
+  expect(searchMatcher('müller')!('Mu\u0308ller.mkv')).toBe(true)
+  expect(searchMatcher('mü*')!('Mu\u0308ller.mkv')).toBe(true)
+  expect(searchMatcher('Mu\u0308ller')!('Müller.mkv')).toBe(true)
+})

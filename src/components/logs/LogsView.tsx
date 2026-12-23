@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { ChevronDown, Download, ListFilter, Settings, X } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
@@ -313,8 +314,8 @@ export function LogsView() {
 
   // Both logs in one list, newest first. The peer log is searched by address and reason.
   const rows = useMemo<LogRow[]>(() => {
-    const needle = search.trim().toLowerCase()
-    const matches = (text: string) => !needle || text.toLowerCase().includes(needle)
+    const needle = foldCase(search.trim())
+    const matches = (text: string) => !needle || foldCase(text).includes(needle)
     const shownLevels = new Set<string>(LEVELS.filter(level => shown[level.key]).map(level => level.key))
     const hiddenSet = new Set(hidden)
     const all = mainRows.filter(row => shownLevels.has(row.level) && !hiddenSet.has(row.hideKey!) && matches(row.message))

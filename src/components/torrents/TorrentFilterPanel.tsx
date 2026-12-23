@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
 import { FilterItem, NothingMatches, Section, countOfAll, SidebarHeader } from '@/components/FilterSidebarParts'
@@ -352,8 +353,8 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
     list.changeFilters(now => values.reduce((current, value) => renameChoice(current, key, value, null), now))
   }
   // The quick search narrows the views by name too.
-  const query = list.query.trim().toLowerCase()
-  const shownViews = matching('views', query ? views.filter(view => view.name.toLowerCase().includes(query)) : views, view => view.name)
+  const query = foldCase(list.query.trim())
+  const shownViews = matching('views', query ? views.filter(view => foldCase(view.name).includes(query)) : views, view => view.name)
   // From the stored views: another tab may have changed them since this one opened.
   const changeViews = (change: (views: FilterView[]) => FilterView[]) => {
     const next = change(loadFilterViews())

@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useState, type FormEvent } from 'react'
 import { changeTags, typedTags } from '@/lib/tagChanges'
 import { Check, FileCheck, Folder, Plus, Power, Tag as TagIcon } from 'lucide-react'
@@ -56,7 +57,7 @@ function PickList({ options, picked, mixed = [], multiple, onPick, query, onQuer
   counts?: ReadonlyMap<string, number>
 }) {
   const wanted = query.trim()
-  const shown = options.filter(option => option.label.toLowerCase().includes(wanted.toLowerCase()))
+  const shown = options.filter(option => foldCase(option.label).includes(foldCase(wanted)))
   const canCreate = createLabel && wanted && !options.some(option => same(option.value, wanted)) && !picked.some(value => same(value, wanted))
   return (
     <div className="space-y-2">
@@ -170,7 +171,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         // Enter in the search field takes the one match, or the name typed.
         const names = Object.keys(categories ?? {})
         const wanted = query.trim()
-        const matches = names.filter(name => name.toLowerCase().includes(wanted.toLowerCase()))
+        const matches = names.filter(name => foldCase(name).includes(foldCase(wanted)))
         const category = wanted ? names.find(name => same(name, wanted)) ?? (matches.length === 1 ? matches[0] : wanted) : picked[0] ?? ''
         const isNew = category !== '' && !names.includes(category)
         return apply(async () => {

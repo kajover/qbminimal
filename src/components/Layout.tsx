@@ -1,4 +1,3 @@
-import { KEY_TAKING_LAYERS } from '@/hooks/useListShortcuts'
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -9,6 +8,7 @@ import { DropOverlay } from '@/components/DropOverlay'
 import { TabSpeeds } from '@/components/TabSpeeds'
 import { GlobalSpeeds } from '@/components/GlobalSpeeds'
 import { EXTRA_PAGES, MAIN_PAGES, MENU_PAGES, type PageId } from '@/components/navigation'
+import { usePageKeys } from '@/components/pageKeys'
 import { StatusDots } from '@/components/StatusDots'
 import { ProgressRing } from '@/components/ProgressRing'
 import { installLabel, useInstallState } from '@/lib/updateInstall'
@@ -244,46 +244,6 @@ function useSidebar() {
 
 // The statistics open over the page from the speeds in the header, loaded when first asked for.
 const StatisticsDialog = lazy(() => import('@/components/torrents/TorrentStats').then(m => ({ default: m.StatisticsDialog })))
-
-// G and then a page's number, 1 to 7 in the menu's order, goes to that page. Not while typing or
-// with a window or menu open.
-// The same letters on every page: S goes to the page's search field, N adds, F shows or hides the
-// filters, V switches the view. A page marks what each letter works with `data-key`, and the first
-// one in view is used. The torrent list handles its own, with more to do.
-function pressPageKey(key: string, event: KeyboardEvent) {
-  if (!/^[snfv]$/.test(key)) return
-  const target = [...document.querySelectorAll<HTMLElement>(`[data-key="${key}"]`)].find(element => element.getClientRects().length > 0)
-  if (!target) return
-  event.preventDefault()
-  if (target.matches('input, textarea')) target.focus()
-  else target.click()
-}
-
-function usePageKeys(onNavigate: (page: PageId) => void) {
-  const navigate = useRef(onNavigate)
-  useEffect(() => { navigate.current = onNavigate })
-  useEffect(() => {
-    let armed = 0
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement
-      if (event.metaKey || event.ctrlKey || event.altKey || target.closest?.('input, textarea, select, [contenteditable="true"]') || document.querySelector(KEY_TAKING_LAYERS)) return
-      const key = event.key.toLowerCase()
-      if (armed && Date.now() - armed < 1500 && /^[1-9]$/.test(key)) {
-        const next = MENU_PAGES[Number(key) - 1]
-        armed = 0
-        if (next) {
-          event.preventDefault()
-          navigate.current(next.id)
-        }
-      } else {
-        armed = key === 'g' && !event.shiftKey ? Date.now() : 0
-        if (!armed && !event.shiftKey && !event.defaultPrevented) pressPageKey(key, event)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-}
 
 export function Layout({ page, shownPage = page, onNavigate, children }: LayoutProps) {
   const { signOut } = useSession()

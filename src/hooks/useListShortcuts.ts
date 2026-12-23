@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { pressedKey } from '@/lib/shortcutKeys'
 
 // Dialogs and menus that take the keys while open. Not the torrent details on phones and tablets
 // (data-keeps-swipes): they leave the list usable, as the details panel on desktop does.
@@ -47,7 +48,7 @@ export function useListShortcuts(keys: ListShortcuts) {
       // Actions on the selection take Option or Alt, so no key alone runs one by accident. Read
       // by the key's place, as Option with a letter types another character on a Mac.
       const alt = event.altKey && !mod && !event.shiftKey && keys.hasSelection
-      const key = event.key.toLowerCase()
+      const key = pressedKey(event)
       const take = (run: () => void) => { event.preventDefault(); run() }
       if (mod && key === 'a') take(event.shiftKey ? keys.selectNone : keys.selectAll)
       else if (mod && key === 'i') take(keys.invertSelection)

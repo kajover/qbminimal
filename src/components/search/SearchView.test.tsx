@@ -219,6 +219,24 @@ describe('search', () => {
     expect(api.stopSearch).toHaveBeenCalledWith(3)
   })
 
+  it('shows the text and category of a saved search opened, and searches for it again in another category', async () => {
+    localStorage.setItem('qbminimal.keepSearches', 'on')
+    localStorage.setItem('qbminimal.searchPatterns', JSON.stringify({ 3: { pattern: 'debian', plugins: 'enabled', category: 'all' } }))
+    api.state.nextId = 5
+    api.state.searches = [{ id: 3, status: 'Stopped', total: 2 }, { id: 4, status: 'Stopped', total: 2 }]
+    renderView()
+    await userEvent.type(field(), 'ubuntu')
+    const sidebar = screen.getByRole('complementary', { name: 'Filters' })
+    await userEvent.click(await within(sidebar).findByRole('button', { name: /^debian/ }))
+    expect(field()).toHaveValue('debian')
+    await userEvent.click(within(sidebar).getByRole('button', { name: /^Categories/, expanded: false }))
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /^Movies/ }))
+    await waitFor(() => expect(api.startSearch).toHaveBeenCalledWith('debian', 'enabled', 'movies'))
+    // One from another browser, whose text isn't known here.
+    await userEvent.click(await within(sidebar).findByRole('button', { name: /^Search 4/ }))
+    expect(field()).toHaveValue('')
+  })
+
   it('lists the latest ten searches, and more on request', async () => {
     localStorage.setItem('qbminimal.keepSearches', 'on')
     api.state.searches = Array.from({ length: 12 }, (_, i) => ({ id: i + 1, status: 'Stopped', total: 1 }))
@@ -245,6 +263,35 @@ describe('search', () => {
     await userEvent.click(await screen.findByRole('switch', { name: 'Keep past searches' }))
     await waitFor(() => expect(api.deleteSearch).toHaveBeenCalledTimes(2))
     expect(localStorage.getItem('qbminimal.keepSearches')).toBeNull()
+  })
+
+  it('keeps showing a search that could not be deleted', async () => {
+    localStorage.setItem('qbminimal.keepSearches', 'on')
+    api.state.searches = [{ id: 3, status: 'Stopped', total: 2 }]
+    renderView()
+    const sidebar = screen.getByRole('complementary', { name: 'Filters' })
+    await userEvent.click(await within(sidebar).findByRole('button', { name: /^Search 3/ }))
+    await screen.findAllByText('ubuntu-desktop.iso')
+    api.deleteSearch.mockRejectedValueOnce(new Error('gone'))
+    await userEvent.click(within(sidebar).getByRole('button', { name: 'Saved search settings' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete every search' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete all' }))
+    await waitFor(() => expect(api.deleteSearch).toHaveBeenCalledWith(3))
+    await new Promise(resolve => setTimeout(resolve, 50))
+    expect(screen.getAllByText('ubuntu-desktop.iso').length).toBeGreaterThan(0)
+  })
+
+  it('closes the keyboard of a touchscreen once a search starts, and keeps the field focused elsewhere', async () => {
+    renderView()
+    await userEvent.type(field(), 'ubuntu{Enter}')
+    expect(field()).toHaveFocus()
+    const touch = vi.spyOn(window, 'matchMedia').mockImplementation(query => ({ matches: query === '(pointer: coarse)', addEventListener: () => {}, removeEventListener: () => {} }) as unknown as MediaQueryList)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument())
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    await userEvent.type(field(), ' server{Enter}')
+    expect(api.startSearch).toHaveBeenLastCalledWith('ubuntu server', 'enabled', 'all')
+    expect(field()).not.toHaveFocus()
+    touch.mockRestore()
   })
 
   it('asks for text instead of starting an empty search', async () => {

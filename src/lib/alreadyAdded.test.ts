@@ -14,3 +14,7 @@ describe('already added', () => {
     expect(added(result('https://example.org/2.torrent', 'Debian'))).toBe(false)
   })
 })
+
+it('knows a name with letters written as two characters', () => {
+  expect(addedMatcher([{ hash: 'a', name: 'Mu\u0308ller.mkv' } as Torrent])({ fileName: 'Müller.mkv', fileUrl: 'https://a.test/1.torrent' } as SearchResult)).toBe(true)
+})

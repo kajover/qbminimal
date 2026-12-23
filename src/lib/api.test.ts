@@ -90,3 +90,11 @@ it('shows no web page as the reason a request failed', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response('\n<!DOCTYPE html><html><body>504</body></html>', { status: 504 })))
   await expect(qbitClient.getTags()).rejects.toThrow('qBittorrent answered with status 504')
 })
+
+it('sends a cookie for this session without a date, which would make it an expired one', async () => {
+  let sent = ''
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => { sent = new URLSearchParams(String(init.body)).get('cookies')!; return new Response('') }))
+  const cookie = { name: 'a', domain: 'x.test', path: '/', value: '1' }
+  await qbitClient.setCookies([{ ...cookie, expirationDate: -1 }, { ...cookie, expirationDate: 0 }, { ...cookie, expirationDate: 2_000_000_000 }])
+  expect(JSON.parse(sent)).toEqual([cookie, cookie, { ...cookie, expirationDate: 2_000_000_000 }])
+})

@@ -25,3 +25,9 @@ it('asks again within the hour after a check that failed, not only 12 hours late
   expect(checkForUpdatesIfDue(getUpdateState().lastChecked + HOUR)).toBe(false)
   expect(checkForUpdatesIfDue(getUpdateState().lastChecked + 12 * HOUR)).toBe(true)
 })
+
+it('asks again when the last check seems to be in the future, as after the clock was wrong', async () => {
+  const { checkForUpdates, checkForUpdatesIfDue, getUpdateState } = await import('./updateNotice')
+  await checkForUpdates()
+  expect(checkForUpdatesIfDue(getUpdateState().lastChecked - 24 * HOUR)).toBe(true)
+})

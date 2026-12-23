@@ -106,3 +106,8 @@ it('keeps folders of the same name in different places apart, and handles very m
   expect(root.indexes).toHaveLength(200_000)
   expect(root.children.map(node => (node as FileTreeFolder).children.map(child => child.path))).toEqual([['Root/A/Extras'], ['Root/B/Extras']])
 })
+
+it('finds files whose names have letters written as two characters', () => {
+  const tree = buildFileTree([{ index: 0, name: 'Mu\u0308ller.mkv', size: 1, progress: 0, priority: 1 } as TorrentFile])
+  expect(filterFileTree(tree, 'müller')).toHaveLength(1)
+})

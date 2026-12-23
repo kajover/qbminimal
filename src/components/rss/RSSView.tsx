@@ -1,3 +1,4 @@
+import { foldCase } from '@/lib/collate'
 import { useState } from 'react'
 import { SectionNav } from '@/components/SectionNav'
 import { CheckCheck, FolderPlus, Plus, RefreshCw } from 'lucide-react'
@@ -65,8 +66,8 @@ export function RSSView() {
     }
   }
 
-  const needle = articleSearch.trim().toLowerCase()
-  const articles = (articlesQuery.data ?? []).filter(a => !needle || a.title.toLowerCase().includes(needle) || a.description?.toLowerCase().includes(needle))
+  const needle = foldCase(articleSearch.trim())
+  const articles = (articlesQuery.data ?? []).filter(a => !needle || foldCase(a.title).includes(needle) || foldCase(a.description ?? '').includes(needle))
   const note = (text: string) => <p className="py-8 text-center text-sm text-muted-foreground">{text}</p>
   const noFeeds = (
     <EmptyNote text={t('No feeds yet.')}>
