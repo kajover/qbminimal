@@ -104,6 +104,39 @@ describe('with qBittorrent 5.2', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
   })
 
+  it('leaves out the files qBittorrent leaves out by name, unless they are ticked', async () => {
+    const sent: FormData[] = []
+    const link = 'https://a.test/get%20it?key=a%26b'
+    const asked: (string | null)[] = []
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes('torrents/fetchMetadata')) {
+        asked.push(new URLSearchParams(String(init!.body)).get('source'))
+        return answer({ hash: 'new', info: { name: 'New', files: [{ path: 'a', length: 1, priority: 1 }, { path: 'b.nfo', length: 1, priority: 0 }] } })
+      }
+      if (String(url).includes('torrents/add')) { sent.push(init!.body as FormData); return answer('Conflict', 409) }
+      return answer([])
+    }))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
+    client.setQueryData(['app', 'webApiVersion'], '2.16.2')
+    client.setQueryData(['app', 'version'], 'v5.3.0')
+    render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /><Toaster /></QueryClientProvider>)
+    fireEvent.change(screen.getByRole('textbox', { name: /links/ }), { target: { value: link } })
+    fireEvent.click(await screen.findByText(/ selected$/, undefined, { timeout: 3000 }))
+    expect(decodeURIComponent(asked[0]!)).toBe(link)
+    const file = await screen.findByRole('checkbox', { name: 'Download b.nfo' })
+    expect(file).not.toBeChecked()
+    fireEvent.click(screen.getByRole('button', { name: /^Add torrent/ }))
+    await waitFor(() => expect(sent).toHaveLength(1))
+    expect(sent[0].get('filePriorities')).toBeNull()
+    fireEvent.click(file)
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Add torrent/ })).toBeEnabled())
+    fireEvent.click(screen.getByRole('button', { name: /^Add torrent/ }))
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1].get('filePriorities')).toBe('1,1')
+    expect(sent[1].get('urls')).toBe(link)
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
   it('takes an added link out of the form when it was closed and opened again meanwhile', async () => {
     let finish = (_: Response) => {}
     vi.stubGlobal('fetch', vi.fn((url: string) => (String(url).includes('torrents/add') ? new Promise<Response>(resolve => { finish = resolve }) : Promise.resolve(answer([])))))

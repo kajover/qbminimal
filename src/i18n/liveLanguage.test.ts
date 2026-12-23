@@ -34,7 +34,7 @@ describe('the settings', () => {
   afterEach(() => setCatalogForTests({}, 'en'))
 
   // Units, protocols and names that read the same in every language.
-  const SAME = new Set(['KiB', 'KiB/s', 'MiB', 'ms', '%', 'SOCKS4', 'SOCKS5', 'HTTP', 'NO-IP', 'TCP', 'μTP', 'I2P', 'RSS', 'qBittorrent', 'libtorrent'])
+  const SAME = new Set(['KiB', 'KiB/s', 'MiB', 'ms', '%', 'SOCKS4', 'SOCKS5', 'HTTP', 'NO-IP', 'TCP', 'μTP', 'I2P', 'RSS', 'qBittorrent', 'libtorrent', 'pread/pwrite'])
 
   it('has every label, unit, choice and hint translated', () => {
     // Every text looked up in this catalog comes back marked.

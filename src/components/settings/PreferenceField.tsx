@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { isApiAtLeast } from '@/lib/apiVersion'
 import type { PrefDef } from '@/lib/preferences'
+import { useBuildInfo } from '@/hooks/useApi'
 import { ApiKeyField, CookiesEditor, InterfaceAddressField, NetworkInterfaceField, ScanDirsEditor, ShutdownButton, TestEmailButton, TrackerUrlList } from './CustomFields'
 import { FolderPicker } from './FolderPicker'
 import { t } from '@/i18n'
@@ -28,6 +30,7 @@ interface PreferenceFieldProps {
 export function PreferenceField({ def, value, getValue, onChange, disabled, hasUnsavedChanges }: PreferenceFieldProps) {
   const [picking, setPicking] = useState(false)
   const id = `pref-${def.key}`
+  const libtorrent = useBuildInfo().data?.libtorrent
   const help = def.help && <p className="text-xs text-muted-foreground">{def.help}</p>
 
   if (def.type === 'bool') {
@@ -58,7 +61,7 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
       control = (
         <select id={id} value={value === undefined || value === null ? '' : String(value)} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={selectClass}>
           {value !== undefined && !def.options?.some(o => String(o.value) === String(value)) && <option value={String(value)}>{String(value)}</option>}
-          {def.options?.map(option => <option key={String(option.value)} value={String(option.value)}>{option.label}</option>)}
+          {def.options?.filter(o => !o.libtorrent || String(o.value) === String(value) || isApiAtLeast(String(libtorrent), o.libtorrent)).map(option => <option key={String(option.value)} value={String(option.value)}>{option.label}</option>)}
         </select>
       )
       break

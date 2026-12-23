@@ -15,6 +15,8 @@ export type CustomPref = 'scanDirs' | 'webUiPassword' | 'apiKey' | 'networkInter
 export interface PrefOption {
   value: string | number
   label: string
+  // The first libtorrent that has it.
+  libtorrent?: readonly number[]
 }
 
 export interface PrefDef {

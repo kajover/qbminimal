@@ -165,20 +165,30 @@ export function describeAddResult(result: unknown, sourceCount: number): { ok: b
   return { ok: failed === 0, message: parts.join(', ') }
 }
 
+interface MetadataFile {
+  path: string
+  length: number
+  // 0 for a file whose name qBittorrent is set to leave out (Web API 2.16, and only when some are).
+  priority?: number
+}
+
 export interface TorrentMetadata {
   // The torrent's ID in qBittorrent. A .torrent file read this way is added by it.
   hash?: string
   name: string
   size: number
-  files: { path: string; length: number }[]
+  files: MetadataFile[]
 }
 
 // torrents/fetchMetadata answers with only the hash until qBittorrent has the file list.
 export function readMetadata(body: unknown): TorrentMetadata | null {
-  const info = (body as { info?: { name?: string; length?: number; files?: { path: string; length: number }[] } } | null)?.info
+  const info = (body as { info?: { name?: string; length?: number; files?: MetadataFile[] } } | null)?.info
   if (!info || !Array.isArray(info.files)) return null
   return { name: info.name ?? '', size: info.length ?? 0, files: info.files }
 }
+
+// What qBittorrent does with each file when no choice is sent.
+export const defaultPriorities = (files: MetadataFile[]): number[] => files.map(file => file.priority ?? 1)
 
 // Bytes of the files whose priority is above 0.
 export function selectedSize(files: { length: number }[], priorities: number[]): number {

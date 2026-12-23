@@ -109,7 +109,7 @@ export async function removeOldVersion(client: UpdateClient, version: string, fo
   try {
     await client.addTorrents({
       urls: url, savepath: savePath, autoTMM: 'false', contentLayout: whole ? 'Original' : 'NoSubfolder',
-      useDownloadPath: 'false', paused: 'true', stopped: 'true', skip_checking: 'true',
+      useDownloadPath: 'false', paused: 'true', stopped: 'true', skip_checking: 'true', seedMode: 'true',
     }, [])
     // qBittorrent downloads the .torrent first, which takes a moment.
     for (let tries = 0; tries < 30; tries++) {

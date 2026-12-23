@@ -280,10 +280,10 @@ class QbitClient {
     return this.upload('torrents/parseMetadata', form)
   }
 
-  // Asks for a link's file list. qBittorrent answers with only the hash until it has the metadata.
+  // Asks for a link's file list, the link as metadataLink gives it. qBittorrent answers with only the hash until it has the metadata.
   fetchMetadata = (source: string) => this.post<unknown>('torrents/fetchMetadata', { source })
-  // Stops qBittorrent looking for a magnet link's file list (Web API 2.17).
-  cancelFetchMetadata = (source: string) => this.post('torrents/cancelFetchMetadata', { source })
+  // Stops qBittorrent looking for a magnet link's file list (Web API 2.17). It percent-decodes the link, unlike the two around it.
+  cancelFetchMetadata = (source: string) => this.post('torrents/cancelFetchMetadata', { source: encodeUrls([source]) })
   // The .torrent file of a magnet link whose file list qBittorrent has fetched.
   async saveMetadata(source: string): Promise<Blob> {
     const response = await fetch(`${API_ROOT}/torrents/saveMetadata`, { method: 'POST', credentials: 'same-origin', body: encode({ source }) })

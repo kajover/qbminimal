@@ -13,12 +13,13 @@ import { rememberPlace } from '@/lib/addPlace'
 import { CheckField } from '@/components/CheckField'
 import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
-import { useCategories, useFindTorrent, usePreferences, useTags, useWebApiVersion } from '@/hooks/useApi'
+import { useAppVersion, useCategories, useFindTorrent, usePreferences, useTags, useWebApiVersion } from '@/hooks/useApi'
 import { supportsFeature } from '@/lib/apiVersion'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import {
   buildAddParams,
+  defaultPriorities,
   describeAddResult,
   magnetHash,
   parseLinks,
@@ -28,6 +29,7 @@ import {
   picksFolders,
 } from '@/lib/addTorrent'
 import { sortNames } from '@/lib/collate'
+import { metadataLink } from '@/lib/trackers'
 import { saveFile } from '@/lib/fileDownloads'
 import { rememberPath } from '@/lib/recentPaths'
 import { hasIncoming, onIncoming, takeIncoming } from '@/lib/incoming'
@@ -91,6 +93,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const [metadataError, setMetadataError] = useState<string | null>(null)
   const fetchRun = useRef(0)
   const { data: webApiVersion } = useWebApiVersion()
+  const { data: qbittorrentVersion } = useAppVersion()
   const metadataSupported = supportsFeature(webApiVersion, 'metadata')
   // qBittorrent before 5.1 ignores it.
   const canForce = supportsFeature(webApiVersion, 'addForced')
@@ -185,7 +188,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const saveTorrentFile = async () => {
     if (typeof singleSource !== 'string' || !activeMetadata) return
     try {
-      saveFile(await qbitClient.saveMetadata(singleSource), `${activeMetadata.name.replace(/[\\/:*?"<>|]/g, '_') || activeMetadata.hash || 'torrent'}.torrent`)
+      saveFile(await qbitClient.saveMetadata(metadataLink(singleSource, qbittorrentVersion)), `${activeMetadata.name.replace(/[\\/:*?"<>|]/g, '_') || activeMetadata.hash || 'torrent'}.torrent`)
     } catch (error) {
       reportFailure(t('Couldn\'t save the .torrent file'), error)
     }
@@ -207,7 +210,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
         if (!found || !hash) throw new Error(t('qBittorrent didn\'t return the file list'))
         setMetadata({ ...found, hash })
         setMetadataSource(sourceKey)
-        setPriorities(found.files.map(() => 1))
+        setPriorities(defaultPriorities(found.files))
       } catch (error) {
         if (fetchRun.current !== run) return
         const message = error instanceof Error ? error.message : ''
@@ -220,14 +223,14 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     const source = linkList[0]
     try {
       while (fetchRun.current === run) {
-        const body = await qbitClient.fetchMetadata(source)
+        const body = await qbitClient.fetchMetadata(metadataLink(source, qbittorrentVersion))
         const found = readMetadata(body)
         if (fetchRun.current !== run) return
         if (found) {
           const hash = (body as { hash?: string }).hash
           setMetadata(hash ? { ...found, hash } : found)
           setMetadataSource(source)
-          setPriorities(found.files.map(() => 1))
+          setPriorities(defaultPriorities(found.files))
           return
         }
         if (Date.now() - started > METADATA_TIMEOUT_MS) {
@@ -272,7 +275,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       if (singleSource instanceof File) return matches((await qbitClient.parseMetadata([singleSource]))[0])
       const started = Date.now()
       while (Date.now() - started < REREAD_TIMEOUT_MS) {
-        if (matches(await qbitClient.fetchMetadata(linkList[0]))) return true
+        if (matches(await qbitClient.fetchMetadata(metadataLink(linkList[0], qbittorrentVersion)))) return true
         await new Promise(resolve => setTimeout(resolve, METADATA_POLL_MS))
       }
     } catch {
@@ -297,8 +300,9 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       toast.error(t('Add a link or a .torrent file'))
       return
     }
-    // Every file at normal priority is what qBittorrent does anyway, so that choice isn't sent.
-    const chosen = activeMetadata && priorities.some(priority => priority !== 1) ? priorities : undefined
+    // What qBittorrent does anyway isn't sent.
+    const usual = activeMetadata && defaultPriorities(activeMetadata.files)
+    const chosen = usual && priorities.some((priority, i) => priority !== usual[i]) ? priorities : undefined
     // A choice of files in a .torrent goes with its hash, which picks up the copy qBittorrent kept. Only then:
     // it keeps none after a restart or a new sign-in, and takes the hash alone for a magnet link without trackers.
     const addByHash = chosen && activeMetadata?.hash && singleSource instanceof File ? activeMetadata.hash : null
