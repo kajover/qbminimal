@@ -324,7 +324,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
           <Replace className="size-3.5" />
         </Button>
         <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">
-          {all.length === 1 ? t('1 file ({size})', { size: bytes(all) }) : t('{count} files ({size})', { count: all.length, size: bytes(all) })}
+          {files && (all.length === 1 ? t('1 file ({size})', { size: bytes(all) }) : t('{count} files ({size})', { count: all.length, size: bytes(all) }))}
         </span>
         <SortMenu fields={[['name', t('Name')], ['progress', t('Progress')], ['size', t('Size')], ['priority', t('Priority')]]} sort={sort} onSort={sortBy} onReset={() => setPicked(null)} isDefault={!picked} />
       </div>

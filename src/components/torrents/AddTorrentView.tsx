@@ -514,6 +514,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   </Field>
                   <Field label={t('Stop when')} htmlFor="add-stop-condition">
                     <select id="add-stop-condition" value={options.stopCondition} disabled={options.start === 'false'} onChange={(e) => set('stopCondition', e.target.value as AddTorrentOptions['stopCondition'])} className={selectClass}>
+                      <option value="">{t('qBittorrent\'s default')}</option>
                       <option value="None">{t('Never')}</option>
                       <option value="MetadataReceived">{t('Metadata is received')}</option>
                       <option value="FilesChecked">{t('Files are checked')}</option>

@@ -16,7 +16,8 @@ export interface AddTorrentOptions {
   contentLayout: '' | 'Original' | 'Subfolder' | 'NoSubfolder'
   autoTMM: TriState
   start: TriState
-  stopCondition: 'None' | 'MetadataReceived' | 'FilesChecked'
+  // Empty: as set in qBittorrent, which may be to stop.
+  stopCondition: '' | 'None' | 'MetadataReceived' | 'FilesChecked'
   addToTopOfQueue: TriState
   skipChecking: boolean
   sequentialDownload: boolean
@@ -38,7 +39,7 @@ export const DEFAULT_ADD_OPTIONS: AddTorrentOptions = {
   contentLayout: '',
   autoTMM: '',
   start: '',
-  stopCondition: 'None',
+  stopCondition: '',
   addToTopOfQueue: '',
   skipChecking: false,
   sequentialDownload: false,
@@ -93,7 +94,7 @@ export function buildAddParams(options: AddTorrentOptions, links: string[], sour
   if (options.contentLayout) params.contentLayout = options.contentLayout
   if (options.autoTMM) params.autoTMM = options.autoTMM
   if (options.start) params.stopped = options.start === 'true' ? 'false' : 'true'
-  if (options.start !== 'false' && options.stopCondition !== 'None') params.stopCondition = options.stopCondition
+  if (options.start !== 'false' && options.stopCondition) params.stopCondition = options.stopCondition
   if (options.addToTopOfQueue) params.addToTopOfQueue = options.addToTopOfQueue
   // Web API 2.16.0 renamed skip_checking to seedMode. Each version ignores the name it doesn't know.
   if (options.skipChecking) {

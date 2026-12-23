@@ -22,3 +22,15 @@ it('says whether a torrent is private only once qBittorrent knows', () => {
   expect(show(null)).toBeUndefined()
   expect(show(false)).toBe('PrivateNo')
 })
+
+it('shows no pieces before qBittorrent has the details, when it sends -1', () => {
+  const pieces = (more: object) => {
+    const { unmount } = render(<QueryClientProvider client={new QueryClient()}><TorrentInfoTab torrent={{ ...magnet, ...more }} /></QueryClientProvider>)
+    // The bar above has the same title.
+    const shown = screen.queryAllByText('Pieces').map(title => title.parentElement?.textContent).filter(text => text?.includes('/') || text?.includes('×'))
+    unmount()
+    return shown
+  }
+  expect(pieces({ pieces_have: 0, pieces_num: -1, piece_size: -1 })).toEqual([])
+  expect(pieces({ pieces_have: 1, pieces_num: 2, piece_size: 1024 })).toHaveLength(1)
+})

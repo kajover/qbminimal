@@ -304,6 +304,9 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 
   const valueFor = (def: PrefDef) => (def.key in edits ? edits[def.key] : toFormValue(def, original[def.key]))
   const getValue = (key: string) => (key in edits ? edits[key] : original[key])
+  // One interface's own address isn't another's, and qBittorrent would then listen nowhere. Its own
+  // page starts again at All addresses too.
+  const addressFor = (iface: unknown) => (iface === original.current_network_interface ? original.current_interface_address : ['0.0.0.0', '::'].includes(String(getValue('current_interface_address'))) ? getValue('current_interface_address') : '')
   const { changes, invalid, edited } = getChangedPreferences(original, edits)
   // Those that can't be saved yet count too.
   const changeCount = edited.length
@@ -346,7 +349,7 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
                     def={def}
                     value={valueFor(def)}
                     getValue={getValue}
-                    onChange={(value) => setEdits(prev => ({ ...prev, [def.key]: value }))}
+                    onChange={(value) => setEdits(prev => ({ ...prev, [def.key]: value, ...(def.key === 'current_network_interface' && { current_interface_address: addressFor(value) }) }))}
                     disabled={disabled}
                     hasUnsavedChanges={changeCount > 0}
                   />

@@ -50,13 +50,15 @@ interface SearchSidebarProps {
   // How many results the filters leave, and how many there are.
   shownCount: number
   foundCount: number
+  // Whether those results have arrived. They count here without repeats, unlike in qBittorrent's own number.
+  loaded: boolean
   onFilterChange: (id: string, filter: ColumnFilter | null) => void
 }
 
 // Earlier searches, the plugins and category to search with, and the column filters, laid out like
 // the torrent list's filter sidebar.
 export function SearchSidebar(props: SearchSidebarProps) {
-  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginsNote, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, shownCount, foundCount, onFilterChange } = props
+  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginsNote, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, shownCount, foundCount, loaded, onFilterChange } = props
   const queryClient = useQueryClient()
   const { data: searches = [], isPending: searchesPending, isError: searchesFailed } = useQuery({ queryKey: ['search', 'status'], queryFn: () => qbitClient.getSearchStatus(), refetchInterval: 5000 })
   const [keep, setKeep] = useState(keepSearchesOn)
@@ -192,7 +194,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
                 single
                 icon={Search}
                 label={label}
-                count={search.total}
+                count={search.id === activeId && loaded ? foundCount : search.total}
                 checked={activeId === search.id}
                 onToggle={() => onOpen(search.id, search.status === 'Running')}
                 trailing={(

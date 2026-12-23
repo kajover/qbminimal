@@ -240,6 +240,7 @@ export function SearchView() {
       onFilterChange={setFilter}
       shownCount={Math.min(shownCount, search.results.length)}
       foundCount={search.results.length}
+      loaded={search.loaded}
     />
   )
 

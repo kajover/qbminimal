@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { ApiError, qbitClient } from '@/lib/api'
 import { LogsView } from '@/components/logs/LogsView'
 import { SettingsView } from '@/components/settings/SettingsView'
+import { PeersTab } from './PeersTab'
 import { PieceBar } from './PieceBar'
 import { TorrentContentTab } from './TorrentContentTab'
 import { TorrentCreator } from './TorrentCreator'
@@ -92,4 +93,13 @@ it('has the browser ask before settings not saved yet are lost, and only then', 
   expect(asks()).toBe(true)
   fireEvent.change(field, { target: { value: '/data' } })
   expect(asks()).toBe(false)
+})
+
+it('counts no files, peers or trackers it could not load', async () => {
+  vi.spyOn(qbitClient, 'getTorrentFiles').mockImplementation(lost)
+  vi.spyOn(qbitClient, 'getTorrentPeers').mockImplementation(lost)
+  vi.spyOn(qbitClient, 'getTorrentTrackers').mockImplementation(lost)
+  show(<><TorrentContentTab hash="x" /><PeersTab hash="x" /><TrackersTab hash="x" /></>)
+  for (const text of ['files', 'peers', 'trackers']) await screen.findByText(`Couldn't load ${text}`)
+  expect(screen.queryByText(/^0 /)).toBeNull()
 })

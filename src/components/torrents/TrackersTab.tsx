@@ -230,7 +230,7 @@ export function TrackersTab({ hash }: { hash: string }) {
         {/* The search, how many trackers there are, and the sorting, on one row, as in Content. */}
         <div className="flex items-center gap-2 px-2 pb-1.5">
           <SearchInput aria-label={t('Search')} placeholder={t('Search')} value={search} onValueChange={setSearch} className="w-40 min-w-0 shrink sm:w-64" inputClassName="h-7 text-xs" />
-          <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">{all.length === 1 ? t('1 tracker') : t('{count} trackers', { count: all.length })}</span>
+          <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">{trackers && (all.length === 1 ? t('1 tracker') : t('{count} trackers', { count: all.length }))}</span>
           <SortMenu fields={SORT_FIELDS()} sort={shownSort} onSort={sortBy} onReset={() => setSort(null)} isDefault={!sort} />
         </div>
         {isLoading ? status(t('Loading trackers...'))

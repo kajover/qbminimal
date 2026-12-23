@@ -92,3 +92,13 @@ it('does not say there are no searches or plugins while they load, or when they 
   expect(screen.queryByText('No saved searches yet.')).toBeNull()
   expect(screen.queryByText('No plugins enabled.')).toBeNull()
 })
+
+it('counts repeated results once in the saved search too, as above the filters', async () => {
+  api.searches[1].total = 3
+  api.found[2] = ['same', 'same', 'other']
+  renderView()
+  expect((await screen.findByRole('button', { name: /^second/ })).textContent).toContain('3')
+  await userEvent.click(screen.getByRole('button', { name: /^second/ }))
+  await screen.findAllByText('same')
+  await waitFor(() => expect(screen.getByRole('button', { name: /^second/ }).textContent).toContain('2'))
+})

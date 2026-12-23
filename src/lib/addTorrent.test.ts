@@ -44,6 +44,9 @@ describe('buildAddParams', () => {
   })
 
   it('sends a stop condition only for torrents that start', () => {
+    // Never is said too: with nothing sent, qBittorrent stops it where its own setting says so.
+    expect(buildAddParams({ ...DEFAULT_ADD_OPTIONS, stopCondition: 'None' }, ['m'], 1)).toMatchObject({ stopCondition: 'None' })
+    expect(buildAddParams(DEFAULT_ADD_OPTIONS, ['m'], 1)).not.toHaveProperty('stopCondition')
     expect(buildAddParams({ ...DEFAULT_ADD_OPTIONS, start: 'true', stopCondition: 'MetadataReceived' }, ['m'], 1)).toMatchObject({ stopped: 'false', stopCondition: 'MetadataReceived' })
   })
 

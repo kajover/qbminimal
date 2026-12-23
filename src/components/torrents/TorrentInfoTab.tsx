@@ -134,7 +134,8 @@ export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {
           <Stat label={t('Peers')} value={pair(x.num_leechs, x.num_incomplete)} />
           <Stat label={t('Connections')} value={has(x.connections_count) && (x.connections_limit && x.connections_limit > 0 ? pair(x.connections_count!, x.connections_limit) : String(x.connections_count))} />
           <Stat label={t('Availability')} value={has(x.availability) && x.availability!.toFixed(3)} />
-          <Stat label={t('Pieces')} value={!!x.pieces_num && (x.piece_size ? `${pair(x.pieces_have ?? 0, x.pieces_num)} × ${formatBytes(x.piece_size)}` : pair(x.pieces_have ?? 0, x.pieces_num))} />
+          {/* Both are -1 until qBittorrent has the torrent's details. */}
+          <Stat label={t('Pieces')} value={!!x.pieces_num && x.pieces_num > 0 && (x.piece_size && x.piece_size > 0 ? `${pair(x.pieces_have ?? 0, x.pieces_num)} × ${formatBytes(x.piece_size)}` : pair(x.pieces_have ?? 0, x.pieces_num))} />
         </Column>
         <Column title={t('Time')}>
           <Stat label={t('Added')} value={formatDateTime(x.added_on)} />
