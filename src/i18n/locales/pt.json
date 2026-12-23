@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Ainda não há feeds.",
   "or drop .torrent files here": "ou largue ficheiros .torrent aqui",
   "{count} results": "{count} resultados",
-  "1 result": "1 resultado"
+  "1 result": "1 resultado",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Eliminado após {time} de seed e com rácio {ratio}."
 }

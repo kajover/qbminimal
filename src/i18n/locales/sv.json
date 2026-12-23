@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Inga flöden ännu.",
   "or drop .torrent files here": "eller släpp .torrent-filer här",
   "{count} results": "{count} resultat",
-  "1 result": "1 resultat"
+  "1 result": "1 resultat",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Tas bort efter {time} seedning och vid kvot {ratio}."
 }

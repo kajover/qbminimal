@@ -51,6 +51,8 @@ export function useSearchJob() {
     queryKey: ['search', 'results', job?.id],
     enabled: !!job,
     refetchInterval: job?.running ? 1000 : false,
+    // Asked for again whenever a search is opened: one left running may have found more since.
+    staleTime: 0,
     // Opening a saved search keeps the results shown until its own arrive, so the table doesn't
     // empty for a moment. A new search starts empty.
     placeholderData: (previous) => (job && !job.running ? previous : undefined),

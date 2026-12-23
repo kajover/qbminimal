@@ -1561,5 +1561,6 @@
   "No feeds yet.": "尚無訂閱源。",
   "or drop .torrent files here": "或將 .torrent 檔案拖放至此",
   "{count} results": "{count} 個結果",
-  "1 result": "1 個結果"
+  "1 result": "1 個結果",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "做種 {time} 且分享率達到 {ratio} 時刪除。"
 }

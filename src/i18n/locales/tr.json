@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Henüz besleme yok.",
   "or drop .torrent files here": "veya .torrent dosyalarını buraya bırakın",
   "{count} results": "{count} sonuç",
-  "1 result": "1 sonuç"
+  "1 result": "1 sonuç",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} gönderimden sonra ve {ratio} oranında silinir."
 }

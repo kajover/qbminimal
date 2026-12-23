@@ -15,8 +15,10 @@ function scheduleSummary(torrent: Marked): string | null {
   if (!schedule) return null
   const time = schedule.seedingMinutes === null ? null : roundDuration(schedule.seedingMinutes * 60)
   const ratio = schedule.ratio
+  // qBittorrent can also be told to wait for every limit.
+  const all = torrent.share_limits_mode === 'MatchAll'
   const terms = time !== null && ratio !== null
-    ? t('Deleted after {time} of seeding or at ratio {ratio}.', { time, ratio })
+    ? all ? t('Deleted after {time} of seeding and at ratio {ratio}.', { time, ratio }) : t('Deleted after {time} of seeding or at ratio {ratio}.', { time, ratio })
     : time !== null ? t('Deleted after {time} of seeding.', { time }) : t('Deleted at ratio {ratio}.', { ratio })
   const left = seedingLeft(torrent, schedule)
   return [

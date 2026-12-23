@@ -40,7 +40,7 @@ function lastMatchText(lastMatch: string | undefined) {
 
 export function RSSRules() {
   const { data: rules, isLoading } = useRSSRules()
-  const { data: feedsData } = useRSSFeeds()
+  const { data: feedsData, isError: feedsFailed } = useRSSFeeds()
   const { data: categories } = useCategories()
   const setRule = useSetRSSRule()
   const removeRule = useRemoveRSSRule()
@@ -281,7 +281,7 @@ export function RSSRules() {
               </div>
               <fieldset className="space-y-1">
                 <legend className="text-sm font-medium">{t('Feeds')}</legend>
-                {feeds.length === 0 && <p className="text-xs text-muted-foreground">{t('Add a feed first, so this rule has something to match.')}</p>}
+                {feeds.length === 0 && <p className="text-xs text-muted-foreground">{feedsData ? t('Add a feed first, so this rule has something to match.') : feedsFailed ? t('Couldn\'t load RSS') : t('Loading...')}</p>}
                 {feeds.map(feed => (
                   <div key={feed.uid} className="flex items-center gap-2">
                     <Checkbox

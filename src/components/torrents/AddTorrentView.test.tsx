@@ -113,3 +113,16 @@ describe('with qBittorrent 5.2', () => {
     }
   })
 })
+
+it('turns the folder fields off under automatic management', () => {
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}><AddTorrentDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  if (!screen.queryByLabelText('Automatic management')) fireEvent.click(screen.getByRole('button', { name: 'More options' }))
+  fireEvent.change(screen.getByLabelText('Save path (blank = default)'), { target: { value: '/films' } })
+  fireEvent.change(screen.getByLabelText('Automatic management'), { target: { value: 'true' } })
+  expect(screen.getByLabelText('Save path (blank = default)')).toBeDisabled()
+  expect(screen.getByLabelText('Save path (blank = default)')).toHaveValue('')
+  expect(screen.getByLabelText('Separate folder for incomplete files')).toBeDisabled()
+  // Turned off again, what was typed is back.
+  fireEvent.change(screen.getByLabelText('Automatic management'), { target: { value: 'false' } })
+  expect(screen.getByLabelText('Save path (blank = default)')).toHaveValue('/films')
+})

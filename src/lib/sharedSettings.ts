@@ -1,4 +1,4 @@
-import { loadFilterViews, parseFilterViews } from './filterViews'
+import { loadFilterViews, parseFilterViews, type FilterView } from './filterViews'
 import { onStored, readStored, writeStored } from './storage'
 import { isPhone } from './platform'
 
@@ -21,6 +21,8 @@ const SWITCH_KEY = 'qbminimal.shareSettings'
 const UNSENT_KEY = 'qbminimal.unsentSettings'
 // Set once this browser has taken part.
 const JOINED_KEY = 'qbminimal.sharesSettings'
+// The saved views as qBittorrent last had them, to tell which ones changed here since.
+const VIEWS_BASE_KEY = 'qbminimal.sharedViews'
 // Several changes in a row, such as a column being dragged, go together.
 const SEND_AFTER = 1000
 
@@ -55,14 +57,40 @@ let timer: ReturnType<typeof setTimeout> | undefined
 // While qBittorrent's settings are being put in place, which isn't a change to send back.
 let applying = false
 
+// Saved views are one list, so another browser's would be lost if this one sent its own as it is: only
+// what changed here goes on top of what qBittorrent has now.
+async function mergeViews(from: SettingsStore): Promise<boolean> {
+  const data = await from.loadClientData([storedAs(VIEWS_KEY)])
+  if (!data) return false
+  const shared = data[storedAs(VIEWS_KEY)]
+  const theirs = parseFilterViews(typeof shared === 'string' ? shared : null)
+  // With nothing there at all, qBittorrent lost them: none was deleted elsewhere.
+  const base = parseFilterViews(shared === undefined ? null : readStored(VIEWS_BASE_KEY))
+  // From here on that's what changes are told from, also when sending fails.
+  writeStored(VIEWS_BASE_KEY, typeof shared === 'string' ? shared : null)
+  // Changed only here: it goes as it is, in its own order.
+  if (JSON.stringify(theirs) === JSON.stringify(base)) return true
+  const mine = loadFilterViews()
+  const named = (list: FilterView[], name: string) => list.find(view => view.name === name)
+  const changed = mine.filter(view => JSON.stringify(view) !== JSON.stringify(named(base, view.name)))
+  const kept = theirs.filter(view => named(mine, view.name) || !named(base, view.name)).map(view => named(changed, view.name) ?? view)
+  const views = [...kept, ...changed.filter(view => !named(theirs, view.name))]
+  applying = true
+  writeStored(VIEWS_KEY, views.length ? JSON.stringify(views) : null)
+  applying = false
+  return true
+}
+
 export async function sendSettings(): Promise<void> {
   clearTimeout(timer)
   const keys = unsent()
   if (!store || !keys.length || !sharingOn()) return
+  if (keys.includes(VIEWS_KEY) && !(await mergeViews(store))) return
   const sent = new Map(keys.map(key => [key, readStored(key)]))
   // false stands for the default, so a choice taken back is taken back everywhere.
   const ok = await store.storeClientData(Object.fromEntries([...sent].map(([key, value]) => [storedAs(key), value ?? false])))
   // One changed again meanwhile still has to go.
+  if (ok && sent.has(VIEWS_KEY)) writeStored(VIEWS_BASE_KEY, sent.get(VIEWS_KEY) ?? null)
   if (ok) saveUnsent(unsent().filter(key => !sent.has(key) || sent.get(key) !== readStored(key)))
 }
 
@@ -101,6 +129,7 @@ export async function loadSharedSettings(from: SettingsStore, stillWanted = () =
     if (typeof value !== 'string' && value !== false) {
       if (local !== null) mine.add(key)
     } else if (!mine.has(key)) {
+      if (key === VIEWS_KEY) writeStored(VIEWS_BASE_KEY, value || null)
       const next = joining && key === VIEWS_KEY ? withOwnViews(value) : value
       if (next !== value) mine.add(key)
       if ((next || null) !== local) {

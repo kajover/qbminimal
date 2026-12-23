@@ -75,3 +75,24 @@ it('leaves a limit alone that was saved as shown, in whole KiB', async () => {
 it('never shows a small limit as 0, which means unlimited', () => {
   expect(renderLimit(300).field).toHaveValue(1)
 })
+
+it('keeps a queue position being typed while the torrent moves by itself', async () => {
+  const moveInQueue = vi.spyOn(qbitClient, 'moveInQueue').mockReset().mockResolvedValue(undefined)
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  client.setQueryData(['torrents', 'maindata'], { rid: 1, trackers: {}, serverState: {}, torrents: Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`t${i}`, { ...torrent, hash: `t${i}`, priority: i + 1 }])) })
+  const view = (priority: number) => <QueryClientProvider client={client}><TorrentActions torrent={{ ...torrent, priority }} /></QueryClientProvider>
+  const { rerender } = render(view(6))
+  const field = () => screen.getByRole('spinbutton', { name: 'Queue position' })
+  // Untouched, it follows.
+  rerender(view(5))
+  expect(field()).toHaveValue(5)
+  fireEvent.change(field(), { target: { value: '3' } })
+  rerender(view(4))
+  expect(field()).toHaveValue(3)
+  fireEvent.blur(field())
+  await waitFor(() => expect(moveInQueue).toHaveBeenCalledTimes(1))
+  // Moved, it follows again.
+  rerender(view(3))
+  rerender(view(2))
+  expect(field()).toHaveValue(2)
+})

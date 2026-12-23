@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Стрічок ще немає.",
   "or drop .torrent files here": "або перетягніть .torrent-файли сюди",
   "{count} results": "Результатів: {count}",
-  "1 result": "1 результат"
+  "1 result": "1 результат",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Видаляється після {time} роздачі та при співвідношенні {ratio}."
 }

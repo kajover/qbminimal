@@ -6,6 +6,7 @@ import { forgetShownSearch } from '@/hooks/useSearchJob'
 import { forgetPages } from '@/hooks/useRemembered'
 import { forgetPredictions } from '@/lib/predictedChanges'
 import { applyDisplayOptions } from '@/lib/displayOptions'
+import { forgetDraft } from '@/lib/addDraft'
 import { loadSharedSettings } from '@/lib/sharedSettings'
 import { applyTextSize } from '@/lib/textSize'
 import { applyTheme } from '@/lib/theme'
@@ -70,6 +71,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     await qbitClient.logout()
     forgetAll()
+    // Not when a session just expires: what was entered is still wanted then.
+    forgetDraft()
     setStatus('signedOut')
   }, [forgetAll])
 

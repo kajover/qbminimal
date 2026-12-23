@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Brak kanałów.",
   "or drop .torrent files here": "lub upuść pliki .torrent tutaj",
   "{count} results": "Wyniki: {count}",
-  "1 result": "1 wynik"
+  "1 result": "1 wynik",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Zostanie usunięty po {time} seedowania i przy udziale {ratio}."
 }

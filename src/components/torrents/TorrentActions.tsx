@@ -120,7 +120,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
   const [sent, setSent] = useState<number | null>(null)
   if (shownFor !== torrent.priority) {
     setShownFor(torrent.priority)
-    setPosition(String(torrent.priority))
+    if (position === String(shownFor) || position === String(sent)) setPosition(String(torrent.priority))
     setSent(null)
   }
   const applyPosition = () => {

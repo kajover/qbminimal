@@ -29,6 +29,8 @@ const STATUS = perLanguage((): Record<number, [label: string, className: string]
 const statusCode = (tracker: TorrentTracker) => (tracker.updating ? 3 : tracker.status)
 const statusOf = (tracker: TorrentTracker) => STATUS()[statusCode(tracker)] ?? [String(tracker.status), 'text-muted-foreground']
 const count = (value: number | undefined) => Math.max(value ?? 0, 0)
+// -1 is a number the tracker hasn't told, not none.
+const countText = (value: number | undefined) => (value === undefined || value < 0 ? '-' : String(value))
 
 // The same plain icon for every tracker, as in the sidebar: fetching each tracker's own icon would
 // tell it this address.
@@ -95,8 +97,8 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
     }).then(() => { toast.success(t('Tracker removed')) }, () => undefined)
   }
 
-  const seeds = count(tracker.num_seeds)
-  const peers = count(tracker.num_leeches)
+  const seeds = countText(tracker.num_seeds)
+  const peers = countText(tracker.num_leeches)
   const [statusLabel, statusClass] = statusOf(tracker)
 
   const editForm = (
@@ -166,7 +168,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
       <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{tracker.tier}</td>
       <td className="px-2 py-1.5 tabular-nums">{seeds}</td>
       <td className="px-2 py-1.5 tabular-nums">{peers}</td>
-      <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{count(tracker.num_downloaded)}</td>
+      <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{countText(tracker.num_downloaded)}</td>
       <td className="px-2 py-0.5">
         {buttons}
       </td>

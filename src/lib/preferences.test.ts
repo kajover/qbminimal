@@ -62,6 +62,10 @@ describe('getChangedPreferences', () => {
   })
 
   it('passes custom editor values through', () => {
+    // qBittorrent ignores a 1 for a folder that saved elsewhere before; no path means the same to it.
+    const from = (target: number | string) => getChangedPreferences({ scan_dirs: { '/watch': target, '/same': 1 } }, { scan_dirs: { '/watch': 1, '/same': 1, '/new': 1 } }).changes
+    expect(from(0)).toEqual({ scan_dirs: { '/watch': '', '/same': 1, '/new': 1 } })
+    expect(from('/films')).toEqual({ scan_dirs: { '/watch': '', '/same': 1, '/new': 1 } })
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': 0 } }).changes).toEqual({ scan_dirs: { '/watch': 0 } })
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': '/films' } }).invalid).toEqual([])
     expect(getChangedPreferences(original, { scan_dirs: { '/watch': ' ' } })).toEqual({ changes: {}, invalid: ['Folders to watch for new .torrent files'], edited: ['scan_dirs'] })

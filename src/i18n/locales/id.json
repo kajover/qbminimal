@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Belum ada feed.",
   "or drop .torrent files here": "atau jatuhkan berkas .torrent di sini",
   "{count} results": "{count} hasil",
-  "1 result": "1 hasil"
+  "1 result": "1 hasil",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Dihapus setelah {time} seeding dan pada rasio {ratio}."
 }

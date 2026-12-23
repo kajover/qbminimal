@@ -74,9 +74,11 @@ export function buildAddParams(options: AddTorrentOptions, links: string[], sour
   if (options.category) params.category = options.category
   const tags = parseTags(options.tags)
   if (tags.length) params.tags = tags.join(',')
-  if (options.savePath.trim()) params.savepath = options.savePath.trim()
-  if (options.useDownloadPath) params.useDownloadPath = options.useDownloadPath
-  if (options.useDownloadPath === 'true' && options.downloadPath.trim()) params.downloadPath = options.downloadPath.trim()
+  // Under automatic management qBittorrent picks the folders itself and ignores these.
+  const manual = options.autoTMM !== 'true'
+  if (manual && options.savePath.trim()) params.savepath = options.savePath.trim()
+  if (manual && options.useDownloadPath) params.useDownloadPath = options.useDownloadPath
+  if (manual && options.useDownloadPath === 'true' && options.downloadPath.trim()) params.downloadPath = options.downloadPath.trim()
   if (options.rename.trim()) {
     if (sourceCount !== 1) return t('A new name only works when adding one torrent')
     params.rename = options.rename.trim()

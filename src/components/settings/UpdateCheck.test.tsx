@@ -81,6 +81,20 @@ describe('install update', () => {
     await screen.findByRole('button', { name: 'Reload' }, { timeout: 5000 })
   })
 
+  it('offers no Cancel once qBittorrent switches to the new version', async () => {
+    let answer = () => {}
+    api.setPreferences.mockImplementationOnce(() => new Promise<undefined>(resolve => { answer = () => resolve(undefined) }))
+    renderIt()
+    await userEvent.click(await screen.findByRole('button', { name: 'Install update' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Install' }))
+    expect(await screen.findByRole('button', { name: 'Cancel' })).toBeInTheDocument()
+    await waitFor(() => expect(api.setPreferences).toHaveBeenCalled(), { timeout: 5000 })
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/Switching/))
+    expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+    answer()
+    await screen.findByRole('button', { name: 'Reload' }, { timeout: 5000 })
+  })
+
   it('offers no install without an alternative Web UI', async () => {
     api.getPreferences.mockResolvedValueOnce({ alternative_webui_enabled: false, alternative_webui_path: '' })
     renderIt()

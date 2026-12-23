@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Δεν υπάρχουν ακόμη ροές.",
   "or drop .torrent files here": "ή αφήστε αρχεία .torrent εδώ",
   "{count} results": "{count} αποτελέσματα",
-  "1 result": "1 αποτέλεσμα"
+  "1 result": "1 αποτέλεσμα",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Διαγράφεται μετά από {time} διαμοιρασμού και σε αναλογία {ratio}."
 }

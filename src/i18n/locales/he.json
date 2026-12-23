@@ -1561,5 +1561,6 @@
   "No feeds yet.": "עדיין אין הזנות.",
   "or drop .torrent files here": "או שחררו קובצי ‎.torrent כאן",
   "{count} results": "תוצאות: {count}",
-  "1 result": "תוצאה אחת"
+  "1 result": "תוצאה אחת",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "נמחק אחרי {time} של זריעה וביחס {ratio}."
 }

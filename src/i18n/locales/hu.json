@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Még nincsenek hírcsatornák.",
   "or drop .torrent files here": "vagy húzz ide .torrent fájlokat",
   "{count} results": "{count} találat",
-  "1 result": "1 találat"
+  "1 result": "1 találat",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} seedelés után és {ratio} aránynál törlődik."
 }

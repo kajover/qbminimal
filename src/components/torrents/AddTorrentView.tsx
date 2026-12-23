@@ -9,7 +9,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { PageHeader } from '@/components/PageHeader'
 import { PathInput } from './PathInput'
 import { Field, SavePathField } from './SavePathField'
-import { lastPlace, rememberPlace } from '@/lib/addPlace'
+import { addDraft } from '@/lib/addDraft'
+import { rememberPlace } from '@/lib/addPlace'
 import { Checkbox } from '@/components/ui/checkbox'
 import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
@@ -19,7 +20,6 @@ import { supportsFeature } from '@/lib/apiVersion'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import {
-  DEFAULT_ADD_OPTIONS,
   buildAddParams,
   describeAddResult,
   magnetHash,
@@ -47,9 +47,9 @@ const REREAD_TIMEOUT_MS = 20000
 // qBittorrent's answer to a file choice for a torrent whose file list it doesn't hold.
 const isForgottenFileList = (error: unknown) => error instanceof Error && error.message.includes('filePriorities')
 
-function TriSelect({ id, value, onChange, labels }: { id: string; value: string; onChange: (value: '' | 'true' | 'false') => void; labels: [string, string, string] }) {
+function TriSelect({ id, value, onChange, labels, disabled }: { id: string; value: string; disabled?: boolean; onChange: (value: '' | 'true' | 'false') => void; labels: [string, string, string] }) {
   return (
-    <select id={id} value={value} onChange={(e) => onChange(e.target.value as '' | 'true' | 'false')} className={selectClass}>
+    <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value as '' | 'true' | 'false')} className={selectClass}>
       <option value="">{labels[0]}</option>
       <option value="true">{labels[1]}</option>
       <option value="false">{labels[2]}</option>
@@ -66,14 +66,11 @@ function CheckField({ id, label, checked, onChange }: { id: string; label: strin
   )
 }
 
-// What was entered stays while other pages are open, until it's added or cleared.
-const EMPTY_DRAFT = { links: '', files: [] as File[], options: { ...DEFAULT_ADD_OPTIONS, ...lastPlace() }, showOptions: false, metadata: null as TorrentMetadata | null, metadataSource: null as string | null, priorities: [] as number[] }
-let draft = EMPTY_DRAFT
 // The form that added something may be closed by the time qBittorrent answers, and another one open.
 const draftCleared = createSignal()
 
 // The fields and options for adding torrents, on the Add page and in the dialog the torrent list's
-// + button opens. Both share what was entered (see draft above). `onAdded` runs after a success.
+// + button opens. Both share what was entered (lib/addDraft). `onAdded` runs after a success.
 function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const whileShown = useWhileShown()
   const queryClient = useQueryClient()
@@ -81,18 +78,18 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const { data: categories } = useCategories()
   const { data: tags } = useTags()
   const { data: prefs } = usePreferences()
-  const [links, setLinks] = useState(draft.links)
-  const [files, setFiles] = useState<File[]>(draft.files)
-  const [options, setOptions] = useState<AddTorrentOptions>(draft.options)
-  const [showOptions, setShowOptions] = useState(draft.showOptions)
+  const [links, setLinks] = useState(addDraft.current.links)
+  const [files, setFiles] = useState<File[]>(addDraft.current.files)
+  const [options, setOptions] = useState<AddTorrentOptions>(addDraft.current.options)
+  const [showOptions, setShowOptions] = useState(addDraft.current.showOptions)
   const [adding, setAdding] = useState(false)
   const [dragging, setDragging] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Choosing files before adding only works for a single link, as qBittorrent requires.
-  const [metadata, setMetadata] = useState<TorrentMetadata | null>(draft.metadata)
-  const [metadataSource, setMetadataSource] = useState<string | null>(draft.metadataSource)
-  const [priorities, setPriorities] = useState<number[]>(draft.priorities)
+  const [metadata, setMetadata] = useState<TorrentMetadata | null>(addDraft.current.metadata)
+  const [metadataSource, setMetadataSource] = useState<string | null>(addDraft.current.metadataSource)
+  const [priorities, setPriorities] = useState<number[]>(addDraft.current.priorities)
   const [fetchingMetadata, setFetchingMetadata] = useState(false)
   const [metadataError, setMetadataError] = useState<string | null>(null)
   const fetchRun = useRef(0)
@@ -112,7 +109,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   // Stops a running file-list request when the page closes.
   useEffect(() => () => { fetchRun.current++ }, [])
   useEffect(() => {
-    draft = { links, files, options, showOptions, metadata, metadataSource, priorities }
+    addDraft.current = { links, files, options, showOptions, metadata, metadataSource, priorities }
   }, [links, files, options, showOptions, metadata, metadataSource, priorities])
 
   const clearEntry = () => {
@@ -125,26 +122,26 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     setOptions(prev => ({ ...prev, rename: '' }))
     if (fileInputRef.current) fileInputRef.current.value = ''
     // Cleared at once too: the dialog closes after adding, before the effect above would run.
-    draft = { ...draft, links: '', files: [], options: { ...draft.options, rename: '' }, metadata: null, metadataSource: null, priorities: [] }
+    addDraft.current = { ...addDraft.current, links: '', files: [], options: { ...addDraft.current.options, rename: '' }, metadata: null, metadataSource: null, priorities: [] }
     draftCleared.notify()
   }
 
   // Clears what was just added. A link or file put in while qBittorrent was still answering stays.
   const clearAdded = () => {
-    const links = draft.links.split('\n').filter(line => !linkList.includes(line.trim())).join('\n')
-    const left = draft.files.filter(file => !files.includes(file))
+    const links = addDraft.current.links.split('\n').filter(line => !linkList.includes(line.trim())).join('\n')
+    const left = addDraft.current.files.filter(file => !files.includes(file))
     if (!links.trim() && !left.length) return clearEntry()
     setLinks(links)
     setFiles(left)
     // The new name was for the torrent just added.
     setOptions(prev => ({ ...prev, rename: '' }))
-    draft = { ...draft, links, files: left, options: { ...draft.options, rename: '' } }
+    addDraft.current = { ...addDraft.current, links, files: left, options: { ...addDraft.current.options, rename: '' } }
     draftCleared.notify()
   }
   useEffect(() => draftCleared.subscribe(() => {
-    setLinks(draft.links)
-    setFiles(draft.files)
-    setOptions(draft.options)
+    setLinks(addDraft.current.links)
+    setFiles(addDraft.current.files)
+    setOptions(addDraft.current.options)
   }), [])
 
   const set = <K extends keyof AddTorrentOptions>(key: K, value: AddTorrentOptions[K]) => setOptions(prev => ({ ...prev, [key]: value }))
@@ -527,11 +524,11 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                     <TriSelect id="add-queue-top" value={options.addToTopOfQueue} onChange={(value) => set('addToTopOfQueue', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                   <Field label={t('Separate folder for incomplete files')} htmlFor="add-use-download-path">
-                    <TriSelect id="add-use-download-path" value={options.useDownloadPath} onChange={(value) => set('useDownloadPath', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
+                    <TriSelect id="add-use-download-path" value={options.autoTMM === 'true' ? '' : options.useDownloadPath} disabled={options.autoTMM === 'true'} onChange={(value) => set('useDownloadPath', value)} labels={[t('qBittorrent\'s default'), t('Yes'), t('No')]} />
                   </Field>
                 </div>
 
-                {options.useDownloadPath === 'true' && (
+                {options.useDownloadPath === 'true' && options.autoTMM !== 'true' && (
                   <Field label={t('Folder for incomplete files (blank = default)')} htmlFor="add-download-path">
                     <PathInput id="add-download-path" value={options.downloadPath} onChange={(value) => set('downloadPath', value)} placeholder={typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''} known={[]} />
                   </Field>

@@ -124,7 +124,8 @@ export function planRenames(entries: RenameEntry[], options: RenameOptions): Pla
   return planned
 }
 
-// The planned renames that can't be made: two names in one folder would be the same, or one empty.
+// The planned renames that can't be made: two names in one folder would be the same, one is
+// empty, or files swap names, as each would need the other's name first.
 // qBittorrent refuses those, after making the renames before them.
 export function renameClashes(entries: RenameEntry[], plan: PlannedRename[]): Set<string> {
   const newPaths = new Map(plan.map(entry => [entry.path, entry.newPath]))
@@ -133,7 +134,17 @@ export function renameClashes(entries: RenameEntry[], plan: PlannedRename[]): Se
     const after = newPaths.get(path) ?? path
     counts.set(after, (counts.get(after) ?? 0) + 1)
   }
-  return new Set(plan.filter(entry => !entry.newName.trim() || counts.get(entry.newPath)! > 1).map(entry => entry.path))
+  // Follows who has the wanted name now, back to the start in a circle. No more steps than names.
+  const inCircle = (entry: PlannedRename) => {
+    const seen = new Set<string>()
+    let path: string | undefined = entry.newPath
+    while (path !== undefined && path !== entry.path && !seen.has(path)) {
+      seen.add(path)
+      path = newPaths.get(path)
+    }
+    return path === entry.path
+  }
+  return new Set(plan.filter(entry => !entry.newName.trim() || inCircle(entry) || counts.get(entry.newPath)! > 1).map(entry => entry.path))
 }
 
 // The order to make them in. Deepest first, so a folder is renamed after what's in it, whose paths
@@ -143,7 +154,7 @@ export function renameOrder(plan: PlannedRename[]): PlannedRename[] {
   const ordered = new Set<PlannedRename>()
   const add = (first: PlannedRename) => {
     const waiting: PlannedRename[] = []
-    // A circle of names has no such order; it stops where it began.
+    // A circle of names has no such order (see renameClashes); it stops where it began.
     for (let entry: PlannedRename | undefined = first; entry && !ordered.has(entry) && !waiting.includes(entry); entry = byPath.get(entry.newPath)) waiting.push(entry)
     for (const entry of waiting.reverse()) ordered.add(entry)
   }

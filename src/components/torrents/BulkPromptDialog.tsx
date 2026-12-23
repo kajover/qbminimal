@@ -139,24 +139,31 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
     else setPicked([...picked, value])
   }
   const { data: allTorrents } = useTorrents()
-  const queued = torrents.filter(torrent => torrent.priority > 0).sort((a, b) => a.priority - b.priority)
+  // Their positions by now: another torrent may have finished or moved since it opened.
+  const positions = new Map((allTorrents ?? []).map(torrent => [torrent.hash, torrent.priority]))
+  const queued = torrents.map(torrent => ({ hash: torrent.hash, priority: positions.get(torrent.hash) ?? torrent.priority })).filter(torrent => torrent.priority > 0).sort((a, b) => a.priority - b.priority)
   const length = queueLength(allTorrents ?? [])
   const first = torrents[0]
+  // Then the box starts empty, which leaves each as it is.
+  const commentsDiffer = torrents.some(t => (t.comment ?? '') !== (first?.comment ?? ''))
   const [value, setValue] = useState(() => {
     if (prompt === 'category') return torrents.every(t => t.category === first?.category) ? first?.category ?? '' : ''
     if (prompt === 'location') return first?.save_path ?? ''
     if (prompt === 'queuePosition') return queued[0] ? String(queued[0].priority) : ''
     if (prompt === 'limits') return sharedKiB(torrents, t => t.dl_limit)
-    if (prompt === 'comment') return torrents.every(t => (t.comment ?? '') === (first?.comment ?? '')) ? first?.comment ?? '' : ''
+    if (prompt === 'comment') return commentsDiffer ? '' : first?.comment ?? ''
     return ''
   })
   const [second, setSecond] = useState(() => (prompt === 'limits' ? sharedKiB(torrents, t => t.up_limit) : ''))
   // Seeding limits start from the torrents' own when they share them, so one change keeps the rest.
-  const [share, setShare] = useState<ShareLimitForm>(() => {
+  // Null leaves each torrent's as they are, which is the start when they differ.
+  const [share, setShare] = useState<ShareLimitForm | null>(() => {
     const forms = torrents.map(torrent => getShareLimitForm(torrent))
     const same = forms.every(form => JSON.stringify(form) === JSON.stringify(forms[0]))
-    return same && forms[0] ? forms[0] : { mode: 'global' as ShareLimitMode, ratio: '', seedingMinutes: '', inactiveMinutes: '', action: 'Default' }
+    return same && forms[0] ? forms[0] : null
   })
+  const [limitsDiffer] = useState(!share)
+  const pickMode = (mode: string) => setShare(mode ? { ...(share ?? { ratio: '', seedingMinutes: '', inactiveMinutes: '', action: 'Default' }), mode: mode as ShareLimitMode } : null)
   const hashes = torrents.map(t => t.hash)
   const count = torrents.length
   const noun = count === 1 ? t('torrent') : t('torrents')
@@ -171,6 +178,8 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         // Enter in the search field takes the one match, or the name typed.
         const names = Object.keys(categories ?? {})
         const wanted = query.trim()
+        // Theirs differ and none was picked.
+        if (!wanted && !picked.length) return onClose()
         const matches = names.filter(name => foldCase(name).includes(foldCase(wanted)))
         const category = wanted ? names.find(name => same(name, wanted)) ?? (matches.length === 1 ? matches[0] : wanted) : picked[0] ?? ''
         const isNew = category !== '' && !names.includes(category)
@@ -190,6 +199,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         return apply(() => changeTags(hashes, added, removed), t('Tags saved'), t('Failed to save tags'))
       }
       case 'comment':
+        if (commentsDiffer && value === '') return onClose()
         return apply(() => qbitClient.setComment(hashes, value.trim()), t('Comment saved'), t('Failed to save comment'))
       case 'location':
         if (!value.trim()) return toast.error(t('Enter a folder'))
@@ -206,6 +216,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         }, t('Speed limits saved'), t('Failed to save speed limits'))
       }
       case 'shareLimits': {
+        if (!share) return onClose()
         const limits = parseShareLimits(share)
         if (!limits) return toast.error(t('Check the seeding limits'), { description: t('Use 0 or higher, with whole minutes. Leave a box blank for no limit.') })
         return apply(() => qbitClient.setShareLimits(hashes, limits), t('Seeding limits saved'), t('Failed to save seeding limits'))
@@ -213,6 +224,8 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
       case 'queuePosition': {
         const target = Number(value)
         if (!Number.isInteger(target) || target < 1) return toast.error(t('Enter a whole number from 1'))
+        // Finished meanwhile, so they left the queue.
+        if (!queued.length) return onClose()
         // Torrents outside the queue have no position to change.
         const moves = planQueueMoves(queued.length === 1 ? queued[0].priority : null, target, queued.length, length)
         return apply(() => moveToQueuePosition(queued.map(torrent => torrent.hash), moves), t('Queue order changed'), t('Failed to change queue order'))
@@ -257,7 +270,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
             createLabel={name => t('New tag: {name}', { name })}
           />
         )}
-        {prompt === 'comment' && <Textarea aria-label={t('Comment')} rows={6} autoFocus value={value} onChange={(e) => setValue(e.target.value)} className="text-sm" />}
+        {prompt === 'comment' && <Textarea aria-label={t('Comment')} placeholder={commentsDiffer ? t('Unchanged') : undefined} rows={6} autoFocus value={value} onChange={(e) => setValue(e.target.value)} className="text-sm" />}
         {prompt === 'location' && <Input aria-label={t('Folder')} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />}
         {prompt === 'queuePosition' && <Input aria-label={t('Queue position')} type="number" inputMode="numeric" min={1} max={length} step={1} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />}
         {prompt === 'limits' && (
@@ -275,10 +288,11 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         )}
         {prompt === 'shareLimits' && (
           <div className="space-y-2">
-            <NativeSelect aria-label={t('Seeding limits')} className="w-full" value={share.mode} onChange={(e) => setShare({ ...share, mode: e.target.value as ShareLimitMode })}>
+            <NativeSelect aria-label={t('Seeding limits')} className="w-full" value={share?.mode ?? ''} onChange={(e) => pickMode(e.target.value)}>
+              {limitsDiffer && <option value="">{t('Unchanged')}</option>}
               <ShareModeOptions />
             </NativeSelect>
-            {share.mode === 'custom' && (
+            {share?.mode === 'custom' && (
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <Input aria-label={t('Ratio')} type="number" min={0} step="any" placeholder={t('Ratio')} value={share.ratio} onChange={(e) => setShare({ ...share, ratio: e.target.value })} />
                 <Input aria-label={t('Seeding time (minutes)')} type="number" min={0} step={1} placeholder={t('Seeding minutes')} value={share.seedingMinutes} onChange={(e) => setShare({ ...share, seedingMinutes: e.target.value })} />

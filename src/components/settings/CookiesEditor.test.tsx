@@ -85,3 +85,12 @@ it('shows no date for a cookie of this session, and an emptied date makes one', 
   fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
   await waitFor(() => expect(setCookies).toHaveBeenLastCalledWith([expect.objectContaining({ name: 'a', expirationDate: -1 }), expect.objectContaining({ name: 'b', expirationDate: -1 })]))
 })
+
+it('keeps the date while its year is typed', async () => {
+  vi.spyOn(qbitClient, 'getCookies').mockResolvedValue([])
+  render(<QueryClientProvider client={new QueryClient()}><CookiesEditor /></QueryClientProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Add cookie' }))
+  // Browsers report the year 0002 after its first digit.
+  fireEvent.change(screen.getByLabelText('Cookie expiry date'), { target: { value: '0002-12-24' } })
+  expect(screen.getByLabelText('Cookie expiry date')).toHaveValue('0002-12-24')
+})

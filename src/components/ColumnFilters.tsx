@@ -50,6 +50,8 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
   const bound = (value: number | undefined) => (value === undefined ? '' : kind === 'date' ? toDateInput(value) : trim(value / unit))
   const [min, setMin] = useState(() => (filter?.type === 'range' ? bound(filter.min) : ''))
   const [max, setMax] = useState(() => (filter?.type === 'range' ? bound(filter.max) : ''))
+  // As the bounds first showed, which may be rounded.
+  const [opened] = useState({ unit, min, max })
   const [chosen, setChosen] = useState<string[]>(filter?.type === 'set' ? filter.values : [])
   // A chosen value no row has any more is listed too, so it can be let go.
   const [options] = useState(() => {
@@ -67,8 +69,10 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
       if (kind === 'date') return fromDateInput(value, end)
       return typedNumber(value) * unit
     }
-    let low = read(min, false)
-    let high = read(max, true)
+    // A bound left as it showed stays exactly what it was.
+    const kept = (value: string, end: boolean) => (filter?.type === 'range' && unit === opened.unit && value !== '' && value === (end ? opened.max : opened.min) ? (end ? filter.max : filter.min) : read(value, end))
+    let low = kept(min, false)
+    let high = kept(max, true)
     if ([low, high].some(value => value !== undefined && !Number.isFinite(value))) return void toast.error(t('Enter 0 or a higher number'))
     // Typed the wrong way round. Read again, as a day counts from its start as From and to its end as To.
     if (low !== undefined && high !== undefined && low > high) [low, high] = [read(max, false), read(min, true)]

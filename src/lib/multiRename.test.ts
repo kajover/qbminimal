@@ -40,6 +40,8 @@ describe('multi-rename', () => {
     expect(clashes(['notes'], { search: 'notes' })).toEqual(['notes'])
     // The same name in another folder is fine, and so is one that's freed.
     expect(clashes(['x/a', 'y/b'], { search: 'a', replacement: 'b' })).toEqual([])
+    // Two that swap names: qBittorrent renames one at a time, and refuses a name still taken.
+    expect(clashes(['01-02', '02-01', '03-04'], { search: '(\\d+)-(\\d+)', replacement: '$2-$1', useRegex: true })).toEqual(['01-02', '02-01'])
     expect(clashes(['1', '2'], { search: '\\d', replacement: '$d', useRegex: true, numberFrom: 2 })).toEqual([])
   })
 

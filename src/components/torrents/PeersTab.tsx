@@ -245,7 +245,8 @@ export function PeersTab({ hash }: { hash: string }) {
   // Sorted from the arrows' menu, or by clicking a column title.
   const sortControls = <SortMenu fields={sortFields.map(([field, label]) => [field, label()])} sort={sort} onSort={sortBy} onReset={() => setPicked(null)} isDefault={!picked} />
 
-  const banButton = (id: string, peer: TorrentPeer) => (
+  // An I2P peer has no IP address, and qBittorrent bans nothing else.
+  const banButton = (id: string, peer: TorrentPeer) => peer.ip && (
     <ConfirmAction
       small
       label={t('Ban {value}', { value: peer.ip ?? id })}

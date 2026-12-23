@@ -57,8 +57,11 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
     if (existing.includes(next)) return toast.error(t('A rule with this name already exists'))
     setSaving(true)
     try {
-      // As the rule is now: it may have been changed elsewhere since the page read it.
-      if (clone) await qbitClient.setRSSRule(next, { ...((await qbitClient.getRSSRules())[name] ?? clone), lastMatch: '', previouslyMatchedEpisodes: [] })
+      // As the rules are now: they may have been changed elsewhere since the page read them. qBittorrent
+      // answers a rename to a name that's taken as if it was done, and a copy would replace that rule.
+      const now = await qbitClient.getRSSRules()
+      if (Object.hasOwn(now, next)) return toast.error(t('A rule with this name already exists'))
+      if (clone) await qbitClient.setRSSRule(next, { ...(now[name] ?? clone), lastMatch: '', previouslyMatchedEpisodes: [] })
       else await qbitClient.renameRSSRule(name, next)
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(clone ? t('Rule copied') : t('Rule renamed'))

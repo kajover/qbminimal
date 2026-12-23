@@ -48,11 +48,12 @@ const toField = (limit: number) => (limit >= 0 ? String(limit) : '')
 export function getShareLimitForm(torrent: TorrentLimits): ShareLimitForm {
   // Older qBittorrent versions don't send an inactive limit.
   const inactive = torrent.inactive_seeding_time_limit ?? USE_GLOBAL_LIMIT
+  const noInactive = torrent.inactive_seeding_time_limit === undefined || inactive === NO_LIMIT
   const limits = [torrent.ratio_limit, torrent.seeding_time_limit]
 
   const mode: ShareLimitMode = limits.every(limit => limit === USE_GLOBAL_LIMIT) && inactive === USE_GLOBAL_LIMIT
     ? 'global'
-    : limits.every(limit => limit === NO_LIMIT) && (inactive === NO_LIMIT || inactive === USE_GLOBAL_LIMIT)
+    : limits.every(limit => limit === NO_LIMIT) && noInactive
       ? 'none'
       : 'custom'
 

@@ -9,6 +9,12 @@ const api = vi.hoisted(() => ({
   getTags: async () => ['iso', 'hd', 'old'],
   addTags: vi.fn(async () => undefined),
   removeTags: vi.fn(async () => undefined),
+  getMainData: vi.fn(async (): Promise<unknown> => ({ rid: 1, full_update: true, torrents: {} })),
+  getCategories: async () => ({ linux: { name: 'linux', savePath: '' } }),
+  setCategory: vi.fn(async () => undefined),
+  setComment: vi.fn(async () => undefined),
+  moveInQueue: vi.fn(async () => undefined),
+  setShareLimits: vi.fn(async () => undefined),
 }))
 
 vi.mock('@/lib/api', async (importOriginal) => {
@@ -54,5 +60,67 @@ describe('typed tags', () => {
     const { typedTags } = await import('@/lib/tagChanges')
     expect(typedTags('Movies', ['movies'])).toEqual(['movies'])
     expect(typedTags('4k, new', ['4k-hdr'])).toEqual(['4k', 'new'])
+  })
+})
+
+describe('torrents that differ', () => {
+  const show = (torrents: Torrent[], prompt: 'category' | 'comment' | 'queuePosition' | 'shareLimits') => {
+    const onClose = vi.fn()
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<QueryClientProvider client={client}><BulkPromptDialog torrents={torrents} prompt={prompt} onClose={onClose} /></QueryClientProvider>)
+    return { onClose, apply: () => userEvent.click(screen.getByRole('button', { name: 'Apply' })) }
+  }
+  const differing = [{ ...torrent('a', ''), category: 'linux', comment: 'one' }, { ...torrent('b', ''), category: 'other', comment: 'two' }]
+
+  it('keeps their categories until one is picked', async () => {
+    const { onClose, apply } = show(differing, 'category')
+    await apply()
+    expect(onClose).toHaveBeenCalled()
+    expect(api.setCategory).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'No category' }))
+    await apply()
+    await waitFor(() => expect(api.setCategory).toHaveBeenCalledWith(['a', 'b'], ''))
+  })
+
+  it('keeps their comments until something is typed', async () => {
+    const { onClose, apply } = show(differing, 'comment')
+    expect(screen.getByRole('textbox', { name: 'Comment' })).toHaveAttribute('placeholder', 'Unchanged')
+    await apply()
+    expect(onClose).toHaveBeenCalled()
+    expect(api.setComment).not.toHaveBeenCalled()
+  })
+
+  it('keeps their seeding limits until some are chosen', async () => {
+    const limited = differing.map((one, i) => ({ ...one, ratio_limit: i + 1, seeding_time_limit: -1, inactive_seeding_time_limit: -1 }))
+    const { onClose, apply } = show(limited, 'shareLimits')
+    const choice = screen.getByRole('combobox', { name: 'Seeding limits' })
+    expect(choice).toHaveDisplayValue('Unchanged')
+    await apply()
+    expect(onClose).toHaveBeenCalled()
+    expect(api.setShareLimits).not.toHaveBeenCalled()
+    await userEvent.selectOptions(choice, 'none')
+    await apply()
+    await waitFor(() => expect(api.setShareLimits).toHaveBeenCalledWith(['a', 'b'], expect.objectContaining({ ratioLimit: -1, inactiveSeedingTimeLimit: -1 })))
+  })
+
+  it('still erases a comment they share', async () => {
+    const { apply } = show(differing.map(one => ({ ...one, comment: 'same' })), 'comment')
+    await userEvent.clear(screen.getByRole('textbox', { name: 'Comment' }))
+    await apply()
+    await waitFor(() => expect(api.setComment).toHaveBeenCalledWith(['a', 'b'], ''))
+  })
+
+  it('moves from the queue position a torrent has by now', async () => {
+    const queue = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`q${i + 1}`, { ...torrent(`q${i + 1}`, ''), priority: i + 1 }]))
+    api.getMainData.mockResolvedValue({ rid: 1, full_update: true, torrents: queue })
+    // Opened while it was at 10; one above it has finished since.
+    const { apply } = show([{ ...torrent('q9', ''), priority: 10 }], 'queuePosition')
+    await screen.findByText(/20 its end/)
+    await userEvent.clear(screen.getByRole('spinbutton'))
+    await userEvent.type(screen.getByRole('spinbutton'), '8')
+    await apply()
+    await waitFor(() => expect(api.moveInQueue).toHaveBeenCalledWith(['q9'], 'up'))
+    await screen.findByRole('button', { name: 'Apply' })
+    expect(api.moveInQueue).toHaveBeenCalledTimes(1)
   })
 })

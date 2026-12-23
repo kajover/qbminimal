@@ -1561,5 +1561,6 @@
   "No feeds yet.": "لا توجد خلاصات بعد.",
   "or drop .torrent files here": "أو أفلت ملفات ‎.torrent هنا",
   "{count} results": "{count} نتيجة",
-  "1 result": "نتيجة واحدة"
+  "1 result": "نتيجة واحدة",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "يُحذف بعد {time} من البذر وعند النسبة {ratio}."
 }

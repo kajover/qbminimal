@@ -1,3 +1,4 @@
+import { isStoppedState } from '@/lib/torrentState'
 import { ArrowDown, ArrowDownToLine, ArrowLeftRight, ArrowUp, ArrowUpToLine, FileCheck, FileDown, Fingerprint, Folder, FolderInput, Gauge, List, ListOrdered, Magnet, Megaphone, MessageSquare, Rocket, Sprout, Tag, Type, WandSparkles, Zap, type LucideIcon } from 'lucide-react'
 import { useApiFeature, useTorrentAction } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
@@ -113,6 +114,8 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
 
   // qBittorrent has no .torrent yet for a magnet link still without its details.
   const exportable = torrents.filter(torrent => torrent.has_metadata !== false)
+  // Only torrents in the queue have a place to move from.
+  const queued = torrents.some(torrent => torrent.priority > 0)
   const groups: MenuGroup[] = [
     {
       name: 'Transfer',
@@ -121,7 +124,8 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
         { ...run('forceStart', t('Force start'), h => qbitClient.setForceStart(h, !allForced), allForced ? t('Force start off') : t('Force start on'), t('Failed to change force start'), Zap), checked: allForced },
         // Always asked first: it reads every file again.
         prompt('recheck', t('Recheck'), 'recheck', FileCheck),
-        run('reannounce', t('Reannounce'), h => qbitClient.reannounceTorrents(h), t('Reannounce sent'), t('Failed to reannounce'), Megaphone),
+        // Stopped torrents don't talk to their trackers.
+        { ...run('reannounce', t('Reannounce'), h => qbitClient.reannounceTorrents(h), t('Reannounce sent'), t('Failed to reannounce'), Megaphone), disabled: torrents.every(torrent => isStoppedState(torrent.state)) },
       ],
     },
     {
@@ -140,12 +144,12 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
       name: 'Queue',
       icons: true,
       entries: [
-        run('queueTop', t('Move to top'), h => qbitClient.moveInQueue(h, 'top'), queue, queueFailed, ArrowUpToLine),
-        run('queueUp', t('Move up'), h => qbitClient.moveInQueue(h, 'up'), queue, queueFailed, ArrowUp),
-        run('queueDown', t('Move down'), h => qbitClient.moveInQueue(h, 'down'), queue, queueFailed, ArrowDown),
-        run('queueBottom', t('Move to bottom'), h => qbitClient.moveInQueue(h, 'bottom'), queue, queueFailed, ArrowDownToLine),
+        { ...run('queueTop', t('Move to top'), h => qbitClient.moveInQueue(h, 'top'), queue, queueFailed, ArrowUpToLine), disabled: !queued },
+        { ...run('queueUp', t('Move up'), h => qbitClient.moveInQueue(h, 'up'), queue, queueFailed, ArrowUp), disabled: !queued },
+        { ...run('queueDown', t('Move down'), h => qbitClient.moveInQueue(h, 'down'), queue, queueFailed, ArrowDown), disabled: !queued },
+        { ...run('queueBottom', t('Move to bottom'), h => qbitClient.moveInQueue(h, 'bottom'), queue, queueFailed, ArrowDownToLine), disabled: !queued },
         // A number for the position, typed in.
-        { ...prompt('queuePosition', t('Set queue position'), 'queuePosition', ListOrdered), disabled: !torrents.some(torrent => torrent.priority > 0) },
+        { ...prompt('queuePosition', t('Set queue position'), 'queuePosition', ListOrdered), disabled: !queued },
       ],
     },
     {

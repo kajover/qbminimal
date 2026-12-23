@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
-import { fromDateInput } from '@/lib/columnFilters'
+import { fromDateInput, type ColumnFilter } from '@/lib/columnFilters'
 import { ColumnFilterButton } from './ColumnFilters'
 
 const pick = (from: string, to: string) => {
@@ -44,4 +44,19 @@ it('lists a chosen value that no torrent has any more, so it can be let go', () 
   fireEvent.click(screen.getByRole('button', { name: /Private/ }))
   expect(screen.getAllByRole('checkbox')).toHaveLength(2)
   expect(screen.getAllByRole('checkbox').filter(box => box.getAttribute('aria-checked') === 'true')).toHaveLength(1)
+})
+
+it('leaves a bound as it was when it is only shown rounded', () => {
+  const again = (filter: ColumnFilter, change?: string) => {
+    const onChange = vi.fn()
+    render(<ColumnFilterButton target={{ id: 'seeding_time', label: 'Seeding time', kind: 'duration' }} filter={filter} onChange={onChange} />)
+    fireEvent.click(screen.getByRole('button'))
+    if (change) fireEvent.change(screen.getByLabelText('To'), { target: { value: change } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }))
+    cleanup()
+    return onChange.mock.calls[0][0]
+  }
+  // 100 minutes show as 1.667 hours.
+  expect(again({ type: 'range', min: 6000 })).toEqual({ type: 'range', min: 6000 })
+  expect(again({ type: 'range', min: 6000 }, '2')).toEqual({ type: 'range', min: 6000, max: 7200 })
 })

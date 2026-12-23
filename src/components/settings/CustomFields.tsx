@@ -214,9 +214,9 @@ export function TrackerUrlList({ value }: { value: unknown }) {
 }
 
 // An expiry out of a date's range shows an empty field instead of breaking the page, as does a cookie
-// that lasts until qBittorrent closes (-1).
+// that lasts until qBittorrent closes (-1 or 0). A year being typed starts out as 0002, long before 1970.
 const dateOf = (seconds: number) => {
-  if (seconds <= 0) return ''
+  if (seconds === -1 || seconds === 0) return ''
   const date = new Date(seconds * 1000)
   return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
 }

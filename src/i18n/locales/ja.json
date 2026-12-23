@@ -1561,5 +1561,6 @@
   "No feeds yet.": "フィードはまだありません。",
   "or drop .torrent files here": "または .torrent ファイルをここにドロップ",
   "{count} results": "{count} 件の結果",
-  "1 result": "1 件の結果"
+  "1 result": "1 件の結果",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} シードし、かつ共有比 {ratio} に達すると削除されます。"
 }

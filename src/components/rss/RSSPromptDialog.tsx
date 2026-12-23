@@ -32,6 +32,10 @@ export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; 
   const run = (work: () => Promise<unknown>, done: string, failed: string) =>
     action.mutateAsync({ work, done, failed }).then(() => whileShown(onClose), () => undefined)
 
+  // Left where it is, there is nothing to do, and qBittorrent refuses a name already taken.
+  const moveTo = (path: string, to: string, done: string, failed: string) =>
+    to === path ? onClose() : run(() => qbitClient.moveRSSItem(path, to), done, failed)
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const text = value.trim()
@@ -44,9 +48,9 @@ export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; 
         return run(() => qbitClient.addRSSFolder(joinRSSPath(folder, text)), t('Folder created'), t('Failed to create folder'))
       case 'rename':
         if (!text || text.includes('\\')) return toast.error(t('Enter a name without \\'))
-        return run(() => qbitClient.moveRSSItem(prompt.path, joinRSSPath(getRSSParent(prompt.path), text)), t('Renamed'), t('Failed to rename'))
+        return moveTo(prompt.path, joinRSSPath(getRSSParent(prompt.path), text), t('Renamed'), t('Failed to rename'))
       case 'move':
-        return run(() => qbitClient.moveRSSItem(prompt.path, joinRSSPath(value, rssName(prompt.path))), t('Moved'), t('Failed to move'))
+        return moveTo(prompt.path, joinRSSPath(value, rssName(prompt.path)), t('Moved'), t('Failed to move'))
       case 'url':
         if (!text) return
         return run(() => qbitClient.setRSSFeedURL(prompt.feed.path, text), t('Feed address changed'), t('Failed to change the feed address'))

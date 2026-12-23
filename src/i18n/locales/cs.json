@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Zatím žádné kanály.",
   "or drop .torrent files here": "nebo sem přetáhněte soubory .torrent",
   "{count} results": "Výsledky: {count}",
-  "1 result": "1 výsledek"
+  "1 result": "1 výsledek",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Smaže se po {time} seedování a při ratio {ratio}."
 }

@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Chưa có nguồn cấp nào.",
   "or drop .torrent files here": "hoặc thả tệp .torrent vào đây",
   "{count} results": "{count} kết quả",
-  "1 result": "1 kết quả"
+  "1 result": "1 kết quả",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Bị xóa sau {time} seed và ở tỉ lệ {ratio}."
 }

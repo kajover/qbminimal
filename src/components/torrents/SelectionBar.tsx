@@ -101,7 +101,7 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
         const Icon = entry.icon
         return Icon && (
           <Tooltip key={entry.id} label={entry.keys ? withKeys(entry.label, entry.keys) : entry.label}>
-            <Button variant={entry.pressed || entry.checked ? 'secondary' : 'ghost'} size="icon" className="size-8 shrink-0" aria-label={entry.label} aria-pressed={entry.pressed ?? entry.checked} onClick={entry.onSelect}>
+            <Button variant={entry.pressed || entry.checked ? 'secondary' : 'ghost'} size="icon" className="size-8 shrink-0" aria-label={entry.label} aria-pressed={entry.pressed ?? entry.checked} disabled={entry.disabled} onClick={entry.onSelect}>
               <Icon className="size-4" />
             </Button>
           </Tooltip>

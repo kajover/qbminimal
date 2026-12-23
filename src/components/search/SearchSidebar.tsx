@@ -38,6 +38,8 @@ interface SearchSidebarProps {
   onCleared: (ids: number[]) => void
   // The enabled plugins; each search asks them all.
   plugins: SearchPlugin[]
+  // Said in their place while they aren't known.
+  pluginsNote: string | null
   // How many of the shown results each plugin found, by the name results carry.
   pluginCounts: ReadonlyMap<string, number>
   category: string
@@ -54,9 +56,9 @@ interface SearchSidebarProps {
 // Earlier searches, the plugins and category to search with, and the column filters, laid out like
 // the torrent list's filter sidebar.
 export function SearchSidebar(props: SearchSidebarProps) {
-  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, shownCount, foundCount, onFilterChange } = props
+  const { activeId, running, onOpen, onRun, onStop, onCleared, plugins, pluginsNote, pluginCounts, category, onCategoryChange, onManagePlugins, targets, filters, shownCount, foundCount, onFilterChange } = props
   const queryClient = useQueryClient()
-  const { data: searches = [] } = useQuery({ queryKey: ['search', 'status'], queryFn: () => qbitClient.getSearchStatus(), refetchInterval: 5000 })
+  const { data: searches = [], isPending: searchesPending, isError: searchesFailed } = useQuery({ queryKey: ['search', 'status'], queryFn: () => qbitClient.getSearchStatus(), refetchInterval: 5000 })
   const [keep, setKeep] = useState(keepSearchesOn)
   // The latest searches listed at first, and how many more "Show more" has revealed.
   const [perPage, setPerPage] = useState(searchesShown)
@@ -178,7 +180,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
           </>
         )}
       >
-        {!keep ? <li className="px-2 py-1 text-sm text-muted-foreground">{t('Past searches aren\'t kept.')}</li> : searches.length === 0 ? <li className="px-2 py-1 text-sm text-muted-foreground">{t('No saved searches yet.')}</li>
+        {!keep ? <li className="px-2 py-1 text-sm text-muted-foreground">{t('Past searches aren\'t kept.')}</li> : searches.length === 0 ? <li className="px-2 py-1 text-sm text-muted-foreground">{searchesPending || searchesFailed ? t('Loading...') : t('No saved searches yet.')}</li>
           : shownSearches.length === 0 ? nothing
           : shownSearches.map(search => {
             const label = name(search.id)
@@ -241,7 +243,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
         )}
       >
         {/* Every enabled plugin searches; turning them on and off is under Manage plugins. */}
-        {pluginRows.length === 0 ? <li className="px-2 py-1 text-sm text-muted-foreground">{t('No plugins enabled.')}</li>
+        {pluginRows.length === 0 ? <li className="px-2 py-1 text-sm text-muted-foreground">{pluginsNote ?? t('No plugins enabled.')}</li>
           : shownPlugins.length === 0 ? nothing
           : (
             <>

@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Încă niciun flux.",
   "or drop .torrent files here": "sau plasează fișiere .torrent aici",
   "{count} results": "Rezultate: {count}",
-  "1 result": "1 rezultat"
+  "1 result": "1 rezultat",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Șters după {time} de partajare și la raportul {ratio}."
 }

@@ -78,6 +78,15 @@ export function toStoredValue(def: PrefDef, value: unknown): unknown {
 
 export const ALL_PREFS: PrefDef[] = PREFERENCE_SECTIONS.flatMap(section => section.groups.flatMap(group => group.prefs))
 
+// qBittorrent takes 1 (the default save path) only for a folder new to it: one that saved elsewhere
+// stays as it was, without a word. No path at all does what 1 should. Not for one that has 1
+// already, as it would also end that folder's automatic management.
+function watchTargets(before: unknown, now: unknown): unknown {
+  const old = (before ?? {}) as Record<string, unknown>
+  return Object.fromEntries(Object.entries((now ?? {}) as Record<string, unknown>)
+    .map(([path, target]) => [path, target === 1 && Object.hasOwn(old, path) && old[path] !== 1 ? '' : target]))
+}
+
 // The stored values that differ from what qBittorrent sent, and a list of invalid labels. `edited` has
 // only the settings changed by hand, as `changes` can bring along others that are sent with them.
 export function getChangedPreferences(original: Record<string, unknown>, edits: Record<string, unknown>): { changes: Record<string, unknown>; invalid: string[]; edited: string[] } {
@@ -106,7 +115,7 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       continue
     }
     if (!kept) {
-      changes[key] = stored
+      changes[key] = def.custom === 'scanDirs' ? watchTargets(original[key], stored) : stored
       edited.push(key)
     }
   }

@@ -1561,5 +1561,6 @@
   "No feeds yet.": "अभी कोई फ़ीड नहीं।",
   "or drop .torrent files here": "या .torrent फ़ाइलें यहाँ छोड़ें",
   "{count} results": "{count} परिणाम",
-  "1 result": "1 परिणाम"
+  "1 result": "1 परिणाम",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} सीडिंग के बाद और अनुपात {ratio} पर डिलीट होगा।"
 }

@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Aucun flux pour l'instant.",
   "or drop .torrent files here": "ou déposez des fichiers .torrent ici",
   "{count} results": "{count} résultats",
-  "1 result": "1 résultat"
+  "1 result": "1 résultat",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Supprimé après {time} de partage et au ratio {ratio}."
 }

@@ -1561,5 +1561,6 @@
   "No feeds yet.": "아직 피드가 없습니다.",
   "or drop .torrent files here": "또는 .torrent 파일을 여기에 놓기",
   "{count} results": "결과 {count}개",
-  "1 result": "결과 1개"
+  "1 result": "결과 1개",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} 시딩하고 비율 {ratio}에 도달하면 삭제됩니다."
 }

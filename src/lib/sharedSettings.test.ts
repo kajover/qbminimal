@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSharedSettings, sendSettings, setSharing, type SettingsStore } from './sharedSettings'
 import { readStored, writeStored } from './storage'
 import { parseFilterViews } from './filterViews'
@@ -100,4 +100,63 @@ it('adds its own saved views when it first takes part, and follows the shared on
   store.data['qbminimal.desktop.filterViews'] = JSON.stringify([view('Shared')])
   await loadSharedSettings(store)
   expect(names(readStored('qbminimal.filterViews'))).toEqual(['Shared'])
+})
+
+it('keeps views another open browser saved or deleted meanwhile', async () => {
+  const key = 'qbminimal.desktop.filterViews'
+  const list = (...names: string[]) => JSON.stringify(parseFilterViews(JSON.stringify(names.map(name => ({ name, filters: {} })))))
+  const names = (raw: unknown) => parseFilterViews(typeof raw === 'string' ? raw : null).map(view => view.name)
+  const store = server()
+  store.data[key] = list('one', 'two', 'three')
+  await loadSharedSettings(store)
+  await settle()
+  // The other browser adds one and deletes one; this one, not knowing, does the same.
+  store.data[key] = list('two', 'three', 'theirs')
+  writeStored('qbminimal.filterViews', list('one', 'three', 'mine'))
+  await settle()
+  expect(names(store.data[key])).toEqual(['three', 'theirs', 'mine'])
+  expect(names(readStored('qbminimal.filterViews'))).toEqual(['three', 'theirs', 'mine'])
+  writeStored('qbminimal.filterViews', list('theirs', 'mine'))
+  await settle()
+  expect(names(store.data[key])).toEqual(['theirs', 'mine'])
+})
+
+describe('merging saved views', () => {
+  const key = 'qbminimal.desktop.filterViews'
+  const list = (...names: string[]) => JSON.stringify(parseFilterViews(JSON.stringify(names.map(name => ({ name, filters: {} })))))
+  const names = (raw: unknown) => parseFilterViews(typeof raw === 'string' ? raw : null).map(view => view.name)
+  const synced = async (...views: string[]) => {
+    const store = server()
+    store.data[key] = list(...views)
+    await loadSharedSettings(store)
+    await settle()
+    return store
+  }
+
+  it('passes them on again when qBittorrent has lost them', async () => {
+    const store = await synced('one', 'two')
+    delete store.data[key]
+    await loadSharedSettings(store)
+    await settle()
+    expect(names(store.data[key])).toEqual(['one', 'two'])
+    expect(names(readStored('qbminimal.filterViews'))).toEqual(['one', 'two'])
+  })
+
+  it('keeps their order when only this browser changed them', async () => {
+    const store = await synced('one', 'two')
+    writeStored('qbminimal.filterViews', list('renamed', 'two'))
+    await settle()
+    expect(names(store.data[key])).toEqual(['renamed', 'two'])
+  })
+
+  it('does not bring back a view deleted elsewhere after sending failed', async () => {
+    const store = await synced('one')
+    store.data[key] = list('one', 'theirs')
+    vi.mocked(store.storeClientData).mockResolvedValueOnce(false)
+    writeStored('qbminimal.filterViews', list('one', 'mine'))
+    await settle()
+    store.data[key] = list('one')
+    await sendSettings()
+    expect(names(store.data[key])).toEqual(['one', 'mine'])
+  })
 })

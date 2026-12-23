@@ -95,7 +95,8 @@ export function UpdateCheck() {
           ) : installing !== null ? (
             <>
               <InstallProgress percent={installing} step={step ?? 'preparing'} />
-              <Button variant="outline" size="sm" onClick={cancelInstall}>{t('Cancel')}</Button>
+              {/* Once qBittorrent switches to the new version there's no way back. */}
+              {step !== 'switching' && <Button variant="outline" size="sm" onClick={cancelInstall}>{t('Cancel')}</Button>}
             </>
           ) : installable && (
             <ConfirmAction

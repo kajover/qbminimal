@@ -14,7 +14,8 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useSearchJob } from '@/hooks/useSearchJob'
 import { toast } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
-import { rememberPlace, type AddPlace } from '@/lib/addPlace'
+import { rememberPlaceForNext } from '@/lib/addDraft'
+import type { AddPlace } from '@/lib/addPlace'
 import { describeAddResult } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
 import { activeCount, withFilter, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
@@ -38,7 +39,7 @@ const SIDEBAR_KEY = 'qbminimal.searchSidebar'
 export function SearchView() {
   const search = useSearchJob()
   const queryClient = useQueryClient()
-  const { data: plugins } = useSearchPlugins()
+  const { data: plugins, isError: pluginsFailed } = useSearchPlugins()
   const [pattern, setPatternState] = useState(search.pattern)
   const [category, setCategory] = useState(search.category)
   // Column filters belong to the search shown, so a new search starts without them.
@@ -181,7 +182,7 @@ export function SearchView() {
     const failed = refused.length
     const added = results.length - failed
     if (added && place) {
-      rememberPlace(place)
+      rememberPlaceForNext(place)
       rememberPath(place.savePath)
     }
     if (added) toast.success(results.length === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
@@ -189,11 +190,12 @@ export function SearchView() {
     if (!failed) {
       // Unless it was closed while qBittorrent answered, and asks about another result by now.
       setAdding(current => (current === results ? null : current))
-      if (results.length > 1) selection.clear()
+      // Only those added: others may be ticked by then.
+      if (results.length > 1) selection.remove(results.map(resultKey))
     } else if (added) {
       // The dialog stays for another try with only those that failed: the others are in already.
       setAdding(current => (current === results || !current ? refused : current))
-      selection.replace(refused.map(resultKey))
+      selection.remove(results.filter(result => !refused.includes(result)).map(resultKey))
     }
   }
 
@@ -228,6 +230,7 @@ export function SearchView() {
       onStop={(id) => void (id === search.jobId ? search.cancel() : qbitClient.stopSearch(id).then(() => queryClient.invalidateQueries({ queryKey: ['search', 'status'] }), () => toast.error(t('Couldn\'t stop the search in qBittorrent'))))}
       onCleared={search.close}
       plugins={enabled}
+      pluginsNote={plugins ? null : pluginsFailed ? t('Couldn\'t load plugins') : t('Loading...')}
       pluginCounts={pluginCounts}
       category={category}
       onCategoryChange={changeCategory}

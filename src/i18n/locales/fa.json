@@ -1561,5 +1561,6 @@
   "No feeds yet.": "هنوز فیدی نیست.",
   "or drop .torrent files here": "یا فایل‌های ‎.torrent را اینجا رها کنید",
   "{count} results": "{count} نتیجه",
-  "1 result": "1 نتیجه"
+  "1 result": "1 نتیجه",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "پس از {time} سید و در نسبت {ratio} حذف می‌شود."
 }

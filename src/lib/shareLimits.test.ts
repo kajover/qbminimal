@@ -14,6 +14,10 @@ describe('getShareLimitForm', () => {
 
   it('recognizes no limit', () => {
     expect(getShareLimitForm(limits(-1, -1, -1)).mode).toBe('none')
+    // The global inactive limit still applies, so it's neither shown as no limit nor lost when saved.
+    const form = getShareLimitForm(limits(-1, -1, -2))
+    expect(form.mode).toBe('custom')
+    expect(parseShareLimits(form)).toMatchObject({ ratioLimit: -1, seedingTimeLimit: -1, inactiveSeedingTimeLimit: -2 })
   })
 
   it('fills in custom limits and leaves unset ones blank', () => {

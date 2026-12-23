@@ -23,15 +23,16 @@ export function Field({ label, htmlFor, aside, children }: { label: string; html
 }
 
 // The save path, suggesting the last ones used and the categories' folders. Empty, it shows where
-// qBittorrent puts the torrent by itself.
+// qBittorrent puts the torrent by itself. Automatic management always does that, whatever is typed.
 export function SavePathField({ id, value, onChange, category, autoTMM }: { id: string; value: string; onChange: (value: string) => void; category: string; autoTMM: AddTorrentOptions['autoTMM'] }) {
   const { data: prefs } = usePreferences()
   const { data: categories } = useCategories()
   const defaultPath = defaultSavePath(prefs, category, categories?.[category]?.savePath, autoTMM)
+  const automatic = autoTMM === 'true'
   const known = [...recentPaths(), defaultPath, ...Object.values(categories ?? {}).map(({ savePath }) => savePath ?? '').sort()]
   return (
-    <Field label={t('Save path (blank = default)')} htmlFor={id} aside={<FreeSpaceHint path={value.trim() || defaultPath} />}>
-      <PathInput id={id} value={value} onChange={onChange} placeholder={defaultPath} known={known} />
+    <Field label={t('Save path (blank = default)')} htmlFor={id} aside={<FreeSpaceHint path={(!automatic && value.trim()) || defaultPath} />}>
+      <PathInput id={id} disabled={automatic} value={automatic ? '' : value} onChange={onChange} placeholder={defaultPath} known={known} />
     </Field>
   )
 }

@@ -9,12 +9,13 @@ const folderOf = (path: string) => /^([/\\]|[A-Za-z]:[/\\])/.test(path) ? path.s
 
 // A field for a folder where qBittorrent runs. It suggests the known paths, then, while typing, the
 // folders there. qBittorrent before 5.0 can't list folders, so only the known ones show.
-export function PathInput({ id, value, onChange, placeholder, known }: {
+export function PathInput({ id, value, onChange, placeholder, known, disabled }: {
   id: string
   value: string
   onChange: (value: string) => void
   placeholder: string
   known: string[]
+  disabled?: boolean
 }) {
   const listId = useId()
   const folder = folderOf(value.trim())
@@ -34,7 +35,7 @@ export function PathInput({ id, value, onChange, placeholder, known }: {
   const suggestions = [...new Set([...known, ...(settled === folder && folders ? folders.toSorted() : [])])].filter(path => path && path !== value)
   return (
     <>
-      <Input id={id} list={listId} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="h-9" />
+      <Input id={id} disabled={disabled} list={listId} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="h-9" />
       <datalist id={listId}>{suggestions.map(path => <option key={path} value={path} />)}</datalist>
     </>
   )

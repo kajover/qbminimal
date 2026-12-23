@@ -23,3 +23,18 @@ it('completes the episode filter, as qBittorrent finds nothing without its last 
   fireEvent.submit(episodes.closest('form')!)
   await waitFor(() => expect(save).toHaveBeenCalledWith('Show', expect.objectContaining({ episodeFilter: '1x2;8-15;' })))
 })
+
+it('does not ask for a feed while the feeds are loading or could not be loaded', async () => {
+  vi.spyOn(qbitClient, 'getRSSRules').mockResolvedValue({})
+  vi.spyOn(qbitClient, 'getCategories').mockResolvedValue({})
+  let refuse = () => {}
+  vi.spyOn(qbitClient, 'getRSS').mockImplementation(() => new Promise((_, reject) => { refuse = () => reject(new Error('no')) }))
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><RSSRules /></QueryClientProvider>)
+  await screen.findByText(/No rules/)
+  fireEvent.click(screen.getByRole('button', { name: 'Add rule' }))
+  await screen.findByLabelText('Name')
+  expect(screen.queryByText(/^Add a feed first/)).toBeNull()
+  expect(screen.getByText('Loading...')).toBeInTheDocument()
+  refuse()
+  expect(await screen.findByText('Couldn\'t load RSS')).toBeInTheDocument()
+})

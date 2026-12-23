@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Още няма емисии.",
   "or drop .torrent files here": "или пуснете .torrent файлове тук",
   "{count} results": "Резултати: {count}",
-  "1 result": "1 резултат"
+  "1 result": "1 резултат",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Изтрива се след {time} споделяне и при съотношение {ratio}."
 }

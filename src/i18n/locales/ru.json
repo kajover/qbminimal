@@ -1561,5 +1561,6 @@
   "No feeds yet.": "Лент пока нет.",
   "or drop .torrent files here": "или перетащите файлы .torrent сюда",
   "{count} results": "Результатов: {count}",
-  "1 result": "1 результат"
+  "1 result": "1 результат",
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Удаляется после {time} раздачи и при рейтинге {ratio}."
 }
