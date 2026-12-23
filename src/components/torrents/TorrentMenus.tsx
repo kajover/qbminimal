@@ -175,8 +175,12 @@ export function MoreMenu({ onCustomize, cards, ...actions }: MenuActions & { onC
 
 // Right-click (or long-press) menu, the same as the More button's.
 export function TorrentContextMenu({ children, ...actions }: MenuActions & { children: ReactNode }) {
+  // Closed when its torrent leaves the list, as one that finished under Downloading does. Left open
+  // without anything to show, it came back at the next click, for the torrent clicked.
+  const [open, setOpen] = useState(false)
+  if (open && actions.torrents.length === 0) setOpen(false)
   return (
-    <ContextMenu modal={false}>
+    <ContextMenu modal={false} open={open} onOpenChange={setOpen}>
       <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
       {actions.torrents.length > 0 && (
         // Scrolls when an opened group makes it taller than the room there is. As wide as its
