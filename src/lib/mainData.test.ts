@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyMainDataUpdate, dropIncomplete, refreshEvery, totalSpeeds, type MainData } from './mainData'
+import { applyMainDataUpdate, dropIncomplete, refreshEvery, totalSpeeds, type MainData, shareMainData } from './mainData'
 
 const first = applyMainDataUpdate(null, {
   rid: 1,
@@ -71,4 +71,15 @@ it('asks for news as often as qBittorrent refreshes itself, at most twice a seco
   expect(every()).toBe(1500)
   expect(every(3000)).toBe(3000)
   expect(every(100)).toBe(500)
+})
+
+it('keeps what a refresh did not change, so it is not sorted or drawn again', () => {
+  const first = applyMainDataUpdate(null, { rid: 1, full_update: true, torrents: { a: { name: 'a' }, b: { name: 'b' } }, server_state: { dl_info_speed: 1 } } as never)
+  const idle = shareMainData(first, applyMainDataUpdate(first, { rid: 2 } as never)) as typeof first
+  expect([idle.rid, idle.torrents === first.torrents, idle.serverState === first.serverState]).toEqual([2, true, true])
+  const changed = shareMainData(first, applyMainDataUpdate(first, { rid: 2, torrents: { b: { name: 'c' } } } as never)) as typeof first
+  expect([changed.torrents.a === first.torrents.a, changed.torrents.b.name, changed.serverState === first.serverState]).toEqual([true, 'c', true])
+  const list = Object.values(first.torrents)
+  expect(shareMainData(list, [...list])).toBe(list)
+  expect(shareMainData(list, list.slice(1))).toHaveLength(1)
 })

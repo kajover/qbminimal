@@ -8,7 +8,7 @@ import { supportsFeature, type ApiFeature } from '@/lib/apiVersion'
 import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
 import { finishFinder } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
-import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData, refreshEvery } from '@/lib/mainData'
+import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData, refreshEvery, shareMainData } from '@/lib/mainData'
 import { useDisplayOption } from '@/lib/displayOptions'
 import { finishNoticesOn, notifyInBackground, useFinishNotices } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
@@ -164,6 +164,7 @@ function useMainData<T>(select: (data: MainData) => T) {
       return next
     },
     select,
+    structuralSharing: shareMainData,
     refetchInterval: query => (document.visibilityState === 'hidden' ? BACKGROUND : refreshEvery(query.state.data)),
     // A hidden tab stops asking, except to say when a torrent finishes or to show the speeds in its
     // title. Shown again, it asks at once.

@@ -108,3 +108,18 @@ export function totalSpeeds(torrents: Record<string, Torrent>): { down: number; 
 // How long to wait before asking for news: as often as qBittorrent refreshes itself (Settings,
 // Advanced), as its own Web UI does. Asking more often brings nothing new.
 export const refreshEvery = (data: MainData | undefined) => Math.max(data?.serverState?.refresh_interval || 1500, 500)
+
+const isPlain = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype
+// The old list or object when all it holds is the same, so nothing is sorted or drawn again for it.
+function sameOrNew(before: unknown, after: unknown): unknown {
+  if (before === after || !(Array.isArray(before) && Array.isArray(after)) && !(isPlain(before) && isPlain(after))) return after
+  const [old, now] = [before, after] as Record<string, unknown>[]
+  const keys = Object.keys(now)
+  return keys.length === Object.keys(old).length && keys.every(key => Object.is(old[key], now[key]) && key in old) ? before : after
+}
+// For React Query, in place of its own comparison, which goes through every field of every torrent at
+// each refresh. A torrent that didn't change is the same object already.
+export function shareMainData(before: unknown, after: unknown): unknown {
+  if (!isPlain(before) || !isPlain(after) || !('torrents' in after)) return sameOrNew(before, after)
+  return sameOrNew(before, Object.fromEntries(Object.entries(after).map(([key, value]) => [key, sameOrNew(before[key], value)])))
+}
