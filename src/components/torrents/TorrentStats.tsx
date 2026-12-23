@@ -55,7 +55,7 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
     }
   }
 
-  // Beside the limits it swaps, as tall as they are.
+  // Beside the limits it swaps, or below them on phones, and named like them.
   const label = on ? t('Alternative speed limits on') : t('Alternative speed limits off')
   return (
     <Button
@@ -66,10 +66,14 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
       title={rates ? `${label}: ${rates}` : label}
       disabled={pending}
       onClick={toggle}
-      className={cn('h-full min-h-11 px-4', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
+      className={cn('h-auto min-h-11 grow justify-start gap-3 px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
     >
       {/* A rabbit at full speed, a turtle while the slower limits apply. */}
       {on ? <Turtle className="size-5" /> : <Rabbit className="size-5" />}
+      <span className="min-w-0 font-normal">
+        <span className={cn('block text-xs', !on && 'text-muted-foreground')}>{t('Alternative speed limits')}</span>
+        <span className="block">{on ? t('On') : t('Off')}</span>
+      </span>
     </Button>
   )
 }
@@ -202,8 +206,8 @@ function Statistics() {
               <h3 className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Gauge className="size-3.5" />{t('Speed')}</h3>
               <SpeedChart />
               {/* The limits in force, which are the alternative ones while those are on. */}
-              <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2">
-              <dl className={cn('col-span-2 grid grid-cols-2 gap-2 text-sm', state.use_alt_speed_limits && 'text-amber-700 dark:text-amber-400')}>
+              <div className="mt-2 flex flex-wrap gap-2">
+              <dl className={cn('grid min-w-0 grow basis-64 grid-cols-2 gap-2 text-sm', state.use_alt_speed_limits && 'text-amber-700 dark:text-amber-400')}>
                 <div className="rounded-md bg-muted/60 px-3 py-1.5">
                   <dt className="text-xs text-muted-foreground">{t('Download limit')}</dt>
                   <dd className="tabular-nums">↓ {limit(state.dl_rate_limit)}</dd>

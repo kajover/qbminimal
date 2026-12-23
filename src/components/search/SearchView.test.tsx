@@ -23,6 +23,9 @@ const api = vi.hoisted(() => {
     getSearchStatus: vi.fn(async () => api.state.searches),
     getSearchResults: vi.fn(async () => ({ results, status: state.status })),
     downloadSearchTorrent: vi.fn(async () => undefined),
+    addTorrentUrl: vi.fn(async (): Promise<unknown> => ({ pending_count: 1 })),
+    getWebApiVersion: vi.fn(async () => '2.16.2'),
+    getCategories: vi.fn(async () => ({ linux: { name: 'linux', savePath: '' } })),
   }
 })
 
@@ -250,6 +253,39 @@ describe('search', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('Fill in this field')
     expect(api.startSearch).not.toHaveBeenCalled()
+  })
+
+  it('adds a result with a category and folder through its plugin, and starts with them next time', async () => {
+    api.downloadSearchTorrent.mockClear()
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    const ask = async () => {
+      await userEvent.click(screen.getAllByRole('button', { name: /^Add/ }).filter(button => !button.closest('[role="toolbar"]'))[0])
+      return screen.findByRole('dialog')
+    }
+    let dialog = await ask()
+    await within(dialog).findByRole('option', { name: 'linux' })
+    await userEvent.selectOptions(within(dialog).getByLabelText('Category'), 'linux')
+    await userEvent.type(within(dialog).getByLabelText(/^Save path/), '/data/iso')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    await waitFor(() => expect(api.addTorrentUrl).toHaveBeenCalledWith('https://example.org/0.torrent', { savePath: '/data/iso', category: 'linux', downloader: 'demo' }))
+    expect(api.downloadSearchTorrent).not.toHaveBeenCalled()
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    dialog = await ask()
+    expect(within(dialog).getByLabelText(/^Save path/)).toHaveValue('/data/iso')
+    localStorage.removeItem('qbminimal.addPlace')
+  })
+
+  it('asks for no folder where qBittorrent takes none for a plugin\'s download', async () => {
+    api.getWebApiVersion.mockResolvedValueOnce('2.11.4')
+    renderView()
+    await search()
+    await screen.findAllByText('ubuntu-desktop.iso')
+    await userEvent.click(screen.getAllByRole('button', { name: /^Add/ }).filter(button => !button.closest('[role="toolbar"]'))[0])
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).queryByLabelText('Category')).toBeNull()
+    expect(within(dialog).getByText(/default settings/)).toBeInTheDocument()
   })
 
   it('adds the ticked results together', async () => {

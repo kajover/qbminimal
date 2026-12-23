@@ -102,7 +102,6 @@
   "Couldn't fetch": "Alınamadı",
   "Mark all as read": "Tümünü okundu olarak işaretle",
   "Move to folder": "Klasöre taşı",
-  "No feeds yet. Add one with +.": "Henüz besleme yok. + ile bir tane ekleyin.",
   "Refresh": "Yenile",
   "Refresh time": "Yenileme süresi",
   "Refreshing feed": "Besleme yenileniyor",
@@ -1203,7 +1202,6 @@
   "Priority": "Öncelik",
   "Storage": "Depolama",
   "Total size of torrents": "Torrent'lerin toplam boyutu",
-  "No torrents yet. Add one with the + button.": "Henüz torrent yok. + düğmesiyle bir tane ekle.",
   "Checks GitHub for new releases by itself every 12 hours.": "Yeni sürümler için GitHub'ı her 12 saatte bir kendiliğinden denetler.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent artık bu torrentin dosya listesine sahip değil. Zaten listenizde olabilir; değilse dosyalarını yeniden seçin veya seçmeden ekleyin.",
   "Already in your list": "Zaten listenizde",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "İçindeki torrentlerin kategorisi olmayacak. Hiçbir dosya silinmez.",
   "Torrents in it move to the {name} category. No files are deleted.": "İçindeki torrentler {name} kategorisine geçer. Hiçbir dosya silinmez.",
   "Couldn't load the results": "Sonuçlar yüklenemedi",
-  "Couldn't load RSS": "RSS yüklenemedi"
+  "Couldn't load RSS": "RSS yüklenemedi",
+  "{time} left": "{time} kaldı",
+  "Find a setting": "Ayar bul",
+  "Speeds in the browser tab": "Tarayıcı sekmesindeki hızlar",
+  "No torrents yet.": "Henüz torrent yok.",
+  "No feeds yet.": "Henüz besleme yok.",
+  "or drop .torrent files here": "veya .torrent dosyalarını buraya bırakın"
 }

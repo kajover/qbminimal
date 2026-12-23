@@ -9,6 +9,8 @@ const DISPLAY_OPTIONS = {
   tabLabels: true,
   // Off by default, to keep the header for the page's own title and buttons.
   headerSpeeds: false,
+  // The speeds as the browser tab's title.
+  tabSpeeds: false,
   // The pages in a sidebar on wide screens and a tab bar on phones, besides the menu button.
   menuBar: false,
   // Torrents' statuses and speeds in their colors; off, they're plain (Monochrome).

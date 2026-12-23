@@ -1,0 +1,37 @@
+import type { ReactNode } from 'react'
+import { Label } from '@/components/ui/label'
+import { useCategories, usePreferences } from '@/hooks/useApi'
+import { defaultSavePath, type AddTorrentOptions } from '@/lib/addTorrent'
+import { recentPaths } from '@/lib/recentPaths'
+import { FreeSpaceHint } from './FreeSpaceHint'
+import { PathInput } from './PathInput'
+import { t } from '@/i18n'
+
+// `aside` sits at the end of the label's line, so a note that loads later doesn't move the form.
+// Beside another field, a label that wraps to more lines keeps the fields on one level: the
+// label stays on top and the field at the bottom of the row.
+export function Field({ label, htmlFor, aside, children }: { label: string; htmlFor: string; aside?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-col justify-between gap-1">
+      <div className="flex items-baseline justify-between gap-2">
+        <Label htmlFor={htmlFor} className="text-xs text-muted-foreground">{label}</Label>
+        {aside}
+      </div>
+      <div className="space-y-1">{children}</div>
+    </div>
+  )
+}
+
+// The save path, suggesting the last ones used and the categories' folders. Empty, it shows where
+// qBittorrent puts the torrent by itself.
+export function SavePathField({ id, value, onChange, category, autoTMM }: { id: string; value: string; onChange: (value: string) => void; category: string; autoTMM: AddTorrentOptions['autoTMM'] }) {
+  const { data: prefs } = usePreferences()
+  const { data: categories } = useCategories()
+  const defaultPath = defaultSavePath(prefs, category, categories?.[category]?.savePath, autoTMM)
+  const known = [...recentPaths(), defaultPath, ...Object.values(categories ?? {}).map(({ savePath }) => savePath ?? '').sort()]
+  return (
+    <Field label={t('Save path (blank = default)')} htmlFor={id} aside={<FreeSpaceHint path={value.trim() || defaultPath} />}>
+      <PathInput id={id} value={value} onChange={onChange} placeholder={defaultPath} known={known} />
+    </Field>
+  )
+}

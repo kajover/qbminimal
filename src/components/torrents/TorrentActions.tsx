@@ -275,7 +275,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
             const category = e.target.value
             run(() => qbitClient.setCategory(hashes, category), t('Category saved'), t('Failed to save category'))
           }}
-          className="border-input dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs"
+          className="border-control dark:bg-input/30 h-7 w-full rounded-md border bg-transparent px-2 text-xs"
         >
           <option value="">{t('No category')}</option>
           {torrent.category && !categories?.[torrent.category] && <option value={torrent.category}>{torrent.category}</option>}

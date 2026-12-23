@@ -1,7 +1,11 @@
-import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { SectionNav } from '@/components/SectionNav'
+import { SearchInput } from '@/components/SearchInput'
+import { findSettings, type FoundSetting } from '@/lib/settingsSearch'
+import { withKeys } from '@/lib/shortcutKeys'
+import { WIDE } from '@/lib/pageScroll'
 import { useTheme, type Theme } from '@/lib/theme'
-import { ALargeSmall, Captions, Check, Contrast, ExternalLink, Gauge, Info, Languages, Monitor, Moon, Paintbrush, Palette, PanelLeft, Rainbow, Sun, Undo2, VenetianMask, type LucideIcon } from 'lucide-react'
+import { ALargeSmall, AppWindow, Captions, Check, Contrast, ExternalLink, Gauge, Info, Languages, Monitor, Moon, Paintbrush, Palette, PanelLeft, Rainbow, Sun, Undo2, VenetianMask, type LucideIcon } from 'lucide-react'
 import { Tooltip } from '@/components/ui/tooltip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
@@ -10,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { UpdateCheck } from './UpdateCheck'
-import { useAppVersion, useBuildInfo, usePreferences, useProcessInfo, useSavePreferences, useWebApiVersion } from '@/hooks/useApi'
+import { useApiFeature, useAppVersion, useBuildInfo, usePreferences, useProcessInfo, useSavePreferences, useWebApiVersion } from '@/hooks/useApi'
 import { formatDuration } from '@/lib/format'
 import { toast } from '@/hooks/use-toast'
 import { PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, toFormValue, type PrefDef } from '@/lib/preferences'
@@ -76,7 +80,7 @@ function OptionSwitch({ option, label, icon, className }: { option: DisplayOptio
   const on = useDisplayOption(option)
   const id = `option-${option}`
   return (
-    <div className={cn('mt-3', ROW, className)}>
+    <div data-setting={id} className={cn('mt-3', ROW, className)}>
       <IconLabel htmlFor={id} icon={icon}>{label}</IconLabel>
       <Switch
         id={id}
@@ -92,7 +96,7 @@ function OptionSwitch({ option, label, icon, className }: { option: DisplayOptio
 function IncognitoSwitch() {
   const on = useIncognito()
   return (
-    <div className={cn('mt-3', ROW)}>
+    <div data-setting="option-incognito" className={cn('mt-3', ROW)}>
       <span className="flex items-center gap-1">
         <IconLabel htmlFor="option-incognito" icon={VenetianMask}>{t('Incognito mode')}</IconLabel>
         {/* What it does: under the pointer, and on a click or tap, since phones have no pointer to rest. */}
@@ -203,7 +207,7 @@ function AppSection() {
           <CardTitle>{t('Appearance')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div ref={themeRow} className={ROW}>
+          <div ref={themeRow} data-setting="theme" className={ROW}>
             <IconLabel icon={Palette}>{t('Theme')}</IconLabel>
             <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Theme')}>
               {themeOptions.map(({ value, label, icon: Icon }) => (
@@ -214,7 +218,7 @@ function AppSection() {
               ))}
             </div>
           </div>
-          <div ref={colorsRow} className={cn('mt-3', ROW)}>
+          <div ref={colorsRow} data-setting="colors" className={cn('mt-3', ROW)}>
             <IconLabel icon={Paintbrush}>{t('Colors')}</IconLabel>
             <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Colors')}>
               {colorOptions.map(({ value, label, icon: Icon }) => (
@@ -225,7 +229,7 @@ function AppSection() {
               ))}
             </div>
           </div>
-          <div className={cn('mt-3', ROW)}>
+          <div data-setting="language" className={cn('mt-3', ROW)}>
             <IconLabel htmlFor="language" icon={Languages}>{t('Language')}</IconLabel>
             {/* Applies at once: the pages are drawn again in the new language, still on Settings. */}
             <NativeSelect id="language" value={chosenLanguage()} onChange={(e) => void changeLanguage(e.target.value as LanguageChoice, queryClient)}>
@@ -233,7 +237,7 @@ function AppSection() {
               {LANGUAGES.map(language => <option key={language.code} value={language.code}>{language.name}</option>)}
             </NativeSelect>
           </div>
-          <div className={cn('mt-3', ROW)}>
+          <div data-setting="text-size" className={cn('mt-3', ROW)}>
             <IconLabel htmlFor="text-size" icon={ALargeSmall}>{t('Text size')}</IconLabel>
             <NativeSelect
               id="text-size"
@@ -249,6 +253,7 @@ function AppSection() {
           </div>
           <IncognitoSwitch />
           <OptionSwitch option="headerSpeeds" icon={Gauge} label={t('Speeds in the header')} />
+          <OptionSwitch option="tabSpeeds" icon={AppWindow} label={t('Speeds in the browser tab')} />
           <OptionSwitch option="menuBar" icon={PanelLeft} label={t('Menu bar')} />
           {/* The tab bar is only on phones, and only with the menu bar, so the choice is too. */}
           <OptionSwitch option="tabLabels" icon={Captions} label={t('Tab bar labels')} className={cn('wide:hidden', !menuBar && 'hidden')} />
@@ -340,15 +345,16 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
             {group.prefs.map(def => {
               const disabled = !!def.dependsOn && !getValue(def.dependsOn)
               return (
-                <PreferenceField
-                  key={def.key}
-                  def={def}
-                  value={valueFor(def)}
-                  getValue={getValue}
-                  onChange={(value) => setEdits(prev => ({ ...prev, [def.key]: value }))}
-                  disabled={disabled}
-                  hasUnsavedChanges={changeCount > 0}
-                />
+                <div key={def.key} data-setting={def.key}>
+                  <PreferenceField
+                    def={def}
+                    value={valueFor(def)}
+                    getValue={getValue}
+                    onChange={(value) => setEdits(prev => ({ ...prev, [def.key]: value }))}
+                    disabled={disabled}
+                    hasUnsavedChanges={changeCount > 0}
+                  />
+                </div>
               )
             })}
           </CardContent>
@@ -370,6 +376,67 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 }
 
 
+// The choices in the App section, which aren't among qBittorrent's preferences.
+const appSettings = (menuBar: boolean, canShare: boolean): [id: string, label: string, group: string][] => [
+  ['theme', t('Theme'), t('Appearance')],
+  ['colors', t('Colors'), t('Appearance')],
+  ['language', t('Language'), t('Appearance')],
+  ['text-size', t('Text size'), t('Appearance')],
+  ['option-incognito', t('Incognito mode'), t('Appearance')],
+  ['option-headerSpeeds', t('Speeds in the header'), t('Appearance')],
+  ['option-tabSpeeds', t('Speeds in the browser tab'), t('Appearance')],
+  ['option-menuBar', t('Menu bar'), t('Appearance')],
+  ...(menuBar && !matchMedia(WIDE).matches ? [['option-tabLabels', t('Tab bar labels'), t('Appearance')] as [string, string, string]] : []),
+  ...(canShare ? [['share', t('Share settings between browsers'), t('This browser')] as [string, string, string]] : []),
+  ['notices', t('Finished downloads'), t('This browser')],
+  ['magnets', t('Magnet links'), t('This browser')],
+  ['shortcuts', t('Keyboard and mouse'), t('This browser')],
+]
+
+// Every setting the page can show, those of qBittorrent as far as it has them.
+function useAllSettings(): FoundSetting[] {
+  const { data: original } = usePreferences()
+  const menuBar = useDisplayOption('menuBar')
+  const canShare = useApiFeature('clientData')
+  return useMemo(() => [
+    ...appSettings(menuBar, canShare).map(([id, label, group]) => ({ id, label, group, section: 'app', sectionTitle: t('App') })),
+    ...(original ? PREFERENCE_SECTIONS.flatMap(section => section.groups.flatMap(group =>
+      getSupportedPrefs(group.prefs, original).map(def => ({ id: def.key, label: def.label, help: def.help, group: group.title, section: section.id, sectionTitle: section.title })))) : []),
+  ], [original, menuBar, canShare])
+}
+
+// Brings a setting into view, with the focus on it, and outlines it for a moment.
+function showSetting(id: string) {
+  const row = document.querySelector<HTMLElement>(`[data-setting="${CSS.escape(id)}"]`)
+  if (!row) return
+  row.scrollIntoView({ block: 'center' })
+  // Not a drop-down on phones, which would open its picker, nor a field, which would open the keyboard.
+  if (!matchMedia('(pointer: coarse)').matches) row.querySelector<HTMLElement>('input, select, textarea, button')?.focus({ preventScroll: true })
+  row.dataset.found = ''
+  setTimeout(() => { delete row.dataset.found }, 2000)
+}
+
+// What a search finds, in place of the section: each opens its section at the setting.
+function FoundSettings({ found, onOpen }: { found: FoundSetting[]; onOpen: (setting: FoundSetting) => void }) {
+  if (!found.length) return <p role="status" className="py-8 text-center text-sm text-muted-foreground">{t('Nothing found')}</p>
+  return (
+    <Card>
+      <CardContent>
+        <ul className="-mx-2 divide-y">
+          {found.map(setting => (
+            <li key={setting.id}>
+              <button type="button" className="w-full rounded-md px-2 py-2 text-start outline-hidden hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onOpen(setting)}>
+                <span className="block text-sm wrap-break-word">{setting.label}</span>
+                <span className="block text-xs text-muted-foreground">{setting.sectionTitle} · {setting.group}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  )
+}
+
 export function SettingsView() {
   // Kept while another page shows, so unsaved changes aren't lost by looking something up there.
   const [sectionId, setSectionId] = useRemembered('settings.section', 'app')
@@ -385,13 +452,42 @@ export function SettingsView() {
     return () => window.removeEventListener('beforeunload', ask)
   }, [unsaved])
 
+  const settings = useAllSettings()
+  const [query, setQuery] = useState('')
+  const found = findSettings(settings, query)
+  // The setting to show once its section is on the page.
+  const [target, setTarget] = useState<{ id: string } | null>(null)
+  useEffect(() => { if (target) showSetting(target.id) }, [target])
+  const open = (setting: FoundSetting) => {
+    setQuery('')
+    setSectionId(setting.section)
+    setTarget({ id: setting.id })
+  }
+
   return (
     // The whole page scrolls, like the torrent cards, rather than a box that stops at the screen's bottom.
     <div className="flex flex-col gap-4">
       <PageHeader title={t('Settings')} />
-      <SectionNav label={t('Settings sections')} sections={SECTIONS} current={sectionId} onChange={setSectionId} />
+      {/* Beside the sections where there's room, above them otherwise. */}
+      <div className="flex flex-wrap-reverse items-center gap-x-4 gap-y-3">
+        <div className="min-w-0 flex-1 basis-88"><SectionNav label={t('Settings sections')} sections={SECTIONS} current={sectionId} onChange={(id) => { setQuery(''); setSectionId(id) }} /></div>
+        <SearchInput
+          aria-label={t('Find a setting')}
+          placeholder={t('Find a setting')}
+          title={withKeys(t('Find a setting'), 'S')}
+          data-key="s"
+          value={query}
+          onValueChange={setQuery}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setQuery('')
+            if (e.key === 'Enter' && found[0]) open(found[0])
+          }}
+          className="grow basis-48 sm:max-w-52 max-sm:basis-full"
+          inputClassName="h-8"
+        />
+      </div>
       <div>
-        {sectionId === 'app' ? <AppSection /> : <PreferencesSection sectionId={sectionId} edits={edits} setEdits={setEdits} />}
+        {query.trim() ? <FoundSettings found={found} onOpen={open} /> : sectionId === 'app' ? <AppSection /> : <PreferencesSection sectionId={sectionId} edits={edits} setEdits={setEdits} />}
       </div>
     </div>
   )

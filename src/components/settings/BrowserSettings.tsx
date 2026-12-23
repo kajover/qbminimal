@@ -14,10 +14,10 @@ import { t } from '@/i18n'
 // Browsers only let secure pages handle magnet links, and Safari doesn't let pages do it at all.
 const canHandleMagnets = () => window.isSecureContext && typeof navigator.registerProtocolHandler === 'function'
 
-function Row({ icon, title, description, children }: { icon: ReactNode; title: string; description: string; children: ReactNode }) {
+function Row({ setting, icon, title, description, children }: { setting: string; icon: ReactNode; title: string; description: string; children: ReactNode }) {
   return (
     // A button that wraps below the text stays at the row's end (the left in a right-to-left language).
-    <div className="flex flex-wrap items-center justify-between gap-3 [&>:nth-child(2)]:ms-auto">
+    <div data-setting={setting} className="flex flex-wrap items-center justify-between gap-3 [&>:nth-child(2)]:ms-auto">
       <div className="flex min-w-0 flex-1 gap-3">
         <span className="mt-0.5 text-muted-foreground">{icon}</span>
         <div className="min-w-0">
@@ -67,11 +67,11 @@ export function BrowserSettings() {
       </CardHeader>
       <CardContent className="space-y-4">
         {canShare && (
-          <Row icon={<MonitorSmartphone className="size-4" />} title={t('Share settings between browsers')} description={t('Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.')}>
+          <Row setting="share" icon={<MonitorSmartphone className="size-4" />} title={t('Share settings between browsers')} description={t('Keeps theme, language, columns, views and layout in qBittorrent. Phones have their own.')}>
             <Switch aria-label={t('Share settings between browsers')} checked={sharing} onCheckedChange={share} />
           </Row>
         )}
-        <Row icon={<Bell className="size-4" />} title={t('Finished downloads')} description={notificationsSupported()
+        <Row setting="notices" icon={<Bell className="size-4" />} title={t('Finished downloads')} description={notificationsSupported()
             ? needsHomeScreen()
               ? t('Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.')
               : t('Get a notification when a torrent finishes downloading, as long as this page is open in a tab.')
@@ -81,6 +81,7 @@ export function BrowserSettings() {
           <Switch aria-label={t('Finished downloads')} checked={notices} onCheckedChange={() => void toggleNotices()} />
         </Row>
         <Row
+          setting="magnets"
           icon={<Magnet className="size-4" />}
           title={t('Magnet links')}
           description={canHandleMagnets()
@@ -90,7 +91,7 @@ export function BrowserSettings() {
           <Button variant="outline" size="sm" disabled={!canHandleMagnets()} onClick={registerMagnets}><Magnet />{t('Open them here')}</Button>
         </Row>
         {/* In their own window, as on the torrent list with ?, so they don't make the page long. */}
-        <Row icon={<Keyboard className="size-4" />} title={t('Keyboard and mouse')} description={t('Every key and click, also shown with ? on the torrent list.')}>
+        <Row setting="shortcuts" icon={<Keyboard className="size-4" />} title={t('Keyboard and mouse')} description={t('Every key and click, also shown with ? on the torrent list.')}>
           <Button variant="outline" size="sm" onClick={() => setShortcutsOpen(true)}><Keyboard />{t('Show shortcuts')}</Button>
         </Row>
         <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />

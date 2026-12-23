@@ -102,7 +102,6 @@
   "Couldn't fetch": "Не можа да се изтегли",
   "Mark all as read": "Отбелязване на всички като прочетени",
   "Move to folder": "Преместване в папка",
-  "No feeds yet. Add one with +.": "Още няма емисии. Добавете с +.",
   "Refresh": "Обновяване",
   "Refresh time": "Интервал на обновяване",
   "Refreshing feed": "Обновяване на емисията",
@@ -1203,7 +1202,6 @@
   "Priority": "Предимство",
   "Storage": "Хранилище",
   "Total size of torrents": "Общ размер на торентите",
-  "No torrents yet. Add one with the + button.": "Още няма торенти. Добавете с бутона +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Проверява GitHub за нови версии автоматично на всеки 12 часа.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent вече няма списъка с файлове на този торент. Възможно е вече да е в списъка ви; иначе изберете файловете му отново или го добавете без избор.",
   "Already in your list": "Вече е в списъка ви",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Торентите в нея ще останат без категория. Не се изтриват файлове.",
   "Torrents in it move to the {name} category. No files are deleted.": "Торентите в нея се преместват в категорията {name}. Не се изтриват файлове.",
   "Couldn't load the results": "Резултатите не можаха да се заредят",
-  "Couldn't load RSS": "RSS не можа да се зареди"
+  "Couldn't load RSS": "RSS не можа да се зареди",
+  "{time} left": "остават {time}",
+  "Find a setting": "Търсене на настройка",
+  "Speeds in the browser tab": "Скорости в раздела на браузъра",
+  "No torrents yet.": "Още няма торенти.",
+  "No feeds yet.": "Още няма емисии.",
+  "or drop .torrent files here": "или пуснете .torrent файлове тук"
 }

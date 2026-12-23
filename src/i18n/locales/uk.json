@@ -102,7 +102,6 @@
   "Couldn't fetch": "Не вдалося отримати",
   "Mark all as read": "Позначити все як прочитане",
   "Move to folder": "Перемістити до папки",
-  "No feeds yet. Add one with +.": "Стрічок ще немає. Додайте за допомогою +.",
   "Refresh": "Оновити",
   "Refresh time": "Час оновлення",
   "Refreshing feed": "Оновлення стрічки",
@@ -1203,7 +1202,6 @@
   "Priority": "Пріоритет",
   "Storage": "Сховище",
   "Total size of torrents": "Загальний розмір торрентів",
-  "No torrents yet. Add one with the + button.": "Торрентів ще немає. Додайте кнопкою +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Сам перевіряє GitHub на нові версії кожні 12 годин.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "У qBittorrent більше немає списку файлів цього торента. Можливо, він уже у вашому списку; інакше виберіть його файли знову або додайте без вибору.",
   "Already in your list": "Уже у вашому списку",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Торенти в ній залишаться без категорії. Файли не видаляються.",
   "Torrents in it move to the {name} category. No files are deleted.": "Торенти в ній перейдуть до категорії {name}. Файли не видаляються.",
   "Couldn't load the results": "Не вдалося завантажити результати",
-  "Couldn't load RSS": "Не вдалося завантажити RSS"
+  "Couldn't load RSS": "Не вдалося завантажити RSS",
+  "{time} left": "залишилося {time}",
+  "Find a setting": "Знайти налаштування",
+  "Speeds in the browser tab": "Швидкості на вкладці браузера",
+  "No torrents yet.": "Торрентів ще немає.",
+  "No feeds yet.": "Стрічок ще немає.",
+  "or drop .torrent files here": "або перетягніть .torrent-файли сюди"
 }

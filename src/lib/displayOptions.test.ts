@@ -7,12 +7,14 @@ describe('display options', () => {
     setDisplayOption('tabLabels', true)
     setDisplayOption('headerSpeeds', false)
     setDisplayOption('menuBar', false)
+    setDisplayOption('tabSpeeds', false)
   })
 
   it('starts from the defaults and marks nothing', () => {
     expect(displayOption('tabLabels')).toBe(true)
     expect(displayOption('headerSpeeds')).toBe(false)
     expect(displayOption('menuBar')).toBe(false)
+    expect(displayOption('tabSpeeds')).toBe(false)
     applyDisplayOptions()
     expect(document.documentElement.hasAttribute('data-tab-labels')).toBe(false)
     expect(document.documentElement.hasAttribute('data-header-speeds')).toBe(false)

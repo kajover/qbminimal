@@ -83,7 +83,7 @@ export function TorrentFilePicker({ metadata, priorities, onChange }: Props) {
                   aria-label={t('Priority for {path}', { path: file.path })}
                   value={priorities[i]}
                   onChange={(e) => setOne(i, Number(e.target.value))}
-                  className="border-input dark:bg-input/30 h-6 shrink-0 rounded-md border bg-transparent px-1 text-xs"
+                  className="border-control dark:bg-input/30 h-6 shrink-0 rounded-md border bg-transparent px-1 text-xs"
                 >
                   {FILE_PRIORITIES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                 </select>

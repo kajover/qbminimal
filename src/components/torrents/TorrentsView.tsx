@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactElement } from 'react'
 import { Button } from '@/components/ui/button'
-import { Pause, Play, Trash2 } from 'lucide-react'
+import { Pause, Play, Plus, Trash2 } from 'lucide-react'
 import { Tooltip } from '@/components/ui/tooltip'
 import { altKey, withKeys } from '@/lib/shortcutKeys'
 import { cn } from '@/lib/utils'
@@ -45,6 +45,8 @@ import { AddTorrentDialog } from './AddTorrentView'
 import { DETAILS_MEMORY, TorrentDetailsPanel } from './TorrentDetails'
 import { TorrentDetailsDialog } from './TorrentDetailsSheet'
 import { AddTorrentButton, QuickSearchField, TorrentToolbar } from './TorrentToolbar'
+import { formatCount } from '@/lib/format'
+import { EmptyNote } from '@/components/EmptyNote'
 import { t } from '@/i18n'
 
 
@@ -409,6 +411,8 @@ export function TorrentsView() {
     <PageHeader
       // The title opens the connection status and statistics.
       title={t('Torrents')}
+      note={total === 0 ? undefined : matchingLength < total ? t('{part} of {whole}', { part: formatCount(matchingLength), whole: formatCount(total) }) : formatCount(total)}
+      shortNote={formatCount(matchingLength)}
       middle={selectionBar}
       middleWidth={barWidth}
       actions={total > 0
@@ -438,13 +442,18 @@ export function TorrentsView() {
   const addDialog = addOpen && <AddTorrentDialog open onOpenChange={setAddOpen} />
 
   const notice = isError && total === 0 ? t('Couldn\'t load torrents. Check the connection to qBittorrent.')
-    : total === 0 ? t('No torrents yet. Add one with the + button.')
+    : total === 0 ? t('No torrents yet.')
     : null
   if (notice) {
     return (
       <div className="space-y-4">
         {header}
-        <p className="py-8 text-center text-sm text-muted-foreground">{notice}</p>
+        {isError ? <EmptyNote text={notice} /> : (
+          // Files can be dropped anywhere on the page (DropOverlay), which a finger can't do.
+          <EmptyNote text={notice} hint={<p className="hidden text-xs text-muted-foreground pointer-fine:block">{t('or drop .torrent files here')}</p>}>
+            <Button variant="outline" size="sm" title={withKeys(t('Add torrents'), 'N')} onClick={() => setAddOpen(true)}><Plus />{t('Add torrents')}</Button>
+          </EmptyNote>
+        )}
         {addDialog}
         <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
       </div>

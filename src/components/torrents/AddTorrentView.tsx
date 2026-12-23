@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type DragEvent, type FormEvent } from 'react'
 import { SectionNav } from '@/components/SectionNav'
 import { ChevronDown, ChevronRight, FileDown, ListChecks, Loader2, Plus, RefreshCw, Upload, X } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -7,8 +7,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { FIT_PAGE } from '@/lib/pageScroll'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PageHeader } from '@/components/PageHeader'
-import { FreeSpaceHint } from './FreeSpaceHint'
 import { PathInput } from './PathInput'
+import { Field, SavePathField } from './SavePathField'
+import { lastPlace, rememberPlace } from '@/lib/addPlace'
 import { Checkbox } from '@/components/ui/checkbox'
 import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
@@ -20,7 +21,6 @@ import { hasStatus, qbitClient } from '@/lib/api'
 import {
   DEFAULT_ADD_OPTIONS,
   buildAddParams,
-  defaultSavePath,
   describeAddResult,
   magnetHash,
   parseLinks,
@@ -28,17 +28,16 @@ import {
   type AddTorrentOptions,
   type TorrentMetadata,
 } from '@/lib/addTorrent'
-import { recentPaths, rememberPath } from '@/lib/recentPaths'
+import { rememberPath } from '@/lib/recentPaths'
 import { onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
 import { submitOnModEnter } from '@/lib/shortcutKeys'
-import { readStored, writeStored } from '@/lib/storage'
 import { TorrentCreator } from './TorrentCreator'
 import { useRemembered } from '@/hooks/useRemembered'
 import { useWhileShown } from '@/hooks/useWhileShown'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 const METADATA_POLL_MS = 1500
 const METADATA_TIMEOUT_MS = 60000
 const METADATA_DEBOUNCE_MS = 600
@@ -46,21 +45,6 @@ const REREAD_TIMEOUT_MS = 20000
 
 // qBittorrent's answer to a file choice for a torrent whose file list it doesn't hold.
 const isForgottenFileList = (error: unknown) => error instanceof Error && error.message.includes('filePriorities')
-
-// `aside` sits at the end of the label's line, so a note that loads later doesn't move the form.
-// Beside another field, a label that wraps to more lines keeps the fields on one level: the
-// label stays on top and the field at the bottom of the row.
-function Field({ label, htmlFor, aside, children }: { label: string; htmlFor: string; aside?: ReactNode; children: ReactNode }) {
-  return (
-    <div className="flex flex-col justify-between gap-1">
-      <div className="flex items-baseline justify-between gap-2">
-        <Label htmlFor={htmlFor} className="text-xs text-muted-foreground">{label}</Label>
-        {aside}
-      </div>
-      <div className="space-y-1">{children}</div>
-    </div>
-  )
-}
 
 function TriSelect({ id, value, onChange, labels }: { id: string; value: string; onChange: (value: '' | 'true' | 'false') => void; labels: [string, string, string] }) {
   return (
@@ -80,38 +64,6 @@ function CheckField({ id, label, checked, onChange }: { id: string; label: strin
     </div>
   )
 }
-
-// The save path, suggesting the last ones used and the categories' folders. Empty, it shows where
-// qBittorrent puts the torrent by itself.
-function SavePathField({ value, onChange, category, autoTMM }: { value: string; onChange: (value: string) => void; category: string; autoTMM: AddTorrentOptions['autoTMM'] }) {
-  const { data: prefs } = usePreferences()
-  const { data: categories } = useCategories()
-  const defaultPath = defaultSavePath(prefs, category, categories?.[category]?.savePath, autoTMM)
-  const known = [...recentPaths(), defaultPath, ...Object.values(categories ?? {}).map(({ savePath }) => savePath ?? '').sort()]
-  return (
-    <Field label={t('Save path (blank = default)')} htmlFor="add-save-path" aside={<FreeSpaceHint path={value.trim() || defaultPath} />}>
-      <PathInput id="add-save-path" value={value} onChange={onChange} placeholder={defaultPath} known={known} />
-    </Field>
-  )
-}
-
-// The save path and category of the last torrents added, kept on this device, so the next ones
-// go to the same place.
-const LAST_PLACE_KEY = 'qbminimal.addPlace'
-function lastPlace(): Pick<AddTorrentOptions, 'savePath' | 'category'> {
-  try {
-    const saved: unknown = JSON.parse(readStored(LAST_PLACE_KEY) ?? 'null')
-    const place = saved && typeof saved === 'object' ? saved as Record<string, unknown> : {}
-    return {
-      savePath: typeof place.savePath === 'string' ? place.savePath : DEFAULT_ADD_OPTIONS.savePath,
-      category: typeof place.category === 'string' ? place.category : DEFAULT_ADD_OPTIONS.category,
-    }
-  } catch {
-    return { savePath: DEFAULT_ADD_OPTIONS.savePath, category: DEFAULT_ADD_OPTIONS.category }
-  }
-}
-const rememberPlace = ({ savePath, category }: AddTorrentOptions) =>
-  writeStored(LAST_PLACE_KEY, savePath || category ? JSON.stringify({ savePath, category }) : null)
 
 // What was entered stays while other pages are open, until it's added or cleared.
 const EMPTY_DRAFT = { links: '', files: [] as File[], options: { ...DEFAULT_ADD_OPTIONS, ...lastPlace() }, showOptions: false, metadata: null as TorrentMetadata | null, metadataSource: null as string | null, priorities: [] as number[] }
@@ -537,7 +489,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   </Field>
                 </div>
 
-                <SavePathField value={options.savePath} onChange={(value) => set('savePath', value)} category={category} autoTMM={options.autoTMM} />
+                <SavePathField id="add-save-path" value={options.savePath} onChange={(value) => set('savePath', value)} category={category} autoTMM={options.autoTMM} />
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Field label={t('When added')} htmlFor="add-start">

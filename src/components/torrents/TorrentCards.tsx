@@ -65,6 +65,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
   const { onToggle, ...events } = handlers
   return (
     <li
+      role="row"
       {...events}
       data-hash={torrent.hash}
       tabIndex={tabIndex}
@@ -77,7 +78,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         (isSelected || isOpen) && 'border-primary ring-1 ring-inset ring-primary',
       )}
     >
-      <div className="@container min-w-0 flex-1">
+      <div role="gridcell" className="@container min-w-0 flex-1">
         {/* The tick box, the table's status icon in its color, then the status in the table's pill,
             lower, as in qui's dense rows. The icon is only a picture: the pill says the same in words.
             The tick box sits in this line rather than in a column of its own, so the lines below
@@ -145,7 +146,8 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
 export function TorrentCards({ torrents, selected, showCheckboxes, onToggle, openHash, rowProps, wrapList }: TorrentCardsProps) {
   const handlersFor = useRowHandlers(torrents, rowProps, onToggle)
   return <div className="max-sm:-mx-2">{wrapList(
-    <ul data-list-edge className="card-grid">
+    // A grid of one-cell rows for screen readers, which say what's selected only there.
+    <ul role="grid" aria-label={t('Torrents')} aria-multiselectable data-list-edge className="card-grid">
       {torrents.map(torrent => (
         <TorrentCard
           key={torrent.hash}

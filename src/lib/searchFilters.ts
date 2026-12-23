@@ -36,3 +36,5 @@ export function withoutRepeats(results: SearchResult[]): SearchResult[] {
     return !seen.has(key) && seen.add(key)
   })
 }
+
+export const isMagnet = (url: string) => /^magnet:/i.test(url)

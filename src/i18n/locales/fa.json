@@ -102,7 +102,6 @@
   "Couldn't fetch": "دریافت ممکن نبود",
   "Mark all as read": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
   "Move to folder": "انتقال به پوشه",
-  "No feeds yet. Add one with +.": "هنوز فیدی نیست. با + یکی اضافه کنید.",
   "Refresh": "تازه‌سازی",
   "Refresh time": "زمان تازه‌سازی",
   "Refreshing feed": "در حال تازه‌سازی فید",
@@ -1203,7 +1202,6 @@
   "Priority": "اولویت",
   "Storage": "ذخیره‌سازی",
   "Total size of torrents": "اندازه کل تورنت‌ها",
-  "No torrents yet. Add one with the + button.": "هنوز تورنتی وجود ندارد. با دکمه + یکی اضافه کنید.",
   "Checks GitHub for new releases by itself every 12 hours.": "هر ۱۲ ساعت به‌طور خودکار GitHub را برای انتشارهای جدید بررسی می‌کند.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent دیگر فهرست فایل‌های این تورنت را ندارد. شاید از قبل در فهرست شما باشد؛ وگرنه دوباره فایل‌هایش را انتخاب کنید یا بدون انتخاب اضافه‌اش کنید.",
   "Already in your list": "از قبل در فهرست شما است",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "تورنت‌های داخل آن بدون دسته می‌شوند. هیچ فایلی حذف نمی‌شود.",
   "Torrents in it move to the {name} category. No files are deleted.": "تورنت‌های داخل آن به دستهٔ {name} منتقل می‌شوند. هیچ فایلی حذف نمی‌شود.",
   "Couldn't load the results": "بارگذاری نتایج ممکن نبود",
-  "Couldn't load RSS": "بارگذاری RSS ممکن نبود"
+  "Couldn't load RSS": "بارگذاری RSS ممکن نبود",
+  "{time} left": "{time} باقی مانده",
+  "Find a setting": "یافتن تنظیم",
+  "Speeds in the browser tab": "سرعت‌ها در زبانهٔ مرورگر",
+  "No torrents yet.": "هنوز تورنتی وجود ندارد.",
+  "No feeds yet.": "هنوز فیدی نیست.",
+  "or drop .torrent files here": "یا فایل‌های ‎.torrent را اینجا رها کنید"
 }

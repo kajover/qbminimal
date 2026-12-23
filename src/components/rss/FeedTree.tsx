@@ -100,7 +100,6 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
   )
 
   const note = (text: string) => <p className="py-8 text-center text-sm text-muted-foreground">{text}</p>
-  if (feeds.length === 0 && folders.length === 0) return note(t('No feeds yet. Add one with +.'))
   const needle = search.trim().toLowerCase()
   if (needle) {
     const found = feeds.filter(feed => feed.title.toLowerCase().includes(needle) || feed.url.toLowerCase().includes(needle))

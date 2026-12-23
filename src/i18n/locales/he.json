@@ -102,7 +102,6 @@
   "Couldn't fetch": "לא ניתן לאחזר",
   "Mark all as read": "סימון הכול כנקרא",
   "Move to folder": "העברה לתיקייה",
-  "No feeds yet. Add one with +.": "עדיין אין הזנות. הוסף אחת באמצעות +.",
   "Refresh": "רענון",
   "Refresh time": "זמן רענון",
   "Refreshing feed": "מרענן הזנה",
@@ -1203,7 +1202,6 @@
   "Priority": "עדיפות",
   "Storage": "אחסון",
   "Total size of torrents": "הגודל הכולל של הטורנטים",
-  "No torrents yet. Add one with the + button.": "אין עדיין טורנטים. הוסיפו אחד עם הכפתור +.",
   "Checks GitHub for new releases by itself every 12 hours.": "בודק ב-GitHub אם יש גרסאות חדשות באופן אוטומטי כל 12 שעות.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "ל-qBittorrent כבר אין את רשימת הקבצים של הטורנט הזה. ייתכן שהוא כבר ברשימה שלך; אחרת בחר שוב את הקבצים שלו, או הוסף אותו בלי לבחור.",
   "Already in your list": "כבר ברשימה שלך",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "הטורנטים שבה יישארו ללא קטגוריה. שום קובץ לא יימחק.",
   "Torrents in it move to the {name} category. No files are deleted.": "הטורנטים שבה יעברו לקטגוריה {name}. שום קובץ לא יימחק.",
   "Couldn't load the results": "לא ניתן לטעון את התוצאות",
-  "Couldn't load RSS": "לא ניתן לטעון את RSS"
+  "Couldn't load RSS": "לא ניתן לטעון את RSS",
+  "{time} left": "נותרו {time}",
+  "Find a setting": "חיפוש הגדרה",
+  "Speeds in the browser tab": "מהירויות בלשונית הדפדפן",
+  "No torrents yet.": "אין עדיין טורנטים.",
+  "No feeds yet.": "עדיין אין הזנות.",
+  "or drop .torrent files here": "או שחררו קובצי ‎.torrent כאן"
 }

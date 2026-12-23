@@ -11,7 +11,9 @@ import { ApiKeyField, CookiesEditor, InterfaceAddressField, NetworkInterfaceFiel
 import { FolderPicker } from './FolderPicker'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm disabled:opacity-50'
+// Drop-downs and numbers sit at the end of their row, as the switches do, only as wide as they need.
+const AT_END = 'ms-auto max-w-full'
+const selectClass = 'border-control dark:bg-input/30 h-9 w-auto max-w-full rounded-md border bg-transparent px-2 text-sm disabled:opacity-50'
 
 interface PreferenceFieldProps {
   def: PrefDef
@@ -31,7 +33,7 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
   if (def.type === 'bool') {
     return (
       // An iOS-style switch at the end of the row, as in Apple's Settings.
-      <div className={`flex items-start justify-between gap-3 ${disabled ? 'opacity-50' : ''}`}>
+      <div className={`flex items-center justify-between gap-3 ${disabled ? 'opacity-60' : ''}`}>
         {/* A long word breaks rather than pushing the switch out of line. */}
         <div className="min-w-0 space-y-0.5 hyphens-auto wrap-break-word">
           <Label htmlFor={id} className="text-sm font-normal">{def.label}</Label>
@@ -43,12 +45,14 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
   }
 
   const label = (
-    <Label htmlFor={id} className="text-xs text-muted-foreground">
+    <Label htmlFor={id} className="text-sm font-normal">
       {def.label}{def.unit ? ` (${def.unit})` : ''}
     </Label>
   )
 
   let control
+  // In the same row as the label, or below it across the card for paths, texts and lists.
+  let beside = def.type === 'select' || def.type === 'int' || def.type === 'number'
   switch (def.type) {
     case 'select':
       control = (
@@ -89,9 +93,11 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
           control = <ApiKeyField value={value} />
           break
         case 'networkInterface':
+          beside = true
           control = <NetworkInterfaceField value={value} onChange={onChange} disabled={disabled} />
           break
         case 'interfaceAddress':
+          beside = true
           control = <InterfaceAddressField value={value} iface={String(getValue('current_network_interface') ?? '')} onChange={onChange} disabled={disabled} />
           break
         case 'testEmail':
@@ -122,13 +128,25 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
           value={value === undefined || value === null ? '' : String(value)}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
-          className="h-9"
+          className={beside ? 'h-9 w-28' : 'h-9'}
         />
       )
   }
 
+  if (beside) {
+    return (
+      <div className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${disabled ? 'opacity-60' : ''}`}>
+        <div className="min-w-0 flex-1 basis-40 space-y-0.5 hyphens-auto wrap-break-word">
+          {label}
+          {help}
+        </div>
+        <div className={AT_END}>{control}</div>
+      </div>
+    )
+  }
+
   return (
-    <div className={`space-y-1 ${disabled ? 'opacity-60' : ''}`}>
+    <div className={`space-y-1.5 ${disabled ? 'opacity-60' : ''}`}>
       {label}
       {control}
       {help}

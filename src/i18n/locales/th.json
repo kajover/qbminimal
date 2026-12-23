@@ -102,7 +102,6 @@
   "Couldn't fetch": "ดึงข้อมูลไม่ได้",
   "Mark all as read": "ทำเครื่องหมายว่าอ่านทั้งหมด",
   "Move to folder": "ย้ายไปยังโฟลเดอร์",
-  "No feeds yet. Add one with +.": "ยังไม่มีฟีด เพิ่มได้ด้วย +",
   "Refresh": "รีเฟรช",
   "Refresh time": "เวลารีเฟรช",
   "Refreshing feed": "กำลังรีเฟรชฟีด",
@@ -1203,7 +1202,6 @@
   "Priority": "ความสำคัญ",
   "Storage": "พื้นที่จัดเก็บ",
   "Total size of torrents": "ขนาดรวมของทอร์เรนต์",
-  "No torrents yet. Add one with the + button.": "ยังไม่มีทอร์เรนต์ เพิ่มได้ด้วยปุ่ม +",
   "Checks GitHub for new releases by itself every 12 hours.": "ตรวจสอบรุ่นใหม่บน GitHub โดยอัตโนมัติทุก 12 ชั่วโมง",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent ไม่มีรายการไฟล์ของทอร์เรนต์นี้แล้ว อาจอยู่ในรายการของคุณอยู่แล้ว ไม่เช่นนั้นให้เลือกไฟล์อีกครั้ง หรือเพิ่มโดยไม่เลือก",
   "Already in your list": "มีอยู่ในรายการของคุณแล้ว",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "ทอร์เรนต์ในนั้นจะไม่มีหมวดหมู่ ไม่มีการลบไฟล์",
   "Torrents in it move to the {name} category. No files are deleted.": "ทอร์เรนต์ในนั้นจะย้ายไปหมวดหมู่ {name} ไม่มีการลบไฟล์",
   "Couldn't load the results": "โหลดผลลัพธ์ไม่ได้",
-  "Couldn't load RSS": "โหลด RSS ไม่ได้"
+  "Couldn't load RSS": "โหลด RSS ไม่ได้",
+  "{time} left": "เหลือ {time}",
+  "Find a setting": "ค้นหาการตั้งค่า",
+  "Speeds in the browser tab": "ความเร็วบนแท็บเบราว์เซอร์",
+  "No torrents yet.": "ยังไม่มีทอร์เรนต์",
+  "No feeds yet.": "ยังไม่มีฟีด",
+  "or drop .torrent files here": "หรือวางไฟล์ .torrent ที่นี่"
 }

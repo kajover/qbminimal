@@ -102,7 +102,6 @@
   "Couldn't fetch": "A lekérés sikertelen",
   "Mark all as read": "Összes megjelölése olvasottként",
   "Move to folder": "Áthelyezés mappába",
-  "No feeds yet. Add one with +.": "Még nincsenek hírcsatornák. Adj hozzá egyet a + gombbal.",
   "Refresh": "Frissítés",
   "Refresh time": "Frissítési idő",
   "Refreshing feed": "Hírcsatorna frissítése",
@@ -1203,7 +1202,6 @@
   "Priority": "Prioritás",
   "Storage": "Tárhely",
   "Total size of torrents": "Torrentek teljes mérete",
-  "No torrents yet. Add one with the + button.": "Még nincs torrent. Adj hozzá egyet a + gombbal.",
   "Checks GitHub for new releases by itself every 12 hours.": "12 óránként magától ellenőrzi a GitHubon az új kiadásokat.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "A qBittorrentnek már nincs meg ennek a torrentnek a fájllistája. Lehet, hogy már szerepel a listádban; ha nem, válaszd ki újra a fájljait, vagy add hozzá választás nélkül.",
   "Already in your list": "Már szerepel a listádban",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Az ide tartozó torrentek kategória nélkül maradnak. Egyetlen fájl sem törlődik.",
   "Torrents in it move to the {name} category. No files are deleted.": "Az ide tartozó torrentek a(z) {name} kategóriába kerülnek. Egyetlen fájl sem törlődik.",
   "Couldn't load the results": "A találatok nem tölthetők be",
-  "Couldn't load RSS": "Az RSS nem tölthető be"
+  "Couldn't load RSS": "Az RSS nem tölthető be",
+  "{time} left": "{time} van hátra",
+  "Find a setting": "Beállítás keresése",
+  "Speeds in the browser tab": "Sebességek a böngészőlapon",
+  "No torrents yet.": "Még nincs torrent.",
+  "No feeds yet.": "Még nincsenek hírcsatornák.",
+  "or drop .torrent files here": "vagy húzz ide .torrent fájlokat"
 }

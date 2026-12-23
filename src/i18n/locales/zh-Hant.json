@@ -102,7 +102,6 @@
   "Couldn't fetch": "無法擷取",
   "Mark all as read": "全部標示為已讀",
   "Move to folder": "移至資料夾",
-  "No feeds yet. Add one with +.": "尚無訂閱源。請用 + 新增。",
   "Refresh": "重新整理",
   "Refresh time": "重新整理間隔",
   "Refreshing feed": "正在重新整理訂閱源",
@@ -1203,7 +1202,6 @@
   "Priority": "優先度",
   "Storage": "儲存空間",
   "Total size of torrents": "Torrent 總大小",
-  "No torrents yet. Add one with the + button.": "尚無 torrent。點擊 + 按鈕新增。",
   "Checks GitHub for new releases by itself every 12 hours.": "每 12 小時自動檢查一次 GitHub 上的新版本。",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent 已不再保留此種子的檔案清單。它可能已在你的清單中；否則請重新選擇檔案，或不選擇直接新增。",
   "Already in your list": "已在你的清單中",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "其中的種子將沒有分類。不會刪除任何檔案。",
   "Torrents in it move to the {name} category. No files are deleted.": "其中的種子將移至分類「{name}」。不會刪除任何檔案。",
   "Couldn't load the results": "無法載入結果",
-  "Couldn't load RSS": "無法載入 RSS"
+  "Couldn't load RSS": "無法載入 RSS",
+  "{time} left": "剩餘 {time}",
+  "Find a setting": "尋找設定",
+  "Speeds in the browser tab": "瀏覽器分頁中的速度",
+  "No torrents yet.": "尚無 torrent。",
+  "No feeds yet.": "尚無訂閱源。",
+  "or drop .torrent files here": "或將 .torrent 檔案拖放至此"
 }

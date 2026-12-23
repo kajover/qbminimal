@@ -102,7 +102,6 @@
   "Couldn't fetch": "Nepodařilo se načíst",
   "Mark all as read": "Označit vše jako přečtené",
   "Move to folder": "Přesunout do složky",
-  "No feeds yet. Add one with +.": "Zatím žádné kanály. Přidejte jeden pomocí +.",
   "Refresh": "Obnovit",
   "Refresh time": "Interval obnovení",
   "Refreshing feed": "Obnovování kanálu",
@@ -1203,7 +1202,6 @@
   "Priority": "Priorita",
   "Storage": "Úložiště",
   "Total size of torrents": "Celková velikost torrentů",
-  "No torrents yet. Add one with the + button.": "Zatím žádné torrenty. Přidejte je tlačítkem +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Sám kontroluje GitHub kvůli novým verzím každých 12 hodin.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent už nemá seznam souborů tohoto torrentu. Možná už je ve vašem seznamu; jinak znovu vyberte jeho soubory, nebo ho přidejte bez výběru.",
   "Already in your list": "Už je ve vašem seznamu",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Torrenty v ní zůstanou bez kategorie. Žádné soubory se nesmažou.",
   "Torrents in it move to the {name} category. No files are deleted.": "Torrenty v ní se přesunou do kategorie {name}. Žádné soubory se nesmažou.",
   "Couldn't load the results": "Výsledky se nepodařilo načíst",
-  "Couldn't load RSS": "RSS se nepodařilo načíst"
+  "Couldn't load RSS": "RSS se nepodařilo načíst",
+  "{time} left": "zbývá {time}",
+  "Find a setting": "Najít nastavení",
+  "Speeds in the browser tab": "Rychlosti na kartě prohlížeče",
+  "No torrents yet.": "Zatím žádné torrenty.",
+  "No feeds yet.": "Zatím žádné kanály.",
+  "or drop .torrent files here": "nebo sem přetáhněte soubory .torrent"
 }

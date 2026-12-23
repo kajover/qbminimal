@@ -6,6 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { HeaderSlot } from '@/components/HeaderSlot'
 import { ConnectionBanner } from '@/components/ConnectionBanner'
 import { DropOverlay } from '@/components/DropOverlay'
+import { TabSpeeds } from '@/components/TabSpeeds'
 import { GlobalSpeeds } from '@/components/GlobalSpeeds'
 import { EXTRA_PAGES, MAIN_PAGES, MENU_PAGES, type PageId } from '@/components/navigation'
 import { StatusDots } from '@/components/StatusDots'
@@ -394,6 +395,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
       </div>
 
       <DropOverlay />
+      <TabSpeeds />
       {statsOpen && <Suspense fallback={null}><StatisticsDialog open onOpenChange={setStatsOpen} /></Suspense>}
 
       {/* Phones: a floating glass capsule, clear of the screen's edges and the home indicator. */}

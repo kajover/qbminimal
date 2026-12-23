@@ -9,6 +9,7 @@ import { parseBannedPeers, removeBannedPeer } from '@/lib/bannedPeers'
 import { finishFinder } from '@/lib/finished'
 import { addedMatcher } from '@/lib/alreadyAdded'
 import { applyMainDataUpdate, dropIncomplete, totalSpeeds, type MainData } from '@/lib/mainData'
+import { useDisplayOption } from '@/lib/displayOptions'
 import { finishNoticesOn, notifyInBackground, useFinishNotices } from '@/lib/notify'
 import { PIECE_DONE } from '@/lib/pieces'
 import { isErrored } from '@/lib/statusNotes'
@@ -119,6 +120,7 @@ export function installPredictions(queryClient: QueryClient) {
 function useMainData<T>(select: (data: MainData) => T) {
   const queryClient = useQueryClient()
   const notices = useFinishNotices()
+  const tabSpeeds = useDisplayOption('tabSpeeds')
   return useQuery({
     queryKey: MAIN_DATA,
     queryFn: async ({ signal }) => {
@@ -143,8 +145,9 @@ function useMainData<T>(select: (data: MainData) => T) {
     },
     select,
     refetchInterval: () => (document.visibilityState === 'hidden' ? BACKGROUND : FAST),
-    // A hidden tab stops asking, except to say when a torrent finishes. Shown again, it asks at once.
-    refetchIntervalInBackground: notices,
+    // A hidden tab stops asking, except to say when a torrent finishes or to show the speeds in its
+    // title. Shown again, it asks at once.
+    refetchIntervalInBackground: notices || tabSpeeds,
     refetchOnWindowFocus: 'always',
   })
 }

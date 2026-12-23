@@ -9,7 +9,7 @@ import { isPhone } from './platform'
 // recent folders and searches, the sidebar's width), and ticks that delete files.
 const VIEWS_KEY = 'qbminimal.filterViews'
 const SHARED = [
-  'theme', 'qbminimal.language', 'qbminimal.textSize', 'qbminimal.tabLabels', 'qbminimal.headerSpeeds', 'qbminimal.menuBar', 'qbminimal.colors',
+  'theme', 'qbminimal.language', 'qbminimal.textSize', 'qbminimal.tabLabels', 'qbminimal.headerSpeeds', 'qbminimal.tabSpeeds', 'qbminimal.menuBar', 'qbminimal.colors',
   'qbminimal.torrentList', 'qbminimal.torrentColumns', VIEWS_KEY, 'qbminimal.actionBar', 'qbminimal.actionBar.phone',
   'qbminimal.sidebar', 'qbminimal.sidebarFolded', 'qbminimal.showEmptyStatuses',
   'qbminimal.searchView', 'qbminimal.searchWidths', 'qbminimal.searchHiddenColumns', 'qbminimal.searchColumnOrder',

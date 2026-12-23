@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useRemembered } from '@/hooks/useRemembered'
-import { Download, Eraser, Loader2, PanelRight, Plus, Search, X } from 'lucide-react'
+import { Download, Eraser, Loader2, PanelRight, Search, X } from 'lucide-react'
 import { Tooltip } from '@/components/ui/tooltip'
 import { SelectionBar } from '@/components/torrents/SelectionBar'
 import { useSelection } from '@/hooks/useSelection'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { SearchInput } from '@/components/SearchInput'
 import { PageHeader } from '@/components/PageHeader'
 import { FilterLayout } from '@/components/FilterSidebarParts'
@@ -14,17 +13,22 @@ import { useSearchPlugins } from '@/hooks/useApi'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useSearchJob } from '@/hooks/useSearchJob'
 import { toast } from '@/hooks/use-toast'
-import { qbitClient } from '@/lib/api'
+import { hasStatus, qbitClient } from '@/lib/api'
+import { rememberPlace, type AddPlace } from '@/lib/addPlace'
+import { describeAddResult } from '@/lib/addTorrent'
+import { rememberPath } from '@/lib/recentPaths'
 import { activeCount, withFilter, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
-import { formatBytes } from '@/lib/format'
+import { formatCount } from '@/lib/format'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import type { SavedSearch } from '@/lib/searchPatterns'
 import { readStored, writeStored } from '@/lib/storage'
 import type { SearchResult } from '@/types'
+import { AddResultsDialog } from './AddResultsDialog'
 import { SearchPluginsDialog } from './SearchPluginsDialog'
 import { SearchResults } from './SearchResults'
-import { countText, resultKey } from '@/lib/searchFilters'
+import { isMagnet, resultKey } from '@/lib/searchFilters'
 import { SearchSidebar } from './SearchSidebar'
+import { EmptyNote } from '@/components/EmptyNote'
 import { t } from '@/i18n'
 import { withKeys } from '@/lib/shortcutKeys'
 import { ROOM_FOR_SIDEBAR } from '@/lib/pageScroll'
@@ -64,8 +68,12 @@ export function SearchView() {
   const [addBusy, setAddBusy] = useState(false)
   // Ticked results, kept while another page shows, and only for the search they were ticked in.
   const [shownKeys, setShownKeys] = useState<string[]>([])
+  const [shownCount, setShownCount] = useState(0)
   // The same list again keeps the old one, so drawing the results again doesn't start another round.
-  const onShown = useCallback((keys: string[]) => setShownKeys(current => (current.length === keys.length && current.every((key, i) => key === keys[i]) ? current : keys)), [])
+  const onShown = useCallback((keys: string[], count: number) => {
+    setShownCount(count)
+    setShownKeys(current => (current.length === keys.length && current.every((key, i) => key === keys[i]) ? current : keys))
+  }, [])
   const selection = useSelection(shownKeys, 'search.selected')
   const [selectedFor, setSelectedFor] = useRemembered<number | null>('search.selectedFor', search.jobId ?? null)
   if ((search.jobId ?? null) !== selectedFor) {
@@ -139,21 +147,32 @@ export function SearchView() {
 
   // Each one as qBittorrent's own search does: the plugin fetches the .torrent itself when it
   // can, for sites that need its login. Added one after another; those that fail are told.
-  const add = async (results: SearchResult[]) => {
+  // With a folder or category chosen it goes through torrents/add, which hands it to the plugin.
+  const add = async (results: SearchResult[], place: AddPlace) => {
     setAddBusy(true)
     const refused: SearchResult[] = []
     let reason: string | undefined
     for (const result of results) {
       try {
-        await (result.engineName ? qbitClient.downloadSearchTorrent(result.fileUrl, result.engineName) : qbitClient.addTorrentUrl(result.fileUrl))
+        const { savePath, category } = place
+        if (result.engineName && !savePath && !category) await qbitClient.downloadSearchTorrent(result.fileUrl, result.engineName)
+        else {
+          const downloader = isMagnet(result.fileUrl) ? undefined : result.engineName
+          const answer = describeAddResult(await qbitClient.addTorrentUrl(result.fileUrl, { savePath, category, downloader }), 1)
+          if (!answer.ok) throw new Error(answer.message)
+        }
       } catch (error) {
         refused.push(result)
-        reason = error instanceof Error ? error.message : undefined
+        reason = hasStatus(error, 409) ? t('qBittorrent rejected it. It may already be in your list, or the link may be invalid.') : error instanceof Error ? error.message : undefined
       }
     }
     setAddBusy(false)
     const failed = refused.length
     const added = results.length - failed
+    if (added) {
+      rememberPlace(place)
+      rememberPath(place.savePath)
+    }
     if (added) toast.success(results.length === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
     if (failed) toast.error(results.length === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
     if (!failed) {
@@ -167,6 +186,7 @@ export function SearchView() {
     }
   }
 
+  const found = search.results.length
   const selectionBar = (inHeader: boolean, centered: boolean) => selectedResults.length > 0 && (
     <SelectionBar
       label={t('Selected results')}
@@ -218,6 +238,8 @@ export function SearchView() {
           a search too so the view can be picked first. The sidebar button comes last. */}
       <PageHeader
         title={t('Search')}
+        note={!found ? undefined : shownCount < found ? t('{part} of {whole}', { part: formatCount(shownCount), whole: formatCount(found) }) : formatCount(found)}
+        shortNote={formatCount(shownCount)}
         middle={selectionBar}
         middleWidth={barWidth}
         actions={(
@@ -259,10 +281,9 @@ export function SearchView() {
           {search.results.length === 0 && search.searched && !search.running && <p className="py-8 text-center text-sm text-muted-foreground">{search.failed ? t('Couldn\'t load the results') : search.loaded ? t('Nothing found') : t('Loading...')}</p>}
           {/* Before the first search: what it does, or what it still needs. */}
           {!search.searched && plugins && (
-            <div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-sm text-muted-foreground">
-              <p>{enabled.length ? t('Searches all your plugins at once. The results show here.') : plugins.length ? t('Every search plugin is turned off. Turn one on under Manage plugins.') : t('No search plugins are installed. Add one under Manage plugins.')}</p>
+            <EmptyNote text={enabled.length ? t('Searches all your plugins at once. The results show here.') : plugins.length ? t('Every search plugin is turned off. Turn one on under Manage plugins.') : t('No search plugins are installed. Add one under Manage plugins.')}>
               {!enabled.length && <Button type="button" variant="outline" size="sm" onClick={() => setPluginsOpen(true)}>{t('Manage plugins')}</Button>}
-            </div>
+            </EmptyNote>
           )}
           {/* Room for the selection bar above the tab bar, so it never covers the last card. */}
           {hasSelection && !barInHeader && <div aria-hidden className="h-10 shrink-0 wide:hidden" />}
@@ -271,38 +292,7 @@ export function SearchView() {
 
       <SearchPluginsDialog open={pluginsOpen} onOpenChange={setPluginsOpen} />
 
-      <Dialog open={!!adding} onOpenChange={(open) => !open && setAdding(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{adding && adding.length > 1 ? t('Add {count} torrents?', { count: adding.length }) : t('Add this torrent?')}</DialogTitle>
-            <DialogDescription>{t('qBittorrent downloads it with your default settings.')}</DialogDescription>
-          </DialogHeader>
-          {adding?.length === 1 && (
-            // One line each, clipped where the window is too narrow; hovering gives the whole name.
-            // min-w-0, so the dialog's grid lets the line shrink below the name's width.
-            <div className="min-w-0 space-y-1 text-sm">
-              <p className="truncate font-medium" title={adding[0].fileName}>{adding[0].fileName}</p>
-              <p className="text-muted-foreground">{formatBytes(adding[0].fileSize)} · {t('{seeds} seeds · {leeches} leeches', { seeds: countText(adding[0].nbSeeders), leeches: countText(adding[0].nbLeechers) })}</p>
-            </div>
-          )}
-          {adding && adding.length > 1 && (
-            <div className="min-w-0 space-y-1 text-sm">
-              <ul className="max-h-48 space-y-1 overflow-y-auto">
-                {adding.map(result => <li key={resultKey(result)} className="truncate" title={result.fileName}>{result.fileName}</li>)}
-              </ul>
-              <p className="text-muted-foreground">{formatBytes(adding.reduce((sum, result) => sum + Math.max(result.fileSize, 0), 0))}</p>
-            </div>
-          )}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setAdding(null)}>{t('Cancel')}</Button>
-            {/* Enter adds it: it's the dialog's last button. */}
-            <Button disabled={addBusy} onClick={() => adding && void add(adding)} className="gap-2">
-              {addBusy ? <Loader2 className="size-4 animate-spin" /> : <Plus />}
-              {t('Add')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <AddResultsDialog adding={adding} busy={addBusy} onClose={() => setAdding(null)} onAdd={(results, place) => void add(results, place)} />
     </div>
   )
 }

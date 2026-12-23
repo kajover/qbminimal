@@ -400,8 +400,8 @@ class DemoClient implements ApiClient {
     return this.torrents.map(t => toTorrent(t, 1, unfinished.indexOf(t) + 1))
   }
 
-  async addTorrentUrl(url: string, options: { category?: string } = {}) {
-    return this.addTorrents({ urls: url, category: options.category ?? '' }, [])
+  async addTorrentUrl(url: string, options: { savePath?: string; category?: string } = {}) {
+    return this.addTorrents({ urls: url, category: options.category ?? '', ...(options.savePath && { savepath: options.savePath }) }, [])
   }
 
   async parseMetadata(files: File[]) {

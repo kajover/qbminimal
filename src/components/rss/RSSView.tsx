@@ -19,6 +19,7 @@ import { RSSPromptDialog } from './RSSPromptDialog'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS, rssName, useRSSAction, type Prompt } from './rssActions'
 import { RSSRules } from './RSSRules'
 import { withKeys } from '@/lib/shortcutKeys'
+import { EmptyNote } from '@/components/EmptyNote'
 import { t } from '@/i18n'
 
 type Section = 'articles' | 'feeds' | 'rules'
@@ -67,6 +68,11 @@ export function RSSView() {
   const needle = articleSearch.trim().toLowerCase()
   const articles = (articlesQuery.data ?? []).filter(a => !needle || a.title.toLowerCase().includes(needle) || a.description?.toLowerCase().includes(needle))
   const note = (text: string) => <p className="py-8 text-center text-sm text-muted-foreground">{text}</p>
+  const noFeeds = (
+    <EmptyNote text={t('No feeds yet.')}>
+      <Button variant="outline" size="sm" onClick={() => setPrompt({ kind: 'addFeed' })}><Plus />{t('Add feed')}</Button>
+    </EmptyNote>
+  )
 
   return (
     // The page fills the screen and the section's list scrolls on its own.
@@ -91,7 +97,7 @@ export function RSSView() {
               <div className={RSS_LIST}>
                 {feedsQuery.isLoading ? note(t('Loading feeds...'))
                   : !feedsQuery.data ? note(t('Couldn\'t load RSS'))
-                  : !feed ? note(t('No feeds yet. Add one with +.'))
+                  : !feed ? noFeeds
                   : articlesQuery.isLoading ? note(t('Loading articles...'))
                   : articles.length === 0 ? note(needle ? t('No matching entries') : t('No articles'))
                   : <ArticleList articles={articles} feedNames={[feed.title, feed.path.split('\\').at(-1) ?? '']} onOpened={a => { if (!a.isRead) void markRead(feed.path, a.id) }} onDownload={addTorrent} />}
@@ -109,7 +115,7 @@ export function RSSView() {
                 </div>
               </div>
               <div className={RSS_LIST}>
-                {feedsQuery.isLoading ? note(t('Loading feeds...')) : !feedsQuery.data ? note(t('Couldn\'t load RSS')) : (
+                {feedsQuery.isLoading ? note(t('Loading feeds...')) : !feedsQuery.data ? note(t('Couldn\'t load RSS')) : feeds.length === 0 && folders.length === 0 ? noFeeds : (
                   // Picking a feed shows its articles.
                   <FeedTree feeds={feeds} folders={folders} search={feedSearch} selected={feed?.uid ?? null} onSelect={(uid) => { setChosenFeed(uid); setSection('articles') }} onRefresh={refresh} onMarkRead={setReadAll} onPrompt={setPrompt} />
                 )}

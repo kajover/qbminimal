@@ -102,7 +102,6 @@
   "Couldn't fetch": "가져오지 못함",
   "Mark all as read": "모두 읽음으로 표시",
   "Move to folder": "폴더로 이동",
-  "No feeds yet. Add one with +.": "아직 피드가 없습니다. +로 추가하세요.",
   "Refresh": "새로고침",
   "Refresh time": "새로고침 간격",
   "Refreshing feed": "피드 새로고침 중",
@@ -1203,7 +1202,6 @@
   "Priority": "우선순위",
   "Storage": "저장소",
   "Total size of torrents": "토렌트 총 크기",
-  "No torrents yet. Add one with the + button.": "아직 토렌트가 없습니다. + 버튼으로 추가하세요.",
   "Checks GitHub for new releases by itself every 12 hours.": "12시간마다 GitHub에서 새 릴리스를 자동으로 확인합니다.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent에 이 토렌트의 파일 목록이 더 이상 없습니다. 이미 목록에 있을 수 있습니다. 아니라면 파일을 다시 선택하거나 선택하지 않고 추가하세요.",
   "Already in your list": "이미 목록에 있습니다",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "이 범주의 토렌트는 범주가 없게 됩니다. 파일은 삭제되지 않습니다.",
   "Torrents in it move to the {name} category. No files are deleted.": "이 범주의 토렌트는 {name} 범주로 옮겨집니다. 파일은 삭제되지 않습니다.",
   "Couldn't load the results": "결과를 불러오지 못했습니다",
-  "Couldn't load RSS": "RSS를 불러오지 못했습니다"
+  "Couldn't load RSS": "RSS를 불러오지 못했습니다",
+  "{time} left": "{time} 남음",
+  "Find a setting": "설정 찾기",
+  "Speeds in the browser tab": "브라우저 탭의 속도",
+  "No torrents yet.": "아직 토렌트가 없습니다.",
+  "No feeds yet.": "아직 피드가 없습니다.",
+  "or drop .torrent files here": "또는 .torrent 파일을 여기에 놓기"
 }

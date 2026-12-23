@@ -44,7 +44,7 @@ function renderView() {
   return screen.findByText('alpha')
 }
 
-const row = (name: string) => within(screen.getAllByRole('table').at(-1)!).getByText(name).closest('tr') as HTMLElement
+const row = (name: string) => within(screen.getAllByRole('grid').at(-1)!).getByText(name).closest('tr') as HTMLElement
 const selectedNames = () => screen.queryAllByRole('row').filter(r => r.getAttribute('aria-selected') === 'true').map(r => within(r).getAllByRole('cell')[2].textContent)
 
 describe('the torrent list', () => {
@@ -157,7 +157,7 @@ describe('the torrent list', () => {
     // Enter searches at once, without the pause typing waits for.
     expect(row('alpha')).toBeTruthy()
     await user.keyboard('{Enter}')
-    expect(within(screen.getAllByRole('table').at(-1)!).queryByText('alpha')).toBeNull()
+    expect(within(screen.getAllByRole('grid').at(-1)!).queryByText('alpha')).toBeNull()
     expect(row('bravo')).toBeTruthy()
     expect(screen.queryByRole('complementary', { name: 'Filters' })).toBeNull()
     // A search isn't a filter, so the filter button shows none.
@@ -171,9 +171,9 @@ describe('the torrent list', () => {
     await renderView()
     const user = userEvent.setup()
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), '*l?a')
-    await waitFor(() => expect(within(screen.getAllByRole('table').at(-1)!).queryByText('bravo')).toBeNull())
+    await waitFor(() => expect(within(screen.getAllByRole('grid').at(-1)!).queryByText('bravo')).toBeNull())
     expect(row('delta')).toBeTruthy()
-    expect(within(screen.getAllByRole('table').at(-1)!).queryByText('alpha')).toBeNull()
+    expect(within(screen.getAllByRole('grid').at(-1)!).queryByText('alpha')).toBeNull()
   })
 
   it('on a wide screen a tap selects the row and opens its details, as a click does', async () => {
@@ -284,6 +284,8 @@ describe('the torrent list', () => {
       const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
       render(<QueryClientProvider client={client}><TorrentsView /></QueryClientProvider>)
       await screen.findByText(/No torrents yet/)
+      // The button in the header and the one under the text.
+      expect(screen.getAllByRole('button', { name: 'Add torrents' })).toHaveLength(2)
       fireEvent.keyDown(document.body, { key: '?' })
       expect(await screen.findByRole('dialog')).toBeInTheDocument()
     } finally {

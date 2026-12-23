@@ -4,6 +4,8 @@ const API_FEATURES = {
   setComment: [2, 12, 1],
   // clientdata/load and clientdata/store (qBittorrent 5.2)
   clientData: [2, 13, 1],
+  // torrents/add's downloader: a search plugin fetches it, with a folder and category (qBittorrent 5.2)
+  searchDownloader: [2, 13, 1],
   // torrents/parseMetadata and torrents/fetchMetadata (qBittorrent 5.2)
   metadata: [2, 15, 0],
   // Deleting a category gives its torrents the one above it, rather than none (qBittorrent 5.2)

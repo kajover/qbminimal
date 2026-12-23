@@ -102,7 +102,6 @@
   "Couldn't fetch": "Αδυναμία ανάκτησης",
   "Mark all as read": "Σήμανση όλων ως αναγνωσμένων",
   "Move to folder": "Μετακίνηση σε φάκελο",
-  "No feeds yet. Add one with +.": "Δεν υπάρχουν ακόμη ροές. Προσθέστε μία με το +.",
   "Refresh": "Ανανέωση",
   "Refresh time": "Χρόνος ανανέωσης",
   "Refreshing feed": "Ανανέωση ροής",
@@ -1203,7 +1202,6 @@
   "Priority": "Προτεραιότητα",
   "Storage": "Αποθήκευση",
   "Total size of torrents": "Συνολικό μέγεθος torrent",
-  "No torrents yet. Add one with the + button.": "Δεν υπάρχουν torrent ακόμα. Προσθέστε ένα με το κουμπί +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Ελέγχει αυτόματα το GitHub για νέες εκδόσεις κάθε 12 ώρες.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "Το qBittorrent δεν έχει πλέον τη λίστα αρχείων αυτού του torrent. Ίσως είναι ήδη στη λίστα σας· αλλιώς επιλέξτε ξανά τα αρχεία του ή προσθέστε το χωρίς επιλογή.",
   "Already in your list": "Υπάρχει ήδη στη λίστα σας",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Τα torrents σε αυτήν θα μείνουν χωρίς κατηγορία. Δεν διαγράφονται αρχεία.",
   "Torrents in it move to the {name} category. No files are deleted.": "Τα torrents σε αυτήν μεταφέρονται στην κατηγορία {name}. Δεν διαγράφονται αρχεία.",
   "Couldn't load the results": "Αδυναμία φόρτωσης αποτελεσμάτων",
-  "Couldn't load RSS": "Αδυναμία φόρτωσης RSS"
+  "Couldn't load RSS": "Αδυναμία φόρτωσης RSS",
+  "{time} left": "απομένουν {time}",
+  "Find a setting": "Εύρεση ρύθμισης",
+  "Speeds in the browser tab": "Ταχύτητες στην καρτέλα του προγράμματος περιήγησης",
+  "No torrents yet.": "Δεν υπάρχουν torrent ακόμα.",
+  "No feeds yet.": "Δεν υπάρχουν ακόμη ροές.",
+  "or drop .torrent files here": "ή αφήστε αρχεία .torrent εδώ"
 }

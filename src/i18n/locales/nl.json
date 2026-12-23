@@ -102,7 +102,6 @@
   "Couldn't fetch": "Ophalen mislukt",
   "Mark all as read": "Alles als gelezen markeren",
   "Move to folder": "Naar map verplaatsen",
-  "No feeds yet. Add one with +.": "Nog geen feeds. Voeg er een toe met +.",
   "Refresh": "Vernieuwen",
   "Refresh time": "Vernieuwingsinterval",
   "Refreshing feed": "Feed wordt vernieuwd",
@@ -1203,7 +1202,6 @@
   "Priority": "Prioriteit",
   "Storage": "Opslag",
   "Total size of torrents": "Totale grootte van torrents",
-  "No torrents yet. Add one with the + button.": "Nog geen torrents. Voeg er een toe met de knop +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Controleert elke 12 uur automatisch GitHub op nieuwe versies.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent heeft de bestandenlijst van deze torrent niet meer. Misschien staat hij al in je lijst; kies anders zijn bestanden opnieuw, of voeg hem toe zonder te kiezen.",
   "Already in your list": "Staat al in je lijst",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Torrents erin hebben dan geen categorie. Er worden geen bestanden verwijderd.",
   "Torrents in it move to the {name} category. No files are deleted.": "Torrents erin gaan naar de categorie {name}. Er worden geen bestanden verwijderd.",
   "Couldn't load the results": "Kan resultaten niet laden",
-  "Couldn't load RSS": "Kan RSS niet laden"
+  "Couldn't load RSS": "Kan RSS niet laden",
+  "{time} left": "nog {time}",
+  "Find a setting": "Instelling zoeken",
+  "Speeds in the browser tab": "Snelheden in het browsertabblad",
+  "No torrents yet.": "Nog geen torrents.",
+  "No feeds yet.": "Nog geen feeds.",
+  "or drop .torrent files here": "of zet .torrent-bestanden hier neer"
 }

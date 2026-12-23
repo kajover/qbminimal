@@ -102,7 +102,6 @@
   "Couldn't fetch": "प्राप्त नहीं हो सका",
   "Mark all as read": "सभी को पढ़ा हुआ मार्क करें",
   "Move to folder": "फ़ोल्डर में ले जाएँ",
-  "No feeds yet. Add one with +.": "अभी कोई फ़ीड नहीं। + से एक जोड़ें।",
   "Refresh": "रीफ़्रेश करें",
   "Refresh time": "रीफ़्रेश अंतराल",
   "Refreshing feed": "फ़ीड रीफ़्रेश हो रही है",
@@ -1203,7 +1202,6 @@
   "Priority": "प्राथमिकता",
   "Storage": "संग्रहण",
   "Total size of torrents": "टोरेंट का कुल आकार",
-  "No torrents yet. Add one with the + button.": "अभी कोई टोरेंट नहीं है। + बटन से एक जोड़ें।",
   "Checks GitHub for new releases by itself every 12 hours.": "हर 12 घंटे में अपने-आप GitHub पर नए रिलीज़ की जाँच करता है।",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent के पास अब इस टॉरेंट की फ़ाइल सूची नहीं है। हो सकता है यह पहले से आपकी सूची में हो; नहीं तो इसकी फ़ाइलें फिर से चुनें, या बिना चुने जोड़ें।",
   "Already in your list": "पहले से आपकी सूची में है",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "इसके टोरेंट की कोई श्रेणी नहीं रहेगी। कोई फ़ाइल नहीं हटाई जाएगी।",
   "Torrents in it move to the {name} category. No files are deleted.": "इसके टोरेंट {name} श्रेणी में चले जाएँगे। कोई फ़ाइल नहीं हटाई जाएगी।",
   "Couldn't load the results": "परिणाम लोड नहीं हो सके",
-  "Couldn't load RSS": "RSS लोड नहीं हो सका"
+  "Couldn't load RSS": "RSS लोड नहीं हो सका",
+  "{time} left": "{time} शेष",
+  "Find a setting": "सेटिंग खोजें",
+  "Speeds in the browser tab": "ब्राउज़र टैब में गति",
+  "No torrents yet.": "अभी कोई टोरेंट नहीं है।",
+  "No feeds yet.": "अभी कोई फ़ीड नहीं।",
+  "or drop .torrent files here": "या .torrent फ़ाइलें यहाँ छोड़ें"
 }

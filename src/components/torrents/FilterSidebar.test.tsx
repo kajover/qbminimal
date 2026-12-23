@@ -53,7 +53,7 @@ async function openSidebar() {
   return sidebar
 }
 
-const shown = () => ['alpha', 'bravo', 'charlie'].filter(name => within(screen.getAllByRole('table').at(-1)!).queryByText(name))
+const shown = () => ['alpha', 'bravo', 'charlie'].filter(name => within(screen.getAllByRole('grid').at(-1)!).queryByText(name))
 
 const CATEGORIES = { Linux: { name: 'Linux', savePath: '/data/linux' }, Video: { name: 'Video', savePath: '' } }
 

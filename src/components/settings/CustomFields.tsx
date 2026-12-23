@@ -11,7 +11,9 @@ import { copyText } from '@/lib/clipboard'
 import type { Cookie } from '@/types'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+// At the end of its label's row, only as wide as it needs.
+const endSelectClass = selectClass.replace('w-full', 'w-auto max-w-full')
 
 // qBittorrent stores each watched folder with 0 (save there), 1 (default save path), or a path.
 type WatchTarget = 0 | 1 | string
@@ -138,7 +140,7 @@ export function NetworkInterfaceField({ value, onChange, disabled }: { value: un
   const { data: interfaces } = useQuery({ queryKey: ['app', 'interfaces'], queryFn: () => qbitClient.getNetworkInterfaces() })
   const current = typeof value === 'string' ? value : ''
   return (
-    <select aria-label={t('Network interface')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={selectClass}>
+    <select aria-label={t('Network interface')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
       <option value="">{t('Any interface')}</option>
       {current && !interfaces?.some(i => i.value === current) && <option value={current}>{current}</option>}
       {(interfaces ?? []).map(i => <option key={i.value} value={i.value}>{i.name}</option>)}
@@ -150,7 +152,7 @@ export function InterfaceAddressField({ value, iface, onChange, disabled }: { va
   const { data: addresses } = useQuery({ queryKey: ['app', 'interfaceAddresses', iface], queryFn: () => qbitClient.getInterfaceAddresses(iface) })
   const current = typeof value === 'string' ? value : ''
   return (
-    <select aria-label={t('IP address to bind to')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={selectClass}>
+    <select aria-label={t('IP address to bind to')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
       <option value="">{t('All addresses')}</option>
       <option value="0.0.0.0">{t('All IPv4 addresses')}</option>
       <option value="::">{t('All IPv6 addresses')}</option>

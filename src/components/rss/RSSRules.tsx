@@ -27,7 +27,7 @@ interface Editing {
   adding: RuleAdding
 }
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
+const selectClass = 'border-control dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 
 const EPISODE_HELP = () => t('A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.')
 

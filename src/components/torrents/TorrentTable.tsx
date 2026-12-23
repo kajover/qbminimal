@@ -366,7 +366,8 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
       <div ref={scroller} data-row-scroller onScroll={() => syncScroll(scroller.current, head.current)} style={linked ? { scrollTimeline: '--table-x inline' } as CSSProperties : undefined} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
       {/* Compact: the rows lose most of their padding (about 25px instead of 37px, as qui's dense
           rows), so more fit in the same height. */}
-      <table className={cn('table-fixed caption-bottom text-sm tabular-nums', compact && COMPACT_ROWS)} style={tableWidth}>
+      {/* A grid, whose rows can be selected: screen readers say so only there. */}
+      <table role="grid" aria-label={t('Torrents')} aria-multiselectable className={cn('table-fixed caption-bottom text-sm tabular-nums', compact && COMPACT_ROWS)} style={tableWidth}>
         {colgroup}
         {wrapBody(
           <tbody>

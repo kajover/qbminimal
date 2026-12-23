@@ -102,7 +102,6 @@
   "Couldn't fetch": "Không thể lấy dữ liệu",
   "Mark all as read": "Đánh dấu tất cả đã đọc",
   "Move to folder": "Chuyển vào thư mục",
-  "No feeds yet. Add one with +.": "Chưa có nguồn cấp nào. Thêm bằng dấu +.",
   "Refresh": "Làm mới",
   "Refresh time": "Thời gian làm mới",
   "Refreshing feed": "Đang làm mới nguồn cấp",
@@ -1203,7 +1202,6 @@
   "Priority": "Ưu tiên",
   "Storage": "Lưu trữ",
   "Total size of torrents": "Tổng dung lượng torrent",
-  "No torrents yet. Add one with the + button.": "Chưa có torrent nào. Thêm bằng nút +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Tự động kiểm tra bản phát hành mới trên GitHub mỗi 12 giờ.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent không còn danh sách tệp của torrent này. Có thể nó đã có trong danh sách của bạn; nếu không, hãy chọn lại các tệp hoặc thêm mà không chọn.",
   "Already in your list": "Đã có trong danh sách của bạn",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "Các torrent trong đó sẽ không có danh mục. Không tệp nào bị xóa.",
   "Torrents in it move to the {name} category. No files are deleted.": "Các torrent trong đó chuyển sang danh mục {name}. Không tệp nào bị xóa.",
   "Couldn't load the results": "Không thể tải kết quả",
-  "Couldn't load RSS": "Không thể tải RSS"
+  "Couldn't load RSS": "Không thể tải RSS",
+  "{time} left": "còn {time}",
+  "Find a setting": "Tìm cài đặt",
+  "Speeds in the browser tab": "Tốc độ trên thẻ trình duyệt",
+  "No torrents yet.": "Chưa có torrent nào.",
+  "No feeds yet.": "Chưa có nguồn cấp nào.",
+  "or drop .torrent files here": "hoặc thả tệp .torrent vào đây"
 }

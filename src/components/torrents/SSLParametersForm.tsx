@@ -8,7 +8,7 @@ import { hasStatus, qbitClient } from '@/lib/api'
 import { t } from '@/i18n'
 import { Textarea } from '@/components/ui/input'
 
-const areaClass = 'border-input dark:bg-input/30 w-full rounded-md border bg-transparent px-2 py-1 font-mono text-xs'
+const areaClass = 'border-control dark:bg-input/30 w-full rounded-md border bg-transparent px-2 py-1 font-mono text-xs'
 
 // Certificates for SSL torrents, which only connect to peers holding a matching certificate.
 export function SSLParametersForm({ hash }: { hash: string }) {

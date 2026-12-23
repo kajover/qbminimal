@@ -102,7 +102,6 @@
   "Couldn't fetch": "Recupero non riuscito",
   "Mark all as read": "Segna tutti come letti",
   "Move to folder": "Sposta nella cartella",
-  "No feeds yet. Add one with +.": "Ancora nessun feed. Aggiungine uno con +.",
   "Refresh": "Aggiorna",
   "Refresh time": "Intervallo di aggiornamento",
   "Refreshing feed": "Aggiornamento feed",
@@ -1203,7 +1202,6 @@
   "Priority": "Priorità",
   "Storage": "Archiviazione",
   "Total size of torrents": "Dimensione totale dei torrent",
-  "No torrents yet. Add one with the + button.": "Ancora nessun torrent. Aggiungine uno con il pulsante +.",
   "Checks GitHub for new releases by itself every 12 hours.": "Controlla automaticamente GitHub ogni 12 ore per nuove versioni.",
   "qBittorrent no longer has this torrent's file list. It may already be in your list; otherwise choose its files again, or add it without choosing.": "qBittorrent non ha più l'elenco dei file di questo torrent. Forse è già nel tuo elenco; altrimenti scegli di nuovo i suoi file o aggiungilo senza scegliere.",
   "Already in your list": "Già nel tuo elenco",
@@ -1557,5 +1555,11 @@
   "Torrents in it will have no category. No files are deleted.": "I torrent al suo interno resteranno senza categoria. Nessun file viene eliminato.",
   "Torrents in it move to the {name} category. No files are deleted.": "I torrent al suo interno passano alla categoria {name}. Nessun file viene eliminato.",
   "Couldn't load the results": "Impossibile caricare i risultati",
-  "Couldn't load RSS": "Impossibile caricare RSS"
+  "Couldn't load RSS": "Impossibile caricare RSS",
+  "{time} left": "{time} rimanenti",
+  "Find a setting": "Cerca un'impostazione",
+  "Speeds in the browser tab": "Velocità nella scheda del browser",
+  "No torrents yet.": "Ancora nessun torrent.",
+  "No feeds yet.": "Ancora nessun feed.",
+  "or drop .torrent files here": "o trascina qui i file .torrent"
 }

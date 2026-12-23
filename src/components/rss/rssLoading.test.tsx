@@ -28,6 +28,14 @@ it('says that the feeds couldn\'t be loaded, not that there are none', async () 
   expect(screen.queryByText(/No feeds yet/)).toBeNull()
 })
 
+it('offers to add the first feed right where there are none', async () => {
+  feeds.mockReset().mockResolvedValue({ feeds: [], folders: [], articles: {} })
+  show(<RSSView />)
+  expect(await screen.findByText('No feeds yet.')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Add feed' }))
+  expect(await screen.findByRole('dialog', { name: 'Add feed' })).toBeInTheDocument()
+})
+
 it('says that the rules are loading, or couldn\'t be loaded, not that there are none', async () => {
   let fail = () => {}
   rules.mockImplementation(() => new Promise((_, reject) => { fail = () => reject(new Error('Failed to fetch')) }))

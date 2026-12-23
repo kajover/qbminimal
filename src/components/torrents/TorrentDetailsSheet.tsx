@@ -21,7 +21,7 @@ import { DetailsTabs, type DetailsProps } from './TorrentDetails'
 // which is part of the page, scrolls on behind Safari's toolbar.
 type Detent = 'medium' | 'large'
 const DISMISS_DISTANCE = 90
-// How far the medium sheet is dragged down before it closes: until its top passes the Hash row
+// How far the medium sheet is dragged down before it closes: until its top passes the Downloaded row
 // (marked data-details-close), so a pull to make it smaller doesn't close it by accident. Without
 // that row on screen, 45% of the sheet's visible height.
 function closeDistance(sheet: HTMLElement): number {
@@ -30,7 +30,7 @@ function closeDistance(sheet: HTMLElement): number {
   if (row && row.bottom > top && row.bottom < window.innerHeight) return row.bottom - top
   return Math.max(DISMISS_DISTANCE, (window.innerHeight - top) * 0.45)
 }
-// How far the medium sheet can be dragged up and stay that size: until the Ratio row (marked
+// How far the medium sheet can be dragged up and stay that size: until the Active for row (marked
 // data-details-grow) shows above its bottom edge. Dragged further, it maximizes. Without that row,
 // until its top is 15% down the screen.
 function growDistance(sheet: HTMLElement): number {
