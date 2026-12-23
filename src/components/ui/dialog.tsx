@@ -5,7 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { submitForm, withKeys } from '@/lib/shortcutKeys'
-import { menuOpeners } from '@/lib/menuOpeners'
+import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { keepOpenForNotices } from '@/lib/notices'
 import { Button } from "@/components/ui/button"
 
@@ -73,23 +73,6 @@ function focusOnOpen(event: Event) {
   content.focus()
 }
 
-// What had the focus when a dialog opened. A menu that closes as its dialog opens stands for the
-// button that opened the menu, or for what had the focus when it was right-clicked.
-function openerOf(element: Element | null): HTMLElement | null {
-  let opener = element
-  for (let menu = opener?.closest('[role="menu"]'); menu; menu = opener?.closest('[role="menu"]')) {
-    opener = document.getElementById(menu.getAttribute('aria-labelledby') ?? '') ?? menuOpeners.get(menu) ?? null
-  }
-  return opener instanceof HTMLElement && opener !== document.body ? opener : null
-}
-
-// Notes the opener as the dialog is drawn: a field with autoFocus takes the focus right after.
-function NoteOpener({ onNote }: { onNote: (opener: HTMLElement | null) => void }) {
-  const [opener] = React.useState(() => openerOf(document.activeElement))
-  React.useLayoutEffect(() => onNote(opener), [onNote, opener])
-  return null
-}
-
 function DialogContent({
   className,
   children,
@@ -102,13 +85,7 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
 }) {
-  const [opener, setOpener] = React.useState<HTMLElement | null>(null)
-  // Radix gives the focus back only to a dialog's own trigger, which ours don't have, so the keyboard
-  // would start over at the top of the page. Left alone if something else has the focus by then.
-  const giveBackFocus = (event: Event) => {
-    event.preventDefault()
-    if (document.activeElement === document.body && opener?.isConnected) opener.focus({ preventScroll: true })
-  }
+  const { note, giveBack } = useFocusReturn()
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
@@ -124,11 +101,11 @@ function DialogContent({
         )}
         onKeyDown={(event) => { onKeyDown?.(event); acceptOnEnter(event) }}
         onOpenAutoFocus={(event) => { onOpenAutoFocus?.(event); if (!event.defaultPrevented) focusOnOpen(event) }}
-        onCloseAutoFocus={(event) => { onCloseAutoFocus?.(event); if (!event.defaultPrevented) giveBackFocus(event) }}
+        onCloseAutoFocus={(event) => { onCloseAutoFocus?.(event); if (!event.defaultPrevented) giveBack(event) }}
         onInteractOutside={(event) => { onInteractOutside?.(event); keepOpenForNotices(event) }}
         {...props}
       >
-        <NoteOpener onNote={setOpener} />
+        {note}
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close

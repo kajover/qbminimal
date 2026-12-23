@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { scheduleOf } from '@/lib/scheduledDelete'
 import type { Torrent } from '@/types'
 import { ScheduledDeleteMark } from './ScheduledDeleteMark'
 
@@ -43,6 +44,8 @@ function fit(name: string, text: HTMLElement, line: HTMLElement): Fit {
 
 export function CardName({ torrent }: { torrent: Torrent }) {
   const name = torrent.name
+  // Its clock takes room from the name.
+  const marked = scheduleOf(torrent) !== null
   const lineRef = useRef<HTMLParagraphElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   const [cut, setCut] = useState<Fit>(null)
@@ -64,7 +67,7 @@ export function CardName({ torrent }: { torrent: Torrent }) {
       observer.disconnect()
       document.fonts?.removeEventListener('loadingdone', measure)
     }
-  }, [name])
+  }, [name, marked])
 
   // Until measured (or without a canvas), the browser's own "…" stands in.
   return (

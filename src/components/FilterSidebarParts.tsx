@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { Check, ChevronDown, ChevronRight, Eye, EyeOff, Minus, Plus, X, type LucideIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
+import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SearchInput } from '@/components/SearchInput'
@@ -262,6 +263,7 @@ export function FilterLayout({ sideBySide, open, sheetOpen = open, onSheetOpenCh
 
 export function FilterSheet({ open, onOpenChange, list, children }: { open: boolean; onOpenChange: (open: boolean) => void; list?: HTMLElement | null; children: ReactNode }) {
   const box = useListBox(list, open)
+  const { note, giveBack } = useFocusReturn()
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
@@ -269,13 +271,15 @@ export function FilterSheet({ open, onOpenChange, list, children }: { open: bool
         <DialogPrimitive.Overlay className="fixed inset-0 z-50" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          // The search field takes focus only where there's a keyboard.
-          onOpenAutoFocus={(e) => e.preventDefault()}
+          // On the sheet itself, so the keyboard goes on in it: in its search field, a phone's own would open.
+          onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
+          onCloseAutoFocus={giveBack}
           onInteractOutside={keepOpenForNotices}
           style={box}
           className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-xl border bg-card p-3 outline-hidden data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left"
         >
           <DialogPrimitive.Title className="sr-only">{t('Filters')}</DialogPrimitive.Title>
+          {note}
           {children}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

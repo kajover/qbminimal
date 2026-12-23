@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { ReactNode } from 'react'
 import { expect, it, vi } from 'vitest'
 import type { Torrent } from '@/types'
+import { TorrentDetailsPanel } from './TorrentDetails'
 import { TorrentDetailsDialog } from './TorrentDetailsSheet'
 
 const torrent = {
@@ -32,4 +34,19 @@ it('changes the size of the details by the keyboard too', () => {
   fireEvent.keyDown(screen.getByRole('button', { name: 'Make the details larger' }), { key: 'Enter' })
   fireEvent.keyDown(screen.getByRole('button', { name: 'Make the details smaller' }), { key: ' ' })
   expect(screen.getByRole('button', { name: 'Make the details larger' })).toBeInTheDocument()
+})
+
+it('gives the focus back to the row it was opened from, and the panel to the row it shows', async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  const page = (details: ReactNode) => <QueryClientProvider client={client}><button data-hash="h">Row</button>{details}</QueryClientProvider>
+  const props = { torrent, onClose: () => {}, onDelete: () => {} }
+  for (const details of [<TorrentDetailsDialog key="sheet" {...props} />, <TorrentDetailsPanel key="panel" {...props} />]) {
+    const { rerender, unmount } = render(page(null))
+    act(() => screen.getByRole('button', { name: 'Row' }).focus())
+    rerender(page(details))
+    act(() => screen.getByRole('button', { name: 'Close details' }).focus())
+    rerender(page(null))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Row' })).toHaveFocus())
+    unmount()
+  }
 })

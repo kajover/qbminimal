@@ -135,6 +135,18 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
   // pill, or dragging it to the top, maximizes it; a click or a drag down steps back.
   const [full, setFull] = useRemembered('details.full', false)
   const section = useRef<HTMLElement>(null)
+  // Closed from within, the focus goes to the torrent's row, or the keyboard would start over at
+  // the top of the page.
+  const shown = useRef(torrent.hash)
+  useLayoutEffect(() => { shown.current = torrent.hash }, [torrent.hash])
+  useLayoutEffect(() => {
+    const panel = section.current
+    return () => {
+      if (!panel?.contains(document.activeElement)) return
+      const row = [...document.querySelectorAll<HTMLElement>('[data-hash]')].find(one => one.dataset.hash === shown.current)
+      setTimeout(() => { if (document.activeElement === document.body) row?.focus({ preventScroll: true }) })
+    }
+  }, [])
   // Dragged below its lowest height, it slides down with the pointer, showing it will close.
   const [sink, setSink] = useState(0)
 

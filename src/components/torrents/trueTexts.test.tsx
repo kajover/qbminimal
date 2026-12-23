@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, renderHook, screen } from '@testing-library/react'
+import { render, renderHook, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Megaphone } from 'lucide-react'
@@ -38,6 +38,20 @@ it('offers queue moves only with a queued torrent, and Reannounce only with one 
   }
   expect(off([{ state: 'stoppedUP', priority: 0 }])).toEqual(['reannounce', 'queueTop', 'queueUp', 'queueDown', 'queueBottom', 'queuePosition'])
   expect(off([{ state: 'stoppedUP', priority: 0 }, { state: 'downloading', priority: 2 }])).toEqual([])
+})
+
+it('changes super seeding only for finished torrents, as qBittorrent does', async () => {
+  const set = vi.spyOn(qbitClient, 'setSuperSeeding').mockResolvedValue(undefined)
+  const entry = (torrents: Partial<Torrent>[]) => {
+    const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+    const { result } = renderHook(() => useBulkActions(torrents.map((torrent, i) => ({ hash: `h${i}`, name: 'a', tags: '', state: 'uploading', ...torrent }) as Torrent), () => {}), { wrapper })
+    return result.current.flatMap(group => group.entries).find(entry => entry.id === 'superSeeding')!
+  }
+  expect(entry([{ progress: 0.5, super_seeding: false }]).disabled).toBe(true)
+  const mixed = entry([{ progress: 1, super_seeding: true }, { progress: 0.5, super_seeding: false }])
+  expect(mixed).toMatchObject({ checked: true, disabled: false })
+  mixed.onSelect!()
+  await waitFor(() => expect(set).toHaveBeenCalledWith(['h0'], false))
 })
 
 it('greys out a pinned action that is not possible, with its label on hover', async () => {

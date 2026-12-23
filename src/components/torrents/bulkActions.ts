@@ -102,14 +102,15 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
   const allForced = torrents.length > 0 && torrents.every(torrent => torrent.force_start)
   // An on/off option, named the same either way and checked while it's on for all of them. Picking it
   // turns it on for those without it, or, when all have it, off for all.
-  const option = (id: string, label: string, isOn: (torrent: Torrent) => boolean, set: (hashes: string[], on: boolean) => Promise<unknown>, onDone: string, offDone: string, failed: string, icon: LucideIcon): MenuEntry => {
-    const allOn = torrents.length > 0 && torrents.every(isOn)
-    const change = allOn ? hashes : torrents.filter(torrent => !isOn(torrent)).map(torrent => torrent.hash)
+  const option = (id: string, label: string, isOn: (torrent: Torrent) => boolean, set: (hashes: string[], on: boolean) => Promise<unknown>, onDone: string, offDone: string, failed: string, icon: LucideIcon, of = torrents): MenuEntry => {
+    const allOn = of.length > 0 && of.every(isOn)
+    const change = (allOn ? of : of.filter(torrent => !isOn(torrent))).map(torrent => torrent.hash)
     return {
       id,
       label,
       icon,
       checked: allOn,
+      disabled: !of.length,
       onSelect: () => void action.mutateAsync({ work: () => set(change, !allOn), failed }).then(() => toast.success(allOn ? offDone : onDone), () => undefined),
     }
   }
@@ -160,7 +161,8 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
         // qBittorrent only toggles these two, so each torrent that needs the change is toggled.
         option('sequential', t('Sequential download'), torrent => !!torrent.seq_dl, h => qbitClient.toggleSequentialDownload(h), t('Sequential download on'), t('Sequential download off'), t('Failed to change sequential download'), List),
         option('firstLast', t('Download first and last pieces first'), torrent => !!torrent.f_l_piece_prio, h => qbitClient.toggleFirstLastPiecePrio(h), t('First and last pieces first on'), t('First and last pieces first off'), t('Failed to change piece order'), ArrowLeftRight),
-        option('superSeeding', t('Super seeding'), torrent => !!torrent.super_seeding, (h, on) => qbitClient.setSuperSeeding(h, on), t('Super seeding on'), t('Super seeding off'), t('Failed to change super seeding'), Rocket),
+        // qBittorrent does it only with finished torrents.
+        option('superSeeding', t('Super seeding'), torrent => !!torrent.super_seeding, (h, on) => qbitClient.setSuperSeeding(h, on), t('Super seeding on'), t('Super seeding off'), t('Failed to change super seeding'), Rocket, torrents.filter(torrent => torrent.progress >= 1)),
         // Turning it on can move files, so that asks first.
         torrents.length > 0 && torrents.every(torrent => torrent.auto_tmm)
           ? { ...run('auto', t('Automatic management'), h => qbitClient.setAutoManagement(h, false), t('Automatic management off'), t('Failed to change automatic management'), WandSparkles), checked: true }

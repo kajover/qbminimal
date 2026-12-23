@@ -22,6 +22,16 @@ it('offers the name and comment to change', () => {
   expect(screen.getByLabelText(/^Comment/)).toBeInTheDocument()
 })
 
+it('offers super seeding only once finished, with its explanation on hover either way', () => {
+  const view = (progress: number) => <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}><TorrentActions torrent={{ ...torrent, progress }} /></QueryClientProvider>
+  const { rerender } = render(view(0.5))
+  const button = () => screen.getByRole('button', { name: 'Super seeding' })
+  expect(button()).toBeDisabled()
+  expect(screen.getByTitle(/^Sends each peer different pieces/)).toContainElement(button())
+  rerender(view(1))
+  expect(button()).toBeEnabled()
+})
+
 it('changes neither in incognito mode, where both are stand-ins', () => {
   setIncognito(true)
   renderActions()

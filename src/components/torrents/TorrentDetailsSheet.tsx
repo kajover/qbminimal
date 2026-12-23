@@ -5,6 +5,7 @@ import { X } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Button } from '@/components/ui/button'
 import { holdCursor, swallowClick } from '@/lib/dragCursor'
+import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { useRemembered } from '@/hooks/useRemembered'
 import { PAGE_SCROLL_ID } from '@/lib/pageScroll'
 import { keepOpenForNotices } from '@/lib/notices'
@@ -362,6 +363,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
     else if (down) setDetent('medium')
   }
 
+  const { note, giveBack } = useFocusReturn()
   useListScrollsInPage(!large)
   useDetailsPage(large)
   // Back at medium height from the whole screen, the details start again at their top, not
@@ -386,6 +388,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
           // button as it closes, which counted as leaving the details and closed them at once.
           onFocusOutside={event => event.preventDefault()}
           onInteractOutside={keepOpenForList}
+          onCloseAutoFocus={giveBack}
           data-keeps-swipes
           data-details-sheet={large ? 'large' : 'medium'}
           className={cn(
@@ -406,6 +409,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
           )}
           style={sheetStyle(large, sheetTop)}
         >
+          {note}
           <button
             type="button"
             data-sheet-handle

@@ -39,14 +39,16 @@ type Flag = 'force_start' | 'seq_dl' | 'f_l_piece_prio' | 'super_seeding' | 'aut
 
 // One on/off option, as a button: its icon and name, and a check mark after them while it's on.
 // The mark's room is kept while off, so the buttons don't shift.
-function OptionButton({ label, icon: Icon, on, hint, onFlip }: { label: string; icon: LucideIcon; on: boolean; hint?: string; onFlip: () => void }) {
-  return (
-    <Button type="button" size="sm" variant="outline" className={SMALL} aria-pressed={on} title={hint} onClick={onFlip}>
+function OptionButton({ label, icon: Icon, on, hint, disabled, onFlip }: { label: string; icon: LucideIcon; on: boolean; hint?: string; disabled?: boolean; onFlip: () => void }) {
+  const button = (
+    <Button type="button" size="sm" variant="outline" className={SMALL} aria-pressed={on} title={disabled ? undefined : hint} disabled={disabled} onClick={onFlip}>
       <Icon />
       {label}
       <Check className={cn('text-foreground', !on && 'invisible')} />
     </Button>
   )
+  // A disabled button shows no tooltip, so a wrapper carries it.
+  return disabled ? <span className="inline-flex cursor-not-allowed" title={hint}>{button}</span> : button
 }
 
 // What each option's notification says once it's on, or off.
@@ -232,7 +234,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
         <div className="flex flex-wrap gap-2">
           <OptionButton label={t('Sequential download')} icon={List} on={isOn('seq_dl')} onFlip={() => flip('seq_dl', () => qbitClient.toggleSequentialDownload(hashes), t('Failed to change sequential download'))} />
           <OptionButton label={t('Download first and last pieces first')} icon={ArrowLeftRight} on={isOn('f_l_piece_prio')} onFlip={() => flip('f_l_piece_prio', () => qbitClient.toggleFirstLastPiecePrio(hashes), t('Failed to change piece order'))} />
-          <OptionButton label={t('Super seeding')} icon={Rocket} hint={t('Sends each peer different pieces, to spread a new torrent faster')} on={isOn('super_seeding')} onFlip={() => flip('super_seeding', on => qbitClient.setSuperSeeding(hashes, on), t('Failed to change super seeding'))} />
+          <OptionButton label={t('Super seeding')} icon={Rocket} hint={t('Sends each peer different pieces, to spread a new torrent faster')} on={isOn('super_seeding')} disabled={torrent.progress < 1 && !isOn('super_seeding')} onFlip={() => flip('super_seeding', on => qbitClient.setSuperSeeding(hashes, on), t('Failed to change super seeding'))} />
           {/* Turning it on can move files, so that asks first. */}
           <OptionButton label={t('Automatic management')} icon={WandSparkles} hint={t('qBittorrent sets this torrent\'s location from its category')} on={isOn('auto_tmm')} onFlip={() => (isOn('auto_tmm') ? flip('auto_tmm', on => qbitClient.setAutoManagement(hashes, on), t('Failed to change automatic management')) : setConfirmAuto(true))} />
         </div>
