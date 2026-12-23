@@ -826,7 +826,7 @@
   "Backup age unit": "Unité d'âge des sauvegardes",
   "Backup folder": "Dossier de sauvegarde",
   "Ban a client after this many failed logins": "Bannir un client après ce nombre d'échecs de connexion",
-  "Ban for": "Banni pour",
+  "Ban for": "Bannir pendant",
   "Banned peers": "Pairs bannis",
   "Bdecode depth limit": "Limite de la profondeur pour Bdecode",
   "Bdecode token limit": "Limite de jetons pour Bdecode",

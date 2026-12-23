@@ -69,8 +69,9 @@ function CheckField({ id, label, checked, disabled, onChange }: { id: string; la
 // The form that added something may be closed by the time qBittorrent answers, and another one open.
 const draftCleared = createSignal()
 
-// The same file chosen twice is added once.
-const withFiles = (files: File[], more: File[]) => [...files, ...more.filter(file => !files.some(p => p.name === file.name && p.size === file.size))]
+// The same file chosen twice is added once. Different ones can share a name and size, such as two download.torrent.
+const fileKey = (file: File) => `${file.name}:${file.size}:${file.lastModified}`
+const withFiles = (files: File[], more: File[]) => [...files, ...more.filter(file => !files.some(p => fileKey(p) === fileKey(file)))]
 
 // The fields and options for adding torrents, on the Add page and in the dialog the torrent list's
 // + button opens. Both share what was entered (lib/addDraft). `onAdded` runs after a success.
@@ -108,7 +109,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   // qBittorrent can apply a file choice to one torrent at a time, from a link or a .torrent file.
   const singleSource = linkList.length === 1 && files.length === 0 ? linkList[0] : linkList.length === 0 && files.length === 1 ? files[0] : null
   const canChooseFiles = singleSource !== null
-  const sourceKey = typeof singleSource === 'string' ? singleSource : singleSource ? `file:${singleSource.name}:${singleSource.size}` : null
+  const sourceKey = typeof singleSource === 'string' ? singleSource : singleSource ? `file:${fileKey(singleSource)}` : null
   // The file choice belongs to the source it was read from.
   const activeMetadata = metadata && metadataSource === sourceKey && canChooseFiles ? metadata : null
 
@@ -438,7 +439,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
               {files.length > 0 && (
                 <ul className="space-y-1">
                   {files.map(file => (
-                    <li key={`${file.name}-${file.size}`} className="flex items-center gap-2">
+                    <li key={fileKey(file)} className="flex items-center gap-2">
                       <span className="min-w-0 flex-1 truncate" title={file.name}>{file.name}</span>
                       <Button type="button" variant="ghost" size="icon" className="size-6" aria-label={t('Remove {name}', { name: file.name })} onClick={() => setFiles(prev => prev.filter(f => f !== file))}>
                         <X className="size-3" />

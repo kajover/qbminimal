@@ -172,3 +172,13 @@ it('shows a dropped file in its form, also when Create a torrent was open', () =
   act(() => sendToAdd({ files: [new File(['d'], 'dropped.torrent')] }))
   expect(screen.getByText('dropped.torrent')).toBeInTheDocument()
 })
+
+it('keeps two files of the same name and size, but the same file only once', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /></QueryClientProvider>)
+  const pick = (content: string, lastModified: number) => fireEvent.change(screen.getByLabelText('Torrent files'), { target: { files: [new File([content], 'twin.torrent', { lastModified })] } })
+  pick('a', 1)
+  pick('b', 2)
+  pick('a', 1)
+  expect(screen.getAllByText('twin.torrent')).toHaveLength(2)
+})
