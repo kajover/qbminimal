@@ -2,9 +2,9 @@ import type { Torrent } from '@/types'
 
 // The parts of sync/maindata's server_state the app shows. qBittorrent may add more.
 export interface ServerState {
-  // 'connected', 'firewalled', or 'disconnected'.
   // How often qBittorrent refreshes itself, in milliseconds.
   refresh_interval?: number
+  // 'connected', 'firewalled', or 'disconnected'.
   connection_status?: string
   dht_nodes?: number
   dl_info_speed?: number

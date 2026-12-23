@@ -418,7 +418,10 @@ function showSetting(id: string) {
 
 // What a search finds, in place of the section: each opens its section at the setting.
 function FoundSettings({ found, onOpen }: { found: FoundSetting[]; onOpen: (setting: FoundSetting) => void }) {
-  if (!found.length) return <p role="status" className="py-8 text-center text-sm text-muted-foreground">{t('Nothing found')}</p>
+  const { data: original, isLoading } = usePreferences()
+  // Without qBittorrent's settings, only this app's own were searched.
+  const missing = isLoading ? t('Loading settings...') : !original && t('Couldn\'t load qBittorrent\'s settings')
+  if (!found.length) return <p role="status" className="py-8 text-center text-sm text-muted-foreground">{missing || t('Nothing found')}</p>
   return (
     <Card>
       <CardContent>
@@ -479,6 +482,8 @@ export function SettingsView() {
           value={query}
           onValueChange={setQuery}
           onKeyDown={(e) => {
+            // Those end a word being put together in Chinese, Japanese or Korean.
+            if (e.nativeEvent.isComposing) return
             if (e.key === 'Escape') setQuery('')
             if (e.key === 'Enter' && found[0]) open(found[0])
           }}

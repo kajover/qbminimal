@@ -304,6 +304,41 @@ describe('search', () => {
     await waitFor(() => expect(screen.queryByRole('toolbar', { name: 'Selected results' })).not.toBeInTheDocument())
   })
 
+  const askToAdd = async () => {
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    await userEvent.click(screen.getAllByRole('button', { name: /^Add/ }).find(button => button.closest('table'))!)
+    return screen.findByRole('dialog')
+  }
+
+  it('adds with Enter, right away and from the folder field', async () => {
+    localStorage.removeItem('qbminimal.addPlace')
+    api.downloadSearchTorrent.mockClear()
+    await askToAdd()
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(api.downloadSearchTorrent).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    api.addTorrentUrl.mockClear()
+    await userEvent.click(screen.getAllByRole('button', { name: /^Add/ }).find(button => button.closest('table'))!)
+    await userEvent.type(within(await screen.findByRole('dialog')).getByLabelText(/^Save path/), '/data/iso{Enter}')
+    await waitFor(() => expect(api.addTorrentUrl).toHaveBeenCalledTimes(1))
+    localStorage.removeItem('qbminimal.addPlace')
+  })
+
+  it('keeps the remembered category and folder when qBittorrent takes none', async () => {
+    const place = JSON.stringify({ savePath: '/data/iso', category: 'linux' })
+    localStorage.setItem('qbminimal.addPlace', place)
+    api.getWebApiVersion.mockResolvedValue('2.11.4')
+    const dialog = await askToAdd()
+    await within(dialog).findByText(/default settings/)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(localStorage.getItem('qbminimal.addPlace')).toBe(place)
+    api.getWebApiVersion.mockResolvedValue('2.16.2')
+    localStorage.removeItem('qbminimal.addPlace')
+  })
+
   it('tries only the results that failed again', async () => {
     renderView()
     await search()

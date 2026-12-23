@@ -147,13 +147,13 @@ export function SearchView() {
   // Each one as qBittorrent's own search does: the plugin fetches the .torrent itself when it
   // can, for sites that need its login. Added one after another; those that fail are told.
   // With a folder or category chosen it goes through torrents/add, which hands it to the plugin.
-  const add = async (results: SearchResult[], place: AddPlace) => {
+  const add = async (results: SearchResult[], place: AddPlace | null) => {
     setAddBusy(true)
     const refused: SearchResult[] = []
     let reason: string | undefined
     for (const result of results) {
       try {
-        const { savePath, category } = place
+        const { savePath = '', category = '' } = place ?? {}
         if (result.engineName && !savePath && !category) await qbitClient.downloadSearchTorrent(result.fileUrl, result.engineName)
         else {
           const downloader = isMagnet(result.fileUrl) ? undefined : result.engineName
@@ -168,7 +168,7 @@ export function SearchView() {
     setAddBusy(false)
     const failed = refused.length
     const added = results.length - failed
-    if (added) {
+    if (added && place) {
       rememberPlace(place)
       rememberPath(place.savePath)
     }
