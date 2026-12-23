@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, expect, it, vi } from 'vitest'
 import { setIncognito } from '@/lib/incognito'
 
 vi.mock('@/lib/api', () => ({ qbitClient: {
-  getTorrentPeers: async () => ({ rid: 1, showFlags: true, peers: { '203.0.113.5:6881': { ip: '203.0.113.5', port: 6881, client: 'x', progress: 0.9999, files: 'Secret name.mkv' }, 'abc.b32.i2p': { client: 'i2p-client', progress: 0.5 } } }),
+  getTorrentPeers: vi.fn(async () => ({ rid: 1, showFlags: true, peers: { '203.0.113.5:6881': { ip: '203.0.113.5', port: 6881, client: 'x', progress: 0.9999, files: 'Secret name.mkv' }, 'abc.b32.i2p': { client: 'i2p-client', progress: 0.5 } } })),
+  banPeers: vi.fn(async () => undefined),
 } }))
+import { qbitClient } from '@/lib/api'
 import { PeersTab } from './PeersTab'
 
 afterEach(() => setIncognito(false))
@@ -41,4 +43,15 @@ it('says which column the peers are sorted by', async () => {
   fireEvent.click(title)
   expect(title.closest('th')).toHaveAttribute('aria-sort', 'descending')
   vi.unstubAllGlobals()
+})
+
+it('keeps asking about a ban when the peer disconnects meanwhile', async () => {
+  const client = new QueryClient()
+  render(<QueryClientProvider client={client}><PeersTab hash="h" /></QueryClientProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Ban 203.0.113.5' }))
+  vi.mocked(qbitClient.getTorrentPeers).mockResolvedValueOnce({ rid: 2, showFlags: true, peers: {} } as never)
+  await act(() => client.refetchQueries())
+  await waitFor(() => expect(screen.queryByText('x')).toBeNull())
+  fireEvent.click(screen.getByRole('button', { name: 'Ban' }))
+  await waitFor(() => expect(qbitClient.banPeers).toHaveBeenCalledWith(['203.0.113.5:6881']))
 })

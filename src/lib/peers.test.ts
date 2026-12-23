@@ -24,3 +24,9 @@ describe('parsePeerAddresses', () => {
     expect(parsePeerAddresses('  \n ')).toEqual({ valid: [], invalid: [] })
   })
 })
+
+it('names addresses with a number too large, which qBittorrent would skip without a word', () => {
+  expect(parsePeerAddresses('1.2.3.4:6881 1.2.3.400:6881 1.2.3.4:0 [2001:db8::1]:70000')).toEqual({
+    valid: ['1.2.3.4:6881'], invalid: ['1.2.3.400:6881', '1.2.3.4:0', '[2001:db8::1]:70000'],
+  })
+})

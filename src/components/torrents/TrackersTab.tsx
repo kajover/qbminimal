@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { AddLinesForm } from './AddLinesForm'
 import { Check, Globe, Pencil, Trash2 } from 'lucide-react'
 import { ConfirmAction } from '@/components/ConfirmAction'
@@ -61,15 +61,11 @@ const sortValue = (tracker: TorrentTracker, field: SortField): number | string =
 
 // One tracker: a table row on wide screens, a card on phones like the Peers tab's, with its address
 // and message, then its status and counts on a line below.
-function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTracker; card?: boolean }) {
+function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; tracker: TorrentTracker; card?: boolean; typed?: string; onType: (url: string | null) => void }) {
   const action = useTorrentAction()
-  const [editing, setEditing] = useState(false)
-  const [url, setUrl] = useState(tracker.url)
-
-  const startEditing = () => {
-    setUrl(tracker.url)
-    setEditing(true)
-  }
+  const editing = typed !== undefined
+  const url = typed ?? tracker.url
+  const fieldId = useId()
 
   const save = (e: FormEvent) => {
     e.preventDefault()
@@ -79,14 +75,14 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
       return
     }
     if (newUrl === tracker.url) {
-      setEditing(false)
+      onType(null)
       return
     }
     action.mutateAsync({
       work: () => qbitClient.editTracker(hash, tracker.url, newUrl),
       failed: t('Failed to change tracker'),
     }).then(() => {
-      setEditing(false)
+      onType(null)
       toast.success(t('Tracker changed'))
     }, () => undefined)
   }
@@ -107,11 +103,11 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
 
   const editForm = (
     <form onSubmit={save} className="space-y-2">
-          <Label htmlFor={`tracker-${tracker.url}`} className="text-xs text-muted-foreground">{t('Tracker URL')}</Label>
-          <Input id={`tracker-${tracker.url}`} value={url} autoFocus onChange={(e) => setUrl(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
+          <Label htmlFor={fieldId} className="text-xs text-muted-foreground">{t('Tracker URL')}</Label>
+          <Input id={fieldId} value={url} autoFocus onChange={(e) => onType(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-8 text-xs" disabled={action.isPending}><Check />{t('Save')}</Button>
-            <Button type="button" size="sm" variant="ghost" className="h-8 text-xs" onClick={() => setEditing(false)}>{t('Cancel')}</Button>
+            <Button type="button" size="sm" variant="ghost" className="h-8 text-xs" onClick={() => onType(null)}>{t('Cancel')}</Button>
           </div>
         </form>
   )
@@ -125,7 +121,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
 
   const buttons = (
     <div className="flex shrink-0 justify-end gap-0.5">
-      <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Edit {url}', { url: tracker.url })} title={t('Edit tracker')} onClick={startEditing}>
+      <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Edit {url}', { url: tracker.url })} title={t('Edit tracker')} onClick={() => onType(tracker.url)}>
         <Pencil className="size-3" />
       </Button>
       <ConfirmAction
@@ -184,6 +180,13 @@ export function TrackersTab({ hash }: { hash: string }) {
   const { data: trackers, isLoading, isError } = useTorrentTrackers(hash)
   const action = useTorrentAction()
   const [newUrls, setNewUrls] = useState('')
+  // What's typed for a tracker's new address, by its old one. Kept here, as the cards and the table are
+  // two copies of each row and turning the phone shows the other.
+  const [edits, setEdits] = useState<Record<string, string>>({})
+  const edit = (url: string) => ({
+    typed: edits[url] as string | undefined,
+    onType: (typed: string | null) => setEdits(({ [url]: _, ...others }) => (typed === null ? others : { ...others, [url]: typed })),
+  })
 
   const add = (e: FormEvent) => {
     e.preventDefault()
@@ -244,7 +247,7 @@ export function TrackersTab({ hash }: { hash: string }) {
               <span className="min-w-0 flex-1 truncate">{t('Tracker')}</span>
             </div>
             <ul className="@min-[40rem]:hidden">
-              {real.map(tracker => <TrackerRow key={tracker.url} hash={hash} tracker={tracker} card />)}
+              {real.map(tracker => <TrackerRow key={tracker.url} hash={hash} tracker={tracker} card {...edit(tracker.url)} />)}
             </ul>
             {/* Widths are set on the titles, so the address gets the rest. */}
             <table className="w-full table-fixed text-xs @max-[40rem]:hidden">
@@ -260,7 +263,7 @@ export function TrackersTab({ hash }: { hash: string }) {
                 </tr>
               </thead>
               <tbody>
-                {real.map(tracker => <TrackerRow key={tracker.url} hash={hash} tracker={tracker} />)}
+                {real.map(tracker => <TrackerRow key={tracker.url} hash={hash} tracker={tracker} {...edit(tracker.url)} />)}
               </tbody>
             </table>
             </>

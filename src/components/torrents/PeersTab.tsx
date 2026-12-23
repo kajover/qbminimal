@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { AddLinesForm } from './AddLinesForm'
 import { Ban, ChevronDown } from 'lucide-react'
-import { ConfirmAction } from '@/components/ConfirmAction'
+import { ConfirmDialog } from '@/components/ConfirmAction'
 import { Button } from '@/components/ui/button'
 import { useTorrentAction, useTorrentPeers } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
@@ -246,18 +246,12 @@ export function PeersTab({ hash }: { hash: string }) {
   const sortControls = <SortMenu fields={sortFields.map(([field, label]) => [field, label()])} sort={sort} onSort={sortBy} onReset={() => setPicked(null)} isDefault={!picked} />
 
   // An I2P peer has no IP address, and qBittorrent bans nothing else.
-  const banButton = (id: string, peer: TorrentPeer) => peer.ip && (
-    <ConfirmAction
-      small
-      label={t('Ban {value}', { value: peer.ip ?? id })}
-      title={t('Ban this peer?')}
-      message={t('{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.', { value: peer.ip ?? id })}
-      confirmLabel={t('Ban')}
-      disabled={action.isPending}
-      onConfirm={() => ban(id)}
-    >
+  // The question is asked here, not in the row, as the row goes when the peer disconnects.
+  const [banning, setBanning] = useState({ open: false, id: '', ip: '' })
+  const banButton = (id: string, { ip }: TorrentPeer) => ip && (
+    <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Ban {value}', { value: ip })} title={t('Ban {value}', { value: ip })} disabled={action.isPending} onClick={() => setBanning({ open: true, id, ip })}>
       <Ban className="size-3" />
-    </ConfirmAction>
+    </Button>
   )
 
 
@@ -321,6 +315,14 @@ export function PeersTab({ hash }: { hash: string }) {
 
       {/* Below the list, as Trackers adds trackers. */}
       <AddLinesForm id="new-peers" label={t('Add peers, as IP:port, one per line')} placeholder={'203.0.113.5:6881\n[2001:db8::1]:6881'} value={newPeers} onChange={setNewPeers} onSubmit={add} pending={action.isPending} button={t('Add peers')} className="border-t px-2 pt-3" />
+      <ConfirmDialog
+        open={banning.open}
+        onOpenChange={open => setBanning(now => ({ ...now, open }))}
+        title={t('Ban this peer?')}
+        message={t('{value} will be banned from every torrent, not only this one. You can undo this under Settings > Connection > Banned peers.', { value: banning.ip })}
+        confirmLabel={t('Ban')}
+        onConfirm={() => ban(banning.id)}
+      />
     </div>
   )
 }
