@@ -178,8 +178,11 @@ export function parseColumnFilters(raw: unknown): ColumnFilters {
 
 export const activeCount = (filters: ColumnFilters | undefined) => Object.values(filters ?? {}).filter(isActive).length
 
-export const sameColumnFilters = (a: ColumnFilters | undefined, b: ColumnFilters | undefined) =>
-  JSON.stringify(parseColumnFilters(a ?? {})) === JSON.stringify(parseColumnFilters(b ?? {}))
+// Whatever order they were set or ticked in.
+const inOrder = (filters: ColumnFilters | undefined) => JSON.stringify(Object.entries(parseColumnFilters(filters ?? {}))
+  .map(([id, filter]) => [id, filter.type === 'set' ? { ...filter, values: [...filter.values].sort() } : filter] as const)
+  .sort(([a], [b]) => (a < b ? -1 : 1)))
+export const sameColumnFilters = (a: ColumnFilters | undefined, b: ColumnFilters | undefined) => inOrder(a) === inOrder(b)
 
 // Sets or, with null, removes one column's filter.
 export function withFilter(filters: ColumnFilters, id: string, filter: ColumnFilter | null): ColumnFilters {

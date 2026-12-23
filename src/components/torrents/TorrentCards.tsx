@@ -126,13 +126,13 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         </div>
         {/* As in the table: the bar, and the percentage at its end, in whole percents rounded down
             so only a finished torrent reads 100%. Right-aligned, so the % ends where the facts do.
-            The percentage's box is trimmed to its digits (padded back to a line), so the bar sits on
+            The percentage's box is trimmed to its digits (padded back to a line, where browsers can trim), so the bar sits on
             the digits' middle whatever the font's line spacing. */}
         <div className="mt-1 flex items-center gap-2">
           <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
             <div className="h-full bg-primary transition-[width]" style={{ width: `${torrent.progress * 100}%` }} />
           </div>
-          <span className="w-9 shrink-0 py-[calc((1lh-1cap)/2)] text-end text-xs text-muted-foreground tabular-nums [text-box:trim-both_cap_alphabetic]">{wholePercent(torrent.progress)}%</span>
+          <span className="w-9 shrink-0 text-end text-xs text-muted-foreground tabular-nums [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-[calc((1lh-1cap)/2)]">{wholePercent(torrent.progress)}%</span>
         </div>
         </div>
       </div>

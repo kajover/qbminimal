@@ -61,6 +61,11 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
       // answers a rename to a name that's taken as if it was done, and a copy would replace that rule.
       const now = await qbitClient.getRSSRules()
       if (Object.hasOwn(now, next)) return toast.error(t('A rule with this name already exists'))
+      // Deleted elsewhere meanwhile, which qBittorrent doesn't say either.
+      if (!clone && !Object.hasOwn(now, name)) {
+        void queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
+        return toast.error(t('Failed to rename rule'))
+      }
       if (clone) await qbitClient.setRSSRule(next, { ...(now[name] ?? clone), lastMatch: '', previouslyMatchedEpisodes: [] })
       else await qbitClient.renameRSSRule(name, next)
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
@@ -101,7 +106,11 @@ function ClearEpisodesDialog({ name, rule, onClose }: { name: string; rule: RSSR
     try {
       // As the rule is now, or a change made elsewhere would be undone, and a deleted rule come back.
       const now = (await qbitClient.getRSSRules())[name]
-      if (now) await qbitClient.setRSSRule(name, { ...now, previouslyMatchedEpisodes: [] })
+      if (!now) {
+        void queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
+        return void toast.error(t('Failed to save rule'))
+      }
+      await qbitClient.setRSSRule(name, { ...now, previouslyMatchedEpisodes: [] })
       await queryClient.invalidateQueries({ queryKey: ['rss', 'rules'] })
       toast.success(t('Downloaded episodes cleared'))
       whileShown(onClose)

@@ -293,6 +293,20 @@ describe('the filter sidebar', () => {
     expect(screen.getByRole('menuitem', { name: 'Stop torrents' })).not.toHaveAttribute('aria-disabled')
   })
 
+  it('gives a view no name another tab has used meanwhile', async () => {
+    const mine = { name: 'Mine', filters: { categories: ['Linux'] } }
+    localStorage.setItem('qbminimal.filterViews', JSON.stringify([mine]))
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Mine', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Rename' }))
+    localStorage.setItem('qbminimal.filterViews', JSON.stringify([mine, { name: 'Taken', filters: { categories: ['Video'] } }]))
+    const name = within(await screen.findByRole('dialog')).getByRole('textbox')
+    await userEvent.clear(name)
+    await userEvent.type(name, 'Taken{Enter}')
+    expect(parseFilterViews(localStorage.getItem('qbminimal.filterViews')).map(view => view.name)).toEqual(['Mine', 'Taken'])
+    localStorage.removeItem('qbminimal.filterViews')
+  })
+
   it('renames a saved view', async () => {
     localStorage.setItem('qbminimal.filterViews', JSON.stringify([{ name: 'Mine', filters: { categories: ['Linux'] } }]))
     const sidebar = await openSidebar()

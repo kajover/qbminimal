@@ -4,6 +4,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import { Toaster } from '@/components/ui/sonner'
 import { qbitClient } from '@/lib/api'
+import type { RSSRule } from '@/types'
 import { RSSRules } from './RSSRules'
 
 it('completes the episode filter, as qBittorrent finds nothing without its last semicolon', async () => {
@@ -37,4 +38,22 @@ it('does not ask for a feed while the feeds are loading or could not be loaded',
   expect(screen.getByText('Loading...')).toBeInTheDocument()
   refuse()
   expect(await screen.findByText('Couldn\'t load RSS')).toBeInTheDocument()
+})
+
+it('saves only what was changed here on top of a rule changed elsewhere meanwhile', async () => {
+  const rule = { enabled: true, mustContain: 'old', mustNotContain: '', episodeFilter: '', affectedFeeds: [], ignoreDays: 0, lastMatch: '', previouslyMatchedEpisodes: [] } as unknown as RSSRule
+  const get = vi.spyOn(qbitClient, 'getRSSRules').mockResolvedValue({ Show: rule })
+  vi.spyOn(qbitClient, 'getRSS').mockResolvedValue({ feeds: [], folders: [], articles: {} })
+  vi.spyOn(qbitClient, 'getCategories').mockResolvedValue({})
+  const save = vi.spyOn(qbitClient, 'setRSSRule').mockResolvedValue(undefined)
+  save.mockClear()
+  render(<QueryClientProvider client={new QueryClient()}><RSSRules /></QueryClientProvider>)
+  fireEvent.keyDown(await screen.findByRole('button', { name: 'Actions for Show' }), { key: 'Enter' })
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit' }))
+  const must = await screen.findByDisplayValue('old')
+  // Switched off in another window.
+  get.mockResolvedValue({ Show: { ...rule, enabled: false } })
+  fireEvent.change(must, { target: { value: 'new' } })
+  fireEvent.submit(must.closest('form')!)
+  await waitFor(() => expect(save).toHaveBeenCalledWith('Show', expect.objectContaining({ enabled: false, mustContain: 'new' })))
 })

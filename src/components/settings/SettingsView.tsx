@@ -108,7 +108,7 @@ function IncognitoSwitch() {
               </Button>
             </PopoverTrigger>
           </Tooltip>
-          <PopoverContent className="w-auto px-2.5 py-2 text-xs whitespace-nowrap">{t('Hides the real torrent and file names')}</PopoverContent>
+          <PopoverContent className="w-auto px-2.5 py-2 text-xs">{t('Hides the real torrent and file names')}</PopoverContent>
         </Popover>
       </span>
       <Switch id="option-incognito" checked={on} onCheckedChange={setIncognito} />

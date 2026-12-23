@@ -52,6 +52,8 @@ export function RSSRules() {
   const [search, setSearch] = useState('')
   // Counts what was opened: a slow answer mustn't close the dialog opened since.
   const opening = useRef(0)
+  // The rule as the editor opened with it, to tell what was changed here.
+  const opened = useRef<Editing | null>(null)
   const [saving, setSaving] = useState(false)
 
   const feeds = feedsData?.feeds ?? []
@@ -99,6 +101,7 @@ export function RSSRules() {
   const open = (next: Editing) => {
     opening.current++
     setEditing(next)
+    opened.current = next
     setEditorOpen(true)
   }
 
@@ -112,9 +115,10 @@ export function RSSRules() {
       toast.error(t('Episode filter'), { description: EPISODE_HELP() })
       return
     }
-    const opened = opening.current
+    const turn = opening.current
+    const before = opened.current
     setSaving(true)
-    const def = withRuleAdding({ ...editing.rule, savePath: editing.rule.savePath?.trim(), episodeFilter: episodes }, editing.adding)
+    const def: RSSRule = withRuleAdding({ ...editing.rule, savePath: editing.rule.savePath?.trim(), episodeFilter: episodes }, editing.adding)
     try {
       // The rule may have added torrents since the page read it. What it noted about them stays, or
       // it would add the same episodes again.
@@ -124,10 +128,17 @@ export function RSSRules() {
         toast.error(t('A rule with this name already exists'))
         return
       }
+      // Only what was changed here goes on top of the rule as it is now: it may have been changed
+      // elsewhere since, such as switched off.
+      if (now && before) {
+        const old: RSSRule = withRuleAdding(before.rule, before.adding)
+        const kept = (Object.keys(def) as (keyof RSSRule)[]).filter(key => key in now && JSON.stringify(def[key]) === JSON.stringify(old[key]))
+        Object.assign(def, Object.fromEntries(kept.map(key => [key, now[key]])))
+      }
       if (now) Object.assign(def, { lastMatch: now.lastMatch, previouslyMatchedEpisodes: now.previouslyMatchedEpisodes })
       await setRule.mutateAsync({ name, rule: def })
       toast.success(t('Rule saved'))
-      if (opening.current === opened) setEditorOpen(false)
+      if (opening.current === turn) setEditorOpen(false)
     } catch (error) {
       reportFailure(t('Failed to save rule'), error)
     } finally {

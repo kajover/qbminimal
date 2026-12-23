@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactElement } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import type { RSSRule } from '@/types'
 import { RuleMenu } from './RuleExtras'
@@ -50,4 +51,21 @@ it('does not say a rule was renamed or copied when its new name was taken elsewh
   }
   expect(rename).not.toHaveBeenCalled()
   expect(save).not.toHaveBeenCalled()
+})
+
+it('does not say a rule deleted elsewhere was renamed or cleared', async () => {
+  rules.mockResolvedValue({})
+  const rename = vi.spyOn(qbitClient, 'renameRSSRule').mockResolvedValue(undefined as never)
+  rename.mockClear()
+  const [good, bad] = [vi.spyOn(toast, 'success'), vi.spyOn(toast, 'error')]
+  await open('Rename')
+  fireEvent.change(await screen.findByLabelText('New rule name'), { target: { value: 'Other' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Rename' }))
+  await waitFor(() => expect(bad).toHaveBeenCalledTimes(1))
+  cleanup()
+  await open('Clear downloaded episodes')
+  fireEvent.click(await screen.findByRole('button', { name: 'Clear' }))
+  await waitFor(() => expect(bad).toHaveBeenCalledTimes(2))
+  expect(good).not.toHaveBeenCalled()
+  expect(rename).not.toHaveBeenCalled()
 })

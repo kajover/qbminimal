@@ -23,6 +23,11 @@ describe('filter views', () => {
     expect(sameFilters(movies.filters, { ...movies.filters, name: '  ' })).toBe(true)
     expect(sameFilters(movies.filters, { ...movies.filters, categories: ['Films', 'Movies'] })).toBe(true)
     expect(sameFilters(movies.filters, { ...movies.filters, tags: ['hd'] })).toBe(false)
+    // Column filters too, set or ticked in another order.
+    const columns = (...states: string[]) => ({ size: { type: 'range' as const, min: 1 }, state: { type: 'set' as const, values: states } })
+    const { size, state } = columns('b', 'a')
+    expect(sameFilters({ ...movies.filters, columns: columns('a', 'b') }, { ...movies.filters, columns: { state, size } })).toBe(true)
+    expect(sameFilters({ ...movies.filters, columns: columns('a', 'b') }, { ...movies.filters, columns: columns('a') })).toBe(false)
   })
 
   it('replaces a view saved again under the same name', () => {

@@ -111,7 +111,7 @@ interface PromptDialogProps {
   // Every torrent, to move them when a category or tag is renamed.
   torrents: readonly Torrent[]
   // The names already taken, which a new or renamed one can't use.
-  taken: { categories: string[]; tags: string[]; views: string[] }
+  taken: { categories: string[]; tags: string[] }
   onDeleted: (list: FilterList, values: string[]) => void
   onRenamed: (list: FilterList, from: string, to: string) => void
   onRenameView: (from: string, to: string) => void
@@ -181,7 +181,8 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       void run(() => { begun.current = wanted; return renameTag(qbitClient, torrents, prompt.name, wanted) }, t('Failed to rename tag'), t('Tag renamed'), () => onRenamed('tags', prompt.name, wanted))
     } else if (prompt.kind === 'renameView') {
       if (!wanted) return
-      if (clash(taken.views, prompt.name, true)) return void toast.error(t('There is already a view called {name}', { name: wanted }))
+      // The stored ones: another tab may have saved some since.
+      if (clash(loadFilterViews().map(view => view.name), prompt.name, true)) return void toast.error(t('There is already a view called {name}', { name: wanted }))
       onRenameView(prompt.name, wanted)
       onClose()
     } else if (prompt.kind === 'deleteView') {
@@ -489,7 +490,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
         prompt={prompt}
         onClose={() => setPrompt(null)}
         torrents={torrents}
-        taken={{ categories: categoryNames, tags: tagNames, views: views.map(view => view.name) }}
+        taken={{ categories: categoryNames, tags: tagNames }}
         onDeleted={forget}
         onRenamed={renamed}
         onRenameView={renameView}
