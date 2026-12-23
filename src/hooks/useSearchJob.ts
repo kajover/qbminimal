@@ -68,6 +68,9 @@ export function useSearchJob() {
           await qbitClient.stopSearch(current.id).catch(() => undefined)
           if (shown?.job.id === current.id) toast.warning(t('The search ran for a minute, so it was stopped. These are the results so far.'))
           finish(current)
+          // What it found since the answer above.
+          const last = await qbitClient.getSearchResults(current.id).catch(() => data)
+          return withoutRepeats(last.results ?? [])
         }
       }
       return withoutRepeats(data.results ?? [])
@@ -126,6 +129,8 @@ export function useSearchJob() {
     setJob({ ...job, running: false })
     try {
       await qbitClient.stopSearch(job.id)
+      // What it found since the last look.
+      void queryClient.invalidateQueries({ queryKey: ['search', 'results', job.id] })
       void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
     } catch {
       toast.error(t('Couldn\'t stop the search in qBittorrent'))
@@ -139,7 +144,10 @@ export function useSearchJob() {
     setJob({ id, running, startedAt: startTimes.get(id) ?? Date.now() }, saved && { pattern: saved.pattern, category: saved.category })
   }
   // Clears the results, for when their search was deleted or the Clear button was used.
-  const close = () => setJob(null)
+  // With the ids deleted, only if the search shown is one of them: another may have been started since.
+  const close = (deleted?: number[]) => {
+    if (!deleted || (shown && deleted.includes(shown.job.id))) setJob(null)
+  }
 
   return {
     jobId: job?.id ?? null,

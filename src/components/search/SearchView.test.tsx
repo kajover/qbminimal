@@ -393,6 +393,70 @@ describe('search', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('ubuntu-server.iso')
   })
 
+  it('keeps the results when the filters are cleared with no category picked', async () => {
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    await userEvent.click(screen.getByRole('button', { name: /^Plugins/, expanded: false }))
+    await userEvent.click(screen.getByRole('checkbox', { name: /^Demo/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(screen.getByRole('checkbox', { name: /^Demo/ })).not.toBeChecked()
+    expect(api.startSearch).toHaveBeenCalledTimes(1)
+  })
+
+  it('searches in a category picked while another search runs', async () => {
+    api.state.status = 'Running'
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    await userEvent.click(screen.getByRole('button', { name: /^Categories/, expanded: false }))
+    await userEvent.click(screen.getByRole('checkbox', { name: /^Movies/ }))
+    await waitFor(() => expect(api.startSearch).toHaveBeenLastCalledWith('ubuntu', 'enabled', 'movies'))
+    expect(api.stopSearch).toHaveBeenCalledWith(1)
+  })
+
+  it('asks for the last results once a search is stopped', async () => {
+    api.state.status = 'Running'
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    api.stopSearch.mockImplementationOnce(async () => { api.getSearchResults.mockClear(); return undefined })
+    await userEvent.click(screen.getByRole('button', { name: 'Stop search' }))
+    await waitFor(() => expect(api.getSearchResults).toHaveBeenCalledTimes(1))
+  })
+
+  it('asks for the last results once a search is stopped after a minute', async () => {
+    api.state.status = 'Running'
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    const now = Date.now()
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 61_000)
+    api.stopSearch.mockImplementationOnce(async () => { api.getSearchResults.mockClear(); return undefined })
+    await waitFor(() => expect(api.stopSearch).toHaveBeenCalledTimes(1), { timeout: 3000 })
+    clock.mockRestore()
+    await waitFor(() => expect(api.getSearchResults).toHaveBeenCalledTimes(1))
+  })
+
+  it('leaves a newer search open when an older one is deleted late', async () => {
+    localStorage.setItem('qbminimal.keepSearches', 'on')
+    renderView()
+    await search()
+    await screen.findByText('ubuntu-server.iso')
+    let answer = () => {}
+    api.deleteSearch.mockImplementationOnce(() => new Promise<void>(resolve => { answer = resolve }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete search ubuntu' }))
+    // The button ignores a click just after a search ended.
+    await new Promise(resolve => setTimeout(resolve, 450))
+    await userEvent.clear(field())
+    await search('debian')
+    await waitFor(() => expect(api.startSearch).toHaveBeenCalledTimes(2))
+    await screen.findByText('ubuntu-server.iso')
+    answer()
+    await new Promise(resolve => setTimeout(resolve, 50))
+    expect(screen.getByText('ubuntu-server.iso')).toBeInTheDocument()
+  })
+
   it('keeps equal results in the order they were found, whatever they were sorted by before', async () => {
     const results = ['c', 'a', 'b'].map(name => ({ fileName: `file-${name}`, fileUrl: `https://example.org/${name}`, fileSize: 1, nbSeeders: 1, nbLeechers: 0, siteUrl: '', descrLink: '', engineName: 'demo', pubDate: 0 }))
     api.getSearchResults.mockResolvedValueOnce({ results, status: 'Stopped' } as never)

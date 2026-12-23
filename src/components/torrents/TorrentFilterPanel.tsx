@@ -349,8 +349,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   }
   // A deleted category, tag or tracker can't stay chosen, or it would hide every torrent.
   const forget = (key: FilterList, values: string[]) => {
-    const next = values.reduce((current, value) => renameChoice(current, key, value, null), filters)
-    if (next !== filters) list.applyFilters(next)
+    list.changeFilters(now => values.reduce((current, value) => renameChoice(current, key, value, null), now))
   }
   // The quick search narrows the views by name too.
   const query = list.query.trim().toLowerCase()
@@ -363,8 +362,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
   }
   // A renamed category or tag stays picked, or excluded, under its new name, in the saved views too.
   const renamed = (key: FilterList, from: string, to: string) => {
-    const next = renameChoice(filters, key, from, to)
-    if (next !== filters) list.applyFilters(next)
+    list.changeFilters(now => renameChoice(now, key, from, to))
     changeViews(views => views.map(view => {
       const changed = renameChoice(view.filters, key, from, to)
       return changed === view.filters ? view : { ...view, filters: changed }

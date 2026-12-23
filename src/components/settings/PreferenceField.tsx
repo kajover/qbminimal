@@ -32,7 +32,8 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
     return (
       // An iOS-style switch at the end of the row, as in Apple's Settings.
       <div className={`flex items-start justify-between gap-3 ${disabled ? 'opacity-50' : ''}`}>
-        <div className="space-y-0.5">
+        {/* A long word breaks rather than pushing the switch out of line. */}
+        <div className="min-w-0 space-y-0.5 hyphens-auto wrap-break-word">
           <Label htmlFor={id} className="text-sm font-normal">{def.label}</Label>
           {help}
         </div>

@@ -30,5 +30,10 @@ function scheduleSummary(torrent: Marked): string | null {
 export function ScheduledDeleteMark({ torrent }: { torrent: Marked }) {
   const summary = scheduleSummary(torrent)
   if (!summary) return null
-  return <Clock role="img" aria-label={summary} className="me-1 inline size-3.5 align-[-0.125em] text-amber-700 dark:text-amber-400"><title>{summary}</title></Clock>
+  // In a <bdi>, as its text would otherwise decide which direction the name beside it is in.
+  return (
+    <span className="me-1">
+      <bdi><Clock role="img" aria-label={summary} className="inline size-3.5 align-[-0.125em] text-amber-700 dark:text-amber-400"><title>{summary}</title></Clock></bdi>
+    </span>
+  )
 }

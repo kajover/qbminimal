@@ -261,8 +261,10 @@ export function CookiesEditor() {
       const replaced = new Set([...changed, ...base.filter(row => !rows.includes(row))].map(cookieKey))
       await qbitClient.setCookies(edited ? [...now.filter(row => !replaced.has(cookieKey(row))), ...changed] : now)
       const fresh = await refetch()
-      // The rows as they are now, or as sent when they can't be read again.
-      setEdited(fresh.isError ? cookies : null)
+      // The rows as they are now, or as sent when they can't be read again. Rows changed meanwhile
+      // stay, to be saved on top of what was just sent.
+      setBase(rows)
+      setEdited(current => (current !== edited ? current : fresh.isError ? cookies : null))
       toast.success(t('Cookies saved'))
     } catch (e) {
       reportFailure(t('Couldn\'t save cookies'), e)

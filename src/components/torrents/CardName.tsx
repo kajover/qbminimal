@@ -21,7 +21,9 @@ function fit(name: string, text: HTMLElement, line: HTMLElement): Fit {
   if (!ctx) return null
   const style = getComputedStyle(text)
   ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
-  const room = line.getBoundingClientRect().right - text.getBoundingClientRect().left
+  // From where the name starts to the line's other end: a name can be in either direction.
+  const [lineBox, textBox] = [line.getBoundingClientRect(), text.getBoundingClientRect()]
+  const room = style.direction === 'rtl' ? textBox.right - lineBox.left : lineBox.right - textBox.left
   if (room <= 0 || ctx.measureText(name).width <= room + 0.5) return null
   const ellipsis = ctx.measureText('…').width
   const letters = Array.from(name)
@@ -66,7 +68,7 @@ export function CardName({ torrent }: { torrent: Torrent }) {
 
   // Until measured (or without a canvas), the browser's own "…" stands in.
   return (
-    <p ref={lineRef} className="flex w-0 min-w-full items-center text-sm" title={name}>
+    <p ref={lineRef} dir="auto" className="own-direction-line flex w-0 min-w-full items-center text-sm" title={name}>
       <ScheduledDeleteMark torrent={torrent} />
       <span ref={textRef} aria-hidden={cut ? true : undefined} className="min-w-0 truncate" style={cut ? { letterSpacing: `${cut.spacing}px`, textOverflow: 'clip' } : undefined}>
         {cut ? cut.text : name}

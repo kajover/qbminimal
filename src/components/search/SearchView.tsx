@@ -115,7 +115,10 @@ export function SearchView() {
   // A category is searched in, so picking one runs the search shown again with it.
   const changeCategory = (next: string) => {
     setCategory(next)
-    if (search.searched && !search.running && pattern.trim()) void search.start(pattern.trim(), 'enabled', next)
+    if (!search.searched || !pattern.trim()) return
+    // One still running looks in the category picked before.
+    if (search.running) void search.cancel()
+    void search.start(pattern.trim(), 'enabled', next)
   }
 
   // Runs a saved search with its own category, shown in the form and sidebar too.

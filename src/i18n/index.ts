@@ -99,7 +99,7 @@ export async function loadLanguage() {
     current = 'en'
   }
   document.documentElement.lang = current
-  document.documentElement.dir = RIGHT_TO_LEFT.has(current) ? 'rtl' : 'ltr'
+  document.documentElement.dir = textDirection()
 }
 
 // A language picked in Settings applies at once: its catalog loads, then the pages are drawn
@@ -127,6 +127,8 @@ export async function refreshLanguage() {
 
 // Whether the language was just picked in Settings, where the pages then open again.
 export const pickedLanguage = () => focusLanguageField
+
+export const textDirection = (): 'ltr' | 'rtl' => (RIGHT_TO_LEFT.has(current) ? 'rtl' : 'ltr')
 
 // Changes with every new language, so whatever depends on it is drawn again.
 export function useLanguage(): number {

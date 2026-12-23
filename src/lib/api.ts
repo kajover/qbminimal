@@ -17,7 +17,7 @@ import type { MainDataUpdate } from './mainData'
 import { readRSSTree, type RawRSSTree } from './rss'
 import { shareLimitParams, type ShareLimits } from './shareLimits'
 import { categoryParams, type CategoryExtras } from './categoryOptions'
-import { encodeUrls } from './trackers'
+import { encodeUrls, listedSeed } from './trackers'
 import { applyPeersUpdate, type PeersUpdate } from './peersSync'
 import { demoClient } from './demoClient'
 import { t } from '@/i18n'
@@ -320,9 +320,9 @@ class QbitClient {
 
   getWebSeeds = (hash: string) => this.get<WebSeed[]>('torrents/webseeds', { hash })
   // qBittorrent percent-decodes these too, so a %20 sent as it is would arrive as a space and be refused.
-  addWebSeeds = (hash: string, urls: string[]) => this.post('torrents/addWebSeeds', { hash, urls: encodeUrls(urls) })
-  editWebSeed = (hash: string, origUrl: string, newUrl: string) => this.post('torrents/editWebSeed', { hash, origUrl: encodeUrls([origUrl]), newUrl: encodeUrls([newUrl]) })
-  removeWebSeeds = (hash: string, urls: string[]) => this.post('torrents/removeWebSeeds', { hash, urls: encodeUrls(urls) })
+  addWebSeeds = (hash: string, urls: string[]) => this.post('torrents/addWebSeeds', { hash, urls: encodeUrls(urls.map(listedSeed)) })
+  editWebSeed = (hash: string, origUrl: string, newUrl: string) => this.post('torrents/editWebSeed', { hash, origUrl: encodeUrls([listedSeed(origUrl)]), newUrl: encodeUrls([listedSeed(newUrl)]) })
+  removeWebSeeds = (hash: string, urls: string[]) => this.post('torrents/removeWebSeeds', { hash, urls: encodeUrls(urls.map(listedSeed)) })
 
   // --- Categories and tags ---
 

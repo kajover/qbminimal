@@ -184,6 +184,23 @@ describe('the filter sidebar', () => {
     expect(api.createCategory).toHaveBeenCalledWith('Video/Films', '', { incomplete: 'own', downloadPath: '/data/incomplete' })
   })
 
+  it('keeps a filter picked while a category is still being renamed', async () => {
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Video/ }))
+    let answer = () => {}
+    api.removeCategories.mockImplementationOnce(() => new Promise(resolve => { answer = () => resolve(undefined) }))
+    fireEvent.contextMenu(within(sidebar).getByText('Video', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Edit category' }))
+    const name = within(await screen.findByRole('dialog')).getByRole('textbox', { name: 'Name' })
+    fireEvent.change(name, { target: { value: 'Films' } })
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(api.removeCategories).toHaveBeenCalled())
+    fireEvent.click(within(sidebar).getByRole('checkbox', { name: /Uncategorized/, hidden: true }))
+    answer()
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(shown()).toEqual(['charlie'])
+  })
+
   it('renames a tag on every torrent that has it, and refuses a name in use', async () => {
     const sidebar = await openSidebar()
     fireEvent.contextMenu(within(sidebar).getByText('iso', { selector: 'button span' }))

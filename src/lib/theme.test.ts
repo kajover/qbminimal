@@ -23,4 +23,31 @@ describe('theme', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false)
     expect(document.documentElement.style.colorScheme).toBe('light')
   })
+
+  describe('the strip behind the iPhone\'s clock', () => {
+    const strip = () => document.body.querySelector<HTMLElement>('[aria-hidden="true"]')
+    beforeEach(() => {
+      vi.useFakeTimers()
+      setTheme('light')
+      vi.runAllTimers()
+    })
+    afterEach(() => vi.useRealTimers())
+
+    it('gets something new to read its colour from when the theme changes', () => {
+      vi.stubGlobal('CSS', { supports: () => true })
+      applyTheme('dark')
+      expect(strip()?.style.position).toBe('fixed')
+      vi.runAllTimers()
+      expect(strip()).toBeNull()
+      // Only for a change.
+      applyTheme('dark')
+      expect(strip()).toBeNull()
+    })
+
+    it('is left alone in other browsers', () => {
+      vi.stubGlobal('CSS', { supports: () => false })
+      applyTheme('dark')
+      expect(strip()).toBeNull()
+    })
+  })
 })

@@ -118,7 +118,7 @@ function ResultCard({ result, size, source, isSelected, ticking, added, links, o
           <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
         )}
         {/* One line, clipped; hovering, or the add prompt, gives the whole name. */}
-        <button {...tap} className="min-w-0 flex-1 truncate text-start text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
+        <button {...tap} dir="auto" className="own-direction min-w-0 flex-1 truncate text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
       </div>
       <div className="flex items-center gap-2">
         <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
@@ -463,8 +463,9 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
                   {visible.map(c => (
                     <td key={c.key} className={cn('truncate px-2 py-1.5 whitespace-nowrap', c.className)} title={c.key === 'fileName' ? result.fileName : undefined}>
                       {/* Numbers, sizes and dates read left to right, also in a right-to-left language. */}
-                      {c.key === 'fileName' && isAdded(result) && <AddedMark />}
-                      {c.numeric ? <span dir="ltr">{c.cell(result)}</span> : c.cell(result)}
+                      {c.numeric ? <span dir="ltr">{c.cell(result)}</span>
+                        : c.key === 'fileName' ? <span dir="auto" className="own-direction block truncate">{isAdded(result) && <AddedMark />}{c.cell(result)}</span>
+                        : c.cell(result)}
                     </td>
                   ))}
                   <td className="px-1 py-0.5">{links(result, true)}</td>

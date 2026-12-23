@@ -87,6 +87,11 @@ export function useTorrentList(torrents: Torrent[], trackerMap: Record<string, s
       setFilters({ ...NO_FILTERS, ...next, columns: withoutSidebarColumns(next.columns) })
       restart()
     },
+    // From the filters as they are by then, for an answer that comes late.
+    changeFilters: (change: (current: TorrentFilters) => TorrentFilters) => {
+      setFilters(change)
+      restart()
+    },
     clearFilters: () => {
       setQuery('')
       setFilters(NO_FILTERS)

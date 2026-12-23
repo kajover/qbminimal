@@ -1,5 +1,6 @@
 import { lazy, startTransition, useEffect, useLayoutEffect, useState, type ComponentType } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Direction } from 'radix-ui'
 import { Toaster } from '@/components/ui/sonner'
 import { HoverLabels } from '@/components/HoverLabels'
 import { Layout } from '@/components/Layout'
@@ -15,7 +16,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { hasIncoming, onIncoming } from '@/lib/incoming'
 import { registerServiceWorker } from '@/lib/notify'
 import { pageScroller, WIDE } from '@/lib/pageScroll'
-import { pickedLanguage, t, useLanguage } from '@/i18n'
+import { pickedLanguage, t, textDirection, useLanguage } from '@/i18n'
 
 // The torrent list and the Add page (whose form the list's + button opens too) ship in the main
 // script. The other pages load in the background once signed in, so they open at once later.
@@ -100,12 +101,15 @@ export default function App() {
   // it was changed.
   const language = useLanguage()
   return (
-    <QueryClientProvider client={queryClient}>
-      <Toaster containerAriaLabel={t('Notifications')} position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
-      <HoverLabels />
-      <SessionProvider>
-        <Screens key={language} onSettings={pickedLanguage()} />
-      </SessionProvider>
-    </QueryClientProvider>
+    // Tabs and menus are set left to right by Radix unless they're told otherwise.
+    <Direction.Provider dir={textDirection()}>
+      <QueryClientProvider client={queryClient}>
+        <Toaster containerAriaLabel={t('Notifications')} position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
+        <HoverLabels />
+        <SessionProvider>
+          <Screens key={language} onSettings={pickedLanguage()} />
+        </SessionProvider>
+      </QueryClientProvider>
+    </Direction.Provider>
   )
 }

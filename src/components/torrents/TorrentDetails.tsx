@@ -72,7 +72,7 @@ export function DetailsTabs({ torrent, listClassName, barClassName, barProps, en
               the rest of the bar, which always reaches the close button: nothing changes size on a
               switch. */}
           {TABS.map(({ id, label, icon: Icon }) => (
-            <TabsTrigger key={id} value={id} className="gap-1 px-2 text-xs max-sm:data-[state=active]:w-(--open-tab) max-sm:data-[state=active]:flex-none sm:px-3">
+            <TabsTrigger key={id} value={id} className="gap-1 px-2 text-xs max-sm:data-[state=active]:w-(--open-tab) max-sm:data-[state=active]:flex-none max-sm:data-[state=inactive]:px-0 sm:px-3">
               <Icon className="size-3.5" />
               <span className="max-sm:in-data-[state=inactive]:sr-only">{label}</span>
             </TabsTrigger>

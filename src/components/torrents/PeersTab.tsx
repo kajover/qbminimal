@@ -7,7 +7,7 @@ import { useTorrentAction, useTorrentPeers } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { parsePeerAddresses } from '@/lib/peers'
-import { formatBytes } from '@/lib/format'
+import { formatBytes, wholePercent } from '@/lib/format'
 import { useIncognito } from '@/lib/incognito'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
@@ -50,7 +50,8 @@ function comparePeers(field: SortField, [idA, a]: [string, TorrentPeer], [idB, b
   return (a[field] ?? 0) - (b[field] ?? 0)
 }
 
-const percent = (fraction: number | undefined) => `${Math.round((fraction ?? 0) * 1000) / 10}%`
+// Rounded down, so only a peer with everything reads 100%.
+const percent = (fraction: number | undefined) => `${wholePercent((fraction ?? 0) * 10) / 10}%`
 const speed = (bytes: number | undefined, color: string) =>
   bytes && bytes > 0 ? <span className={color}>{formatBytes(bytes)}/s</span> : <span className="text-muted-foreground/60">-</span>
 

@@ -43,3 +43,31 @@ it('keeps cookies qBittorrent got since the page read them', async () => {
   const sent = Object.fromEntries(setCookies.mock.calls[0][0].map(({ name, value }) => [name, value]))
   expect(sent).toEqual({ one: 'mine', two: '2', new: '1' })
 })
+
+it('keeps a cookie typed while the ones before it are saved', async () => {
+  let stored: Awaited<ReturnType<typeof qbitClient.getCookies>> = []
+  let answer = () => {}
+  vi.spyOn(qbitClient, 'getCookies').mockImplementation(async () => stored)
+  const setCookies = vi.spyOn(qbitClient, 'setCookies').mockReset().mockImplementation(cookies => new Promise(resolve => {
+    answer = () => { stored = cookies.map(cookie => ({ ...cookie })); resolve(undefined) }
+  }))
+  render(<QueryClientProvider client={new QueryClient()}><CookiesEditor /></QueryClientProvider>)
+  const add = (name: string) => {
+    fireEvent.click(screen.getByRole('button', { name: 'Add cookie' }))
+    fireEvent.change(screen.getAllByLabelText('Cookie domain').at(-1)!, { target: { value: 'a.test' } })
+    fireEvent.change(screen.getAllByLabelText('Cookie name').at(-1)!, { target: { value: name } })
+  }
+  await screen.findByRole('button', { name: 'Add cookie' })
+  add('one')
+  fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
+  await waitFor(() => expect(setCookies).toHaveBeenCalledTimes(1))
+  add('two')
+  // The one just sent gets another name, so its old one goes with the next save.
+  fireEvent.change(screen.getAllByLabelText('Cookie name')[0], { target: { value: 'first' } })
+  answer()
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Save cookies' })).toBeEnabled())
+  expect(screen.getAllByLabelText('Cookie name').map(field => (field as HTMLInputElement).value)).toEqual(['first', 'two'])
+  fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
+  await waitFor(() => expect(setCookies).toHaveBeenCalledTimes(2))
+  expect(setCookies.mock.calls[1][0].map(cookie => cookie.name).sort()).toEqual(['first', 'two'])
+})

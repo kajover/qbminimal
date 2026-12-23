@@ -34,7 +34,8 @@ interface SearchSidebarProps {
   // Starts the same search again and says whether it started.
   onRun: (search: SavedSearch) => Promise<boolean>
   onStop: (id: number) => void
-  onCleared: () => void
+  // These searches were deleted.
+  onCleared: (ids: number[]) => void
   // The enabled plugins; each search asks them all.
   plugins: SearchPlugin[]
   // How many of the shown results each plugin found, by the name results carry.
@@ -67,7 +68,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
       await qbitClient.deleteSearch(id)
       forgetSearches([id])
       // The search on screen goes with it, or a running one would wait for results forever.
-      if (id === activeId) onCleared()
+      onCleared([id])
       void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
     } catch (e) {
       reportFailure(t('Couldn\'t delete the search'), e)
@@ -84,7 +85,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
     const outcomes = await Promise.allSettled(ids.map(id => qbitClient.deleteSearch(id)))
     forgetSearches(ids.filter((_, i) => outcomes[i].status === 'fulfilled'))
     void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
-    if (!keepShown) onCleared()
+    onCleared(ids)
     if (outcomes.some(outcome => outcome.status === 'rejected')) toast.error(t('Couldn\'t delete every search'))
   }
   const matchingSearches = matching('saved', [...searches].reverse(), search => name(search.id))
@@ -123,7 +124,8 @@ export function SearchSidebar(props: SearchSidebarProps) {
         filterButton={<AddFilterButton targets={targets} onChange={onFilterChange} active={activeCount(filters) > 0} />}
         sidebarFiltered={sidebarFiltered}
         columnFiltered={columnFiltered}
-        onClearSidebar={() => { onCategoryChange('all'); onFilterChange('engineName', null) }}
+        // Another category searches again, so only when one was picked.
+        onClearSidebar={() => { if (category !== 'all') onCategoryChange('all'); onFilterChange('engineName', null) }}
         onClearColumns={() => targets.forEach(target => target.id !== 'engineName' && filters[target.id] && onFilterChange(target.id, null))}
       />
 

@@ -102,7 +102,13 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
   const [renaming, setRenaming] = useState<string | null>(null)
   const [multiRename, setMultiRename] = useState(false)
   const [closed, setClosed] = useState<Set<string>>(new Set())
-  const [search, setSearch] = useState('')
+  const [search, setSearchText] = useState('')
+  // Folders closed among what a search found; each search starts with all of them open.
+  const [closedFound, setClosedFound] = useState<Set<string>>(new Set())
+  const setSearch = (text: string) => {
+    setSearchText(text)
+    setClosedFound(new Set())
+  }
   // Rows opened on phones for their details.
   const [details, setDetails] = useState<Set<string>>(new Set())
   const toggleDetails = (path: string) => setDetails(current => {
@@ -134,23 +140,24 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
     () => sortFileTree(filterFileTree(fullTree, search), sort.field, sort.descending, node => (node.kind === 'file' ? node.file.priority : folderPriority(node.indexes))),
     [fullTree, search, sort.field, sort.descending, folderPriority],
   )
-  const rows = useMemo(() => visibleRows(tree, path => searching || !closed.has(path)), [tree, searching, closed])
-  const allFolders = useMemo(() => folderPaths(fullTree), [fullTree])
+  const [shut, setShut] = searching ? [closedFound, setClosedFound] : [closed, setClosed]
+  const rows = useMemo(() => visibleRows(tree, path => !shut.has(path)), [tree, shut])
+  const allFolders = useMemo(() => folderPaths(tree), [tree])
   // Opening or closing everything. On phones it goes a step at a time: expanding opens every folder,
   // then every row's details; collapsing closes the details, then the folders.
   const phone = !useMediaQuery('(min-width: 640px)')
   const [collapsing, setCollapsing] = useState(false)
-  const allPaths = useMemo(() => allNodePaths(fullTree), [fullTree])
-  const foldersOpen = closed.size === 0
+  const allPaths = useMemo(() => allNodePaths(tree), [tree])
+  const foldersOpen = shut.size === 0
   const detailsOpen = details.size > 0
-  const everythingOpen = foldersOpen && details.size >= allPaths.length
+  const everythingOpen = foldersOpen && allPaths.every(path => details.has(path))
   // The minus shows once everything is open, and stays while collapsing still has a step to go.
-  const allOpen = phone ? everythingOpen || (collapsing && (detailsOpen || closed.size < allFolders.length)) : foldersOpen
+  const allOpen = phone ? everythingOpen || (collapsing && (detailsOpen || shut.size < allFolders.length)) : foldersOpen
   const toggleAll = () => {
-    if (!phone) return setClosed(allOpen ? new Set(allFolders) : new Set())
+    if (!phone) return setShut(allOpen ? new Set(allFolders) : new Set())
     if (!allOpen) {
       if (!foldersOpen) {
-        setClosed(new Set())
+        setShut(new Set())
       } else {
         setDetails(new Set(allPaths))
         setCollapsing(true)
@@ -159,7 +166,7 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
       setDetails(new Set())
       if (!allFolders.length) setCollapsing(false)
     } else {
-      setClosed(new Set(allFolders))
+      setShut(new Set(allFolders))
       setCollapsing(false)
     }
   }
@@ -193,7 +200,7 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
     }).then(() => { setRenaming(null); toast.success(t('Renamed')); return true }, () => false)
   }
 
-  const toggleOpen = (path: string) => setClosed(current => {
+  const toggleOpen = (path: string) => setShut(current => {
     const next = new Set(current)
     if (next.has(path)) next.delete(path)
     else next.add(path)

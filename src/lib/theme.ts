@@ -19,8 +19,23 @@ export function chosenTheme(): Theme {
 // (scrollbars, form controls) should use.
 export function applyTheme(theme: Theme = chosenTheme()) {
   const dark = theme === 'dark' || (theme === 'system' && darkQuery().matches)
+  const changed = document.documentElement.classList.contains('dark') !== dark
   document.documentElement.classList.toggle('dark', dark)
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+  if (changed) repaintStatusBar()
+}
+
+// iPhone Safari paints the strip behind the clock in the colour of what's fixed at the top, and
+// reads it only when that's another element, not when its colour changes: it stayed white in dark
+// mode. So one in the new colour lies over the header's edge for a moment. Safari finds it as a
+// finger would, so it can't be thinner or let taps through.
+function repaintStatusBar() {
+  if (!CSS.supports('-webkit-touch-callout', 'none')) return
+  const strip = document.createElement('div')
+  strip.setAttribute('aria-hidden', 'true')
+  strip.style.cssText = 'position:fixed;top:0;left:0;right:0;height:20px;z-index:100;background:var(--background)'
+  document.body?.append(strip)
+  window.setTimeout(() => strip.remove(), 500)
 }
 
 export function setTheme(theme: Theme) {

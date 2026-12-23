@@ -19,10 +19,29 @@ function NoteOpener() {
   return <span hidden ref={(element) => { const menu = element?.closest('[role="menu"]'); if (menu) menuOpeners.set(menu, opener) }} />
 }
 
+// Radix opens the menu beside the pointer and can turn it to the other side, but never moves it
+// along: in a narrow window, with too little room on both sides, it ran off the screen.
+const EDGE = 8
+export function intoWindow(left: number, right: number, width: number): number {
+  if (right > width - EDGE) return Math.max(width - EDGE - right, EDGE - left)
+  return left < EDGE ? EDGE - left : 0
+}
+function moveIntoWindow(menu: HTMLElement | null) {
+  if (!menu) return
+  const { left, right } = menu.getBoundingClientRect()
+  const by = intoWindow(left, right, window.innerWidth)
+  if (by) menu.style.translate = `${by}px`
+}
+
 function ContextMenuContent({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+  const menu = React.useRef<HTMLDivElement>(null)
+  // Radix takes this, though its types leave it out.
+  const placed = { onPlaced: () => moveIntoWindow(menu.current) }
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
+        ref={menu}
+        {...placed}
         className={cn(panel, "max-h-(--radix-context-menu-content-available-height) origin-(--radix-context-menu-content-transform-origin)", className)}
         {...props}
       >

@@ -478,6 +478,21 @@
   background-color: var(--muted-foreground);
 }
 
+/* A name that may be in another direction than the page (dir="auto" beside it): cut at its own end,
+   so its start always shows, but lined up with the rest of the page. */
+.own-direction {
+  text-align: left;
+}
+[dir='rtl'] .own-direction {
+  text-align: right;
+}
+.own-direction-line {
+  justify-content: left;
+}
+[dir='rtl'] .own-direction-line {
+  justify-content: right;
+}
+
 /* Liquid Glass, as far as browsers allow: frosted, tinted and lit along the top edge. Only the
    bars that float over the page use it, never the page itself, and never glass on glass. Safari
    can't bend light through SVG filters behind elements, so there's no refraction. The tint is
