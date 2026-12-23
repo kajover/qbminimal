@@ -6,24 +6,17 @@ import { afterEach, expect, it, vi } from 'vitest'
 import type { Torrent } from '@/types'
 import { exportTorrents, useBulkActions } from './bulkActions'
 
-afterEach(() => vi.useRealTimers())
+const mocks = vi.hoisted(() => ({ exportTorrent: vi.fn(), saveFile: vi.fn(), error: vi.fn() }))
+vi.mock('@/lib/api', async (original) => {
+  const api = await original<typeof import('@/lib/api')>()
+  return { ...api, qbitClient: Object.assign(Object.create(api.qbitClient), { exportTorrent: mocks.exportTorrent }) }
+})
+vi.mock('@/lib/fileDownloads', async (original) => ({ ...await original<object>(), saveFile: mocks.saveFile }))
+vi.mock('sonner', () => ({ toast: { error: mocks.error } }))
+
+afterEach(() => vi.clearAllMocks())
 
 const torrents = (count: number) => Array.from({ length: count }, (_, i) => ({ hash: `h${i}`, name: `t${i}` }) as Torrent)
-
-it('saves every torrent, never more than the ten a second Chrome allows', () => {
-  vi.useFakeTimers()
-  const at: number[] = []
-  const names: string[] = []
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
-    at.push(Date.now())
-    names.push(this.download)
-  })
-  exportTorrents(torrents(25))
-  expect(names).toEqual(['t0.torrent'])
-  vi.runAllTimers()
-  expect(names).toEqual(torrents(25).map(torrent => `${torrent.name}.torrent`))
-  for (const start of at) expect(at.filter(time => time >= start && time <= start + 1000).length).toBeLessThanOrEqual(10)
-})
 
 it('leaves out torrents qBittorrent has no .torrent for yet', () => {
   const entry = (list: Torrent[]) => {
@@ -36,4 +29,20 @@ it('leaves out torrents qBittorrent has no .torrent for yet', () => {
   entry([magnet, ready]).onSelect()
   expect(clicked).toHaveBeenCalledTimes(1)
   expect((clicked.mock.contexts[0] as HTMLAnchorElement).download).toBe('t1.torrent')
+})
+
+it('saves several as one .zip, as browsers drop some of many downloads at once', async () => {
+  const clicked = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReset().mockImplementation(() => undefined)
+  mocks.exportTorrent.mockImplementation((hash: string) => (hash === 'h7' ? Promise.reject(new Error('gone')) : Promise.resolve({ arrayBuffer: async () => new TextEncoder().encode(hash).buffer })))
+  exportTorrents(torrents(13))
+  await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled())
+  expect(clicked).not.toHaveBeenCalled()
+  expect(mocks.saveFile).toHaveBeenCalledTimes(1)
+  expect(mocks.saveFile.mock.lastCall?.[1]).toBe('torrents.zip')
+  // One that couldn't be loaded is named, and the others are saved all the same.
+  expect(mocks.exportTorrent).toHaveBeenCalledTimes(13)
+  expect(mocks.error.mock.lastCall?.[1]).toEqual({ description: 't7.torrent' })
+  // A single one needs no .zip.
+  exportTorrents(torrents(1))
+  expect(clicked).toHaveBeenCalledTimes(1)
 })

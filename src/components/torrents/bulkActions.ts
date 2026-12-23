@@ -1,9 +1,11 @@
 import { isReannounceable } from '@/lib/torrentState'
 import { ArrowDown, ArrowDownToLine, ArrowLeftRight, ArrowUp, ArrowUpToLine, FileCheck, FileDown, Fingerprint, Folder, FolderInput, Gauge, List, ListOrdered, Magnet, Megaphone, MessageSquare, Rocket, Sprout, Tag, Type, WandSparkles, Zap, type LucideIcon } from 'lucide-react'
 import { useApiFeature, useSessionPausedWarning, useTorrentAction } from '@/hooks/useApi'
-import { toast } from '@/hooks/use-toast'
+import { reportFailure, toast } from '@/hooks/use-toast'
 import { getTorrentExportUrl, qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
+import { saveFile } from '@/lib/fileDownloads'
+import { uniqueFileNames, zipFiles } from '@/lib/zip'
 import type { Torrent } from '@/types'
 import { useIncognito } from '@/lib/incognito'
 import { altKey } from '@/lib/shortcutKeys'
@@ -35,16 +37,36 @@ export interface MenuGroup {
   icons?: boolean
 }
 
-// Chrome saves ten files a second at most and drops the others without a word.
-const EXPORT_EVERY_MS = 150
-
-// Saves each torrent's .torrent file, named after it, through a link the browser downloads.
+// Saves the torrents' .torrent files: one as it is, several as one .zip. As separate downloads, Chrome
+// drops all but ten a second without a word, and iPhone Safari stops each when the next one starts.
 export function exportTorrents(torrents: Torrent[]) {
-  torrents.forEach((torrent, i) => {
-    const save = () => saveTorrentFile(torrent)
-    if (i === 0) save()
-    else setTimeout(save, i * EXPORT_EVERY_MS)
-  })
+  if (torrents.length === 1) saveTorrentFile(torrents[0])
+  else if (torrents.length) void exportZip(torrents)
+}
+
+const EXPORTS_AT_ONCE = 6
+async function exportZip(torrents: Torrent[]) {
+  const names = uniqueFileNames(torrents.map(torrent => torrent.name), '.torrent')
+  const loaded: (Uint8Array<ArrayBuffer> | undefined)[] = []
+  let problem: unknown
+  let next = 0
+  const loadNext = async () => {
+    while (next < torrents.length) {
+      const i = next++
+      try {
+        loaded[i] = new Uint8Array(await (await qbitClient.exportTorrent(torrents[i].hash)).arrayBuffer())
+      } catch (error) {
+        problem = error
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: EXPORTS_AT_ONCE }, loadNext))
+  const files = names.flatMap((name, i) => (loaded[i] ? [{ name, bytes: loaded[i] }] : []))
+  if (files.length) saveFile(zipFiles(files), 'torrents.zip')
+  if (files.length === torrents.length) return
+  // With some of them saved, which ones are missing says more than the reason.
+  const missing = names.filter((_, i) => !loaded[i]).join(', ')
+  reportFailure(t('Couldn\'t save the .torrent file'), files.length ? new Error(missing) : problem)
 }
 
 function saveTorrentFile(torrent: Torrent) {

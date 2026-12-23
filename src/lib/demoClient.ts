@@ -427,6 +427,7 @@ class DemoClient implements ApiClient {
   async cancelFetchMetadata(source: string) { this.metadataAsked.delete(source) }
   // Not a real .torrent: just enough to show the file being saved.
   async saveMetadata(source: string) { return new Blob([`d4:infod4:name${fakeHash(source).length}:${fakeHash(source)}ee`], { type: 'application/x-bittorrent' }) }
+  async exportTorrent(hash: string) { return new Blob([`d4:infod4:name${hash.length}:${hash}ee`], { type: 'application/x-bittorrent' }) }
   async fetchMetadata(source: string) {
     const first = this.metadataAsked.get(source) ?? Date.now()
     this.metadataAsked.set(source, first)
