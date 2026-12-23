@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const api = vi.hoisted(() => ({ getMainData: vi.fn() }))
 vi.mock('@/lib/api', () => ({ qbitClient: api }))
 import { setFinishNotices } from '@/lib/notify'
+import { QUERY_DEFAULTS } from '@/lib/queryDefaults'
 import { useTorrents } from './useApi'
 
 const shown: { title: string; body?: string }[] = []
@@ -67,4 +68,26 @@ it('asks for the tags and categories again when qBittorrent says they changed', 
   api.getMainData.mockResolvedValueOnce({ rid: 1, categories_removed: ['old'] })
   await pass(2000)
   expect(again).toHaveBeenLastCalledWith({ queryKey: ['categories'] })
+})
+
+it('goes on asking in the background after a request failed', async () => {
+  await start()
+  await act(async () => { await setFinishNotices(true) })
+  await setVisibility('hidden')
+  api.getMainData.mockRejectedValueOnce(new Error('asleep'))
+  await pass(11_000)
+  api.getMainData.mockResolvedValue(torrent(1))
+  await pass(21_000)
+  expect(shown).toEqual([{ title: 'Download finished', body: 'alpha' }])
+})
+
+it('goes on asking when the browser says it is offline, as qBittorrent may be on this computer', async () => {
+  const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS })
+  renderHook(() => useTorrents(), { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> })
+  await pass(100)
+  act(() => onlineManager.setOnline(false))
+  const before = api.getMainData.mock.calls.length
+  await pass(5000)
+  act(() => onlineManager.setOnline(true))
+  expect(api.getMainData.mock.calls.length).toBeGreaterThan(before + 1)
 })

@@ -56,6 +56,21 @@ describe('with qBittorrent 5.2', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
   })
 
+  it.each([[true, 1], [false, 0]])('sends a link of a torrent in the list only to merge its trackers (%s)', async (merge_trackers, times) => {
+    const hash = 'a'.repeat(40)
+    const add = vi.fn(() => answer('Conflict', 409))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).includes('torrents/add') ? add() : String(url).includes('app/preferences') ? answer({ merge_trackers }) : answer([]))))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    client.setQueryData(['preferences'], { merge_trackers })
+    client.setQueryData(['torrents', 'maindata'], { rid: 1, trackers: {}, serverState: {}, torrents: { [hash]: { hash, name: 'Ubuntu' } } })
+    render(<QueryClientProvider client={client}><AddTorrentDialog open onOpenChange={() => {}} /><Toaster /></QueryClientProvider>)
+    fireEvent.change(screen.getByRole('textbox', { name: /links/ }), { target: { value: `magnet:?xt=urn:btih:${hash}&tr=http://new.test/a` } })
+    fireEvent.click(screen.getByRole('button', { name: /^Add torrent/ }))
+    expect((await screen.findAllByText('Already in your list')).length).toBeGreaterThan(0)
+    expect(add).toHaveBeenCalledTimes(times)
+    fireEvent.click(screen.getByRole('button', { name: 'Clear links and files' }))
+  })
+
   it('sends the .torrent itself unless files were chosen, as qBittorrent may have forgotten the one it read', async () => {
     const sent: FormData[] = []
     vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {

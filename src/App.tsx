@@ -10,6 +10,7 @@ import type { PageId } from '@/components/navigation'
 import { TorrentsView } from '@/components/torrents/TorrentsView'
 import { AddTorrentView } from '@/components/torrents/AddTorrentView'
 import { SessionProvider } from '@/components/SessionProvider'
+import { QUERY_DEFAULTS } from '@/lib/queryDefaults'
 import { installPredictions, prefetchSettings, recordSpeedsFrom } from '@/hooks/useApi'
 import { useSession } from '@/hooks/useSession'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -42,7 +43,7 @@ const preloadPages = () => {
   prefetchSettings(queryClient)
 }
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 5000, retry: 1 } } })
+const queryClient = new QueryClient({ defaultOptions: QUERY_DEFAULTS })
 // New data is drawn at once. React Query's own way waits for a timer first, which browsers may hold back.
 notifyManager.setScheduler(queueMicrotask)
 installPredictions(queryClient)

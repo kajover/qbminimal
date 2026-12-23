@@ -17,7 +17,8 @@ export function ConnectionBanner() {
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine)
   const unreachable = useConnectionProblem()
   useRetryAfterProblem()
-  if (online && !unreachable) return null
+  // Offline alone doesn't matter while qBittorrent answers, as from this computer.
+  if (!unreachable) return null
 
   return (
     <div role="status" className="flex items-center justify-center gap-2 border-t bg-amber-500/15 px-4 py-1.5 text-center text-xs text-amber-800 dark:text-amber-200">

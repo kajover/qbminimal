@@ -169,6 +169,9 @@ function useMainData<T>(select: (data: MainData) => T) {
     // title. Shown again, it asks at once.
     refetchIntervalInBackground: notices || tabSpeeds,
     refetchOnWindowFocus: 'always',
+    // In a hidden tab React Query holds a retry until the tab shows, and the interval with it, so one
+    // failed request ended the notices. Failing at once, it's asked again at the next interval.
+    retry: failures => failures < 1 && document.visibilityState !== 'hidden',
   })
 }
 

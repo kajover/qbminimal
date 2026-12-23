@@ -13,7 +13,8 @@ it('asks again for what failed once qBittorrent can be reached', async () => {
   const Part = () => <p>{useQuery({ queryKey: ['part'], queryFn: load }).data ?? 'failed'}</p>
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(<QueryClientProvider client={client}><ConnectionBanner /><Part /></QueryClientProvider>)
-  await screen.findByText(/^Can't reach qBittorrent/)
+  // The list is asked for once more before it counts as unreachable.
+  await screen.findByText(/^Can't reach qBittorrent/, undefined, { timeout: 3000 })
   up = true
   await client.refetchQueries({ queryKey: ['torrents'] })
   await waitFor(() => expect(screen.getByText('loaded')).toBeInTheDocument())

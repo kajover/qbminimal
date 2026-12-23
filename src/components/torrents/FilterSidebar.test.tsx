@@ -102,6 +102,19 @@ describe('the filter sidebar', () => {
     expect(shown()).toEqual(['alpha'])
   })
 
+  it('keeps a picked category that was deleted elsewhere, so it can be let go', async () => {
+    const sidebar = await openSidebar()
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
+    api.getCategories.mockResolvedValue({ Video: CATEGORIES.Video })
+    const before = api.getCategories.mock.calls.length
+    act(() => { window.dispatchEvent(new Event('visibilitychange')) })
+    await waitFor(() => expect(api.getCategories.mock.calls.length).toBeGreaterThan(before))
+    await act(async () => {})
+    await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))
+    expect(shown()).toEqual(['alpha', 'bravo', 'charlie'])
+    await waitFor(() => expect(within(sidebar).queryByRole('checkbox', { name: /Linux/ })).toBeNull())
+  })
+
   it('deletes a category from its menu and stops filtering by it', async () => {
     const sidebar = await openSidebar()
     await userEvent.click(within(sidebar).getByRole('checkbox', { name: /Linux/ }))

@@ -15,6 +15,13 @@ export function filesFolder({ save_path, download_path, content_path }: { [K in 
   return holds(saved) && bare(saved).length > bare(download_path).length ? saved : download_path
 }
 
+// Where a file of a torrent is on the server, written as its system does: C:\Files\Show\1.mkv on Windows.
+export function pathInFolder(folder: string | undefined, path: string): string {
+  if (!folder) return path
+  const windows = /^([a-z]:)?\\/i.test(folder)
+  return `${folder.replace(/[\\/]+$/, '')}${windows ? '\\' : '/'}${windows ? path.replaceAll('/', '\\') : path}`
+}
+
 // Paths in a torrent use "/" between folders, whatever the server's system.
 export function getRenamedPath(oldPath: string, newName: string): string {
   const slash = oldPath.lastIndexOf('/')

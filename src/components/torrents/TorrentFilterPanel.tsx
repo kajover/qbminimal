@@ -41,12 +41,14 @@ interface Choice { value: string; label: string; icon: LucideIcon; count: number
 function choicesFor(key: FilterList, list: TorrentList, categories: Record<string, TorrentCategory>, tags: string[]): Choice[] {
   const { counts, trackerHosts } = list
   const named = (value: string, icon: LucideIcon, count: number): Choice => ({ value, label: choiceLabel(value), icon, count })
-  const sorted = (names: string[]) => [...names].sort((a, b) => a.localeCompare(b))
+  // A picked name that's gone since (deleted elsewhere, or its last torrent) stays, to be let go again.
+  const picked = [...list.filters[key] as string[], ...list.filters.excluded?.[key] ?? []].filter(value => !value.startsWith('\u0000'))
+  const sorted = (names: string[]) => [...new Set([...names, ...picked])].sort((a, b) => a.localeCompare(b))
   switch (key) {
     case 'statuses': return STATUS_FILTERS.filter(({ value }) => counts.trackerStatesKnown || !TRACKER_STATUSES.has(value) || choiceState(list.filters, 'statuses', value)).map(({ value, label }) => ({ value, label, icon: STATUS_ICONS[value], count: counts.status[value] }))
     case 'categories': return [named(UNCATEGORIZED, FolderX, counts.category[UNCATEGORIZED] ?? 0), ...sorted(Object.keys(categories)).map(name => named(name, Folder, counts.category[name] ?? 0))]
     case 'tags': return [named(UNTAGGED, CircleOff, counts.tag[UNTAGGED] ?? 0), ...sorted(tags).map(name => named(name, Tag, counts.tag[name] ?? 0))]
-    case 'trackers': return [named(TRACKERLESS, CircleOff, counts.trackerless), ...trackerHosts.map(host => named(host, Globe, counts.tracker[host] ?? 0))]
+    case 'trackers': return [named(TRACKERLESS, CircleOff, counts.trackerless), ...[...new Set([...trackerHosts, ...picked])].map(host => named(host, Globe, counts.tracker[host] ?? 0))]
   }
 }
 

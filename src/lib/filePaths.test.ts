@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filesFolder, getNameProblem, getRenamedPath } from './filePaths'
+import { filesFolder, getNameProblem, getRenamedPath, pathInFolder } from './filePaths'
 
 describe('getRenamedPath', () => {
   it('keeps the folders and replaces the last part', () => {
@@ -38,4 +38,11 @@ describe('filesFolder', () => {
     expect(filesFolder({ save_path: '/data', download_path: '', content_path: '/data/Show' })).toBe('/data')
     expect(filesFolder({ save_path: '/data', content_path: undefined })).toBe('/data')
   })
+})
+
+it('writes a file\'s place as the server\'s system does', () => {
+  expect(pathInFolder('/data/', 'Show/1.mkv')).toBe('/data/Show/1.mkv')
+  expect(pathInFolder('C:\\Files\\', 'Show/1.mkv')).toBe('C:\\Files\\Show\\1.mkv')
+  expect(pathInFolder('\\\\nas\\share', 'Show/1.mkv')).toBe('\\\\nas\\share\\Show\\1.mkv')
+  expect(pathInFolder(undefined, 'Show/1.mkv')).toBe('Show/1.mkv')
 })

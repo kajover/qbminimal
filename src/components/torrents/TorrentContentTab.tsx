@@ -8,7 +8,7 @@ import { useApiFeature, useSetFilePriority, useTorrentAction, useTorrentFiles } 
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { getFileDownloadUrl } from '@/lib/fileDownloads'
-import { getNameProblem, getRenamedPath } from '@/lib/filePaths'
+import { getNameProblem, getRenamedPath, pathInFolder } from '@/lib/filePaths'
 import { allNodePaths, buildFileTree, filterFileTree, folderPaths, progressOf, sortFileTree, visibleRows, type FileRow, type FileSortField, type FileTreeNode } from '@/lib/fileTree'
 import { disguiseFiles, useIncognito } from '@/lib/incognito'
 import { CopyButton } from '@/components/CopyButton'
@@ -172,7 +172,6 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
       setCollapsing(false)
     }
   }
-  const pathOnDisk = (path: string) => (folder ? `${folder.replace(/[\\/]+$/, '')}/${path}` : path)
   const prioritySelect = (name: string, value: number, indexes: number[], className?: string) => (
     <NativeSelect
       aria-label={t('Priority of {name}', { name })}
@@ -218,7 +217,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   // Copies where the file or folder is on qBittorrent's machine.
   const copyPath = (node: FileTreeNode) => (
     <span className="inline-flex" onClick={(e) => e.stopPropagation()}>
-      <CopyButton text={pathOnDisk(node.path)} label={t('Path')} className="size-6" iconClassName="size-3" />
+      <CopyButton text={pathInFolder(folder, node.path)} label={t('Path')} className="size-6" iconClassName="size-3" />
     </span>
   )
 

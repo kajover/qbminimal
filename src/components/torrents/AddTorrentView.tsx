@@ -328,12 +328,13 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     const add = () => qbitClient.addTorrents(params, addByHash ? [] : files, chosen)
 
     // qBittorrent turns away a torrent it already has, saying only "Conflict", so that's checked first.
+    // Not where it takes the trackers of one it has: it does so and still says "Conflict".
     const sourceHashes = [
       ...(activeMetadata?.hash ? [activeMetadata.hash] : []),
       ...linkList.map(magnetHash).filter((hash): hash is string => !!hash),
     ]
     const existing = [...new Set(sourceHashes)].flatMap(hash => findTorrent(hash) ?? [])
-    if (existing.length && existing.length === sourceCount) {
+    if (!prefs?.merge_trackers && existing.length && existing.length === sourceCount) {
       toast.error(t('Already in your list'), { description: existing.join(', ') })
       return
     }
