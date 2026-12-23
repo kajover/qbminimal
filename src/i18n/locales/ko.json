@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent가 파일 목록을 반환하지 않았습니다",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent가 거부했습니다. 이미 목록에 있거나 링크가 잘못되었을 수 있습니다.",
   "qBittorrent's default": "qBittorrent 기본값",
-  "qBittorrent's global limits": "qBittorrent 전역 제한",
   "{size} of {total} selected": "{total} 중 {size} 선택됨",
   "Applies to {count} {noun}.": "{count}개 {noun}에 적용됩니다.",
   "Apply": "적용",
@@ -417,7 +416,6 @@
   "Turn on": "켜기",
   "Upload (KiB/s, 0 = none)": "업로드 (KiB/s, 0 = 없음)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "0 이상의 값을 분 단위 정수로 입력하세요. 제한하지 않으려면 칸을 비워 두세요.",
-  "Use qBittorrent's global limits": "qBittorrent 전역 제한 사용",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent가 {count}개 {noun}의 위치를 범주에 따라 설정하며, 파일을 이동할 수 있습니다.",
   "torrent": "토렌트",
   "torrents": "토렌트",
@@ -504,7 +502,6 @@
   "When a limit is reached": "제한에 도달하면",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "제한에 도달하면, 또는 이미 제한을 넘었다면 즉시, qBittorrent가 묻지 않고 이 토렌트를 제거하고 파일을 영구 삭제합니다.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "제한에 도달하면, 또는 이미 제한을 넘었다면 즉시, qBittorrent가 묻지 않고 이 토렌트를 제거합니다. 파일은 유지됩니다.",
-  "qBittorrent's global setting decides": "qBittorrent 전역 설정에 따름",
   "Actions for the selection": "선택 항목 작업",
   "Click": "클릭",
   "Close the details, then clear the selection": "세부 정보를 닫은 다음 선택 해제",
@@ -1411,7 +1408,6 @@
   "Copy address": "주소 복사",
   "Don't start": "시작 안 함",
   "Episode filter": "에피소드 필터",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "시즌 다음에 에피소드: 1x2;8-15;30-; 은 시즌 1의 에피소드 2, 8~15, 30 이후입니다.",
   "Smart episode filter: skip episodes already added": "스마트 에피소드 필터: 이미 추가된 에피소드 건너뛰기",
   "After a match, ignore new ones for (days, 0 = never)": "일치 후 새 일치 무시 기간 (일, 0 = 무시 안 함)",
   "Last match: {date}": "최근 일치: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "피드 가져오기가 꺼져 있습니다. 설정 > RSS에서 켜세요.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "자동 다운로드가 꺼져 있습니다. 설정 > RSS에서 켜세요.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "대기 중인 토렌트만 이동할 수 있습니다. 설정 > BitTorrent > 대기열에서 대기열을 켜야 합니다.",
-  "Saves the one entry shown as {file}.": "표시된 항목 1개를 {file}(으)로 저장합니다."
+  "Saves the one entry shown as {file}.": "표시된 항목 1개를 {file}(으)로 저장합니다.",
+  "Its subcategories are deleted too: {names}": "하위 범주도 삭제됩니다: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "시즌 다음에 에피소드: 1x2;8-15;30-; 은 시즌 1의 에피소드 2, 8~15, 30 이후와 그다음 모든 시즌입니다."
 }

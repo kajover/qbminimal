@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent 未返回文件列表",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent 拒绝了此种子。它可能已在列表中，或链接无效。",
   "qBittorrent's default": "qBittorrent 默认值",
-  "qBittorrent's global limits": "qBittorrent 全局限制",
   "{size} of {total} selected": "已选择 {size}，共 {total}",
   "Applies to {count} {noun}.": "应用于 {count} 个{noun}。",
   "Apply": "确定",
@@ -417,7 +416,6 @@
   "Turn on": "开启",
   "Upload (KiB/s, 0 = none)": "上传 (KiB/s，0 = 无限制)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "请使用 0 或更大的整数分钟。留空表示无限制。",
-  "Use qBittorrent's global limits": "使用 qBittorrent 全局限制",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent 将根据分类设置 {count} 个{noun}的位置，并可能移动其文件。",
   "torrent": "种子",
   "torrents": "种子",
@@ -504,7 +502,6 @@
   "When a limit is reached": "达到限制时",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "一旦达到限制，qBittorrent 将不经询问移除此种子并永久删除其文件；如果已超过限制，则立即执行。",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "一旦达到限制，qBittorrent 将不经询问移除此种子；如果已超过限制，则立即执行。其文件会保留。",
-  "qBittorrent's global setting decides": "由 qBittorrent 全局设置决定",
   "Actions for the selection": "所选项的操作",
   "Click": "单击",
   "Close the details, then clear the selection": "关闭详情，然后清除选择",
@@ -1411,7 +1408,6 @@
   "Copy address": "复制地址",
   "Don't start": "不启动",
   "Episode filter": "剧集过滤器",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "先写季，再写集：1x2;8-15;30-; 表示第 1 季的第 2 集、第 8 至 15 集，以及第 30 集起的所有集。",
   "Smart episode filter: skip episodes already added": "智能剧集过滤器：跳过已添加的剧集",
   "After a match, ignore new ones for (days, 0 = never)": "匹配后，在此期间忽略新匹配（天，0 = 从不）",
   "Last match: {date}": "上次匹配：{date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "订阅源获取已关闭。可在 设置 > RSS 中开启。",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "自动下载已关闭。可在 设置 > RSS 中开启。",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "只能移动排队中的种子。必须在设置 > BitTorrent > 队列中开启队列。",
-  "Saves the one entry shown as {file}.": "将显示的 1 条记录保存为 {file}。"
+  "Saves the one entry shown as {file}.": "将显示的 1 条记录保存为 {file}。",
+  "Its subcategories are deleted too: {names}": "其子分类也会一并删除：{names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "先写季，再写集：1x2;8-15;30-; 表示第 1 季的第 2 集、第 8 至 15 集、第 30 集起的所有集，以及之后的所有季。"
 }

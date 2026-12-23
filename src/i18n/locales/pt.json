@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "O qBittorrent não devolveu a lista de ficheiros",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "O qBittorrent rejeitou-o. Pode já estar na lista, ou o link pode ser inválido.",
   "qBittorrent's default": "Predefinição do qBittorrent",
-  "qBittorrent's global limits": "Limites globais do qBittorrent",
   "{size} of {total} selected": "{size} de {total} selecionados",
   "Applies to {count} {noun}.": "Aplica-se a {count} {noun}.",
   "Apply": "Aplicar",
@@ -417,7 +416,6 @@
   "Turn on": "Ativar",
   "Upload (KiB/s, 0 = none)": "Upload (KiB/s, 0 = nenhum)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Use 0 ou superior, com minutos inteiros. Deixe um campo em branco para não ter limite.",
-  "Use qBittorrent's global limits": "Usar os limites globais do qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "O qBittorrent vai definir a localização de {count} {noun} a partir das respetivas categorias e pode mover os ficheiros.",
   "torrent": "torrent",
   "torrents": "torrents",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Quando um limite for atingido",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "O qBittorrent vai remover este torrent e eliminar definitivamente os ficheiros, sem perguntar, quando um limite for atingido, ou de imediato se já o tiver ultrapassado.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "O qBittorrent vai remover este torrent, sem perguntar, quando um limite for atingido, ou de imediato se já o tiver ultrapassado. Os ficheiros são mantidos.",
-  "qBittorrent's global setting decides": "A definição global do qBittorrent decide",
   "Actions for the selection": "Ações para a seleção",
   "Click": "Clicar",
   "Close the details, then clear the selection": "Fechar os detalhes e depois limpar a seleção",
@@ -1411,7 +1408,6 @@
   "Copy address": "Copiar endereço",
   "Don't start": "Não iniciar",
   "Episode filter": "Filtro de episódios",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Uma temporada, depois episódios: 1x2;8-15;30-; é a temporada 1, episódios 2, 8 a 15 e 30 em diante.",
   "Smart episode filter: skip episodes already added": "Filtro inteligente de episódios: ignorar episódios já adicionados",
   "After a match, ignore new ones for (days, 0 = never)": "Após uma correspondência, ignorar novas durante (dias, 0 = nunca)",
   "Last match: {date}": "Última correspondência: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "A obtenção de feeds está desativada. Ative-a em Definições > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "A transferência automática está desativada. Ative-a em Definições > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Só é possível mover torrents em fila. A fila tem de estar ativada em Definições > BitTorrent > Fila.",
-  "Saves the one entry shown as {file}.": "Guarda a única entrada mostrada como {file}."
+  "Saves the one entry shown as {file}.": "Guarda a única entrada mostrada como {file}.",
+  "Its subcategories are deleted too: {names}": "As suas subcategorias também são eliminadas: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Uma temporada, depois episódios: 1x2;8-15;30-; é a temporada 1, episódios 2, 8 a 15 e 30 em diante, além de todas as temporadas posteriores."
 }

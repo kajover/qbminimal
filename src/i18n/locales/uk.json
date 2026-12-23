@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent не повернув список файлів",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent відхилив його. Можливо, він уже є у вашому списку, або посилання недійсне.",
   "qBittorrent's default": "Типове значення qBittorrent",
-  "qBittorrent's global limits": "Глобальні обмеження qBittorrent",
   "{size} of {total} selected": "Вибрано {size} із {total}",
   "Applies to {count} {noun}.": "Застосовується до: {count} {noun}.",
   "Apply": "Застосувати",
@@ -417,7 +416,6 @@
   "Turn on": "Увімкнути",
   "Upload (KiB/s, 0 = none)": "Віддача (KiB/s, 0 = без обмежень)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Вводьте 0 або більше, цілі хвилини. Залиште поле порожнім, щоб не обмежувати.",
-  "Use qBittorrent's global limits": "Використовувати глобальні обмеження qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent задасть розташування для {count} {noun} за їхніми категоріями і може перемістити їхні файли.",
   "torrent": "торент",
   "torrents": "торентів",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Коли досягнуто обмеження",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent вилучить цей торент і назавжди видалить його файли без запитів, щойно буде досягнуто обмеження, або одразу, якщо його вже перевищено.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent вилучить цей торент без запитів, щойно буде досягнуто обмеження, або одразу, якщо його вже перевищено. Файли буде збережено.",
-  "qBittorrent's global setting decides": "Вирішує глобальне налаштування qBittorrent",
   "Actions for the selection": "Дії для вибраного",
   "Click": "Клацання",
   "Close the details, then clear the selection": "Закрити відомості, а потім зняти вибір",
@@ -1411,7 +1408,6 @@
   "Copy address": "Копіювати адресу",
   "Don't start": "Не запускати",
   "Episode filter": "Фільтр серій",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Сезон, потім серії: 1x2;8-15;30-; — це сезон 1, серії 2, з 8 по 15 і від 30 далі.",
   "Smart episode filter: skip episodes already added": "Розумний фільтр серій: пропускати вже додані серії",
   "After a match, ignore new ones for (days, 0 = never)": "Після збігу ігнорувати нові протягом (днів, 0 = ніколи)",
   "Last match: {date}": "Останній збіг: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Отримання стрічок вимкнено. Увімкніть його: Налаштування > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматичне завантаження вимкнено. Увімкніть його: Налаштування > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Переміщувати можна лише торенти в черзі. Черга має бути ввімкнена в Налаштування > BitTorrent > Черга.",
-  "Saves the one entry shown as {file}.": "Зберігає єдиний показаний запис як {file}."
+  "Saves the one entry shown as {file}.": "Зберігає єдиний показаний запис як {file}.",
+  "Its subcategories are deleted too: {names}": "Її підкатегорії теж видаляються: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, потім серії: 1x2;8-15;30-; — це сезон 1, серії 2, з 8 по 15 і від 30 далі, а також усі наступні сезони."
 }

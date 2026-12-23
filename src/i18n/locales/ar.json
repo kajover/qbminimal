@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "لم يُرجع qBittorrent قائمة الملفات",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "رفضه qBittorrent. ربما يكون في قائمتك بالفعل، أو قد يكون الرابط غير صالح.",
   "qBittorrent's default": "الافتراضي في qBittorrent",
-  "qBittorrent's global limits": "الحدود العامة في qBittorrent",
   "{size} of {total} selected": "تم تحديد {size} من {total}",
   "Applies to {count} {noun}.": "ينطبق على {count} {noun}.",
   "Apply": "تطبيق",
@@ -417,7 +416,6 @@
   "Turn on": "تفعيل",
   "Upload (KiB/s, 0 = none)": "الرفع (KiB/s، 0 = بلا حد)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "استخدم 0 أو أكثر، بدقائق كاملة. اترك الحقل فارغًا لعدم وضع حد.",
-  "Use qBittorrent's global limits": "استخدام الحدود العامة في qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "سيحدد qBittorrent موقع {count} {noun} حسب تصنيفاتها، وقد ينقل ملفاتها.",
   "torrent": "تورنت",
   "torrents": "تورنتات",
@@ -504,7 +502,6 @@
   "When a limit is reached": "عند بلوغ حد",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "سيزيل qBittorrent هذا التورنت ويحذف ملفاته نهائيًا دون سؤال عند بلوغ حد، أو فورًا إن كان قد تجاوز حدًا بالفعل.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "سيزيل qBittorrent هذا التورنت دون سؤال عند بلوغ حد، أو فورًا إن كان قد تجاوز حدًا بالفعل. تبقى ملفاته محفوظة.",
-  "qBittorrent's global setting decides": "يحدده الإعداد العام في qBittorrent",
   "Actions for the selection": "إجراءات التحديد",
   "Click": "نقر",
   "Close the details, then clear the selection": "إغلاق التفاصيل، ثم مسح التحديد",
@@ -1411,7 +1408,6 @@
   "Copy address": "نسخ العنوان",
   "Don't start": "عدم البدء",
   "Episode filter": "مرشح الحلقات",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "موسم ثم حلقات: 1x2;8-15;30-; تعني الموسم 1، الحلقات 2 و8 إلى 15 و30 فما بعد.",
   "Smart episode filter: skip episodes already added": "مرشح الحلقات الذكي: تخطي الحلقات المضافة مسبقًا",
   "After a match, ignore new ones for (days, 0 = never)": "بعد التطابق، تجاهل الجديدة لمدة (أيام، 0 = أبدًا)",
   "Last match: {date}": "آخر تطابق: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "جلب الخلاصات متوقف. شغّله من الإعدادات > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "التنزيل التلقائي متوقف. شغّله من الإعدادات > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "يمكن نقل التورنتات التي في قائمة الانتظار فقط. يجب تفعيل قائمة الانتظار في الإعدادات > بت تورنت > قائمة الانتظار.",
-  "Saves the one entry shown as {file}.": "يحفظ الإدخال الوحيد المعروض باسم {file}."
+  "Saves the one entry shown as {file}.": "يحفظ الإدخال الوحيد المعروض باسم {file}.",
+  "Its subcategories are deleted too: {names}": "تُحذف فئاته الفرعية أيضًا: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "موسم ثم حلقات: 1x2;8-15;30-; تعني الموسم 1، الحلقات 2 و8 إلى 15 و30 فما بعد، بالإضافة إلى كل المواسم اللاحقة."
 }

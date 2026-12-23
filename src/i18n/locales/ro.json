@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent nu a returnat lista de fișiere",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent l-a respins. Poate că este deja în listă sau legătura este invalidă.",
   "qBittorrent's default": "Implicit din qBittorrent",
-  "qBittorrent's global limits": "Limitele globale ale qBittorrent",
   "{size} of {total} selected": "{size} din {total} selectate",
   "Applies to {count} {noun}.": "Se aplică la {count} {noun}.",
   "Apply": "Aplică",
@@ -417,7 +416,6 @@
   "Turn on": "Activează",
   "Upload (KiB/s, 0 = none)": "Încărcare (KiB/s, 0 = niciuna)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Folosește 0 sau mai mult, cu minute întregi. Lasă un câmp gol pentru fără limită.",
-  "Use qBittorrent's global limits": "Folosește limitele globale ale qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent va seta locația a {count} {noun} pe baza categoriilor lor și le poate muta fișierele.",
   "torrent": "torent",
   "torrents": "torente",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Când se atinge o limită",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent va elimina acest torent și îi va șterge definitiv fișierele fără întrebare când se atinge o limită sau imediat, dacă a depășit deja una.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent va elimina acest torent fără întrebare când se atinge o limită sau imediat, dacă a depășit deja una. Fișierele lui se păstrează.",
-  "qBittorrent's global setting decides": "Decide setarea globală a qBittorrent",
   "Actions for the selection": "Acțiuni pentru selecție",
   "Click": "Clic",
   "Close the details, then clear the selection": "Închide detaliile, apoi anulează selecția",
@@ -1411,7 +1408,6 @@
   "Copy address": "Copiază adresa",
   "Don't start": "Nu porni",
   "Episode filter": "Filtru de episoade",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Un sezon, apoi episoade: 1x2;8-15;30-; înseamnă sezonul 1, episoadele 2, de la 8 la 15 și de la 30 încolo.",
   "Smart episode filter: skip episodes already added": "Filtru inteligent de episoade: sari peste episoadele deja adăugate",
   "After a match, ignore new ones for (days, 0 = never)": "După o potrivire, ignoră altele noi timp de (zile, 0 = niciodată)",
   "Last match: {date}": "Ultima potrivire: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Preluarea fluxurilor este oprită. Porniți-o din Configurări > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Descărcarea automată este oprită. Porniți-o din Configurări > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Pot fi mutate doar torentele aflate în coadă. Coada trebuie activată în Setări > BitTorrent > Coadă.",
-  "Saves the one entry shown as {file}.": "Salvează singura intrare afișată ca {file}."
+  "Saves the one entry shown as {file}.": "Salvează singura intrare afișată ca {file}.",
+  "Its subcategories are deleted too: {names}": "Se șterg și subcategoriile ei: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Un sezon, apoi episoade: 1x2;8-15;30-; înseamnă sezonul 1, episoadele 2, de la 8 la 15 și de la 30 încolo, plus toate sezoanele următoare."
 }

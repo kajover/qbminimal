@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent nevrátil seznam souborů",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent to odmítl. Možná už je ve vašem seznamu, nebo je odkaz neplatný.",
   "qBittorrent's default": "Výchozí nastavení qBittorrentu",
-  "qBittorrent's global limits": "Globální limity qBittorrentu",
   "{size} of {total} selected": "Vybráno {size} z {total}",
   "Applies to {count} {noun}.": "Platí pro {noun}: {count}.",
   "Apply": "Použít",
@@ -417,7 +416,6 @@
   "Turn on": "Zapnout",
   "Upload (KiB/s, 0 = none)": "Odesílání (KiB/s, 0 = bez omezení)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Použijte 0 nebo vyšší hodnotu v celých minutách. Prázdné pole znamená bez omezení.",
-  "Use qBittorrent's global limits": "Použít globální limity qBittorrentu",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent nastaví umístění ({noun}: {count}) podle jejich kategorií a může přesunout jejich soubory.",
   "torrent": "torrent",
   "torrents": "torrenty",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Při dosažení limitu",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent po dosažení limitu tento torrent bez ptaní odebere a trvale smaže jeho soubory, nebo tak učiní hned, pokud je limit již překročen.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent po dosažení limitu tento torrent bez ptaní odebere, nebo tak učiní hned, pokud je limit již překročen. Jeho soubory zůstanou zachovány.",
-  "qBittorrent's global setting decides": "Rozhoduje globální nastavení qBittorrentu",
   "Actions for the selection": "Akce pro výběr",
   "Click": "Klik",
   "Close the details, then clear the selection": "Zavřít podrobnosti, poté zrušit výběr",
@@ -1411,7 +1408,6 @@
   "Copy address": "Kopírovat adresu",
   "Don't start": "Nespouštět",
   "Episode filter": "Filtr dílů",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Řada, pak díly: 1x2;8-15;30-; je řada 1, díly 2, 8 až 15 a od 30 dál.",
   "Smart episode filter: skip episodes already added": "Chytrý filtr dílů: přeskočit již přidané díly",
   "After a match, ignore new ones for (days, 0 = never)": "Po shodě ignorovat nové po dobu (dny, 0 = nikdy)",
   "Last match: {date}": "Poslední shoda: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Načítání kanálů je vypnuté. Zapnete ho v Nastavení > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatické stahování je vypnuté. Zapnete ho v Nastavení > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Přesouvat lze jen torrenty ve frontě. Fronta musí být zapnutá v Nastavení > BitTorrent > Fronta.",
-  "Saves the one entry shown as {file}.": "Uloží jediný zobrazený záznam jako {file}."
+  "Saves the one entry shown as {file}.": "Uloží jediný zobrazený záznam jako {file}.",
+  "Its subcategories are deleted too: {names}": "Smažou se i její podkategorie: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Řada, pak díly: 1x2;8-15;30-; je řada 1, díly 2, 8 až 15 a od 30 dál, plus všechny pozdější řady."
 }

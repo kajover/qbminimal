@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_ADD_OPTIONS, buildAddParams, defaultSavePath, describeAddResult, magnetHash, parseLinks, readMetadata, selectedSize } from './addTorrent'
+import { DEFAULT_ADD_OPTIONS, buildAddParams, defaultDownloadPath, defaultSavePath, describeAddResult, magnetHash, parseLinks, readMetadata, selectedSize } from './addTorrent'
 
 describe('parseLinks', () => {
   it('keeps one link per non-blank line', () => {
@@ -137,4 +137,17 @@ describe('the folder of a torrent added without a save path', () => {
     expect(defaultSavePath(undefined, '', undefined, '')).toBe('')
     expect(defaultSavePath(prefs, 'films/old', '', 'true')).toBe('')
   })
+})
+
+it('tells the folder for incomplete files as qBittorrent picks it, by the category where its paths count', () => {
+  const prefs = { temp_path: '/temp', temp_path_enabled: true, use_category_paths_in_manual_mode: true }
+  const own = (download_path: string | false | null) => ({ name: 'films', download_path })
+  expect(defaultDownloadPath(prefs, '', undefined, '')).toBe('/temp')
+  expect(defaultDownloadPath(prefs, 'films', own('/x'), '')).toBe('/x')
+  expect(defaultDownloadPath(prefs, 'films', own('part'), '')).toBe('/temp/part')
+  expect(defaultDownloadPath(prefs, 'films', own(false), '')).toBe('/temp')
+  expect(defaultDownloadPath(prefs, 'films', own(null), '')).toBe('/temp/films')
+  expect(defaultDownloadPath({ ...prefs, temp_path_enabled: false }, 'films', own(null), '')).toBe('/temp')
+  expect(defaultDownloadPath({ ...prefs, use_category_paths_in_manual_mode: false }, 'films', own('/x'), 'false')).toBe('/temp')
+  expect(defaultDownloadPath(prefs, 'films/old', undefined, '')).toBe('')
 })

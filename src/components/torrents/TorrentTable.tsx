@@ -101,7 +101,7 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
       // A limit from the global setting is muted, so a torrent's own limit stands out.
       const shown = ratioLimitShown(torrent)
       if (!shown) return '-'
-      return shown.inherited ? <span className="text-muted-foreground" title={t('Global')}>{shown.text}</span> : shown.text
+      return shown.inherited ? <span className="text-muted-foreground" title={t('Default')}>{shown.text}</span> : shown.text
     }
     case 'save_path': return <span title={torrent.save_path}>{torrent.save_path}</span>
     case 'total_size': return formatBytes(torrent.total_size)

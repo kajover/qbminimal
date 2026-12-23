@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent فهرست فایل‌ها را برنگرداند",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent آن را نپذیرفت. ممکن است از قبل در فهرست شما باشد یا پیوند نامعتبر باشد.",
   "qBittorrent's default": "پیش‌فرض qBittorrent",
-  "qBittorrent's global limits": "محدودیت‌های سراسری qBittorrent",
   "{size} of {total} selected": "{size} از {total} انتخاب شده",
   "Applies to {count} {noun}.": "برای {count} {noun} اعمال می‌شود.",
   "Apply": "اعمال",
@@ -417,7 +416,6 @@
   "Turn on": "روشن کردن",
   "Upload (KiB/s, 0 = none)": "آپلود (KiB/s، 0 = بدون محدودیت)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "0 یا بیشتر و با دقیقه‌های صحیح. برای بدون محدودیت، کادر را خالی بگذارید.",
-  "Use qBittorrent's global limits": "استفاده از محدودیت‌های سراسری qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent محل {count} {noun} را بر اساس دسته‌هایشان تعیین می‌کند و ممکن است فایل‌هایشان را منتقل کند.",
   "torrent": "تورنت",
   "torrents": "تورنت",
@@ -504,7 +502,6 @@
   "When a limit is reached": "وقتی به محدودیت رسید",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent با رسیدن به یک محدودیت، این تورنت را حذف و فایل‌هایش را بدون پرسش برای همیشه پاک می‌کند، یا اگر از قبل از یکی گذشته باشد، بلافاصله.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent با رسیدن به یک محدودیت، این تورنت را بدون پرسش حذف می‌کند، یا اگر از قبل از یکی گذشته باشد، بلافاصله. فایل‌هایش حفظ می‌شوند.",
-  "qBittorrent's global setting decides": "تنظیم سراسری qBittorrent تعیین می‌کند",
   "Actions for the selection": "اقدام‌ها برای موارد انتخاب‌شده",
   "Click": "کلیک",
   "Close the details, then clear the selection": "بستن جزئیات، سپس پاک کردن انتخاب",
@@ -1411,7 +1408,6 @@
   "Copy address": "کپی نشانی",
   "Don't start": "شروع نشود",
   "Episode filter": "فیلتر قسمت‌ها",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "یک فصل، سپس قسمت‌ها: 1x2;8-15;30-; یعنی فصل 1، قسمت‌های 2، 8 تا 15 و از 30 به بعد.",
   "Smart episode filter: skip episodes already added": "فیلتر هوشمند قسمت: رد کردن قسمت‌هایی که قبلاً اضافه شده‌اند",
   "After a match, ignore new ones for (days, 0 = never)": "پس از هر تطابق، نادیده گرفتن موارد جدید به مدت (روز، 0 = هرگز)",
   "Last match: {date}": "آخرین تطابق: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "دریافت خوراک‌ها خاموش است. آن را در تنظیمات > RSS روشن کنید.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "دانلود خودکار خاموش است. آن را در تنظیمات > RSS روشن کنید.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "فقط تورنت‌های در صف قابل جابه‌جایی‌اند. صف‌بندی باید در تنظیم‌ها > بیت‌تورنت > صف‌بندی روشن باشد.",
-  "Saves the one entry shown as {file}.": "تنها ورودی نمایش‌داده‌شده را با نام {file} ذخیره می‌کند."
+  "Saves the one entry shown as {file}.": "تنها ورودی نمایش‌داده‌شده را با نام {file} ذخیره می‌کند.",
+  "Its subcategories are deleted too: {names}": "زیردسته‌های آن هم حذف می‌شوند: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "یک فصل، سپس قسمت‌ها: 1x2;8-15;30-; یعنی فصل 1، قسمت‌های 2، 8 تا 15 و از 30 به بعد، به‌علاوهٔ همهٔ فصل‌های بعدی."
 }

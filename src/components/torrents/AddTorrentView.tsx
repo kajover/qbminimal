@@ -7,8 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { FIT_PAGE } from '@/lib/pageScroll'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PageHeader } from '@/components/PageHeader'
-import { PathInput } from './PathInput'
-import { Field, SavePathField } from './SavePathField'
+import { Field, DownloadPathField, SavePathField } from './SavePathField'
 import { addDraft } from '@/lib/addDraft'
 import { rememberPlace } from '@/lib/addPlace'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -540,9 +539,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                 </div>
 
                 {options.useDownloadPath === 'true' && !managed && (
-                  <Field label={t('Folder for incomplete files (blank = default)')} htmlFor="add-download-path">
-                    <PathInput id="add-download-path" value={options.downloadPath} onChange={(value) => set('downloadPath', value)} placeholder={typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''} known={[]} />
-                  </Field>
+                  <DownloadPathField id="add-download-path" value={options.downloadPath} onChange={(value) => set('downloadPath', value)} category={category} autoTMM={options.autoTMM} />
                 )}
 
                 {/* A name already typed stays in sight with more torrents, so it can be taken out. */}
@@ -563,7 +560,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
 
                 <Field label={t('Seeding limits')} htmlFor="add-share-mode">
                   <select id="add-share-mode" value={options.shareLimits.mode} onChange={(e) => set('shareLimits', { ...options.shareLimits, mode: e.target.value as AddTorrentOptions['shareLimits']['mode'] })} className={selectClass}>
-                    <option value="global">{t('qBittorrent\'s global limits')}</option>
+                    <option value="global">{t('qBittorrent\'s default')}</option>
                     <option value="none">{t('No limit')}</option>
                     <option value="custom">{t('Custom limits')}</option>
                   </select>

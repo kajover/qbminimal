@@ -4,7 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { toast } from '@/hooks/use-toast'
-import { qbitClient } from '@/lib/api'
+import { ApiError, qbitClient } from '@/lib/api'
 import type { RSSRule } from '@/types'
 import { RSSView } from './RSSView'
 import { RSSRules } from './RSSRules'
@@ -72,6 +72,10 @@ it('says so when qBittorrent before 5.2 did not add an article it already has', 
   await waitFor(() => expect(bad).toHaveBeenCalled())
   expect(good).not.toHaveBeenCalled()
   expect(read).not.toHaveBeenCalled()
+  // Newer ones answer 409 with "Conflict" only.
+  add.mockRejectedValueOnce(new ApiError(409, 'Conflict'))
+  await userEvent.click(screen.getByRole('button', { name: 'Download Article one' }))
+  await waitFor(() => expect(bad).toHaveBeenLastCalledWith('Couldn\'t add the torrent', { description: expect.stringMatching(/may already be in your list/) }))
   // One that was added counts as read.
   add.mockResolvedValue('Ok.' as never)
   await userEvent.click(screen.getByRole('button', { name: 'Download Article one' }))

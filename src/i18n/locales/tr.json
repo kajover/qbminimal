@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent dosya listesini döndürmedi",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent bunu reddetti. Zaten listenizde olabilir veya bağlantı geçersiz olabilir.",
   "qBittorrent's default": "qBittorrent varsayılanı",
-  "qBittorrent's global limits": "qBittorrent genel sınırları",
   "{size} of {total} selected": "{size} / {total} seçildi",
   "Applies to {count} {noun}.": "{count} {noun} için geçerli.",
   "Apply": "Uygula",
@@ -417,7 +416,6 @@
   "Turn on": "Aç",
   "Upload (KiB/s, 0 = none)": "Gönderme (KiB/s, 0 = yok)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "0 veya daha büyük bir değer ve tam dakika kullanın. Sınır olmaması için kutuyu boş bırakın.",
-  "Use qBittorrent's global limits": "qBittorrent genel sınırlarını kullan",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent, {count} {noun} için konumu kategorilerine göre ayarlayacak ve dosyaları taşıyabilir.",
   "torrent": "torrent",
   "torrents": "torrent",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Bir sınıra ulaşıldığında",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "Bir sınıra ulaşıldığında, ya da sınır zaten aşıldıysa hemen, qBittorrent sormadan bu torrenti kaldıracak ve dosyalarını kalıcı olarak silecek.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "Bir sınıra ulaşıldığında, ya da sınır zaten aşıldıysa hemen, qBittorrent sormadan bu torrenti kaldıracak. Dosyaları korunur.",
-  "qBittorrent's global setting decides": "qBittorrent genel ayarı belirler",
   "Actions for the selection": "Seçim için eylemler",
   "Click": "Tıklama",
   "Close the details, then clear the selection": "Ayrıntıları kapat, ardından seçimi temizle",
@@ -1411,7 +1408,6 @@
   "Copy address": "Adresi kopyala",
   "Don't start": "Başlatma",
   "Episode filter": "Bölüm süzgeci",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Önce sezon, sonra bölümler: 1x2;8-15;30-; sezon 1, bölüm 2, 8 ile 15 arası ve 30'dan sonrası demektir.",
   "Smart episode filter: skip episodes already added": "Akıllı bölüm süzgeci: zaten eklenmiş bölümleri atla",
   "After a match, ignore new ones for (days, 0 = never)": "Bir eşleşmeden sonra yenilerini yoksayma süresi (gün, 0 = hiç)",
   "Last match: {date}": "Son eşleşme: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Akışları alma kapalı. Ayarlar > RSS bölümünden açın.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Otomatik indirme kapalı. Ayarlar > RSS bölümünden açın.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Yalnızca kuyruğa alınmış torrentler taşınabilir. Ayarlar > BitTorrent > Kuyruk bölümünde kuyruğa alma açık olmalıdır.",
-  "Saves the one entry shown as {file}.": "Gösterilen tek kaydı {file} adıyla kaydeder."
+  "Saves the one entry shown as {file}.": "Gösterilen tek kaydı {file} adıyla kaydeder.",
+  "Its subcategories are deleted too: {names}": "Alt kategorileri de silinir: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Önce sezon, sonra bölümler: 1x2;8-15;30-; sezon 1, bölüm 2, 8 ile 15 arası, 30 ve sonrası ile sonraki tüm sezonlar demektir."
 }

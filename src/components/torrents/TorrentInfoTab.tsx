@@ -70,15 +70,15 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const limit = (bytes: number | undefined) => (bytes && bytes > 0 ? `${formatBytes(bytes)}/s` : '∞')
-// qBittorrent's -2 means the global setting, -1 no limit.
+// qBittorrent's -2 means its category's limit or the global one, -1 no limit.
 const shareLimit = (value: number | undefined, format: (n: number) => string) =>
-  value === undefined ? undefined : value === -2 ? t('Global') : value < 0 ? '∞' : format(value)
+  value === undefined ? undefined : value === -2 ? t('Default') : value < 0 ? '∞' : format(value)
 
-// The same limit as the table's Ratio limit column, saying where it comes from when that's the
-// global setting.
+// The same limit as the table's Ratio limit column, saying where it comes from when that's its
+// category or the global setting.
 const ratioLimitText = (torrent: Torrent) => {
   const shown = ratioLimitShown(torrent)
-  return shown && (shown.inherited && shown.text !== t('Global') ? `${shown.text} (${t('Global')})` : shown.text)
+  return shown && (shown.inherited && shown.text !== t('Default') ? `${shown.text} (${t('Default')})` : shown.text)
 }
 
 export function TorrentInfoTab({ torrent: x }: { torrent: Torrent }) {

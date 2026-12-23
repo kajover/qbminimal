@@ -293,6 +293,15 @@ describe('the filter sidebar', () => {
     expect(screen.getByRole('menuitem', { name: 'Stop torrents' })).not.toHaveAttribute('aria-disabled')
   })
 
+  it('says which subcategories are deleted with a category', async () => {
+    api.getCategories.mockResolvedValue({ ...CATEGORIES, 'Linux/Old': { name: 'Linux/Old', savePath: '' } })
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
+    expect(within(await screen.findByRole('dialog')).getByText('Its subcategories are deleted too: Linux/Old')).toBeInTheDocument()
+    api.getCategories.mockResolvedValue(CATEGORIES as never)
+  })
+
   it('gives a view no name another tab has used meanwhile', async () => {
     const mine = { name: 'Mine', filters: { categories: ['Linux'] } }
     localStorage.setItem('qbminimal.filterViews', JSON.stringify([mine]))

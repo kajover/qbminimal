@@ -12,7 +12,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { SearchInput } from '@/components/SearchInput'
 import { useRSSFeeds, useRSSItems } from '@/hooks/useApi'
 import { toast, reportFailure } from '@/hooks/use-toast'
-import { qbitClient } from '@/lib/api'
+import { hasStatus, qbitClient } from '@/lib/api'
 import { useRemembered } from '@/hooks/useRemembered'
 import { FILL_PAGE } from '@/lib/pageScroll'
 import { ArticleList } from './ArticleList'
@@ -70,7 +70,9 @@ export function RSSView() {
       } else toast.error(message)
       void queryClient.invalidateQueries({ queryKey: ['torrents'] })
     } catch (error) {
-      reportFailure(t('Couldn\'t add the torrent'), error)
+      // 5.2 and newer answer only "Conflict" for one it already has.
+      if (hasStatus(error, 409)) toast.error(t('Couldn\'t add the torrent'), { description: t('qBittorrent rejected it. It may already be in your list, or the link may be invalid.') })
+      else reportFailure(t('Couldn\'t add the torrent'), error)
     }
   }
 

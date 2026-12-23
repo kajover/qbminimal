@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "Το qBittorrent δεν επέστρεψε τη λίστα αρχείων",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "Το qBittorrent το απέρριψε. Μπορεί να υπάρχει ήδη στη λίστα σας ή ο σύνδεσμος να μην είναι έγκυρος.",
   "qBittorrent's default": "Προεπιλογή του qBittorrent",
-  "qBittorrent's global limits": "Καθολικά όρια του qBittorrent",
   "{size} of {total} selected": "Επιλέχθηκαν {size} από {total}",
   "Applies to {count} {noun}.": "Ισχύει για {count} {noun}.",
   "Apply": "Εφαρμογή",
@@ -417,7 +416,6 @@
   "Turn on": "Ενεργοποίηση",
   "Upload (KiB/s, 0 = none)": "Αποστολή (KiB/s, 0 = κανένα)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Χρησιμοποιήστε 0 ή μεγαλύτερο, με ακέραια λεπτά. Αφήστε ένα πλαίσιο κενό για να μην υπάρχει όριο.",
-  "Use qBittorrent's global limits": "Χρήση των καθολικών ορίων του qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "Το qBittorrent θα ορίσει τη θέση για {count} {noun} από τις κατηγορίες τους και μπορεί να μετακινήσει τα αρχεία τους.",
   "torrent": "torrent",
   "torrents": "torrents",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Όταν επιτευχθεί ένα όριο",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "Το qBittorrent θα αφαιρέσει αυτό το torrent και θα διαγράψει οριστικά τα αρχεία του χωρίς ερώτηση μόλις επιτευχθεί ένα όριο, ή αμέσως αν έχει ήδη ξεπεραστεί.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "Το qBittorrent θα αφαιρέσει αυτό το torrent χωρίς ερώτηση μόλις επιτευχθεί ένα όριο, ή αμέσως αν έχει ήδη ξεπεραστεί. Τα αρχεία του διατηρούνται.",
-  "qBittorrent's global setting decides": "Αποφασίζει η καθολική ρύθμιση του qBittorrent",
   "Actions for the selection": "Ενέργειες για την επιλογή",
   "Click": "Κλικ",
   "Close the details, then clear the selection": "Κλείσιμο των λεπτομερειών και μετά εκκαθάριση της επιλογής",
@@ -1411,7 +1408,6 @@
   "Copy address": "Αντιγραφή διεύθυνσης",
   "Don't start": "Χωρίς εκκίνηση",
   "Episode filter": "Φίλτρο επεισοδίων",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Μια σεζόν, μετά επεισόδια: 1x2;8-15;30-; σημαίνει σεζόν 1, επεισόδια 2, 8 έως 15 και από το 30 και μετά.",
   "Smart episode filter: skip episodes already added": "Έξυπνο φίλτρο επεισοδίων: παράλειψη επεισοδίων που έχουν ήδη προστεθεί",
   "After a match, ignore new ones for (days, 0 = never)": "Μετά από αντιστοιχία, παράβλεψη νέων για (ημέρες, 0 = ποτέ)",
   "Last match: {date}": "Τελευταία αντιστοιχία: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Η ανάκτηση ροών είναι ανενεργή. Ενεργοποιήστε την: Ρυθμίσεις > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Η αυτόματη λήψη είναι ανενεργή. Ενεργοποιήστε την: Ρυθμίσεις > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Μπορούν να μετακινηθούν μόνο torrents στην ουρά. Η ουρά πρέπει να είναι ενεργή στις Ρυθμίσεις > BitTorrent > Ουρά.",
-  "Saves the one entry shown as {file}.": "Αποθηκεύει τη μία εμφανιζόμενη εγγραφή ως {file}."
+  "Saves the one entry shown as {file}.": "Αποθηκεύει τη μία εμφανιζόμενη εγγραφή ως {file}.",
+  "Its subcategories are deleted too: {names}": "Διαγράφονται και οι υποκατηγορίες της: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Μια σεζόν, μετά επεισόδια: 1x2;8-15;30-; σημαίνει σεζόν 1, επεισόδια 2, 8 έως 15 και από το 30 και μετά, καθώς και όλες οι επόμενες σεζόν."
 }

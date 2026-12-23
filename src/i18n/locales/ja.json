@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent からファイルリストが返されませんでした",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent に拒否されました。すでにリストにあるか、リンクが無効な可能性があります。",
   "qBittorrent's default": "qBittorrent のデフォルト",
-  "qBittorrent's global limits": "qBittorrent のグローバル制限",
   "{size} of {total} selected": "{total} 中 {size} を選択",
   "Applies to {count} {noun}.": "{count} 個の{noun}に適用されます。",
   "Apply": "適用",
@@ -417,7 +416,6 @@
   "Turn on": "オンにする",
   "Upload (KiB/s, 0 = none)": "アップロード (KiB/s、0 = なし)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "0 以上の値を分単位の整数で入力してください。制限しない場合は空欄のままにしてください。",
-  "Use qBittorrent's global limits": "qBittorrent のグローバル制限を使用",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent が {count} 個の{noun}の保存先をカテゴリに基づいて設定し、ファイルを移動する場合があります。",
   "torrent": "トレント",
   "torrents": "トレント",
@@ -504,7 +502,6 @@
   "When a limit is reached": "制限に達したとき",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "制限に達すると、qBittorrent は確認せずにこのトレントを削除し、ファイルも完全に削除します。すでに制限を超えている場合は直ちに削除します。",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "制限に達すると、qBittorrent は確認せずにこのトレントを削除します。すでに制限を超えている場合は直ちに削除します。ファイルは残ります。",
-  "qBittorrent's global setting decides": "qBittorrent のグローバル設定に従う",
   "Actions for the selection": "選択項目の操作",
   "Click": "クリック",
   "Close the details, then clear the selection": "詳細を閉じてから選択を解除",
@@ -1411,7 +1408,6 @@
   "Copy address": "アドレスをコピー",
   "Don't start": "開始しない",
   "Episode filter": "エピソードフィルター",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "シーズン、次にエピソード: 1x2;8-15;30-; はシーズン 1 のエピソード 2、8〜15、30 以降です。",
   "Smart episode filter: skip episodes already added": "スマートエピソードフィルター: 追加済みのエピソードをスキップ",
   "After a match, ignore new ones for (days, 0 = never)": "マッチ後に新しいマッチを無視する期間 (日数、0 = しない)",
   "Last match: {date}": "前回のマッチ: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "フィードの取得はオフです。設定 > RSS でオンにできます。",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "自動ダウンロードはオフです。設定 > RSS でオンにできます。",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "移動できるのはキュー内のトレントのみです。設定 > BitTorrent > キューでキューをオンにしてください。",
-  "Saves the one entry shown as {file}.": "表示中の 1 件の項目を {file} として保存します。"
+  "Saves the one entry shown as {file}.": "表示中の 1 件の項目を {file} として保存します。",
+  "Its subcategories are deleted too: {names}": "サブカテゴリも削除されます: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "シーズン、次にエピソード: 1x2;8-15;30-; はシーズン 1 のエピソード 2、8〜15、30 以降と、それより後のすべてのシーズンです。"
 }

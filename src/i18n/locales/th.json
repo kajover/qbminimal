@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent ไม่ส่งรายการไฟล์กลับมา",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent ปฏิเสธรายการนี้ อาจมีอยู่ในรายการของคุณแล้ว หรือลิงก์ไม่ถูกต้อง",
   "qBittorrent's default": "ค่าเริ่มต้นของ qBittorrent",
-  "qBittorrent's global limits": "ขีดจำกัดรวมของ qBittorrent",
   "{size} of {total} selected": "เลือกแล้ว {size} จาก {total}",
   "Applies to {count} {noun}.": "ใช้กับ {count} {noun}",
   "Apply": "นำไปใช้",
@@ -417,7 +416,6 @@
   "Turn on": "เปิด",
   "Upload (KiB/s, 0 = none)": "อัปโหลด (KiB/s, 0 = ไม่จำกัด)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "ใช้ 0 หรือสูงกว่า เป็นจำนวนนาทีเต็ม เว้นช่องว่างไว้หากไม่ต้องการจำกัด",
-  "Use qBittorrent's global limits": "ใช้ขีดจำกัดรวมของ qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent จะกำหนดตำแหน่งของ {count} {noun} จากหมวดหมู่ของแต่ละรายการ และอาจย้ายไฟล์",
   "torrent": "ทอร์เรนต์",
   "torrents": "ทอร์เรนต์",
@@ -504,7 +502,6 @@
   "When a limit is reached": "เมื่อถึงขีดจำกัด",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent จะลบทอร์เรนต์นี้และลบไฟล์ของมันถาวรโดยไม่ถามเมื่อถึงขีดจำกัด หรือทันทีหากเกินขีดจำกัดไปแล้ว",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent จะลบทอร์เรนต์นี้โดยไม่ถามเมื่อถึงขีดจำกัด หรือทันทีหากเกินขีดจำกัดไปแล้ว ไฟล์ของมันจะถูกเก็บไว้",
-  "qBittorrent's global setting decides": "ใช้ตามการตั้งค่ารวมของ qBittorrent",
   "Actions for the selection": "การดำเนินการกับรายการที่เลือก",
   "Click": "คลิก",
   "Close the details, then clear the selection": "ปิดรายละเอียด แล้วล้างรายการที่เลือก",
@@ -1411,7 +1408,6 @@
   "Copy address": "คัดลอกที่อยู่",
   "Don't start": "ไม่ต้องเริ่ม",
   "Episode filter": "ตัวกรองตอน",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "ซีซัน แล้วตามด้วยตอน: 1x2;8-15;30-; คือซีซัน 1 ตอนที่ 2, 8 ถึง 15 และตั้งแต่ 30 เป็นต้นไป",
   "Smart episode filter: skip episodes already added": "ตัวกรองตอนอัจฉริยะ: ข้ามตอนที่เพิ่มไปแล้ว",
   "After a match, ignore new ones for (days, 0 = never)": "หลังจับคู่ได้ ให้ละเว้นรายการใหม่เป็นเวลา (วัน, 0 = ไม่ละเว้น)",
   "Last match: {date}": "จับคู่ล่าสุด: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "การดึงฟีดปิดอยู่ เปิดได้ที่ ตั้งค่า > RSS",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "การดาวน์โหลดอัตโนมัติปิดอยู่ เปิดได้ที่ ตั้งค่า > RSS",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ย้ายได้เฉพาะทอร์เรนต์ที่อยู่ในคิว ต้องเปิดการจัดคิวใน การตั้งค่า > บิตทอร์เรนต์ > การจัดคิว",
-  "Saves the one entry shown as {file}.": "บันทึกรายการเดียวที่แสดงเป็น {file}"
+  "Saves the one entry shown as {file}.": "บันทึกรายการเดียวที่แสดงเป็น {file}",
+  "Its subcategories are deleted too: {names}": "หมวดหมู่ย่อยจะถูกลบด้วย: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "ซีซัน แล้วตามด้วยตอน: 1x2;8-15;30-; คือซีซัน 1 ตอนที่ 2, 8 ถึง 15 และตั้งแต่ 30 เป็นต้นไป รวมถึงซีซันถัดไปทั้งหมด"
 }

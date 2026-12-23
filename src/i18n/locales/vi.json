@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent không trả về danh sách tệp",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent đã từ chối. Có thể nó đã có trong danh sách của bạn, hoặc liên kết không hợp lệ.",
   "qBittorrent's default": "Mặc định của qBittorrent",
-  "qBittorrent's global limits": "Giới hạn chung của qBittorrent",
   "{size} of {total} selected": "Đã chọn {size}/{total}",
   "Applies to {count} {noun}.": "Áp dụng cho {count} {noun}.",
   "Apply": "Áp dụng",
@@ -417,7 +416,6 @@
   "Turn on": "Bật",
   "Upload (KiB/s, 0 = none)": "Tải lên (KiB/s, 0 = không giới hạn)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Dùng 0 trở lên, với số phút nguyên. Để trống ô nào nếu không muốn giới hạn.",
-  "Use qBittorrent's global limits": "Dùng giới hạn chung của qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent sẽ đặt vị trí của {count} {noun} theo danh mục của chúng, và có thể di chuyển tệp của chúng.",
   "torrent": "torrent",
   "torrents": "torrent",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Khi đạt giới hạn",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent sẽ gỡ torrent này và xóa vĩnh viễn tệp của nó mà không hỏi khi đạt giới hạn, hoặc ngay lập tức nếu đã vượt quá.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent sẽ gỡ torrent này mà không hỏi khi đạt giới hạn, hoặc ngay lập tức nếu đã vượt quá. Tệp của nó được giữ lại.",
-  "qBittorrent's global setting decides": "Cài đặt chung của qBittorrent quyết định",
   "Actions for the selection": "Thao tác cho mục đã chọn",
   "Click": "Nhấp",
   "Close the details, then clear the selection": "Đóng chi tiết, rồi bỏ chọn",
@@ -1411,7 +1408,6 @@
   "Copy address": "Sao chép địa chỉ",
   "Don't start": "Không chạy",
   "Episode filter": "Bộ lọc tập",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Một mùa, rồi các tập: 1x2;8-15;30-; là mùa 1, tập 2, từ 8 đến 15, và từ 30 trở đi.",
   "Smart episode filter: skip episodes already added": "Bộ lọc tập thông minh: bỏ qua các tập đã thêm",
   "After a match, ignore new ones for (days, 0 = never)": "Sau khi khớp, bỏ qua các kết quả mới trong (ngày, 0 = không bao giờ)",
   "Last match: {date}": "Khớp gần nhất: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Việc lấy nguồn cấp đang tắt. Bật trong Cài đặt > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Tự động tải xuống đang tắt. Bật trong Cài đặt > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Chỉ torrent trong hàng đợi mới có thể di chuyển. Phải bật hàng đợi trong Cài đặt > BitTorrent > Hàng đợi.",
-  "Saves the one entry shown as {file}.": "Lưu một mục đang hiển thị thành {file}."
+  "Saves the one entry shown as {file}.": "Lưu một mục đang hiển thị thành {file}.",
+  "Its subcategories are deleted too: {names}": "Các danh mục con của nó cũng bị xóa: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Một mùa, rồi các tập: 1x2;8-15;30-; là mùa 1, tập 2, từ 8 đến 15, và từ 30 trở đi, cùng tất cả các mùa sau."
 }

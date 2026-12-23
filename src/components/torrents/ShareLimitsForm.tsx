@@ -76,7 +76,7 @@ export function ShareLimitDetails({ idPrefix, form, onChange, supportsAction, wa
 }) {
   const warning = warnings[form.action]
   // A blank box that follows qBittorrent's global value says so.
-  const blank = (box: LimitBox) => (form.inherited?.includes(box) ? t('Global') : t('No limit'))
+  const blank = (box: LimitBox) => (form.inherited?.includes(box) ? t('Default') : t('No limit'))
   const field = roomy ? 'h-9 text-sm' : 'h-7 text-xs'
   return (
     <>
@@ -104,7 +104,7 @@ export function ShareLimitDetails({ idPrefix, form, onChange, supportsAction, wa
             onChange={(e) => onChange({ ...form, action: e.target.value })}
             className={cn(selectClass, roomy && field)}
           >
-            <option value="Default">{t('Use qBittorrent\'s global setting')}</option>
+            <option value="Default">{t('qBittorrent\'s default')}</option>
             <option value="Stop">{t('Stop the torrent')}</option>
             <option value="EnableSuperSeeding">{t('Switch to super seeding')}</option>
             <option value="Remove">{t('Remove the torrent, keep its files')}</option>
@@ -122,7 +122,7 @@ export function ShareLimitDetails({ idPrefix, form, onChange, supportsAction, wa
             onChange={(e) => onChange({ ...form, limitsMode: e.target.value })}
             className={cn(selectClass, roomy && field)}
           >
-            <option value="Default">{t('qBittorrent\'s global setting decides')}</option>
+            <option value="Default">{t('qBittorrent\'s default')}</option>
             <option value="MatchAny">{t('Any one limit is reached')}</option>
             <option value="MatchAll">{t('Every set limit is reached')}</option>
           </select>
@@ -134,11 +134,12 @@ export function ShareLimitDetails({ idPrefix, form, onChange, supportsAction, wa
   )
 }
 
-// The choices for seeding limits, for a drop-down.
+// The choices for seeding limits, for a drop-down. The default is the category's limits, if it has
+// any, and else the global ones.
 export function ShareModeOptions() {
   return (
     <>
-      <option value="global">{t('Use qBittorrent\'s global limits')}</option>
+      <option value="global">{t('qBittorrent\'s default')}</option>
       <option value="none">{t('No limit')}</option>
       <option value="custom">{t('Custom limits')}</option>
     </>

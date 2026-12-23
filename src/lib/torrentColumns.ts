@@ -219,7 +219,7 @@ export function ratioLimitShown(torrent: Torrent): { text: string; inherited: bo
   const inherited = torrent.ratio_limit === -2
   const value = effectiveRatioLimit(torrent)
   // Old qBittorrent versions send only "global", not the limit it comes to.
-  if (value === undefined) return inherited ? { text: t('Global'), inherited } : null
+  if (value === undefined) return inherited ? { text: t('Default'), inherited } : null
   return { text: value < 0 ? '∞' : value.toFixed(2), inherited }
 }
 

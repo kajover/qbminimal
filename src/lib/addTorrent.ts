@@ -1,3 +1,4 @@
+import type { TorrentCategory } from '@/types'
 import { fromKiB } from './format'
 import { NO_LIMIT, parseShareLimits, type ShareLimitForm } from './shareLimits'
 import { parseTags } from './torrentFilters'
@@ -61,8 +62,25 @@ const isAbsolutePath = (path: string) => /^([/\\]|[A-Za-z]:)/.test(path)
 // told, as for a subcategory without a path of its own, which depends on the ones above it.
 export function defaultSavePath(prefs: Record<string, unknown> | undefined, category: string, categoryPath: string | undefined, autoTMM: TriState): string {
   const base = typeof prefs?.save_path === 'string' ? prefs.save_path : ''
-  const automatic = autoTMM ? autoTMM === 'true' : prefs?.auto_tmm_enabled === true
-  if (!category || !(automatic || prefs?.use_category_paths_in_manual_mode === true)) return base
+  return category && categoryPathsCount(prefs, autoTMM) ? inCategoryFolder(base, category, categoryPath) : base
+}
+
+// The same for its incomplete files, once they're to be kept apart. A category may keep its own in the
+// save path, which doesn't count here.
+export function defaultDownloadPath(prefs: Record<string, unknown> | undefined, category: string, options: TorrentCategory | undefined, autoTMM: TriState): string {
+  const base = typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''
+  const own = options?.download_path ?? options?.downloadPath
+  if (!category || !categoryPathsCount(prefs, autoTMM) || own === false) return base
+  if (typeof own === 'string') return inCategoryFolder(base, category, own)
+  // Follows the category above it, or qBittorrent's own setting.
+  if (category.includes('/')) return ''
+  return prefs?.temp_path_enabled === true ? inCategoryFolder(base, category, '') : base
+}
+
+const categoryPathsCount = (prefs: Record<string, unknown> | undefined, autoTMM: TriState) =>
+  (autoTMM ? autoTMM === 'true' : prefs?.auto_tmm_enabled === true) || prefs?.use_category_paths_in_manual_mode === true
+
+function inCategoryFolder(base: string, category: string, categoryPath: string | undefined): string {
   if (categoryPath && isAbsolutePath(categoryPath)) return categoryPath
   if (!base || (!categoryPath && category.includes('/'))) return ''
   const separator = base.includes('\\') ? '\\' : '/'

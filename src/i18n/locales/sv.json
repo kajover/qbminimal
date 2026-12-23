@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent returnerade inte fillistan",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent avvisade den. Den kan redan finnas i din lista, eller så är länken ogiltig.",
   "qBittorrent's default": "qBittorrents standard",
-  "qBittorrent's global limits": "qBittorrents globala gränser",
   "{size} of {total} selected": "{size} av {total} markerade",
   "Applies to {count} {noun}.": "Gäller {count} {noun}.",
   "Apply": "Tillämpa",
@@ -417,7 +416,6 @@
   "Turn on": "Slå på",
   "Upload (KiB/s, 0 = none)": "Uppladdning (KiB/s, 0 = ingen)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Använd 0 eller högre, med hela minuter. Lämna en ruta tom för ingen gräns.",
-  "Use qBittorrent's global limits": "Använd qBittorrents globala gränser",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent anger platsen för {count} {noun} utifrån deras kategorier och kan flytta deras filer.",
   "torrent": "torrent",
   "torrents": "torrenter",
@@ -504,7 +502,6 @@
   "When a limit is reached": "När en gräns nås",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent tar bort torrenten och raderar dess filer permanent utan att fråga när en gräns nås, eller direkt om den redan har passerat en.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent tar bort torrenten utan att fråga när en gräns nås, eller direkt om den redan har passerat en. Filerna behålls.",
-  "qBittorrent's global setting decides": "qBittorrents globala inställning avgör",
   "Actions for the selection": "Åtgärder för markeringen",
   "Click": "Klicka",
   "Close the details, then clear the selection": "Stäng detaljerna och rensa sedan markeringen",
@@ -1411,7 +1408,6 @@
   "Copy address": "Kopiera adress",
   "Don't start": "Starta inte",
   "Episode filter": "Avsnittsfilter",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "En säsong, sedan avsnitt: 1x2;8-15;30-; är säsong 1, avsnitt 2, 8 till 15 och 30 och framåt.",
   "Smart episode filter: skip episodes already added": "Smart avsnittsfilter: hoppa över avsnitt som redan lagts till",
   "After a match, ignore new ones for (days, 0 = never)": "Efter en matchning, ignorera nya i (dagar, 0 = aldrig)",
   "Last match: {date}": "Senaste matchning: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Hämtning av flöden är av. Slå på det i Inställningar > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatisk hämtning är av. Slå på det i Inställningar > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Bara köade torrenter kan flyttas. Köhantering måste vara på i Inställningar > BitTorrent > Köhantering.",
-  "Saves the one entry shown as {file}.": "Sparar den enda visade posten som {file}."
+  "Saves the one entry shown as {file}.": "Sparar den enda visade posten som {file}.",
+  "Its subcategories are deleted too: {names}": "Dess underkategorier tas också bort: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "En säsong, sedan avsnitt: 1x2;8-15;30-; är säsong 1, avsnitt 2, 8 till 15 och 30 och framåt, plus alla senare säsonger."
 }

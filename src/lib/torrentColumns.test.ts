@@ -109,7 +109,7 @@ describe('sorting', () => {
     expect(ratioLimitShown(t({ ratio_limit: -2, max_ratio: 1.5 }))).toEqual({ text: '1.50', inherited: true })
     expect(ratioLimitShown(t({ ratio_limit: 2, max_ratio: 2 }))).toEqual({ text: '2.00', inherited: false })
     expect(ratioLimitShown(t({ ratio_limit: -1, max_ratio: -1 }))).toEqual({ text: '∞', inherited: false })
-    expect(ratioLimitShown(t({ ratio_limit: -2 }))).toEqual({ text: 'Global', inherited: true })
+    expect(ratioLimitShown(t({ ratio_limit: -2 }))).toEqual({ text: 'Default', inherited: true })
     expect(ratioLimitShown(t({ ratio_limit: -3 }))).toBeNull()
   })
 

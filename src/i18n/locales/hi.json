@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent ने फ़ाइल सूची नहीं दी",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent ने इसे अस्वीकार कर दिया। हो सकता है यह पहले से आपकी सूची में हो, या लिंक अमान्य हो।",
   "qBittorrent's default": "qBittorrent का डिफ़ॉल्ट",
-  "qBittorrent's global limits": "qBittorrent की ग्लोबल सीमाएँ",
   "{size} of {total} selected": "{total} में से {size} चुने गए",
   "Applies to {count} {noun}.": "{count} {noun} पर लागू होता है।",
   "Apply": "लागू करें",
@@ -417,7 +416,6 @@
   "Turn on": "चालू करें",
   "Upload (KiB/s, 0 = none)": "अपलोड (KiB/s, 0 = कोई नहीं)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "0 या उससे ज़्यादा, पूरे मिनट में दर्ज करें। कोई सीमा न रखने के लिए बॉक्स खाली छोड़ें।",
-  "Use qBittorrent's global limits": "qBittorrent की ग्लोबल सीमाएँ इस्तेमाल करें",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent {count} {noun} की जगह उनकी श्रेणियों के अनुसार तय करेगा, और उनकी फ़ाइलें ले जा सकता है।",
   "torrent": "टोरेंट",
   "torrents": "टोरेंट",
@@ -504,7 +502,6 @@
   "When a limit is reached": "सीमा पूरी होने पर",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "सीमा पूरी होते ही qBittorrent बिना पूछे यह टोरेंट हटा देगा और इसकी फ़ाइलें हमेशा के लिए डिलीट कर देगा, या अगर कोई सीमा पहले ही पार हो चुकी है तो तुरंत।",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "सीमा पूरी होते ही qBittorrent बिना पूछे यह टोरेंट हटा देगा, या अगर कोई सीमा पहले ही पार हो चुकी है तो तुरंत। इसकी फ़ाइलें रखी जाएँगी।",
-  "qBittorrent's global setting decides": "qBittorrent की ग्लोबल सेटिंग से तय होता है",
   "Actions for the selection": "चुने गए आइटम के लिए कार्रवाइयाँ",
   "Click": "क्लिक",
   "Close the details, then clear the selection": "विवरण बंद करें, फिर चयन हटाएँ",
@@ -1411,7 +1408,6 @@
   "Copy address": "पता कॉपी करें",
   "Don't start": "शुरू न करें",
   "Episode filter": "एपिसोड फ़िल्टर",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "पहले सीज़न, फिर एपिसोड: 1x2;8-15;30-; का अर्थ है सीज़न 1, एपिसोड 2, 8 से 15, और 30 से आगे।",
   "Smart episode filter: skip episodes already added": "स्मार्ट एपिसोड फ़िल्टर: पहले से जोड़े गए एपिसोड छोड़ें",
   "After a match, ignore new ones for (days, 0 = never)": "मिलान के बाद, नए मिलान इतने समय तक अनदेखा करें (दिन, 0 = कभी नहीं)",
   "Last match: {date}": "अंतिम मिलान: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "फ़ीड लाना बंद है। इसे सेटिंग > RSS में चालू करें।",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "स्वतः डाउनलोड बंद है। इसे सेटिंग > RSS में चालू करें।",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "केवल कतार वाले टोरेंट ही खिसकाए जा सकते हैं। सेटिंग्स > बिटटॉरेंट > कतार में कतार चालू होनी चाहिए।",
-  "Saves the one entry shown as {file}.": "दिखाई गई एक प्रविष्टि को {file} के रूप में सहेजता है।"
+  "Saves the one entry shown as {file}.": "दिखाई गई एक प्रविष्टि को {file} के रूप में सहेजता है।",
+  "Its subcategories are deleted too: {names}": "इसकी उपश्रेणियाँ भी हटा दी जाती हैं: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "पहले सीज़न, फिर एपिसोड: 1x2;8-15;30-; का अर्थ है सीज़न 1, एपिसोड 2, 8 से 15, और 30 से आगे, साथ ही बाद के सभी सीज़न।"
 }

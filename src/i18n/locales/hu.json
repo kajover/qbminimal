@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "A qBittorrent nem adta vissza a fájllistát",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "A qBittorrent elutasította. Lehet, hogy már szerepel a listádban, vagy érvénytelen a link.",
   "qBittorrent's default": "A qBittorrent alapértelmezése",
-  "qBittorrent's global limits": "A qBittorrent globális korlátai",
   "{size} of {total} selected": "{size} kijelölve ennyiből: {total}",
   "Applies to {count} {noun}.": "Érvényes erre: {count} {noun}.",
   "Apply": "Alkalmaz",
@@ -417,7 +416,6 @@
   "Turn on": "Bekapcsolás",
   "Upload (KiB/s, 0 = none)": "Feltöltés (KiB/s, 0 = nincs)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Használj 0-t vagy nagyobb értéket, egész percekkel. Hagyd üresen a mezőt, ha nincs korlát.",
-  "Use qBittorrent's global limits": "A qBittorrent globális korlátainak használata",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "A qBittorrent a kategóriák alapján állítja be {count} {noun} helyét, és áthelyezheti a fájljaikat.",
   "torrent": "torrent",
   "torrents": "torrent",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Korlát elérésekor",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "A qBittorrent kérdés nélkül eltávolítja ezt a torrentet, és véglegesen törli a fájljait, amint elér egy korlátot, vagy azonnal, ha már túllépett egyet.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "A qBittorrent kérdés nélkül eltávolítja ezt a torrentet, amint elér egy korlátot, vagy azonnal, ha már túllépett egyet. A fájlok megmaradnak.",
-  "qBittorrent's global setting decides": "A qBittorrent globális beállítása dönt",
   "Actions for the selection": "Műveletek a kijelöléssel",
   "Click": "Kattintás",
   "Close the details, then clear the selection": "Részletek bezárása, majd a kijelölés megszüntetése",
@@ -1411,7 +1408,6 @@
   "Copy address": "Cím másolása",
   "Don't start": "Ne induljon el",
   "Episode filter": "Epizódszűrő",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Egy évad, majd epizódok: 1x2;8-15;30-; jelentése: 1. évad, a 2., a 8-tól 15-ig és a 30-tól kezdődő epizódok.",
   "Smart episode filter: skip episodes already added": "Intelligens epizódszűrő: a már hozzáadott epizódok kihagyása",
   "After a match, ignore new ones for (days, 0 = never)": "Egyezés után az újak figyelmen kívül hagyása ennyi ideig (nap, 0 = soha)",
   "Last match: {date}": "Utolsó egyezés: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "A csatornák lekérése ki van kapcsolva. Bekapcsolás: Beállítások > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Az automatikus letöltés ki van kapcsolva. Bekapcsolás: Beállítások > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Csak a sorban álló torrentek helyezhetők át. A sorbaállításnak be kell lennie kapcsolva a Beállítások > BitTorrent > Sorbaállítás részben.",
-  "Saves the one entry shown as {file}.": "Menti az egyetlen megjelenített bejegyzést {file} néven."
+  "Saves the one entry shown as {file}.": "Menti az egyetlen megjelenített bejegyzést {file} néven.",
+  "Its subcategories are deleted too: {names}": "Az alkategóriái is törlődnek: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Egy évad, majd epizódok: 1x2;8-15;30-; jelentése: 1. évad, a 2., a 8-tól 15-ig és a 30-tól kezdődő epizódok, valamint minden későbbi évad."
 }

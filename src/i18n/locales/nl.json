@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent gaf geen bestandslijst terug",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent heeft hem geweigerd. Misschien staat hij al in je lijst, of de link is ongeldig.",
   "qBittorrent's default": "Standaard van qBittorrent",
-  "qBittorrent's global limits": "Algemene limieten van qBittorrent",
   "{size} of {total} selected": "{size} van {total} geselecteerd",
   "Applies to {count} {noun}.": "Geldt voor {count} {noun}.",
   "Apply": "Toepassen",
@@ -417,7 +416,6 @@
   "Turn on": "Inschakelen",
   "Upload (KiB/s, 0 = none)": "Upload (KiB/s, 0 = geen)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Gebruik 0 of hoger, in hele minuten. Laat een veld leeg voor geen limiet.",
-  "Use qBittorrent's global limits": "Algemene limieten van qBittorrent gebruiken",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent stelt de locatie van {count} {noun} in op basis van hun categorieën en verplaatst mogelijk hun bestanden.",
   "torrent": "torrent",
   "torrents": "torrents",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Als een limiet is bereikt",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent verwijdert deze torrent en wist de bestanden definitief zonder te vragen zodra een limiet is bereikt, of meteen als er al een is overschreden.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent verwijdert deze torrent zonder te vragen zodra een limiet is bereikt, of meteen als er al een is overschreden. De bestanden blijven bewaard.",
-  "qBittorrent's global setting decides": "De algemene instelling van qBittorrent beslist",
   "Actions for the selection": "Acties voor de selectie",
   "Click": "Klik",
   "Close the details, then clear the selection": "Details sluiten, daarna de selectie wissen",
@@ -1411,7 +1408,6 @@
   "Copy address": "Adres kopiëren",
   "Don't start": "Niet starten",
   "Episode filter": "Afleveringsfilter",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Een seizoen, dan afleveringen: 1x2;8-15;30-; is seizoen 1, afleveringen 2, 8 tot en met 15, en vanaf 30.",
   "Smart episode filter: skip episodes already added": "Slimme afleveringsfilter: al toegevoegde afleveringen overslaan",
   "After a match, ignore new ones for (days, 0 = never)": "Na een overeenkomst nieuwe negeren gedurende (dagen, 0 = nooit)",
   "Last match: {date}": "Laatste overeenkomst: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Feeds ophalen staat uit. Zet het aan in Instellingen > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatisch downloaden staat uit. Zet het aan in Instellingen > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Alleen torrents in de wachtrij kunnen worden verplaatst. De wachtrij moet aan staan in Instellingen > BitTorrent > Wachtrij.",
-  "Saves the one entry shown as {file}.": "Slaat de ene getoonde regel op als {file}."
+  "Saves the one entry shown as {file}.": "Slaat de ene getoonde regel op als {file}.",
+  "Its subcategories are deleted too: {names}": "De subcategorieën worden ook verwijderd: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Een seizoen, dan afleveringen: 1x2;8-15;30-; is seizoen 1, afleveringen 2, 8 tot en met 15, en vanaf 30, plus alle latere seizoenen."
 }

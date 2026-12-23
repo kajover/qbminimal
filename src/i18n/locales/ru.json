@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent не вернул список файлов",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent отклонил его. Возможно, он уже есть в вашем списке или ссылка недействительна.",
   "qBittorrent's default": "По умолчанию в qBittorrent",
-  "qBittorrent's global limits": "Общие ограничения qBittorrent",
   "{size} of {total} selected": "Выбрано {size} из {total}",
   "Applies to {count} {noun}.": "Применяется для {count} {noun}.",
   "Apply": "Применить",
@@ -417,7 +416,6 @@
   "Turn on": "Включить",
   "Upload (KiB/s, 0 = none)": "Отдача (KiB/s, 0 = нет)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Используйте 0 или больше, минуты — целым числом. Оставьте поле пустым, чтобы не ограничивать.",
-  "Use qBittorrent's global limits": "Использовать общие ограничения qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent задаст расположение {count} {noun} по их категориям и может переместить их файлы.",
   "torrent": "торрента",
   "torrents": "торрентов",
@@ -504,7 +502,6 @@
   "When a limit is reached": "При достижении ограничения",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent без подтверждения удалит этот торрент и навсегда удалит его файлы, как только будет достигнуто ограничение, или сразу, если оно уже превышено.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent без подтверждения удалит этот торрент, как только будет достигнуто ограничение, или сразу, если оно уже превышено. Его файлы сохранятся.",
-  "qBittorrent's global setting decides": "Решает общая настройка qBittorrent",
   "Actions for the selection": "Действия с выбранным",
   "Click": "Щелчок",
   "Close the details, then clear the selection": "Закрыть сведения, затем снять выбор",
@@ -1411,7 +1408,6 @@
   "Copy address": "Копировать адрес",
   "Don't start": "Не запускать",
   "Episode filter": "Фильтр эпизодов",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Сезон, затем эпизоды: 1x2;8-15;30-; — это сезон 1, эпизоды 2, с 8 по 15 и с 30 далее.",
   "Smart episode filter: skip episodes already added": "Умный фильтр эпизодов: пропускать уже добавленные эпизоды",
   "After a match, ignore new ones for (days, 0 = never)": "После совпадения пропускать новые (дней, 0 = никогда)",
   "Last match: {date}": "Последнее совпадение: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Получение лент выключено. Включите его: Настройки > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматическая загрузка выключена. Включите её: Настройки > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Перемещать можно только торренты в очереди. Очерёдность должна быть включена в Настройки > БитТоррент > Очерёдность.",
-  "Saves the one entry shown as {file}.": "Сохраняет единственную показанную запись как {file}."
+  "Saves the one entry shown as {file}.": "Сохраняет единственную показанную запись как {file}.",
+  "Its subcategories are deleted too: {names}": "Её подкатегории тоже удаляются: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, затем эпизоды: 1x2;8-15;30-; — это сезон 1, эпизоды 2, с 8 по 15 и с 30 далее, а также все последующие сезоны."
 }

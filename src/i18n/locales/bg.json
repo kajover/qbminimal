@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent не върна списъка с файлове",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent го отхвърли. Може вече да е в списъка ви или връзката да е невалидна.",
   "qBittorrent's default": "По подразбиране в qBittorrent",
-  "qBittorrent's global limits": "Глобалните ограничения на qBittorrent",
   "{size} of {total} selected": "Избрани: {size} от {total}",
   "Applies to {count} {noun}.": "Прилага се за {count} {noun}.",
   "Apply": "Прилагане",
@@ -417,7 +416,6 @@
   "Turn on": "Включване",
   "Upload (KiB/s, 0 = none)": "Качване (KiB/s, 0 = без)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Използвайте 0 или по-голямо число, с цели минути. Оставете полето празно за без ограничение.",
-  "Use qBittorrent's global limits": "Използване на глобалните ограничения на qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent ще зададе местоположението на {count} {noun} според категориите им и може да премести файловете им.",
   "torrent": "торент",
   "torrents": "торента",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Когато се достигне ограничение",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent ще премахне този торент и ще изтрие файловете му завинаги без питане, щом се достигне ограничение, или веднага, ако вече е надхвърлено.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent ще премахне този торент без питане, щом се достигне ограничение, или веднага, ако вече е надхвърлено. Файловете му се запазват.",
-  "qBittorrent's global setting decides": "Решава глобалната настройка на qBittorrent",
   "Actions for the selection": "Действия за избраното",
   "Click": "Щракване",
   "Close the details, then clear the selection": "Затваряне на подробностите, после изчистване на избора",
@@ -1411,7 +1408,6 @@
   "Copy address": "Копиране на адреса",
   "Don't start": "Без стартиране",
   "Episode filter": "Филтър за епизоди",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Сезон, после епизоди: 1x2;8-15;30-; е сезон 1, епизоди 2, от 8 до 15 и от 30 нататък.",
   "Smart episode filter: skip episodes already added": "Интелигентен филтър за епизоди: пропускане на вече добавените епизоди",
   "After a match, ignore new ones for (days, 0 = never)": "След съвпадение новите се игнорират за (дни, 0 = никога)",
   "Last match: {date}": "Последно съвпадение: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Извличането на канали е изключено. Включете го в Настройки > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматичното сваляне е изключено. Включете го в Настройки > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Могат да се местят само торенти на опашка. Опашката трябва да е включена в Настройки > BitTorrent > Опашка.",
-  "Saves the one entry shown as {file}.": "Записва единствения показан запис като {file}."
+  "Saves the one entry shown as {file}.": "Записва единствения показан запис като {file}.",
+  "Its subcategories are deleted too: {names}": "Подкатегориите ѝ също се изтриват: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Сезон, после епизоди: 1x2;8-15;30-; е сезон 1, епизоди 2, от 8 до 15 и от 30 нататък, плюс всички следващи сезони."
 }

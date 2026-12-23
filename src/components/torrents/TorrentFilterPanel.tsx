@@ -211,6 +211,8 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
 
   const deleting = prompt?.kind === 'deleteCategory' || prompt?.kind === 'deleteTag' || prompt?.kind === 'deleteView'
     || prompt?.kind === 'deleteUnusedCategories' || prompt?.kind === 'deleteUnusedTags' || prompt?.kind === 'removeTracker'
+  // qBittorrent deletes them with it, along with their folders and limits.
+  const subcategories = prompt?.kind === 'deleteCategory' ? taken.categories.filter(name => name.startsWith(`${prompt.name}/`)) : []
   const creating = prompt?.kind === 'newCategory' || prompt?.kind === 'newTags'
   const category = prompt?.kind === 'newCategory' || prompt?.kind === 'editCategory'
   const title = !prompt ? '' : prompt.kind === 'newCategory' ? (prompt.parent ? t('New subcategory') : t('New category')) : prompt.kind === 'editCategory' ? t('Edit category')
@@ -238,6 +240,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
                 : prompt?.kind === 'removeTracker' ? t('Torrents with this tracker: {count}', { count: prompt.count })
                 : title}
             </DialogDescription>
+            {subcategories.length > 0 && <p className="text-sm break-words text-muted-foreground">{t('Its subcategories are deleted too: {names}', { names: subcategories.join(', ') })}</p>}
           </DialogHeader>
           {!deleting && (
             <div className="grid gap-1.5">

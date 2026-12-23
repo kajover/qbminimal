@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent tidak mengembalikan daftar berkas",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent menolaknya. Mungkin sudah ada di daftar Anda, atau tautannya tidak valid.",
   "qBittorrent's default": "Bawaan qBittorrent",
-  "qBittorrent's global limits": "Batas global qBittorrent",
   "{size} of {total} selected": "{size} dari {total} dipilih",
   "Applies to {count} {noun}.": "Berlaku untuk {count} {noun}.",
   "Apply": "Terapkan",
@@ -417,7 +416,6 @@
   "Turn on": "Aktifkan",
   "Upload (KiB/s, 0 = none)": "Unggah (KiB/s, 0 = tanpa batas)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "Gunakan 0 atau lebih, dengan menit bulat. Biarkan kotak kosong untuk tanpa batas.",
-  "Use qBittorrent's global limits": "Gunakan batas global qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent akan menyetel lokasi {count} {noun} dari kategorinya, dan mungkin memindahkan berkasnya.",
   "torrent": "torrent",
   "torrents": "torrent",
@@ -504,7 +502,6 @@
   "When a limit is reached": "Saat batas tercapai",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent akan menghapus torrent ini dan menghapus permanen berkasnya tanpa bertanya begitu batas tercapai, atau langsung jika sudah melewatinya.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent akan menghapus torrent ini tanpa bertanya begitu batas tercapai, atau langsung jika sudah melewatinya. Berkasnya dipertahankan.",
-  "qBittorrent's global setting decides": "Pengaturan global qBittorrent yang menentukan",
   "Actions for the selection": "Tindakan untuk pilihan",
   "Click": "Klik",
   "Close the details, then clear the selection": "Tutup detail, lalu bersihkan pilihan",
@@ -1411,7 +1408,6 @@
   "Copy address": "Salin alamat",
   "Don't start": "Jangan mulai",
   "Episode filter": "Filter episode",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "Musim, lalu episode: 1x2;8-15;30-; berarti musim 1, episode 2, 8 sampai 15, dan 30 seterusnya.",
   "Smart episode filter: skip episodes already added": "Filter episode pintar: lewati episode yang sudah ditambahkan",
   "After a match, ignore new ones for (days, 0 = never)": "Setelah cocok, abaikan yang baru selama (hari, 0 = tidak pernah)",
   "Last match: {date}": "Cocok terakhir: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "Pengambilan feed nonaktif. Aktifkan di Pengaturan > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "Pengunduhan otomatis nonaktif. Aktifkan di Pengaturan > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Hanya torrent dalam antrean yang dapat dipindahkan. Antrean harus aktif di Pengaturan > BitTorrent > Antrean.",
-  "Saves the one entry shown as {file}.": "Menyimpan satu entri yang ditampilkan sebagai {file}."
+  "Saves the one entry shown as {file}.": "Menyimpan satu entri yang ditampilkan sebagai {file}.",
+  "Its subcategories are deleted too: {names}": "Subkategorinya juga dihapus: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "Musim, lalu episode: 1x2;8-15;30-; berarti musim 1, episode 2, 8 sampai 15, dan 30 seterusnya, ditambah semua musim berikutnya."
 }

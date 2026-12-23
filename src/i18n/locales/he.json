@@ -393,7 +393,6 @@
   "qBittorrent didn't return the file list": "qBittorrent לא החזיר את רשימת הקבצים",
   "qBittorrent rejected it. It may already be in your list, or the link may be invalid.": "qBittorrent דחה אותו. ייתכן שהוא כבר ברשימה שלך, או שהקישור אינו תקין.",
   "qBittorrent's default": "ברירת המחדל של qBittorrent",
-  "qBittorrent's global limits": "המגבלות הכלליות של qBittorrent",
   "{size} of {total} selected": "{size} מתוך {total} נבחרו",
   "Applies to {count} {noun}.": "חל על {count} {noun}.",
   "Apply": "החל",
@@ -417,7 +416,6 @@
   "Turn on": "הפעלה",
   "Upload (KiB/s, 0 = none)": "העלאה (KiB/s, 0 = ללא)",
   "Use 0 or higher, with whole minutes. Leave a box blank for no limit.": "השתמש ב-0 או יותר, בדקות שלמות. השאר שדה ריק כדי לא להגביל.",
-  "Use qBittorrent's global limits": "שימוש במגבלות הכלליות של qBittorrent",
   "qBittorrent will set the location of {count} {noun} from their categories, and may move their files.": "qBittorrent יקבע את המיקום של {count} {noun} לפי הקטגוריות שלהם, ועשוי להעביר את הקבצים שלהם.",
   "torrent": "טורנט",
   "torrents": "טורנטים",
@@ -504,7 +502,6 @@
   "When a limit is reached": "כאשר מושגת מגבלה",
   "qBittorrent will remove this torrent and permanently delete its files without asking once a limit is reached, or right away if it's already past one.": "qBittorrent יסיר את הטורנט הזה וימחק את הקבצים שלו לצמיתות ללא שאלה כאשר תושג מגבלה, או מיד אם כבר עברת אחת.",
   "qBittorrent will remove this torrent without asking once a limit is reached, or right away if it's already past one. Its files are kept.": "qBittorrent יסיר את הטורנט הזה ללא שאלה כאשר תושג מגבלה, או מיד אם כבר עברת אחת. הקבצים שלו יישמרו.",
-  "qBittorrent's global setting decides": "ההגדרה הכללית של qBittorrent קובעת",
   "Actions for the selection": "פעולות עבור הבחירה",
   "Click": "לחיצה",
   "Close the details, then clear the selection": "סגירת הפרטים, ולאחר מכן ניקוי הבחירה",
@@ -1411,7 +1408,6 @@
   "Copy address": "העתקת כתובת",
   "Don't start": "אל תתחיל",
   "Episode filter": "מסנן פרקים",
-  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on.": "עונה ואז פרקים: 1x2;8-15;30-; פירושו עונה 1, פרקים 2, 8 עד 15, ו-30 והלאה.",
   "Smart episode filter: skip episodes already added": "מסנן פרקים חכם: דלג על פרקים שכבר נוספו",
   "After a match, ignore new ones for (days, 0 = never)": "אחרי התאמה, התעלם מהתאמות חדשות למשך (ימים, 0 = אף פעם)",
   "Last match: {date}": "התאמה אחרונה: {date}",
@@ -1565,5 +1561,7 @@
   "Fetching feeds is off. Turn it on in Settings > RSS.": "משיכת ההזנות כבויה. ניתן להפעיל אותה ב: הגדרות > RSS.",
   "Automatic downloading is off. Turn it on in Settings > RSS.": "ההורדה האוטומטית כבויה. ניתן להפעיל אותה ב: הגדרות > RSS.",
   "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ניתן להזיז רק טורנטים שנמצאים בתור. יש להפעיל את התור בהגדרות > ביטורנט > תור.",
-  "Saves the one entry shown as {file}.": "שומר את הרשומה היחידה המוצגת בשם {file}."
+  "Saves the one entry shown as {file}.": "שומר את הרשומה היחידה המוצגת בשם {file}.",
+  "Its subcategories are deleted too: {names}": "גם תת-הקטגוריות שלה נמחקות: {names}",
+  "A season, then episodes: 1x2;8-15;30-; is season 1, episodes 2, 8 to 15, and 30 on, plus all later seasons.": "עונה ואז פרקים: 1x2;8-15;30-; פירושו עונה 1, פרקים 2, 8 עד 15, ו-30 והלאה, וגם כל העונות הבאות."
 }
