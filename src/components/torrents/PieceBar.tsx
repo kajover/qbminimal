@@ -35,16 +35,31 @@ function stripePattern(context: CanvasRenderingContext2D, size: number) {
 // Keeps a column with only a few finished pieces visible on a huge torrent.
 const MIN_DONE_OPACITY = 0.25
 
-function drawPieces(canvas: HTMLCanvasElement, states: number[]) {
-  const context = canvas.getContext('2d')
-  if (!context) return
+type Draw = (context: CanvasRenderingContext2D, width: number, height: number, values: number[]) => void
 
-  const width = Math.round(canvas.clientWidth * window.devicePixelRatio)
-  const height = Math.round(canvas.clientHeight * window.devicePixelRatio)
-  // Setting the size also clears the canvas.
-  canvas.width = width
-  canvas.height = height
+// A canvas drawn from these values, and again when they or its size change.
+function useDrawing(values: number[] | undefined, paint: Draw) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas || !values) return
+    const draw = () => {
+      const context = canvas.getContext('2d')
+      if (!context) return
+      // Setting the size also clears the canvas.
+      canvas.width = Math.round(canvas.clientWidth * window.devicePixelRatio)
+      canvas.height = Math.round(canvas.clientHeight * window.devicePixelRatio)
+      paint(context, canvas.width, canvas.height, values)
+    }
+    draw()
+    const observer = new ResizeObserver(draw)
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [values, paint])
+  return canvasRef
+}
 
+const drawPieces: Draw = (context, width, height, states) => {
   const stripes = stripePattern(context, Math.max(4, Math.round(5 * window.devicePixelRatio)))
   getPieceColumns(states, width).forEach((column, x) => {
     if (column.downloading) {
@@ -64,13 +79,7 @@ function drawPieces(canvas: HTMLCanvasElement, states: number[]) {
 const availableColor = () => paletteColor('blue-500', '#3b82f6')
 const unavailableColor = () => paletteColor('red-500', '#ef4444')
 
-function drawAvailability(canvas: HTMLCanvasElement, availability: number[]) {
-  const context = canvas.getContext('2d')
-  if (!context) return
-  const width = Math.round(canvas.clientWidth * window.devicePixelRatio)
-  const height = Math.round(canvas.clientHeight * window.devicePixelRatio)
-  canvas.width = width
-  canvas.height = height
+const drawAvailability: Draw = (context, width, height, availability) => {
   getAvailabilityColumns(availability, width).forEach((peers, x) => {
     if (peers < 0) return
     // More peers with a piece shows as a stronger blue, up to five.
@@ -83,17 +92,7 @@ function drawAvailability(canvas: HTMLCanvasElement, availability: number[]) {
 // Which pieces connected peers can send, like qBittorrent's availability bar.
 function AvailabilityBar({ hash }: { hash: string }) {
   const { data: availability } = useTorrentAvailability(hash, true)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas || !availability) return
-    const draw = () => drawAvailability(canvas, availability)
-    draw()
-    const observer = new ResizeObserver(draw)
-    observer.observe(canvas)
-    return () => observer.disconnect()
-  }, [availability])
+  const canvasRef = useDrawing(availability, drawAvailability)
 
   if (!availability?.length || availability.every(peers => peers < 0)) return null
   const missing = availability.filter(peers => peers === 0).length
@@ -121,18 +120,7 @@ function LegendItem({ className, label }: { className: string; label: string }) 
 // The file list and action forms stay usable if this fails, so it only reports in place.
 export function PieceBar({ hash, torrentComplete }: { hash: string; torrentComplete: boolean }) {
   const { data: states, isError, isLoading } = useTorrentPieces(hash, torrentComplete)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas || !states) return
-
-    const draw = () => drawPieces(canvas, states)
-    draw()
-    const observer = new ResizeObserver(draw)
-    observer.observe(canvas)
-    return () => observer.disconnect()
-  }, [states])
+  const canvasRef = useDrawing(states, drawPieces)
 
   if (isLoading) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Loading pieces...')}</p>
   if (isError && !states) return <p className="px-2 py-2 text-xs text-muted-foreground">{t('Couldn\'t load this torrent\'s pieces.')}</p>

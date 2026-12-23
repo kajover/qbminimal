@@ -10,10 +10,9 @@ import { PageHeader } from '@/components/PageHeader'
 import { Field, DownloadPathField, SavePathField } from './SavePathField'
 import { addDraft } from '@/lib/addDraft'
 import { rememberPlace } from '@/lib/addPlace'
-import { Checkbox } from '@/components/ui/checkbox'
+import { CheckField } from '@/components/CheckField'
 import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { useCategories, useFindTorrent, usePreferences, useTags, useWebApiVersion } from '@/hooks/useApi'
 import { supportsFeature } from '@/lib/apiVersion'
 import { toast, reportFailure } from '@/hooks/use-toast'
@@ -38,9 +37,9 @@ import { TorrentCreator } from './TorrentCreator'
 import { useRemembered } from '@/hooks/useRemembered'
 import { createSignal } from '@/lib/signal'
 import { useWhileShown } from '@/hooks/useWhileShown'
+import { selectClass } from '@/components/selectClass'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 const METADATA_POLL_MS = 1500
 const METADATA_TIMEOUT_MS = 60000
 const METADATA_DEBOUNCE_MS = 600
@@ -56,15 +55,6 @@ function TriSelect({ id, value, onChange, labels, disabled }: { id: string; valu
       <option value="true">{labels[1]}</option>
       <option value="false">{labels[2]}</option>
     </select>
-  )
-}
-
-function CheckField({ id, label, checked, disabled, onChange }: { id: string; label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Checkbox id={id} checked={checked} disabled={disabled} onCheckedChange={(value) => onChange(!!value)} />
-      <Label htmlFor={id} className="text-sm font-normal">{label}</Label>
-    </div>
   )
 }
 

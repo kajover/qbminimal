@@ -12,9 +12,9 @@ import { qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
 import { changeRemembered, useRemembered } from '@/hooks/useRemembered'
 import type { Cookie } from '@/types'
+import { selectClass } from '@/components/selectClass'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 // At the end of its label's row, only as wide as it needs.
 const endSelectClass = selectClass.replace('w-full', 'w-auto max-w-full')
 

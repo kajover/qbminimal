@@ -9,9 +9,8 @@ import { useWhileShown } from '@/hooks/useWhileShown'
 import { qbitClient } from '@/lib/api'
 import { getRSSParent, joinRSSPath } from '@/lib/rss'
 import { rssName, useRSSAction, type Prompt } from './rssActions'
+import { selectClass } from '@/components/selectClass'
 import { t } from '@/i18n'
-
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 
 // One dialog covers every action that needs typing or choosing something.
 export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; folders: string[]; onClose: () => void }) {

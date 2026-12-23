@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { ArrowRight, Replace } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { CheckField } from '@/components/CheckField'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -12,9 +12,8 @@ import { qbitClient } from '@/lib/api'
 import { planRenames, hasSlash, renameClashes, renameEntries, renameOrder, renamePattern, type RenameOptions, type RenamePart } from '@/lib/multiRename'
 import { cn } from '@/lib/utils'
 import type { TorrentFile } from '@/types'
+import { selectClass } from '@/components/selectClass'
 import { t } from '@/i18n'
-
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 
 const START: RenameOptions = {
   search: '', replacement: '', useRegex: false, allOccurrences: false, caseSensitive: false,
@@ -23,15 +22,6 @@ const START: RenameOptions = {
 
 // Only the first renames are listed; the button says how many there are in all.
 const SHOWN = 200
-
-function Tick({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(!!value)} />
-      <Label htmlFor={id} className="text-sm font-normal">{label}</Label>
-    </div>
-  )
-}
 
 // Search and replace over a torrent's file and folder names, with the new names shown before
 // anything changes.
@@ -93,11 +83,11 @@ export function MultiRenameDialog({ hash, files, open, onOpenChange }: { hash: s
             </div>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Tick id="multi-rename-regex" label={t('Use regular expressions')} checked={options.useRegex} onChange={(value) => set('useRegex', value)} />
-            <Tick id="multi-rename-all" label={t('Replace every match in a name')} checked={options.allOccurrences} onChange={(value) => set('allOccurrences', value)} />
-            <Tick id="multi-rename-case" label={t('Match upper and lower case')} checked={options.caseSensitive} onChange={(value) => set('caseSensitive', value)} />
-            <Tick id="multi-rename-files" label={t('Files')} checked={options.includeFiles} onChange={(value) => set('includeFiles', value)} />
-            <Tick id="multi-rename-folders" label={t('Folders')} checked={options.includeFolders} onChange={(value) => set('includeFolders', value)} />
+            <CheckField id="multi-rename-regex" label={t('Use regular expressions')} checked={options.useRegex} onChange={(value) => set('useRegex', value)} />
+            <CheckField id="multi-rename-all" label={t('Replace every match in a name')} checked={options.allOccurrences} onChange={(value) => set('allOccurrences', value)} />
+            <CheckField id="multi-rename-case" label={t('Match upper and lower case')} checked={options.caseSensitive} onChange={(value) => set('caseSensitive', value)} />
+            <CheckField id="multi-rename-files" label={t('Files')} checked={options.includeFiles} onChange={(value) => set('includeFiles', value)} />
+            <CheckField id="multi-rename-folders" label={t('Folders')} checked={options.includeFolders} onChange={(value) => set('includeFolders', value)} />
           </div>
           {invalid ? <p role="alert" className="text-xs text-destructive">{invalid}</p> : options.search && (
             <div className="rounded-md border">

@@ -7,16 +7,16 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { FolderPicker } from '@/components/settings/FolderPicker'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
+import { CheckField } from '@/components/CheckField'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { getCreatedTorrentUrl, hasStatus, qbitClient } from '@/lib/api'
 import { DEFAULT_CREATOR_FORM, PIECE_SIZES, buildCreatorParams, isLibtorrentV2, type CreatorForm } from '@/lib/torrentCreator'
 import { formatBytes } from '@/lib/format'
+import { selectClass } from '@/components/selectClass'
 import { t } from '@/i18n'
 
-const selectClass = 'border-input dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 text-sm'
 const textareaClass = 'border-input dark:bg-input/30 w-full rounded-md border bg-transparent px-3 py-2 text-sm'
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
@@ -118,10 +118,7 @@ export function TorrentCreator() {
               ...(!libtorrentV2 ? [['creator-align', 'Optimize file alignment', 'optimizeAlignment']] : []),
               ...(supportsIgnoreDotfiles ? [['creator-dotfiles', 'Skip hidden files (names starting with a dot)', 'ignoreDotfiles']] : []),
             ] as [string, string, 'isPrivate' | 'startSeeding' | 'optimizeAlignment' | 'ignoreDotfiles'][]).map(([id, label, key]) => (
-              <div key={id} className="flex items-center gap-2">
-                <Checkbox id={id} checked={form[key]} onCheckedChange={(checked) => set(key, !!checked)} />
-                <Label htmlFor={id} className="text-sm font-normal">{t(label)}</Label>
-              </div>
+              <CheckField key={id} id={id} label={t(label)} checked={form[key]} onChange={(checked) => set(key, checked)} />
             ))}
           </div>
 
