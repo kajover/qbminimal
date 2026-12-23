@@ -14,3 +14,13 @@ it('lets go of keys after its page was left, and on one opened anew', () => {
   act(() => first.result.current.remove(['b']))
   expect([...second.result.current.selected]).toEqual(['c'])
 })
+
+it('starts a range anew when the one clicked last is gone', () => {
+  const { result, rerender } = renderHook(({ order }) => useSelection(order), { initialProps: { order: ['a', 'b', 'c', 'd'] } })
+  act(() => result.current.only('a'))
+  act(() => result.current.remove(['a']))
+  rerender({ order: ['b', 'c', 'd'] })
+  act(() => result.current.extendTo('b'))
+  act(() => result.current.extendTo('d'))
+  expect([...result.current.selected]).toEqual(['b', 'c', 'd'])
+})

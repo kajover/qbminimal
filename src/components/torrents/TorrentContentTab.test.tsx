@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { expect, it, vi } from 'vitest'
 import { qbitClient } from '@/lib/api'
@@ -21,4 +21,20 @@ it('closes and opens folders while searching too, and leaves the ones outside th
   fireEvent.click(screen.getByRole('button', { name: 'Collapse Show' }))
   fireEvent.change(search, { target: { value: '' } })
   expect(screen.getByText('two.mkv')).toBeInTheDocument()
+})
+
+it('leaves the box of another file open when a rename is answered late', async () => {
+  const file = (index: number, name: string) => ({ index, name, size: 1, progress: 1, priority: 1, is_seed: true, piece_range: [0, 0], availability: 1 }) as unknown as TorrentFile
+  vi.spyOn(qbitClient, 'getTorrentFiles').mockResolvedValue([file(0, 'one.mkv'), file(1, 'two.mkv')])
+  let answer = () => {}
+  const renameFile = vi.spyOn(qbitClient, 'renameFile').mockImplementation(() => new Promise<void>(resolve => { answer = resolve }))
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><TorrentContentTab hash="h" /></QueryClientProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Rename one.mkv' }))
+  fireEvent.change(screen.getByDisplayValue('one.mkv'), { target: { value: 'uno.mkv' } })
+  fireEvent.submit(screen.getByDisplayValue('uno.mkv').closest('form')!)
+  await waitFor(() => expect(renameFile).toHaveBeenCalled())
+  fireEvent.click(screen.getByRole('button', { name: 'Rename two.mkv' }))
+  fireEvent.change(screen.getByDisplayValue('two.mkv'), { target: { value: 'dos.mkv' } })
+  await act(async () => { answer(); await new Promise(resolve => setTimeout(resolve, 20)) })
+  expect(screen.getByDisplayValue('dos.mkv')).toBeInTheDocument()
 })

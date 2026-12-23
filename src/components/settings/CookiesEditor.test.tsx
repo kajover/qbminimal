@@ -7,7 +7,7 @@ import { qbitClient } from '@/lib/api'
 import { forgetPages } from '@/hooks/useRemembered'
 import { CookiesEditor } from './CustomFields'
 
-afterEach(forgetPages)
+afterEach(() => forgetPages())
 
 it('says when the cookies can\'t be loaded, rather than loading forever', async () => {
   vi.spyOn(qbitClient, 'getCookies').mockRejectedValue(new Error('gone'))

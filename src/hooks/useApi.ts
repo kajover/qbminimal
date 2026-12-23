@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { keepPredictions, setPredictionCache } from '@/lib/predictedChanges'
 import { hashKey, notifyManager, useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { reportFailure, toast } from '@/hooks/use-toast'
@@ -207,6 +207,17 @@ export const useTotalSpeeds = () => useMainData(pickSpeeds)
 export function useConnectionProblem() {
   const { isError, error } = useMainData(pickServerState)
   return isError && !hasStatus(error, 403)
+}
+// What failed while qBittorrent couldn't be reached is asked for again once it can, as most of it isn't
+// refreshed by itself.
+export function useRetryAfterProblem() {
+  const client = useQueryClient()
+  const problem = useConnectionProblem()
+  const had = useRef(false)
+  useEffect(() => {
+    if (had.current && !problem) void client.refetchQueries({ type: 'active', predicate: query => query.state.status === 'error' })
+    had.current = problem
+  }, [client, problem])
 }
 export const useTrackerMap = () => useMainData(pickTrackers)
 

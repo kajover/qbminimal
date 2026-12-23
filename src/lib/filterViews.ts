@@ -8,7 +8,7 @@ export interface FilterView {
   filters: TorrentFilters
 }
 
-const STORAGE_KEY = 'qbminimal.filterViews'
+export const VIEWS_KEY = 'qbminimal.filterViews'
 const text = (value: unknown) => (typeof value === 'string' ? value : '')
 const isStatus = (value: unknown): value is StatusFilter => STATUS_FILTERS.some(option => option.value === value)
 // A list of texts, or, from views saved before the sidebar allowed several, a single one ('' or
@@ -54,8 +54,8 @@ export function parseFilterViews(raw: string | null): FilterView[] {
   })
 }
 
-export const loadFilterViews = () => parseFilterViews(readStored(STORAGE_KEY))
-export const saveFilterViews = (views: FilterView[]) => writeStored(STORAGE_KEY, views.length ? JSON.stringify(views) : null)
+export const loadFilterViews = () => parseFilterViews(readStored(VIEWS_KEY))
+export const saveFilterViews = (views: FilterView[]) => writeStored(VIEWS_KEY, views.length ? JSON.stringify(views) : null)
 
 // The same choices in any order.
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(item => b.includes(item))

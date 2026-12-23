@@ -28,4 +28,4 @@ export function changeRemembered<T>(key: string, change: (value: T) => T) {
 export const remembered = (key: string) => memory.get(key)
 export const isRemembered = (key: string) => memory.has(key)
 export const forget = (...keys: string[]) => keys.forEach(key => memory.delete(key))
-export const forgetPages = () => memory.clear()
+export const forgetPages = (except: readonly string[] = []) => [...memory.keys()].forEach(key => { if (!except.includes(key)) memory.delete(key) })

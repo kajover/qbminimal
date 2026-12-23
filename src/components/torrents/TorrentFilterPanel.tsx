@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AddFilterButton, ColumnFilterChips, type FilterTarget } from '@/components/ColumnFilters'
 import { activeCount } from '@/lib/columnFilters'
+import { isStartable, isStoppedState } from '@/lib/torrentState'
 import { useApiFeature, useCategories, useTorrentAction, useTrackerMap } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
@@ -316,9 +317,9 @@ function GroupItems({ list, listKey, value, actions }: { list: TorrentList; list
   if (!torrents.length) return null
   return (
     <>
-      <DropdownMenuItem onClick={() => actions.start(torrents)}><Play />{t('Start torrents')}</DropdownMenuItem>
+      <DropdownMenuItem disabled={!torrents.some(torrent => isStartable(torrent.state))} onClick={() => actions.start(torrents)}><Play />{t('Start torrents')}</DropdownMenuItem>
       <DropdownMenuItem onClick={() => actions.forceStart(torrents)}><Zap />{t('Force start torrents')}</DropdownMenuItem>
-      <DropdownMenuItem onClick={() => actions.stop(torrents)}><Pause />{t('Stop torrents')}</DropdownMenuItem>
+      <DropdownMenuItem disabled={torrents.every(torrent => isStoppedState(torrent.state))} onClick={() => actions.stop(torrents)}><Pause />{t('Stop torrents')}</DropdownMenuItem>
       <DropdownMenuItem variant="destructive" onClick={() => actions.remove(torrents)}><Trash2 />{t('Delete torrents')}</DropdownMenuItem>
     </>
   )
@@ -428,7 +429,7 @@ export function FilterSidebar({ list, torrents, categories, tags, views, onViews
                 menu={(
                   <>
                     <DropdownMenuItem onClick={() => setPrompt({ kind: 'renameView', name: view.name })}><Pencil />{t('Rename')}</DropdownMenuItem>
-                    <DropdownMenuItem disabled={active} onClick={() => updateView(view.name)}><RefreshCw />{t('Save the current filters in it')}</DropdownMenuItem>
+                    <DropdownMenuItem disabled={active || !list.filtered} onClick={() => updateView(view.name)}><RefreshCw />{t('Save the current filters in it')}</DropdownMenuItem>
                     <DropdownMenuItem variant="destructive" onClick={() => setPrompt({ kind: 'deleteView', name: view.name })}><Trash2 />{t('Remove this view')}</DropdownMenuItem>
                   </>
                 )}

@@ -42,6 +42,18 @@ function renderIt() {
   return render(<QueryClientProvider client={client}><UpdateCheck /></QueryClientProvider>)
 }
 
+it('offers only a reload when another tab has installed the update meanwhile', async () => {
+  resetInstallState()
+  renderIt()
+  await userEvent.click(await screen.findByRole('button', { name: 'Install update' }))
+  api.getPreferences.mockResolvedValueOnce({ alternative_webui_enabled: true, alternative_webui_path: '/opt/qbminimal-9.9.9' })
+  await userEvent.click(await screen.findByRole('button', { name: 'Install' }))
+  expect(await screen.findByRole('button', { name: 'Reload' })).toBeInTheDocument()
+  expect(api.addTorrents).not.toHaveBeenCalled()
+  expect(api.deleteTorrents).not.toHaveBeenCalled()
+  resetInstallState()
+})
+
 describe('install update', () => {
   beforeEach(() => {
     api.state.added = false

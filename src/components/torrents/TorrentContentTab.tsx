@@ -199,7 +199,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
     return action.mutateAsync({
       work: () => (node.kind === 'file' ? qbitClient.renameFile(hash, node.path, newPath) : qbitClient.renameFolder(hash, node.path, newPath)),
       failed: node.kind === 'file' ? t('Failed to rename file') : t('Failed to rename folder'),
-    }).then(() => { setRenaming(null); toast.success(t('Renamed')); return true }, () => false)
+    }).then(() => { setRenaming(current => (current === node.path ? null : current)); toast.success(t('Renamed')); return true }, () => false)
   }
 
   const toggleOpen = (path: string) => setShut(current => {

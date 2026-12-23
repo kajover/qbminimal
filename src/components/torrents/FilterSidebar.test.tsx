@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { writeStored } from '@/lib/storage'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -272,6 +273,24 @@ describe('the filter sidebar', () => {
     expect(api.addTags).toHaveBeenCalledWith(['h0'], ['image'])
     expect(api.removeTags).toHaveBeenCalledWith(['h0'], ['iso'])
     expect(api.deleteTags).toHaveBeenCalledWith(['iso'])
+  })
+
+  it('shows views as soon as they come from another browser, and lets none be emptied', async () => {
+    localStorage.removeItem('qbminimal.filterViews')
+    const sidebar = await openSidebar()
+    // As lib/sharedSettings puts them in place.
+    act(() => writeStored('qbminimal.filterViews', JSON.stringify([{ name: 'Elsewhere', filters: { categories: ['Video'] } }])))
+    fireEvent.contextMenu(within(sidebar).getByText('Elsewhere', { selector: 'button span' }))
+    expect(await screen.findByRole('menuitem', { name: 'Save the current filters in it' })).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.keyboard('{Escape}')
+    localStorage.removeItem('qbminimal.filterViews')
+  })
+
+  it('offers only starting or stopping that would do something', async () => {
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    expect(await screen.findByRole('menuitem', { name: 'Start torrents' })).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByRole('menuitem', { name: 'Stop torrents' })).not.toHaveAttribute('aria-disabled')
   })
 
   it('renames a saved view', async () => {

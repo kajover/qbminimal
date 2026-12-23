@@ -11,6 +11,7 @@ import { canInstall, installUpdate, pageActions, UpdateError, type UpdateFailure
 import { checkForUpdates } from '@/lib/updateNotice'
 import { cancelInstall, getInstallState, setInstallState, startInstallControl, useInstallState, installLabel, type InstallStep } from '@/lib/updateInstall'
 import { countReleaseDownload, QBITTORRENT_DOWNLOADS, QBMINIMAL_RELEASES } from '@/lib/updates'
+import { nameOf } from '@/lib/filePaths'
 import { formatDateTime } from '@/lib/format'
 import { t } from '@/i18n'
 import { cn } from '@/lib/utils'
@@ -34,7 +35,14 @@ export function UpdateCheck() {
     const control = startInstallControl()
     setInstallState({ percent: 0, step: 'preparing', version: latestVersion })
     try {
-      const oldPath = String(prefs?.alternative_webui_path)
+      // Asked for anew: another tab may have installed it since. Its folder is the app's own then,
+      // which canceling would delete.
+      const { alternative_webui_path: path } = await qbitClient.getPreferences().catch(() => prefs)
+      const oldPath = String(path)
+      if (nameOf(oldPath.trim()) === `qbminimal-${latestVersion}`) {
+        setInstallState({ percent: null, step: null, installed: true })
+        return
+      }
       const { oldRemoved } = await installUpdate({
         client: qbitClient, torrentUrl, version: latestVersion, currentPath: oldPath,
         onProgress: percent => setInstallState({ percent }), signal: control.signal, currentVersion: __APP_VERSION__,

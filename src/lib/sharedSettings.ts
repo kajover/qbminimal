@@ -1,4 +1,4 @@
-import { loadFilterViews, parseFilterViews, type FilterView } from './filterViews'
+import { loadFilterViews, parseFilterViews, VIEWS_KEY, type FilterView } from './filterViews'
 import { onStored, readStored, writeStored } from './storage'
 import { isPhone } from './platform'
 
@@ -7,7 +7,6 @@ import { isPhone } from './platform'
 // with each other, as what fits one rarely fits the other.
 // Left out: what belongs to one browser or moment (incognito mode, notifications, active filters,
 // recent folders and searches, the sidebar's width), and ticks that delete files.
-const VIEWS_KEY = 'qbminimal.filterViews'
 const SHARED = [
   'theme', 'qbminimal.language', 'qbminimal.textSize', 'qbminimal.tabLabels', 'qbminimal.headerSpeeds', 'qbminimal.tabSpeeds', 'qbminimal.menuBar', 'qbminimal.colors',
   'qbminimal.torrentList', 'qbminimal.torrentColumns', VIEWS_KEY, 'qbminimal.actionBar', 'qbminimal.actionBar.phone',

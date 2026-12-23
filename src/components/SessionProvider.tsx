@@ -13,6 +13,10 @@ import { applyTextSize } from '@/lib/textSize'
 import { applyTheme } from '@/lib/theme'
 import { refreshLanguage, t } from '@/i18n'
 
+// What was typed but not saved yet. Like what's entered on Add, it's still wanted when a session
+// just expires or qBittorrent restarts.
+const TYPED = ['settings.edits', 'settings.cookies', 'settings.cookiesBase', 'creator.form']
+
 // How long the pages wait for the settings kept in qBittorrent, which usually come with the answer
 // about the session. After that they open with this browser's own.
 const SETTINGS_WAIT = 1500
@@ -37,18 +41,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   // Forgets everything loaded, so the next sign-in starts clean: after a qBittorrent restart, old
   // log ids and search jobs mean nothing.
-  const forgetAll = useCallback(() => {
+  const forgetAll = useCallback((except?: readonly string[]) => {
     queryClient.clear()
     forgetPredictions()
     forgetShownSearch()
-    forgetPages()
+    forgetPages(except)
   }, [queryClient])
 
   useEffect(() => {
     let active = true
     // An expired session sends the app back to the login form from any request.
     qbitClient.onUnauthorized(() => {
-      forgetAll()
+      forgetAll(TYPED)
       setStatus('signedOut')
     })
     // Asked together, so the settings cost no extra wait.

@@ -7,9 +7,12 @@ export function readStored(key: string): string | null {
   }
 }
 
-// Told of every choice that changes, for lib/sharedSettings.
-let listener: ((key: string) => void) | null = null
-export const onStored = (changed: (key: string) => void) => { listener = changed }
+// Told of every choice that changes: lib/sharedSettings, and what shows one it may change.
+const listeners = new Set<(key: string) => void>()
+export function onStored(changed: (key: string) => void) {
+  listeners.add(changed)
+  return () => { listeners.delete(changed) }
+}
 
 export function writeStored(key: string, value: string | null) {
   try {
@@ -20,5 +23,5 @@ export function writeStored(key: string, value: string | null) {
     // Not remembered, which only costs the choice next time.
     return
   }
-  listener?.(key)
+  listeners.forEach(changed => changed(key))
 }

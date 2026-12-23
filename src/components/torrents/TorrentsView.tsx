@@ -16,7 +16,8 @@ import { useTorrentList } from '@/hooks/useTorrentList'
 import { forget, useRemembered } from '@/hooks/useRemembered'
 import { useGrowingList } from '@/hooks/useGrowingList'
 import { chosenCount, SIDEBAR_COLUMNS } from '@/lib/torrentFilters'
-import { loadFilterViews, type FilterView } from '@/lib/filterViews'
+import { onStored } from '@/lib/storage'
+import { loadFilterViews, VIEWS_KEY, type FilterView } from '@/lib/filterViews'
 import { announce } from '@/lib/announce'
 import { pageScroller, ROOM_FOR_HEADER_SEARCH, ROOM_FOR_SIDEBAR, WIDE } from '@/lib/pageScroll'
 import { loadBarActions, saveBarActions } from '@/lib/actionBar'
@@ -122,6 +123,8 @@ export function TorrentsView() {
   }, [wide, listColumn, filtersOpen])
   const [addOpen, setAddOpen] = useState(false)
   const [views, setViews] = useState<FilterView[]>(loadFilterViews)
+  // Saving one may bring those another browser saved meanwhile.
+  useEffect(() => onStored(key => { if (key === VIEWS_KEY) setViews(loadFilterViews()) }), [])
   // The row that Tab reaches and the arrow keys move from.
   const [focusHash, setFocusHash] = useRemembered<string | null>('torrents.focus', null)
 

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { Loader2, WifiOff } from 'lucide-react'
-import { useConnectionProblem } from '@/hooks/useApi'
+import { useConnectionProblem, useRetryAfterProblem } from '@/hooks/useApi'
 import { t } from '@/i18n'
 
 const subscribeOnline = (onChange: () => void) => {
@@ -16,6 +16,7 @@ const subscribeOnline = (onChange: () => void) => {
 export function ConnectionBanner() {
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine)
   const unreachable = useConnectionProblem()
+  useRetryAfterProblem()
   if (online && !unreachable) return null
 
   return (
