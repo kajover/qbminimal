@@ -94,7 +94,7 @@ function RenameRow({ path, depth, onSave, onCancel }: { path: string; depth: num
 // The torrent's files as folders and files, like qBittorrent's own list: the box beside each one
 // downloads it or not, a folder's box everything inside it, and the priority sets how soon. Tapping
 // a folder's row opens or closes it.
-export function TorrentContentTab({ hash, savePath, finished = false }: { hash: string; savePath?: string; finished?: boolean }) {
+export function TorrentContentTab({ hash, folder, finished = false }: { hash: string; folder?: string; finished?: boolean }) {
   const { data: files, isLoading, isError } = useTorrentFiles(hash, finished)
   const setPriority = useSetFilePriority()
   const action = useTorrentAction()
@@ -170,7 +170,7 @@ export function TorrentContentTab({ hash, savePath, finished = false }: { hash: 
       setCollapsing(false)
     }
   }
-  const pathOnDisk = (path: string) => (savePath ? `${savePath.replace(/[\\/]+$/, '')}/${path}` : path)
+  const pathOnDisk = (path: string) => (folder ? `${folder.replace(/[\\/]+$/, '')}/${path}` : path)
   const prioritySelect = (name: string, value: number, indexes: number[], className?: string) => (
     <NativeSelect
       aria-label={t('Priority of {name}', { name })}

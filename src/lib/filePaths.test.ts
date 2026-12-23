@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getNameProblem, getRenamedPath } from './filePaths'
+import { filesFolder, getNameProblem, getRenamedPath } from './filePaths'
 
 describe('getRenamedPath', () => {
   it('keeps the folders and replaces the last part', () => {
@@ -18,5 +18,24 @@ describe('getNameProblem', () => {
 
   it.each([[''], ['   '], ['a/b'], ['a\\b'], ['..']])('rejects %j', (name) => {
     expect(getNameProblem(name)).not.toBeNull()
+  })
+})
+
+describe('filesFolder', () => {
+  it('is the folder for incomplete files while the files are there', () => {
+    expect(filesFolder({ save_path: '/data', download_path: '/part', content_path: '/part/Show' })).toBe('/part')
+    expect(filesFolder({ save_path: '/data', download_path: '/part', content_path: '/data/Show' })).toBe('/data')
+  })
+
+  it('tells folders inside each other and alike names apart', () => {
+    expect(filesFolder({ save_path: '/data/', download_path: '/data/part', content_path: '/data/part/Show' })).toBe('/data/part')
+    expect(filesFolder({ save_path: '/part/done', download_path: '/part', content_path: '/part/done/Show' })).toBe('/part/done')
+    expect(filesFolder({ save_path: '/partly', download_path: '/part', content_path: '/partly/Show' })).toBe('/partly')
+    expect(filesFolder({ save_path: 'C:\\data', download_path: 'C:\\part', content_path: 'C:\\part\\Show' })).toBe('C:\\part')
+  })
+
+  it('is the save path without a folder for incomplete files, or when nothing says where they are', () => {
+    expect(filesFolder({ save_path: '/data', download_path: '', content_path: '/data/Show' })).toBe('/data')
+    expect(filesFolder({ save_path: '/data', content_path: undefined })).toBe('/data')
   })
 })

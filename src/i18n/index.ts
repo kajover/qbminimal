@@ -90,14 +90,17 @@ export function detectLanguage(preferred: readonly string[] = typeof navigator =
 export async function loadLanguage() {
   const choice = chosenLanguage()
   const code = choice === 'auto' ? detectLanguage() : choice
+  let loaded: { catalog: Catalog; code: LanguageCode }
   try {
-    catalog = code === 'en' ? {} : await loadCatalog(code)
-    current = code
+    loaded = { catalog: code === 'en' ? {} : await loadCatalog(code), code }
   } catch {
     // The translation couldn't load, so the app shows in English.
-    catalog = {}
-    current = 'en'
+    loaded = { catalog: {}, code: 'en' }
   }
+  // Another was picked while this one loaded.
+  if (chosenLanguage() !== choice) return
+  catalog = loaded.catalog
+  current = loaded.code
   document.documentElement.lang = current
   document.documentElement.dir = textDirection()
 }

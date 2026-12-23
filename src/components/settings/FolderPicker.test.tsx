@@ -17,3 +17,13 @@ it('opens where a file picked before is, but says so when a typed folder doesn\'
   fireEvent.click(screen.getByRole('button', { name: 'Go' }))
   await waitFor(() => expect(screen.getByText('This folder doesn\'t exist.')).toBeInTheDocument())
 })
+
+it('uses the folder typed in, also without Go', async () => {
+  vi.spyOn(qbitClient, 'getDirectoryContent').mockResolvedValue([])
+  const onPick = vi.fn()
+  render(<FolderPicker open onOpenChange={() => undefined} start="/data" mode="dirs" onPick={onPick} />)
+  expect(await screen.findByText('Nothing in here')).toBeInTheDocument()
+  fireEvent.change(screen.getByLabelText('Folder path'), { target: { value: ' /media/films ' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Use this folder' }))
+  expect(onPick).toHaveBeenCalledWith('/media/films')
+})

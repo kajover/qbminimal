@@ -34,16 +34,25 @@ export interface MenuGroup {
   icons?: boolean
 }
 
+// Chrome saves ten files a second at most and drops the others without a word.
+const EXPORT_EVERY_MS = 150
+
 // Saves each torrent's .torrent file, named after it, through a link the browser downloads.
-function exportTorrents(torrents: Torrent[]) {
-  for (const torrent of torrents) {
-    const link = document.createElement('a')
-    link.href = getTorrentExportUrl(torrent.hash)
-    link.download = `${torrent.name}.torrent`
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-  }
+export function exportTorrents(torrents: Torrent[]) {
+  torrents.forEach((torrent, i) => {
+    const save = () => saveTorrentFile(torrent)
+    if (i === 0) save()
+    else setTimeout(save, i * EXPORT_EVERY_MS)
+  })
+}
+
+function saveTorrentFile(torrent: Torrent) {
+  const link = document.createElement('a')
+  link.href = getTorrentExportUrl(torrent.hash)
+  link.download = `${torrent.name}.torrent`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
 }
 
 // Every action's key, pressed with Option or Alt and torrents selected (S, P and D start, stop and
@@ -102,6 +111,8 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
     }
   }
 
+  // qBittorrent has no .torrent yet for a magnet link still without its details.
+  const exportable = torrents.filter(torrent => torrent.has_metadata !== false)
   const groups: MenuGroup[] = [
     {
       name: 'Transfer',
@@ -157,7 +168,7 @@ export function useBulkActions(torrents: Torrent[], ask: (prompt: BulkPrompt) =>
         copy('copyHash', one ? t('Copy hash') : t('Copy hashes'), hashes, one ? t('Hash copied') : t('Hashes copied'), one ? t("Couldn't copy the hash") : t("Couldn't copy the hashes"), Fingerprint),
         copy('copyMagnet', one ? t('Copy magnet link') : t('Copy magnet links'), torrents.map(torrent => torrent.magnet_uri).filter(Boolean), one ? t('Magnet link copied') : t('Magnet links copied'), one ? t("Couldn't copy the magnet link") : t("Couldn't copy the magnet links"), Magnet),
         // qBittorrent's .torrent file of each, saved by the browser.
-        { id: 'export', label: one ? t('Export .torrent') : t('Export .torrent files'), icon: FileDown, onSelect: () => exportTorrents(torrents) },
+        { id: 'export', label: one ? t('Export .torrent') : t('Export .torrent files'), icon: FileDown, disabled: !exportable.length, onSelect: () => exportTorrents(exportable) },
       ],
     },
   ]

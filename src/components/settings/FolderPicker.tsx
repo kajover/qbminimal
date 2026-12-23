@@ -38,6 +38,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
   const [loading, setLoading] = useState(false)
   // The first path may be a file picked before, or a folder not made yet: then it opens where that is.
   const first = useRef(true)
+  const field = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!open) return
@@ -84,7 +85,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
           <Button type="button" size="icon" variant="outline" className="size-8 shrink-0" aria-label={t('Up one folder')} onClick={() => setDir(parentOf(dir))}>
             <ChevronUp className="size-4" />
           </Button>
-          <Input {...NO_AUTOFILL} key={dir} name="picker-path" aria-label={t('Folder path')} defaultValue={dir} className="h-8 text-sm" />
+          <Input {...NO_AUTOFILL} ref={field} key={dir} name="picker-path" aria-label={t('Folder path')} defaultValue={dir} className="h-8 text-sm" />
           <Button type="submit" size="sm" variant="outline"><ArrowRight />{t('Go')}</Button>
         </form>
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -113,7 +114,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
         </div>
         <div className="flex justify-end gap-2 border-t pt-2">
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t('Cancel')}</Button>
-          {mode !== 'all' && <Button onClick={() => { onPick(dir); onOpenChange(false) }}><FolderCheck />{t('Use this folder')}</Button>}
+          {mode !== 'all' && <Button onClick={() => { onPick(field.current?.value.trim() || dir); onOpenChange(false) }}><FolderCheck />{t('Use this folder')}</Button>}
         </div>
       </DialogContent>
     </Dialog>

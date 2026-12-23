@@ -1,7 +1,19 @@
 import { t } from '@/i18n'
+import type { Torrent } from '@/types'
 
 // A path's last part, the file or folder's own name, from "/" or "\\" paths.
 export const nameOf = (path: string) => path.replace(/[/\\]+$/, '').split(/[/\\]/).pop() || path
+
+// The folder a torrent's files are in now: while it downloads that can be the one for incomplete
+// files. Its content path says which, and where one is inside the other, the inner one.
+export function filesFolder({ save_path, download_path, content_path }: { [K in 'save_path' | 'download_path' | 'content_path']?: Torrent[K] }): string {
+  const bare = (path: string) => path.replace(/[/\\]+$/, '')
+  const content = content_path ?? ''
+  const holds = (folder: string) => content.startsWith(bare(folder)) && /^[/\\]?$/.test(content.charAt(bare(folder).length))
+  const saved = save_path ?? ''
+  if (!download_path || !holds(download_path)) return saved
+  return holds(saved) && bare(saved).length > bare(download_path).length ? saved : download_path
+}
 
 // Paths in a torrent use "/" between folders, whatever the server's system.
 export function getRenamedPath(oldPath: string, newName: string): string {
