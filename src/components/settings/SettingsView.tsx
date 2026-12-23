@@ -65,7 +65,6 @@ const textSizeLabels: Record<TextSize, string> = {
 
 const SECTIONS = [{ id: 'app', get title() { return t('App') } }, ...PREFERENCE_SECTIONS.map(section => ({ id: section.id, get title() { return section.title } }))]
 
-// An on/off choice from lib/displayOptions, which applies it to the page at once.
 // An option's name with its icon in front, as each of the App options shows it.
 function IconLabel({ htmlFor, icon: Icon, children }: { htmlFor?: string; icon: LucideIcon; children: ReactNode }) {
   return (
@@ -76,6 +75,7 @@ function IconLabel({ htmlFor, icon: Icon, children }: { htmlFor?: string; icon: 
   )
 }
 
+// An on/off choice from lib/displayOptions, which applies it to the page at once.
 function OptionSwitch({ option, label, icon, className }: { option: DisplayOption; label: string; icon: LucideIcon; className?: string }) {
   const on = useDisplayOption(option)
   const id = `option-${option}`

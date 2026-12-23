@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils"
 import { submitForm, withKeys } from '@/lib/shortcutKeys'
 import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { keepOpenForNotices } from '@/lib/notices'
-import { Button } from "@/components/ui/button"
 
 function Dialog({
   ...props
@@ -76,15 +75,12 @@ function focusOnOpen(event: Event) {
 function DialogContent({
   className,
   children,
-  showCloseButton = true,
   onKeyDown,
   onOpenAutoFocus,
   onCloseAutoFocus,
   onInteractOutside,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean
-}) {
+}: React.ComponentProps<typeof DialogPrimitive.Content>) {
   const { note, giveBack } = useFocusReturn()
   return (
     <DialogPortal data-slot="dialog-portal">
@@ -107,17 +103,15 @@ function DialogContent({
       >
         {note}
         {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            // Round, like the other close buttons.
-            className="ring-offset-background focus-visible:ring-ring absolute top-3 end-3 flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-            aria-label={t('Close')}
-            title={withKeys(t('Close'), 'Esc')}
-          >
-            <XIcon />
-          </DialogPrimitive.Close>
-        )}
+        <DialogPrimitive.Close
+          data-slot="dialog-close"
+          // Round, like the other close buttons.
+          className="ring-offset-background focus-visible:ring-ring absolute top-3 end-3 flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+          aria-label={t('Close')}
+          title={withKeys(t('Close'), 'Esc')}
+        >
+          <XIcon />
+        </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPortal>
   )
@@ -133,14 +127,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function DialogFooter({
-  className,
-  showCloseButton = false,
-  children,
-  ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean
-}) {
+function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-footer"
@@ -149,14 +136,7 @@ function DialogFooter({
         className
       )}
       {...props}
-    >
-      {children}
-      {showCloseButton && (
-        <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
-        </DialogPrimitive.Close>
-      )}
-    </div>
+    />
   )
 }
 

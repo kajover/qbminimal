@@ -270,7 +270,6 @@ class QbitClient {
   addTorrentUrl = (url: string, options: { savePath?: string; category?: string; downloader?: string } = {}) =>
     this.addTorrents(Object.fromEntries(Object.entries({ urls: url, savepath: options.savePath, category: options.category, downloader: options.downloader }).filter(([, value]) => value)) as Record<string, string>, [])
 
-  // The torrents with one tag, in the same shape as the main data list.
   // Every torrent with all its fields, for finding the update download by name and folder.
   getTorrentsInfo = () => this.get<Torrent[]>('torrents/info')
 

@@ -19,17 +19,7 @@ type CheckItem = ComponentType<{
 
 // The columns of a Columns menu: a tick box to show or hide each, and a handle to drag it to a new
 // place, hidden ones too. Alt and the up or down arrow moves the column under focus.
-export function ColumnMenuItems<K extends string>({ order, shown, locked, label, onToggle, onMove, Item }: {
-  // Every column, in order.
-  order: readonly K[]
-  shown: (key: K) => boolean
-  // The column that always shows.
-  locked?: K
-  label: (key: K) => string
-  onToggle: (key: K) => void
-  onMove: (key: K, target: K) => void
-  Item: CheckItem
-}) {
+function ColumnMenuItems<K extends string>({ order, shown, locked, label, onToggle, onMove, Item }: ColumnChoices<K> & { Item: CheckItem }) {
   const [drag, setDrag] = useState<{ key: K; over: K } | null>(null)
   const keyAt = (x: number, y: number) => (document.elementFromPoint(x, y)?.closest('[data-column-key]') as HTMLElement | null)?.dataset.columnKey as K | undefined
   const end = () => {
