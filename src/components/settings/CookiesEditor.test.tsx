@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Toaster } from '@/components/ui/sonner'
 import { qbitClient } from '@/lib/api'
@@ -116,4 +116,23 @@ it('keeps an unsaved cookie while another section shows, until it is saved', asy
   second.unmount()
   show()
   expect(await screen.findByText('No cookies')).toBeInTheDocument()
+})
+
+it('keeps what was typed while cookies were saved, also when the section was left before the answer', async () => {
+  vi.spyOn(qbitClient, 'getCookies').mockResolvedValue([])
+  let answer = () => {}
+  const setCookies = vi.spyOn(qbitClient, 'setCookies').mockImplementation(() => new Promise<void>(resolve => { answer = resolve }))
+  setCookies.mockClear()
+  const show = () => render(<QueryClientProvider client={new QueryClient()}><CookiesEditor /></QueryClientProvider>)
+  const first = show()
+  fireEvent.click(await screen.findByRole('button', { name: 'Add cookie' }))
+  fireEvent.change(screen.getByLabelText('Cookie name'), { target: { value: 'one' } })
+  fireEvent.change(screen.getByLabelText('Cookie domain'), { target: { value: 'a.test ' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Save cookies' }))
+  await waitFor(() => expect(setCookies).toHaveBeenCalledWith([expect.objectContaining({ domain: 'a.test' })]))
+  fireEvent.change(screen.getByLabelText('Cookie name'), { target: { value: 'two' } })
+  first.unmount()
+  await act(async () => { answer(); await new Promise(resolve => setTimeout(resolve, 20)) })
+  show()
+  expect(await screen.findByLabelText('Cookie name')).toHaveValue('two')
 })

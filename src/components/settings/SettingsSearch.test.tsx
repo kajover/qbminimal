@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { expect, it, vi } from 'vitest'
+import { forgetPages, useRemembered } from '@/hooks/useRemembered'
 import { qbitClient } from '@/lib/api'
 import { SettingsView } from './SettingsView'
 
@@ -24,4 +25,14 @@ it('says that qBittorrent\'s settings couldn\'t be loaded, not that nothing was 
   fireEvent.change(field(), { target: { value: 'port' } })
   expect(await screen.findByText('Couldn\'t load qBittorrent\'s settings')).toBeInTheDocument()
   expect(screen.queryByText('Nothing found')).toBeNull()
+})
+
+it('has the browser ask before a reload drops unsaved cookies', () => {
+  const asked = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  const cookies = renderHook(() => useRemembered<unknown[] | null>('settings.cookies', null))
+  show()
+  expect(asked()).toBe(false)
+  act(() => cookies.result.current[1]([{ name: 'session' }]))
+  expect(asked()).toBe(true)
+  forgetPages()
 })

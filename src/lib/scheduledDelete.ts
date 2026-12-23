@@ -1,3 +1,4 @@
+import { typedNumber } from './columnFilters'
 import type { Torrent } from '@/types'
 import { ratioValue } from '@/lib/format'
 import { readStored, writeStored } from '@/lib/storage'
@@ -84,7 +85,7 @@ export function parseScheduleFields(fields: ScheduleFields, withFiles: boolean):
   const read = (text: string) => {
     const trimmed = text.trim()
     if (!trimmed) return null
-    const value = Number(trimmed)
+    const value = typedNumber(trimmed)
     return Number.isFinite(value) && value >= 0 ? value : undefined
   }
   const days = read(fields.days)

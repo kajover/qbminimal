@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { copyText } from '@/lib/clipboard'
-import { forget, useRemembered } from '@/hooks/useRemembered'
+import { changeRemembered, useRemembered } from '@/hooks/useRemembered'
 import type { Cookie } from '@/types'
 import { t } from '@/i18n'
 
@@ -268,16 +268,15 @@ export function CookiesEditor() {
       // The whole list is replaced, and qBittorrent may have got cookies since the page read it. So
       // only what was changed here goes on top of what it has now.
       const now = await qbitClient.getCookies()
-      const changed = cookies.filter(row => !base.includes(row))
+      // A space pasted along would keep the cookie from ever being used.
+      const changed = cookies.filter(row => !base.includes(row)).map(row => ({ ...row, domain: row.domain.trim(), path: row.path.trim(), name: row.name.trim() }))
       const replaced = new Set([...changed, ...base.filter(row => !rows.includes(row))].map(cookieKey))
       await qbitClient.setCookies(edited ? [...now.filter(row => !replaced.has(cookieKey(row))), ...changed] : now)
       const fresh = await refetch()
       // The rows as they are now, or as sent when they can't be read again. Rows changed meanwhile
       // stay, to be saved on top of what was just sent.
-      // Forgotten first, as nothing below is kept once this section was left.
-      forget('settings.cookies', 'settings.cookiesBase')
-      setBase([...rows])
-      setEdited(current => (current !== edited ? current && [...current] : fresh.isError ? cookies : null))
+      changeRemembered<Cookie[]>('settings.cookiesBase', () => rows)
+      changeRemembered<Cookie[] | null>('settings.cookies', current => (current !== edited ? current : fresh.isError ? cookies : null))
       toast.success(t('Cookies saved'))
     } catch (e) {
       reportFailure(t('Couldn\'t save cookies'), e)

@@ -28,7 +28,7 @@ import { chosenTextSize, setTextSize, TEXT_SIZES, type TextSize } from '@/lib/te
 import { changedLanguage, chosenLanguage, currentLanguage, LANGUAGES, qbittorrentLocale, setLanguage, t, type LanguageChoice } from '@/i18n'
 import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { qbitClient } from '@/lib/api'
-import { forget, useRemembered } from '@/hooks/useRemembered'
+import { changeRemembered, remembered, useRemembered } from '@/hooks/useRemembered'
 import { englishNeedsRestart } from '@/lib/updates'
 
 // System is the default, so it comes first.
@@ -321,9 +321,8 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
     if (!Object.keys(changes).length) return
     // Also when another page is opened meanwhile, which `mutate` would leave out.
     void save.mutateAsync(changes).then(() => {
-      forget(EDITS_KEY)
-      // What was changed again while it saved still waits.
-      setEdits(now => Object.fromEntries(Object.entries(now).filter(([key, value]) => value !== edits[key])))
+      // What was changed again while it saved still waits, also when another page shows by now.
+      changeRemembered<Record<string, unknown>>(EDITS_KEY, now => Object.fromEntries(Object.entries(now).filter(([key, value]) => value !== edits[key])))
       toast.success(t('Settings saved'))
       // qBittorrent now serves a different Web UI, which only a reload shows.
       if ('alternative_webui_enabled' in changes || 'alternative_webui_path' in changes) setTimeout(() => window.location.reload(), 1000)
@@ -446,8 +445,8 @@ export function SettingsView() {
   const { data: saved } = usePreferences()
   const unsaved = !!saved && Object.keys(edits).length > 0 && getChangedPreferences(saved as Record<string, unknown>, edits).edited.length > 0
   useEffect(() => {
-    if (!unsaved) return
-    const ask = (event: BeforeUnloadEvent) => event.preventDefault()
+    // Cookies are saved apart from the other settings, so theirs are looked up when it matters.
+    const ask = (event: BeforeUnloadEvent) => { if (unsaved || remembered('settings.cookies')) event.preventDefault() }
     window.addEventListener('beforeunload', ask)
     return () => window.removeEventListener('beforeunload', ask)
   }, [unsaved])

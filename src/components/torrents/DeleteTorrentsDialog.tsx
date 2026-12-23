@@ -103,11 +103,12 @@ export function DeleteTorrentsDialog({ torrents, open, onOpenChange, onConfirm, 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <Label htmlFor="delete-later-days" className="text-xs text-muted-foreground">{t('After seeding (days)')}</Label>
-                    <Input id="delete-later-days" type="number" min={0} step="any" inputMode="decimal" placeholder={t('No limit')} value={fields.days} onChange={(e) => changeField('days', e.target.value)} />
+                    {/* Text, as a number field reports nothing for "7,5" where it wants a dot, which would mean no limit. */}
+                    <Input id="delete-later-days" inputMode="decimal" placeholder={t('No limit')} value={fields.days} onChange={(e) => changeField('days', e.target.value)} />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor="delete-later-ratio" className="text-xs text-muted-foreground">{t('Or at ratio')}</Label>
-                    <Input id="delete-later-ratio" type="number" min={0} step="any" inputMode="decimal" placeholder={t('No limit')} value={fields.ratio} onChange={(e) => changeField('ratio', e.target.value)} />
+                    <Input id="delete-later-ratio" inputMode="decimal" placeholder={t('No limit')} value={fields.ratio} onChange={(e) => changeField('ratio', e.target.value)} />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">{t('qBittorrent deletes it when the first is reached, even with this page closed. This replaces its seeding limits.')}</p>

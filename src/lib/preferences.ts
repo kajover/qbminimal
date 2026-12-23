@@ -107,7 +107,9 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
     const number = Number(value)
     // What qBittorrent has already can stay, whatever it is.
     const kept = JSON.stringify(stored) === JSON.stringify(original[key])
-    const outside = !kept && ((def.min !== undefined && number < def.min) || (def.max !== undefined && number > def.max))
+    // qBittorrent keeps whole numbers in 32 bits: of a larger one it makes another, often 0 = unlimited.
+    const tooLarge = def.type === 'int' && Number(stored) >= 2 ** 31
+    const outside = !kept && (tooLarge || (def.min !== undefined && number < def.min) || (def.max !== undefined && number > def.max))
     // A watched folder that saves to another one needs that one's path.
     const noFolder = def.custom === 'scanDirs' && Object.values(value ?? {}).some(target => typeof target === 'string' && !target.trim())
     if (stored === undefined || noFolder || outside || (!kept && def.accepts?.(value) === false)) {

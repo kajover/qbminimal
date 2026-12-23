@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Toaster } from '@/components/ui/sonner'
 import { setCatalogForTests } from '@/i18n'
+import { sendToAdd } from '@/lib/incoming'
 import { AddTorrentDialog, AddTorrentView } from './AddTorrentView'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -137,4 +138,12 @@ it('turns the incomplete folder off where automatic management is qBittorrent\'s
   expect(screen.getByLabelText('Separate folder for incomplete files')).toBeDisabled()
   fireEvent.change(screen.getByLabelText('Save path (blank = default)'), { target: { value: '/films' } })
   expect(screen.getByLabelText('Separate folder for incomplete files')).toBeEnabled()
+})
+
+it('shows a dropped file in its form, also when Create a torrent was open', () => {
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}><AddTorrentView /></QueryClientProvider>)
+  fireEvent.click(screen.getByRole('button', { name: 'Create a torrent' }))
+  expect(screen.queryByText('dropped.torrent')).toBeNull()
+  act(() => sendToAdd({ files: [new File(['d'], 'dropped.torrent')] }))
+  expect(screen.getByText('dropped.torrent')).toBeInTheDocument()
 })

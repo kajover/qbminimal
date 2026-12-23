@@ -6,6 +6,7 @@ const limits = { ratio_limit: -2, seeding_time_limit: -2, inactive_seeding_time_
 describe('scheduled delete', () => {
   it('reads days with decimals as whole minutes, and needs one term', () => {
     expect(parseScheduleFields({ days: '0.5', ratio: '' }, false)).toEqual({ seedingMinutes: 720, ratio: null, withFiles: false })
+    expect(parseScheduleFields({ days: '7,5', ratio: '1' }, false)).toEqual({ seedingMinutes: 10800, ratio: 1, withFiles: false })
     // More minutes than qBittorrent can hold count as 0 there, so it would delete at once.
     expect(parseScheduleFields({ days: '9999999', ratio: '' }, true)).toBeNull()
     expect(parseScheduleFields({ days: '', ratio: '1.5' }, true)).toEqual({ seedingMinutes: null, ratio: 1.5, withFiles: true })

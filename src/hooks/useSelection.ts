@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { useRemembered } from './useRemembered'
+import { changeRemembered, useRemembered } from './useRemembered'
 import { rangeBetween } from '@/lib/selection'
 
 // A set of selected keys, with the last clicked one kept as the anchor for Shift ranges. With a
@@ -36,13 +36,16 @@ export function useSelection(order: readonly string[], memoryKey?: string) {
     },
     remove(keys: readonly string[]) {
       const drop = new Set(keys)
-      setSelected(current => new Set([...current].filter(key => !drop.has(key))))
+      const without = (current: ReadonlySet<string>): ReadonlySet<string> => new Set([...current].filter(key => !drop.has(key)))
+      // Often after an answer, when another page may show.
+      if (memoryKey === undefined) setSelected(without)
+      else changeRemembered(memoryKey, without)
     },
     clear() {
       anchor.current = null
       setSelected(new Set())
     },
-  }), [setSelected])
+  }), [setSelected, memoryKey])
 
   return useMemo(() => ({ selected, ...actions }), [selected, actions])
 }

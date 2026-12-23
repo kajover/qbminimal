@@ -11,6 +11,7 @@ import { EXTRA_PAGES, MAIN_PAGES, MENU_PAGES, type PageId } from '@/components/n
 import { usePageKeys } from '@/components/pageKeys'
 import { StatusDots } from '@/components/StatusDots'
 import { ProgressRing } from '@/components/ProgressRing'
+import { onIncoming } from '@/lib/incoming'
 import { installLabel, useInstallState } from '@/lib/updateInstall'
 import { usePageNotes } from '@/hooks/useStatusNotes'
 import { useSession } from '@/hooks/useSession'
@@ -261,6 +262,8 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
   }, [])
   const wide = useMediaQuery(WIDE)
   const [statsOpen, setStatsOpen] = useState(false)
+  // A dropped file opens the Add page, which the dialog would cover.
+  useEffect(() => onIncoming(() => setStatsOpen(false)), [])
   usePageKeys(onNavigate)
   usePageScrollKeys()
   // Where each page's title row goes; on phones without the selection bar.

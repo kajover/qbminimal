@@ -30,7 +30,7 @@ import {
   picksFolders,
 } from '@/lib/addTorrent'
 import { rememberPath } from '@/lib/recentPaths'
-import { onIncoming, takeIncoming } from '@/lib/incoming'
+import { hasIncoming, onIncoming, takeIncoming } from '@/lib/incoming'
 import { isIOS } from '@/lib/platform'
 import { submitOnModEnter } from '@/lib/shortcutKeys'
 import { TorrentCreator } from './TorrentCreator'
@@ -607,6 +607,11 @@ const SECTIONS = [
 
 export function AddTorrentView() {
   const [section, setSection] = useRemembered<'add' | 'create'>('add.section', 'add')
+  // A dropped file or opened link shows in its form, also when Create a torrent was open.
+  useEffect(() => {
+    if (hasIncoming()) setSection('add')
+    return onIncoming(() => setSection('add'))
+  }, [setSection])
   return (
     <div className={section === 'add' ? FIT_PAGE : 'space-y-4'}>
       <PageHeader title={t('Add')} />

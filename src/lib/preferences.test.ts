@@ -107,6 +107,9 @@ describe('values qBittorrent would turn into something else', () => {
     // 0 would mean no limit, or fetching the feeds without a break.
     expect(invalid({ max_connec: 500, max_uploads: 20, rss_refresh_interval: 30, file_log_age: 1, file_log_max_size: 65 }, { max_connec: '0', max_uploads: '0', rss_refresh_interval: '0', file_log_age: '400', file_log_max_size: '0' })).toHaveLength(5)
     expect(invalid({ max_connec: 500, rss_refresh_interval: 30 }, { max_connec: '-1', rss_refresh_interval: '1' })).toEqual([])
+    // More than 32 bits hold turned a speed limit into none.
+    expect(invalid({ dl_limit: 0 }, { dl_limit: '2097152' })).toHaveLength(1)
+    expect(invalid({ dl_limit: 0 }, { dl_limit: '2097151' })).toEqual([])
     expect(invalid({ listen_port: 6881 }, { listen_port: '-1' })).toHaveLength(1)
     expect(invalid({ schedule_from_hour: 8, schedule_from_min: 0 }, { schedule_from_hour: '24' })).toHaveLength(1)
     expect(invalid({ dl_limit: 0 }, { dl_limit: '-5' })).toEqual(['Download'])
