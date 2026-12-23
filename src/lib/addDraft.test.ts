@@ -25,3 +25,11 @@ it('sends no folders under automatic management, which ignores them', () => {
   const automatic = buildAddParams({ ...options, autoTMM: 'true' }, ['a'], 1)
   for (const key of ['savepath', 'useDownloadPath', 'downloadPath']) expect(automatic).not.toHaveProperty(key)
 })
+
+it('keeps a folder picked on Add before any link when something is added from Search', () => {
+  forgetDraft()
+  addDraft.current = { ...addDraft.current, options: { ...addDraft.current.options, savePath: '/picked' } }
+  rememberPlaceForNext({ savePath: '/films', category: 'movies' })
+  expect(addDraft.current.options.savePath).toBe('/picked')
+  forgetDraft()
+})

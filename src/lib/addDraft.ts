@@ -10,7 +10,10 @@ export const forgetDraft = () => { addDraft.current = emptyDraft() }
 // Torrents added from somewhere else went here, so the Add page starts there too, unless something is
 // entered on it already.
 export function rememberPlaceForNext(place: AddPlace) {
+  const last = lastPlace()
   rememberPlace(place)
   const draft = addDraft.current
-  if (!draft.links.trim() && !draft.files.length) addDraft.current = { ...draft, options: { ...draft.options, savePath: place.savePath, category: place.category } }
+  // A folder or category picked there counts as entered too.
+  const picked = draft.options.savePath !== last.savePath || draft.options.category !== last.category
+  if (!picked && !draft.links.trim() && !draft.files.length) addDraft.current = { ...draft, options: { ...draft.options, savePath: place.savePath, category: place.category } }
 }
