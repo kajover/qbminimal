@@ -55,6 +55,13 @@ describe('the torrent list', () => {
     api.reannounceTorrents.mockClear()
   })
 
+  it('is one stop for Tab with its tick box, not one for every row', async () => {
+    await renderView()
+    await userEvent.click(row('bravo'))
+    const boxes = screen.getAllByRole('checkbox', { name: /^Select (alpha|bravo|charlie|delta)$/ })
+    expect(boxes.map(box => box.tabIndex)).toEqual([-1, 0, -1, -1])
+  })
+
   it('selects a clicked row and opens its details', async () => {
     await renderView()
     await userEvent.click(row('bravo'))

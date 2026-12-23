@@ -149,6 +149,8 @@ const TorrentRow = memo(function TorrentRow({ torrent, columnIds, isSelected, is
       <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, isOpen && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', isOpen && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
         <Checkbox
           className="block"
+          // As its row: Tab would stop at the box of every other row, too. Space ticks the row with the focus.
+          tabIndex={tabIndex}
           aria-label={t('Select {name}', { name: torrent.name })}
           checked={isSelected}
           // Handled here rather than on change, to see whether Shift is down.

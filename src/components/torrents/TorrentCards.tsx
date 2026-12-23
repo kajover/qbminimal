@@ -88,6 +88,8 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
           {showCheckboxes && (
             <Checkbox
               className="me-0.5"
+              // As its card, or Tab would stop at every box.
+              tabIndex={tabIndex}
               aria-label={t('Select {name}', { name: torrent.name })}
               checked={isSelected}
               onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
