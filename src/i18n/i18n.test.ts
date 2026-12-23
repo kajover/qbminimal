@@ -34,6 +34,7 @@ describe('translations', () => {
     expect(detectLanguage(['zh-CN'])).toBe('zh-Hans')
     expect(detectLanguage(['zh'])).toBe('zh-Hans')
     expect(detectLanguage(['zh-SG'])).toBe('zh-Hans')
+    expect(detectLanguage(['zh-Hans-HK'])).toBe('zh-Hans')
     expect(detectLanguage(['zh-TW'])).toBe('zh-Hant')
     expect(detectLanguage(['zh-HK'])).toBe('zh-Hant')
     expect(detectLanguage(['zh-Hant-US'])).toBe('zh-Hant')

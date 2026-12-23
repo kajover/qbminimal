@@ -449,6 +449,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
                 // Only its add button asks to add it; a click elsewhere ticks it, as on the torrent table.
                 <tr
                   key={resultKey(result)}
+                  // Shift ticks a range, where the browser would select the text in between.
+                  onMouseDown={(e) => { if (e.shiftKey) e.preventDefault() }}
                   onClick={(e) => { if (result.fileUrl && !window.getSelection()?.toString()) toggle(resultKey(result), e.shiftKey) }}
                   className={cn('group border-b last:border-0', result.fileUrl && 'cursor-pointer', selected.has(resultKey(result)) ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/50')}
                 >

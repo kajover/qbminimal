@@ -11,7 +11,8 @@ export function measureReach(box: HTMLElement | null): number | undefined {
   // Where the open tab's contents start; the unseen Details tab starts there too.
   const open = box?.querySelector('[role=tabpanel][data-state=active]')
   if (box && mark && panel && open) {
-    detailsReach = Math.ceil(mark.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + open.getBoundingClientRect().top - box.getBoundingClientRect().top) + 16
+    // Scrolled down, the mark is higher up; as far as the panel is scrolled is added back.
+    detailsReach = Math.ceil(mark.getBoundingClientRect().bottom + panel.scrollTop - panel.getBoundingClientRect().top + open.getBoundingClientRect().top - box.getBoundingClientRect().top) + 16
   }
   return detailsReach
 }

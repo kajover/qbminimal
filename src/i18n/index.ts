@@ -68,9 +68,9 @@ export function chosenLanguage(): LanguageChoice {
 }
 
 // Chinese comes in two scripts: Traditional for Taiwan, Hong Kong and Macau, or when asked
-// for by name, and Simplified everywhere else.
+// for by name, and Simplified everywhere else. A script that's named counts before the place.
 function chineseScript(tag: string): LanguageCode {
-  return /-(hant|tw|hk|mo)\b/.test(tag) ? 'zh-Hant' : 'zh-Hans'
+  return !/-hans\b/.test(tag) && /-(hant|tw|hk|mo)\b/.test(tag) ? 'zh-Hant' : 'zh-Hans'
 }
 
 // The first of the browser's languages that has a translation, or English.

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -101,4 +101,13 @@ it('counts repeated results once in the saved search too, as above the filters',
   await userEvent.click(screen.getByRole('button', { name: /^second/ }))
   await screen.findAllByText('same')
   await waitFor(() => expect(screen.getByRole('button', { name: /^second/ }).textContent).toContain('2'))
+})
+
+it('ticks a range with Shift, instead of selecting the text in between', async () => {
+  renderView()
+  await userEvent.click(await screen.findByRole('button', { name: /^first/ }))
+  const row = (await screen.findAllByText('early')).map(element => element.closest('tr')).find(Boolean)!
+  // False: the browser's own selecting is stopped.
+  expect(fireEvent.mouseDown(row, { shiftKey: true })).toBe(false)
+  expect(fireEvent.mouseDown(row)).toBe(true)
 })
