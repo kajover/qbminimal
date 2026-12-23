@@ -170,8 +170,8 @@ function Statistics() {
           [t('Private'), count(overview.private)],
           [t('Trackers'), count(overview.trackers)],
           [t('Left to download'), formatBytes(overview.remaining)],
-          // At the current download speed.
-          [t('Time left at this speed'), overview.eta === null ? '∞' : formatDuration(overview.eta)],
+          // At the current download speed. Left out with nothing left to download.
+          [t('Time left at this speed'), !overview.remaining ? '-' : overview.eta === null ? '∞' : formatDuration(overview.eta)],
           [t('Downloaded by these torrents'), formatBytes(overview.downloaded)],
           [t('Uploaded by these torrents'), formatBytes(overview.uploaded)],
           [t('Their ratio'), overview.ratio === null ? '-' : overview.ratio === Infinity ? '∞' : overview.ratio.toFixed(2)],

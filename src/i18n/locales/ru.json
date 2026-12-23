@@ -559,7 +559,6 @@
   "Force start off": "Принудительный запуск выключен",
   "Force start on": "Принудительный запуск включён",
   "Incomplete files folder saved": "Папка для незавершённых файлов сохранена",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Перемещать можно только торренты в очереди. Очерёдность должна быть включена в Настройки > Очерёдность.",
   "Queue order changed": "Порядок очереди изменён",
   "Queue position: not queued": "Место в очереди: нет",
   "Queue position: {position}": "Место в очереди: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "или перетащите файлы .torrent сюда",
   "{count} results": "Результатов: {count}",
   "1 result": "1 результат",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Удаляется после {time} раздачи и при рейтинге {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Удаляется после {time} раздачи и при рейтинге {ratio}.",
+  "Couldn't log out": "Не удалось выйти",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Получение лент выключено. Включите его: Настройки > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматическая загрузка выключена. Включите её: Настройки > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Перемещать можно только торренты в очереди. Очерёдность должна быть включена в Настройки > БитТоррент > Очерёдность.",
+  "Saves the one entry shown as {file}.": "Сохраняет единственную показанную запись как {file}."
 }

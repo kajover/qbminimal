@@ -98,10 +98,14 @@ export function incognitoName(hash: string, size = 0, realName = ''): string {
 // The real names behind the stand-ins, so other text that mentions a torrent can hide it too.
 const real = new Map<string, string>()
 
-// The magnet link names the torrent in its dn part; the stand-in takes its place. Some
+// The magnet link names the torrent in its dn part; the stand-in takes its place, and its web
+// seeds, which name the file, are left out. Some
 // qBittorrent versions leave the link out.
 const disguiseMagnet = (magnet: string, name: string) =>
-  magnet?.replace(/([?&]dn=)[^&]*/, (_, part) => part + encodeURIComponent(name))
+  magnet?.replace(/([?&]dn=)[^&]*/, (_, part) => part + encodeURIComponent(name)).replace(/&ws=[^&]*/g, '')
+
+// A web seed's address ends in the real file name, so only its site shows.
+export const disguiseUrl = (url: string) => url.replace(/^(\w+:\/\/)?(?:[^/]*@)?([^/?#]*).*$/s, '$1$2/...')
 
 // Torrents in hash order, so a page that loads the same torrents gives them the same names. The
 // magnet link, the content path and the comment would show the real name, so they change too.

@@ -559,7 +559,6 @@
   "Force start off": "Tvingad start av",
   "Force start on": "Tvingad start på",
   "Incomplete files folder saved": "Mapp för ofullständiga filer sparad",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Bara köade torrenter kan flyttas. Köhantering måste vara på i Inställningar > Köhantering.",
   "Queue order changed": "Köordning ändrad",
   "Queue position: not queued": "Köposition: inte köad",
   "Queue position: {position}": "Köposition: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "eller släpp .torrent-filer här",
   "{count} results": "{count} resultat",
   "1 result": "1 resultat",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Tas bort efter {time} seedning och vid kvot {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Tas bort efter {time} seedning och vid kvot {ratio}.",
+  "Couldn't log out": "Kunde inte logga ut",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Hämtning av flöden är av. Slå på det i Inställningar > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatisk hämtning är av. Slå på det i Inställningar > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Bara köade torrenter kan flyttas. Köhantering måste vara på i Inställningar > BitTorrent > Köhantering.",
+  "Saves the one entry shown as {file}.": "Sparar den enda visade posten som {file}."
 }

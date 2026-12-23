@@ -559,7 +559,6 @@
   "Force start off": "Принудителното стартиране е изключено",
   "Force start on": "Принудителното стартиране е включено",
   "Incomplete files folder saved": "Папката за незавършени файлове е запазена",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Могат да се местят само торенти на опашка. Опашката трябва да е включена в Настройки > Опашка.",
   "Queue order changed": "Редът в опашката е променен",
   "Queue position: not queued": "Позиция в опашката: не е на опашка",
   "Queue position: {position}": "Позиция в опашката: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "или пуснете .torrent файлове тук",
   "{count} results": "Резултати: {count}",
   "1 result": "1 резултат",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Изтрива се след {time} споделяне и при съотношение {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Изтрива се след {time} споделяне и при съотношение {ratio}.",
+  "Couldn't log out": "Излизането не бе успешно",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Извличането на канали е изключено. Включете го в Настройки > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматичното сваляне е изключено. Включете го в Настройки > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Могат да се местят само торенти на опашка. Опашката трябва да е включена в Настройки > BitTorrent > Опашка.",
+  "Saves the one entry shown as {file}.": "Записва единствения показан запис като {file}."
 }

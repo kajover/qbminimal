@@ -57,10 +57,10 @@ function TriSelect({ id, value, onChange, labels, disabled }: { id: string; valu
   )
 }
 
-function CheckField({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+function CheckField({ id, label, checked, disabled, onChange }: { id: string; label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
   return (
     <div className="flex items-center gap-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(!!value)} />
+      <Checkbox id={id} checked={checked} disabled={disabled} onCheckedChange={(value) => onChange(!!value)} />
       <Label htmlFor={id} className="text-sm font-normal">{label}</Label>
     </div>
   )
@@ -68,6 +68,9 @@ function CheckField({ id, label, checked, onChange }: { id: string; label: strin
 
 // The form that added something may be closed by the time qBittorrent answers, and another one open.
 const draftCleared = createSignal()
+
+// The same file chosen twice is added once.
+const withFiles = (files: File[], more: File[]) => [...files, ...more.filter(file => !files.some(p => p.name === file.name && p.size === file.size))]
 
 // The fields and options for adding torrents, on the Add page and in the dialog the torrent list's
 // + button opens. Both share what was entered (lib/addDraft). `onAdded` runs after a success.
@@ -95,6 +98,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
   const fetchRun = useRef(0)
   const { data: webApiVersion } = useWebApiVersion()
   const metadataSupported = supportsFeature(webApiVersion, 'metadata')
+  // qBittorrent before 5.1 ignores it.
+  const canForce = supportsFeature(webApiVersion, 'addForced')
   const canCancelLookup = supportsFeature(webApiVersion, 'cancelMetadata')
 
   const linkList = parseLinks(links)
@@ -146,20 +151,22 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
 
   const set = <K extends keyof AddTorrentOptions>(key: K, value: AddTorrentOptions[K]) => setOptions(prev => ({ ...prev, [key]: value }))
 
-  const keepFiles = (torrents: File[]) =>
-    setFiles(prev => [...prev, ...torrents.filter(file => !prev.some(p => p.name === file.name && p.size === file.size))])
   const addFiles = (list: FileList | null) => {
     const torrents = Array.from(list ?? []).filter(file => file.name.toLowerCase().endsWith('.torrent'))
     if (list?.length && torrents.length < list.length) toast.error(t('Only .torrent files can be added'))
-    keepFiles(torrents)
+    setFiles(prev => withFiles(prev, torrents))
   }
 
   // Files dropped elsewhere on the page and magnet links opened with the app land here.
   useEffect(() => {
     const take = () => {
       const incoming = takeIncoming()
-      if (incoming.links.length) setLinks(prev => [prev.trim(), ...incoming.links].filter(Boolean).join('\n'))
-      if (incoming.files.length) keepFiles(incoming.files)
+      if (!incoming.links.length && !incoming.files.length) return
+      // Kept at once: a drop outside the dialog closes it for the page, which reads the draft.
+      const { links, files } = addDraft.current
+      addDraft.current = { ...addDraft.current, links: incoming.links.length ? [links.trim(), ...incoming.links].filter(Boolean).join('\n') : links, files: withFiles(files, incoming.files) }
+      setLinks(addDraft.current.links)
+      setFiles(addDraft.current.files)
     }
     take()
     return onIncoming(take)
@@ -303,7 +310,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
     }
     // A .torrent read for its file list is added by hash, which picks up the copy qBittorrent kept.
     const addByHash = activeMetadata?.hash && singleSource instanceof File ? activeMetadata.hash : null
-    const params = buildAddParams({ ...options, category }, addByHash ? [addByHash] : linkList, sourceCount)
+    const params = buildAddParams({ ...options, category, forced: canForce && options.forced }, addByHash ? [addByHash] : linkList, sourceCount)
     if (typeof params === 'string') {
       toast.error(params)
       return
@@ -350,7 +357,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       } else {
         toast.error(message)
       }
-      queryClient.invalidateQueries({ queryKey: ['torrents'] })
+      // With it, a new category or tag. For a link they come later, and useMainData notices.
+      for (const key of ['torrents', 'categories', 'tags']) void queryClient.invalidateQueries({ queryKey: [key] })
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
       // Still refused after reading the list again: qBittorrent keeps none for a torrent it already has.
@@ -575,7 +583,7 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
                   <CheckField id="add-skip-check" label={t('Skip hash check')} checked={options.skipChecking} onChange={(value) => set('skipChecking', value)} />
                   <CheckField id="add-sequential" label={t('Sequential download')} checked={options.sequentialDownload} onChange={(value) => set('sequentialDownload', value)} />
                   <CheckField id="add-first-last" label={t('First and last pieces first')} checked={options.firstLastPiecePrio} onChange={(value) => set('firstLastPiecePrio', value)} />
-                  <CheckField id="add-forced" label={t('Force start')} checked={options.forced} onChange={(value) => set('forced', value)} />
+                  <CheckField id="add-forced" label={t('Force start')} checked={canForce && options.forced} disabled={!canForce} onChange={(value) => set('forced', value)} />
                 </div>
               </div>
             )}

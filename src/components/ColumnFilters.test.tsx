@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import { fromDateInput, type ColumnFilter } from '@/lib/columnFilters'
-import { ColumnFilterButton } from './ColumnFilters'
+import { ColumnFilterButton, SidebarFilterButton } from './ColumnFilters'
 
 const pick = (from: string, to: string) => {
   const onChange = vi.fn()
@@ -59,4 +59,12 @@ it('leaves a bound as it was when it is only shown rounded', () => {
   // 100 minutes show as 1.667 hours.
   expect(again({ type: 'range', min: 6000 })).toEqual({ type: 'range', min: 6000 })
   expect(again({ type: 'range', min: 6000 }, '2')).toEqual({ type: 'range', min: 6000, max: 7200 })
+})
+
+it('keeps a finger held in the popup from the title below it', async () => {
+  const below = vi.fn()
+  render(<div onPointerDown={below}><SidebarFilterButton label="Filter Status" active={false}><input aria-label="Inside" /></SidebarFilterButton></div>)
+  fireEvent.click(screen.getByRole('button', { name: 'Filter Status' }))
+  fireEvent.pointerDown(await screen.findByLabelText('Inside'), { pointerType: 'touch' })
+  expect(below).not.toHaveBeenCalled()
 })

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '@/i18n'
+import { setCatalogForTests } from '@/i18n'
 import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, percentOf, wholePercent } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
@@ -11,6 +12,9 @@ it('says how long ago for the last day, then gives the date', () => {
   const now = Date.UTC(2026, 11, 22, 12) / 1000
   expect(formatAgo(now - 5, now)).toBe('1 minute ago')
   expect(formatAgo(now - 2.9 * 3600, now)).toBe('2 hours ago')
+  setCatalogForTests({}, 'fa')
+  expect(formatAgo(now - 2.9 * 3600, now)).toMatch(/2/)
+  setCatalogForTests({}, 'en')
   for (const then of [now - 86400, now + 600]) expect(formatAgo(then, now)).toBe(formatDateTime(then))
 })
 

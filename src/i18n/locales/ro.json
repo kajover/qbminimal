@@ -559,7 +559,6 @@
   "Force start off": "Pornire forțată dezactivată",
   "Force start on": "Pornire forțată activată",
   "Incomplete files folder saved": "Dosar pentru fișiere incomplete salvat",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Pot fi mutate doar torentele aflate în coadă. Coada trebuie activată în Setări > Coadă.",
   "Queue order changed": "Ordinea cozii a fost schimbată",
   "Queue position: not queued": "Poziție în coadă: nu este în coadă",
   "Queue position: {position}": "Poziție în coadă: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "sau plasează fișiere .torrent aici",
   "{count} results": "Rezultate: {count}",
   "1 result": "1 rezultat",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Șters după {time} de partajare și la raportul {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Șters după {time} de partajare și la raportul {ratio}.",
+  "Couldn't log out": "Deconectarea nu a reușit",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Preluarea fluxurilor este oprită. Porniți-o din Configurări > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Descărcarea automată este oprită. Porniți-o din Configurări > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Pot fi mutate doar torentele aflate în coadă. Coada trebuie activată în Setări > BitTorrent > Coadă.",
+  "Saves the one entry shown as {file}.": "Salvează singura intrare afișată ca {file}."
 }

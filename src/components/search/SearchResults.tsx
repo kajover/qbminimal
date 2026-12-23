@@ -22,11 +22,11 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import { DEFAULT_SEARCH_HIDDEN, DEFAULT_SEARCH_SORT, FALLBACK_SEARCH_WIDTHS, loadSearchHidden, loadSearchOrder, loadSearchView, saveSearchOrder, SEARCH_SORT_KEYS, saveSearchView, loadSearchWidths, MIN_SEARCH_WIDTH, saveSearchHidden, saveSearchWidths, type ResizableSearchColumn as ResizableKey, type SearchSort, type SearchSortKey as SortKey, type SearchWidths } from '@/lib/searchSettings'
 import { applyColumnFilters, type ColumnFilter, type ColumnFilters } from '@/lib/columnFilters'
-import { countText, published, resultKey, SEARCH_FILTER_COLUMNS } from '@/lib/searchFilters'
+import { countText, published, resultKey, SEARCH_FILTER_COLUMNS, sizeText } from '@/lib/searchFilters'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useAddedMatcher } from '@/hooks/useApi'
 import { Tooltip } from '@/components/ui/tooltip'
-import { formatBytes, formatDateTime } from '@/lib/format'
+import { formatDateTime } from '@/lib/format'
 import { webLink } from '@/lib/webLink'
 import { textScale } from '@/lib/textSize'
 import { cn } from '@/lib/utils'
@@ -37,7 +37,7 @@ import { t } from '@/i18n'
 // qBittorrent's search plugins only report these, so columns like a tracker's freeleech or group can't be shown.
 const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode }[] = [
   { key: 'fileName', get label() { return t('Name') }, className: 'truncate', cell: r => r.fileName },
-  { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => formatBytes(r.fileSize) },
+  { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => sizeText(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
   { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-blue-600 dark:text-blue-400', cell: r => countText(r.nbLeechers) },
   { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate text-muted-foreground', cell: r => r.engineName || '-' },
@@ -489,7 +489,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
           <ResultCard
             key={resultKey(result)}
             result={result}
-            size={shows('fileSize') && formatBytes(result.fileSize)}
+            size={shows('fileSize') && sizeText(result.fileSize)}
             source={[shows('engineName') && result.engineName, shows('pubDate') && published(result) > 0 && formatDateTime(published(result))].filter(Boolean).join(' · ')}
             isSelected={selected.has(resultKey(result))}
             ticking={mouse || selected.size > 0}

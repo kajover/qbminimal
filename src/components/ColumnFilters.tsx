@@ -1,5 +1,5 @@
 import { foldCase } from '@/lib/collate'
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useId, useState, type FormEvent, type ReactNode, type SyntheticEvent } from 'react'
 import { Filter, ListFilter, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -157,6 +157,11 @@ const funnelClass = (active: boolean, open = false) => cn(
   open && 'opacity-100',
 )
 
+// What happens in a column's popup isn't for its title below, which sorts, drags and opens the Columns
+// menu, also when a finger is held.
+const stop = (e: SyntheticEvent) => e.stopPropagation()
+const KEPT_INSIDE = { onClick: stop, onContextMenu: stop, onPointerDown: stop }
+
 // The same funnel for a column the filter sidebar covers. Its popup holds the sidebar's own tick
 // boxes, so a choice made here shows there too, not as a separate column filter.
 export function SidebarFilterButton({ label, active, children }: { label: string; active: boolean; children: ReactNode }) {
@@ -168,7 +173,7 @@ export function SidebarFilterButton({ label, active, children }: { label: string
           <Filter className={cn('size-3.5', active && 'fill-current')} />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-60 p-1.5" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()}>
+      <PopoverContent className="w-60 p-1.5" {...KEPT_INSIDE}>
         {children}
       </PopoverContent>
     </Popover>
@@ -193,7 +198,7 @@ export function ColumnFilterButton({ target, filter, onChange }: { target: Filte
           <Filter className={cn('size-3.5', active && 'fill-current')} />
         </button>
       </PopoverTrigger>
-      <PopoverContent onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()}>
+      <PopoverContent {...KEPT_INSIDE}>
         {open && <ColumnFilterEditor target={target} filter={filter} onApply={(next) => { onChange(next); setOpen(false) }} />}
       </PopoverContent>
     </Popover>

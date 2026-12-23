@@ -25,3 +25,11 @@ it('stays open when only the focus leaves it, as after the More menu, and closes
   fireEvent.click(outside)
   await waitFor(() => expect(onClose).toHaveBeenCalled())
 })
+
+it('changes the size of the details by the keyboard too', () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } })
+  render(<QueryClientProvider client={client}><TorrentDetailsDialog torrent={torrent} onClose={() => {}} onDelete={() => {}} /></QueryClientProvider>)
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Make the details larger' }), { key: 'Enter' })
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Make the details smaller' }), { key: ' ' })
+  expect(screen.getByRole('button', { name: 'Make the details larger' })).toBeInTheDocument()
+})

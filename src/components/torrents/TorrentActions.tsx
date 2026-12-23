@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { isStartable, isStoppedState } from '@/lib/torrentState'
 import { useApiFeature, useCategories, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
@@ -96,7 +97,7 @@ function FieldForm({ id, label, value, onChange, onSave, type = 'text', placehol
 // Fields follow the torrent until something is typed in them, so typing isn't overwritten.
 export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDelete?: () => void }) {
   const hashes = [torrent.hash]
-  const stopped = /^(stopped|paused)/.test(torrent.state)
+  const stopped = isStoppedState(torrent.state)
   const action = useTorrentAction()
   const { data: categories } = useCategories()
   const canComment = useApiFeature('setComment')
@@ -200,7 +201,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Transfer')} first>
       {/* In the same order as the torrent menus: Start, Stop, Force start, Recheck, Reannounce. */}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!stopped} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'))}>
+        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'))}>
           <Play />{t('Start')}
         </Button>
         <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: torrent.name }), t('Failed to pause'))}>
@@ -248,7 +249,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
         <div className="text-xs text-muted-foreground tabular-nums">
           {queued ? t('Queue position: {position}', { position: torrent.priority }) : t('Queue position: not queued')}
         </div>
-        <div className="flex gap-2" title={queued ? undefined : t('Only queued torrents can be moved. Queueing must be on in Settings > Queueing.')}>
+        <div className="flex gap-2" title={queued ? undefined : t('Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.')}>
           {([
             ['top', 'Move to top', ArrowUpToLine],
             ['up', 'Move up', ArrowUp],

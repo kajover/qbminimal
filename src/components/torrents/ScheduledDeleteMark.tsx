@@ -20,9 +20,12 @@ function scheduleSummary(torrent: Marked): string | null {
   const terms = time !== null && ratio !== null
     ? all ? t('Deleted after {time} of seeding and at ratio {ratio}.', { time, ratio }) : t('Deleted after {time} of seeding or at ratio {ratio}.', { time, ratio })
     : time !== null ? t('Deleted after {time} of seeding.', { time }) : t('Deleted at ratio {ratio}.', { ratio })
+  // Set in Seeding limits rather than by Delete later, and deletes it just the same.
+  const inactive = torrent.inactive_seeding_time_limit
   const left = seedingLeft(torrent, schedule)
   return [
     terms,
+    inactive >= 0 ? `${t('Inactive time')}: ${roundDuration(inactive * 60)}.` : null,
     schedule.withFiles ? t('Its files are deleted too.') : t('Its files stay on disk.'),
     left !== null && left > 0 && torrent.seeding_time > 0 ? t('Seeding left: {time}', { time: formatDuration(left) }) : null,
   ].filter(Boolean).join(' ')

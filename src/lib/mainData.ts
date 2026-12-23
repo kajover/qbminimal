@@ -52,6 +52,11 @@ export interface MainDataUpdate {
   trackers?: Record<string, string[]>
   trackers_removed?: string[]
   server_state?: Partial<ServerState>
+  // Only whether they changed counts here: the app asks for them apart.
+  categories?: unknown
+  categories_removed?: string[]
+  tags?: string[]
+  tags_removed?: string[]
 }
 
 // qBittorrent sends everything once, then only the fields that changed since `rid`.

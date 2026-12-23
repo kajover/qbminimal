@@ -161,6 +161,11 @@ const sleep = (ms: number, signal?: AbortSignal) => new Promise<void>(resolve =>
 // Tests replace this; reloading ends the page.
 export const pageActions = { reload: () => window.location.reload() }
 
+// How often to look for a canceled torrent that qBittorrent was still fetching.
+const LATE_TRIES = 60
+// Ends that search, as a new install takes the torrent over.
+let lateSearch: AbortController | undefined
+
 // Adds the update torrent, waits until it is complete, then switches the Web UI to its folder and
 // removes the torrent, keeping the files. Throws an UpdateError; stopping it with `signal`
 // removes the torrent and its files.
@@ -174,6 +179,7 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
     if (hashes.length) await client.deleteTorrents(hashes, deleteFiles).catch(() => undefined)
   }
 
+  lateSearch?.abort()
   // A torrent left by an earlier try carries on instead of being added twice.
   onStep?.('preparing')
   try {
@@ -200,6 +206,18 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
   for (;;) {
     if (signal?.aborted) {
       await removeAll(true)
+      // Not in the list yet: it comes once qBittorrent has fetched it, and is removed then. Nobody waits for that.
+      if (!hash) {
+        const search = lateSearch = new AbortController()
+        void (async () => {
+          for (let tries = 0; tries < LATE_TRIES; tries++) {
+            await sleep(pollMs, search.signal)
+            const late = await mine().catch(() => [])
+            if (search.signal.aborted) return
+            if (late.length) return removeAll(true)
+          }
+        })()
+      }
       throw new UpdateError('canceled')
     }
     // One request that fails says nothing about the torrent: the next one tells.

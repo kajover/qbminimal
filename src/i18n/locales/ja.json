@@ -559,7 +559,6 @@
   "Force start off": "強制開始オフ",
   "Force start on": "強制開始オン",
   "Incomplete files folder saved": "未完了ファイルのフォルダーを保存しました",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "移動できるのはキュー内のトレントのみです。設定 > キューでキューをオンにしてください。",
   "Queue order changed": "キューの順序を変更しました",
   "Queue position: not queued": "キューの位置: なし",
   "Queue position: {position}": "キューの位置: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "または .torrent ファイルをここにドロップ",
   "{count} results": "{count} 件の結果",
   "1 result": "1 件の結果",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} シードし、かつ共有比 {ratio} に達すると削除されます。"
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} シードし、かつ共有比 {ratio} に達すると削除されます。",
+  "Couldn't log out": "ログアウトできませんでした",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "フィードの取得はオフです。設定 > RSS でオンにできます。",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "自動ダウンロードはオフです。設定 > RSS でオンにできます。",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "移動できるのはキュー内のトレントのみです。設定 > BitTorrent > キューでキューをオンにしてください。",
+  "Saves the one entry shown as {file}.": "表示中の 1 件の項目を {file} として保存します。"
 }

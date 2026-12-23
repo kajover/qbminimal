@@ -559,7 +559,6 @@
   "Force start off": "Wymuszone uruchamianie wyłączone",
   "Force start on": "Wymuszone uruchamianie włączone",
   "Incomplete files folder saved": "Zapisano folder niekompletnych plików",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Przenosić można tylko torrenty w kolejce. Kolejkowanie musi być włączone w Ustawienia > Kolejkowanie.",
   "Queue order changed": "Zmieniono kolejność w kolejce",
   "Queue position: not queued": "Pozycja w kolejce: brak w kolejce",
   "Queue position: {position}": "Pozycja w kolejce: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "lub upuść pliki .torrent tutaj",
   "{count} results": "Wyniki: {count}",
   "1 result": "1 wynik",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Zostanie usunięty po {time} seedowania i przy udziale {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Zostanie usunięty po {time} seedowania i przy udziale {ratio}.",
+  "Couldn't log out": "Nie udało się wylogować",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Pobieranie kanałów jest wyłączone. Włącz je w: Ustawienia > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatyczne pobieranie jest wyłączone. Włącz je w: Ustawienia > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Przenosić można tylko torrenty w kolejce. Kolejkowanie musi być włączone w Ustawienia > BitTorrent > Kolejkowanie.",
+  "Saves the one entry shown as {file}.": "Zapisuje jedyny pokazany wpis jako {file}."
 }

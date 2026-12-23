@@ -559,7 +559,6 @@
   "Force start off": "Αναγκαστική έναρξη ανενεργή",
   "Force start on": "Αναγκαστική έναρξη ενεργή",
   "Incomplete files folder saved": "Ο φάκελος ατελών αρχείων αποθηκεύτηκε",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Μπορούν να μετακινηθούν μόνο torrents στην ουρά. Η ουρά πρέπει να είναι ενεργή στις Ρυθμίσεις > Ουρά.",
   "Queue order changed": "Η σειρά στην ουρά άλλαξε",
   "Queue position: not queued": "Θέση στην ουρά: όχι στην ουρά",
   "Queue position: {position}": "Θέση στην ουρά: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "ή αφήστε αρχεία .torrent εδώ",
   "{count} results": "{count} αποτελέσματα",
   "1 result": "1 αποτέλεσμα",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Διαγράφεται μετά από {time} διαμοιρασμού και σε αναλογία {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Διαγράφεται μετά από {time} διαμοιρασμού και σε αναλογία {ratio}.",
+  "Couldn't log out": "Αδυναμία αποσύνδεσης",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Η ανάκτηση ροών είναι ανενεργή. Ενεργοποιήστε την: Ρυθμίσεις > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Η αυτόματη λήψη είναι ανενεργή. Ενεργοποιήστε την: Ρυθμίσεις > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Μπορούν να μετακινηθούν μόνο torrents στην ουρά. Η ουρά πρέπει να είναι ενεργή στις Ρυθμίσεις > BitTorrent > Ουρά.",
+  "Saves the one entry shown as {file}.": "Αποθηκεύει τη μία εμφανιζόμενη εγγραφή ως {file}."
 }

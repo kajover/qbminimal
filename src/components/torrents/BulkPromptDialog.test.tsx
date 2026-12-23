@@ -124,3 +124,12 @@ describe('torrents that differ', () => {
     expect(api.moveInQueue).toHaveBeenCalledTimes(1)
   })
 })
+
+it.each([['category', 'New category: xyz'], ['setTags', 'New tag: xyz']] as const)('shows a new name that was picked as ticked (%s)', async (prompt, create) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(<QueryClientProvider client={client}><BulkPromptDialog torrents={[torrent('a', '')]} prompt={prompt} onClose={() => {}} /></QueryClientProvider>)
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), 'xyz')
+  await userEvent.click(await screen.findByText(create))
+  const row = screen.getAllByText('xyz').map(text => text.closest('[aria-checked="true"], [aria-pressed="true"]')).find(Boolean)
+  expect(row).toBeTruthy()
+})

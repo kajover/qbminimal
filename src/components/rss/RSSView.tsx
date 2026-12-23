@@ -1,3 +1,4 @@
+import { describeAddResult } from '@/lib/addTorrent'
 import { foldCase } from '@/lib/collate'
 import { useState } from 'react'
 import { SectionNav } from '@/components/SectionNav'
@@ -17,6 +18,7 @@ import { FILL_PAGE } from '@/lib/pageScroll'
 import { ArticleList } from './ArticleList'
 import { FeedTree } from './FeedTree'
 import { RSSPromptDialog } from './RSSPromptDialog'
+import { SwitchedOffNote } from './SwitchedOffNote'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS, rssName, useRSSAction, type Prompt } from './rssActions'
 import { RSSRules } from './RSSRules'
 import { withKeys } from '@/lib/shortcutKeys'
@@ -58,8 +60,10 @@ export function RSSView() {
 
   const addTorrent = async (url: string) => {
     try {
-      await qbitClient.addTorrentUrl(url)
-      toast.success(t('Torrent added'))
+      // Before 5.2, qBittorrent says "Fails." for one it already has, and answers 200.
+      const { ok, message } = describeAddResult(await qbitClient.addTorrentUrl(url), 1)
+      if (ok) toast.success(message)
+      else toast.error(message)
       void queryClient.invalidateQueries({ queryKey: ['torrents'] })
     } catch (error) {
       reportFailure(t('Couldn\'t add the torrent'), error)
@@ -95,6 +99,7 @@ export function RSSView() {
                 <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Refresh')} title={t('Refresh')} disabled={!feed} onClick={() => feed && refresh(feed.path, t('Refreshing feed'))}><RefreshCw /></Button>
                 </div>
               </div>
+              <SwitchedOffNote of="feeds" />
               <div className={RSS_LIST}>
                 {feedsQuery.isLoading ? note(t('Loading feeds...'))
                   : !feedsQuery.data ? note(t('Couldn\'t load RSS'))
@@ -115,6 +120,7 @@ export function RSSView() {
                 <Button variant="outline" size="icon" className="shrink-0" aria-label={t('Add feed')} title={withKeys(t('Add feed'), 'N')} data-key="n" onClick={() => setPrompt({ kind: 'addFeed' })}><Plus /></Button>
                 </div>
               </div>
+              <SwitchedOffNote of="feeds" />
               <div className={RSS_LIST}>
                 {feedsQuery.isLoading ? note(t('Loading feeds...')) : !feedsQuery.data ? note(t('Couldn\'t load RSS')) : feeds.length === 0 && folders.length === 0 ? noFeeds : (
                   // Picking a feed shows its articles.

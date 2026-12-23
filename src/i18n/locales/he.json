@@ -559,7 +559,6 @@
   "Force start off": "הפעלה בכפייה כבויה",
   "Force start on": "הפעלה בכפייה מופעלת",
   "Incomplete files folder saved": "תיקיית הקבצים הלא שלמים נשמרה",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "ניתן להזיז רק טורנטים שנמצאים בתור. יש להפעיל את התור בהגדרות > תור.",
   "Queue order changed": "סדר התור שונה",
   "Queue position: not queued": "מיקום בתור: לא בתור",
   "Queue position: {position}": "מיקום בתור: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "או שחררו קובצי ‎.torrent כאן",
   "{count} results": "תוצאות: {count}",
   "1 result": "תוצאה אחת",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "נמחק אחרי {time} של זריעה וביחס {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "נמחק אחרי {time} של זריעה וביחס {ratio}.",
+  "Couldn't log out": "לא ניתן להתנתק",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "משיכת ההזנות כבויה. ניתן להפעיל אותה ב: הגדרות > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "ההורדה האוטומטית כבויה. ניתן להפעיל אותה ב: הגדרות > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ניתן להזיז רק טורנטים שנמצאים בתור. יש להפעיל את התור בהגדרות > ביטורנט > תור.",
+  "Saves the one entry shown as {file}.": "שומר את הרשומה היחידה המוצגת בשם {file}."
 }

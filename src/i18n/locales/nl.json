@@ -559,7 +559,6 @@
   "Force start off": "Geforceerd starten uit",
   "Force start on": "Geforceerd starten aan",
   "Incomplete files folder saved": "Map voor onvolledige bestanden opgeslagen",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Alleen torrents in de wachtrij kunnen worden verplaatst. De wachtrij moet aan staan in Instellingen > Wachtrij.",
   "Queue order changed": "Volgorde van de wachtrij gewijzigd",
   "Queue position: not queued": "Positie in wachtrij: niet in wachtrij",
   "Queue position: {position}": "Positie in wachtrij: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "of zet .torrent-bestanden hier neer",
   "{count} results": "{count} resultaten",
   "1 result": "1 resultaat",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Verwijderd na {time} seeden en bij verhouding {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Verwijderd na {time} seeden en bij verhouding {ratio}.",
+  "Couldn't log out": "Kan niet afmelden",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Feeds ophalen staat uit. Zet het aan in Instellingen > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatisch downloaden staat uit. Zet het aan in Instellingen > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Alleen torrents in de wachtrij kunnen worden verplaatst. De wachtrij moet aan staan in Instellingen > BitTorrent > Wachtrij.",
+  "Saves the one entry shown as {file}.": "Slaat de ene getoonde regel op als {file}."
 }

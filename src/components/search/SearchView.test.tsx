@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { toast } from '@/hooks/use-toast'
 
 const api = vi.hoisted(() => {
   const state = { status: 'Stopped', nextId: 1, searches: [] as { id: number; status: string; total: number }[] }
@@ -387,6 +388,8 @@ describe('search', () => {
   })
 
   it('tries only the results that failed again', async () => {
+    const said = vi.spyOn(toast, 'success')
+    const failedToast = vi.spyOn(toast, 'error')
     renderView()
     await search()
     await screen.findAllByText('ubuntu-desktop.iso')
@@ -401,6 +404,9 @@ describe('search', () => {
       expect(await screen.findByRole('heading', { name: 'Add this torrent?' })).toBeInTheDocument()
       expect(within(screen.getByRole('dialog')).queryByText('ubuntu-server.iso')).not.toBeInTheDocument()
       expect(api.downloadSearchTorrent).toHaveBeenCalledTimes(2)
+      // One each, so neither says "1 torrents".
+      expect(said).toHaveBeenCalledWith('Added to qBittorrent')
+      expect(failedToast).toHaveBeenCalledWith('Couldn\'t add the torrent', expect.anything())
     } finally {
       api.downloadSearchTorrent.mockImplementation(async () => {})
     }
@@ -591,4 +597,17 @@ describe('search', () => {
     await sortBy(/^Size/)
     expect(names()).toEqual(['file-c', 'file-a', 'file-b'])
   })
+})
+
+it('unticks a single result once it is added', async () => {
+  api.state.status = 'Stopped'
+  api.state.searches = []
+  forgetShownSearch()
+  renderView()
+  await search()
+  await screen.findAllByText('ubuntu-desktop.iso')
+  await userEvent.click(screen.getAllByRole('checkbox', { name: 'Select ubuntu-desktop.iso' })[0])
+  await userEvent.click(within(screen.getByRole('toolbar', { name: 'Selected results' })).getByRole('button', { name: 'Add' }))
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Add' }))
+  await waitFor(() => expect(screen.queryByRole('toolbar', { name: 'Selected results' })).not.toBeInTheDocument())
 })

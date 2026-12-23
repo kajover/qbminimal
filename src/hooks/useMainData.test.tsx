@@ -32,6 +32,7 @@ const start = async () => {
   const client = new QueryClient()
   renderHook(() => useTorrents(), { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> })
   await pass(100)
+  return client
 }
 
 it('says a torrent finished while the tab is in the background', async () => {
@@ -53,4 +54,17 @@ it('stops asking in the background without the notice, and asks at once when sho
   expect(api.getMainData).toHaveBeenCalledTimes(before)
   await setVisibility('visible')
   expect(api.getMainData).toHaveBeenCalledTimes(before + 1)
+})
+
+it('asks for the tags and categories again when qBittorrent says they changed', async () => {
+  const client = await start()
+  const again = vi.spyOn(client, 'invalidateQueries')
+  await pass(2000)
+  expect(again).not.toHaveBeenCalled()
+  api.getMainData.mockResolvedValueOnce({ rid: 1, tags: ['holiday'] })
+  await pass(2000)
+  expect(again.mock.calls).toEqual([[{ queryKey: ['tags'] }]])
+  api.getMainData.mockResolvedValueOnce({ rid: 1, categories_removed: ['old'] })
+  await pass(2000)
+  expect(again).toHaveBeenLastCalledWith({ queryKey: ['categories'] })
 })

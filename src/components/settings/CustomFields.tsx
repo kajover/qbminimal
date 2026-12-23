@@ -1,3 +1,5 @@
+import { supportsFeature } from '@/lib/apiVersion'
+import { useApiFeature, useWebApiVersion } from '@/hooks/useApi'
 import { useState } from 'react'
 import { NO_AUTOFILL } from '@/lib/noAutofill'
 import { Copy, Plus, Save, Send, Trash2 } from 'lucide-react'
@@ -93,6 +95,7 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
 
 export function ApiKeyField({ value }: { value: unknown }) {
   const queryClient = useQueryClient()
+  const supported = useApiFeature('apiKey')
   // The settings are read again after a change, so the key is right when this shows again.
   const [changed, setChanged] = useState<string | null>(null)
   const key = changed ?? (typeof value === 'string' ? value : '')
@@ -129,7 +132,7 @@ export function ApiKeyField({ value }: { value: unknown }) {
       <p className="break-all font-mono text-xs">{shown ?? (key ? `${key.slice(0, 6)}${'•'.repeat(12)}` : t('No API key'))}</p>
       <div className="flex flex-wrap gap-2">
         {shown && <Button type="button" size="sm" variant="outline" onClick={async () => { if (await copyText(shown)) toast.success(t('API key copied')); else toast.error(t("Couldn't copy {label}", { label: t('API key') })) }}><Copy />{t('Copy')}</Button>}
-        <ConfirmAction buttonLabel={key ? t('Create a new key') : t('Create a key')} label={t('Create an API key')} title={key ? t('Replace the API key?') : t('Create an API key?')} message={t('Apps can use an API key instead of your password. A new key replaces the old one, which stops working.')} confirmLabel={t('Create')} onConfirm={rotate} />
+        <ConfirmAction disabled={!supported} buttonLabel={key ? t('Create a new key') : t('Create a key')} label={t('Create an API key')} title={key ? t('Replace the API key?') : t('Create an API key?')} message={t('Apps can use an API key instead of your password. A new key replaces the old one, which stops working.')} confirmLabel={t('Create')} onConfirm={rotate} />
         {key && <ConfirmAction buttonLabel={t('Delete key')} label={t('Delete the API key')} title={t('Delete the API key?')} message={t('Anything using it stops working.')} confirmLabel={t('Delete')} onConfirm={remove} />}
       </div>
     </div>
@@ -228,6 +231,7 @@ const cookieKey = ({ domain, path, name }: Cookie) => JSON.stringify([domain, pa
 
 // Saved straight away with its own button, since qBittorrent keeps cookies apart from the other settings.
 export function CookiesEditor() {
+  const { data: version } = useWebApiVersion()
   const { data, refetch, isError } = useQuery({ queryKey: ['app', 'cookies'], queryFn: () => qbitClient.getCookies() })
   // Edits start from what qBittorrent has, until the first change makes them our own.
   const [edited, setEdited] = useState<Cookie[] | null>(null)
@@ -236,6 +240,7 @@ export function CookiesEditor() {
   const [saving, setSaving] = useState(false)
   const rows = edited ?? data ?? null
 
+  if (version && !supportsFeature(version, 'cookies')) return <p className="text-xs text-muted-foreground">{t('This needs qBittorrent 5.1 or newer.')}</p>
   if (isError && !rows) return <p className="text-xs text-muted-foreground">{t('Couldn\'t load cookies')}</p>
   if (!rows) return <p className="text-xs text-muted-foreground">{t('Loading cookies...')}</p>
 

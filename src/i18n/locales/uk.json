@@ -559,7 +559,6 @@
   "Force start off": "Примусовий запуск вимкнено",
   "Force start on": "Примусовий запуск ввімкнено",
   "Incomplete files folder saved": "Папку для неповних файлів збережено",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Переміщувати можна лише торенти в черзі. Черга має бути ввімкнена в Налаштування > Черга.",
   "Queue order changed": "Порядок черги змінено",
   "Queue position: not queued": "Позиція в черзі: не в черзі",
   "Queue position: {position}": "Позиція в черзі: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "або перетягніть .torrent-файли сюди",
   "{count} results": "Результатів: {count}",
   "1 result": "1 результат",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Видаляється після {time} роздачі та при співвідношенні {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Видаляється після {time} роздачі та при співвідношенні {ratio}.",
+  "Couldn't log out": "Не вдалося вийти",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Отримання стрічок вимкнено. Увімкніть його: Налаштування > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Автоматичне завантаження вимкнено. Увімкніть його: Налаштування > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Переміщувати можна лише торенти в черзі. Черга має бути ввімкнена в Налаштування > BitTorrent > Черга.",
+  "Saves the one entry shown as {file}.": "Зберігає єдиний показаний запис як {file}."
 }

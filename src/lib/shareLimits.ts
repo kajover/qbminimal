@@ -51,7 +51,10 @@ export function getShareLimitForm(torrent: TorrentLimits): ShareLimitForm {
   const noInactive = torrent.inactive_seeding_time_limit === undefined || inactive === NO_LIMIT
   const limits = [torrent.ratio_limit, torrent.seeding_time_limit]
 
-  const mode: ShareLimitMode = limits.every(limit => limit === USE_GLOBAL_LIMIT) && inactive === USE_GLOBAL_LIMIT
+  // The global limits with an action or a mode of its own is a choice too, which 'global' would undo.
+  const ownRules = [torrent.share_limit_action, torrent.share_limits_mode].some(rule => rule !== undefined && rule !== DEFAULT_LIMIT_ACTION)
+
+  const mode: ShareLimitMode = limits.every(limit => limit === USE_GLOBAL_LIMIT) && inactive === USE_GLOBAL_LIMIT && !ownRules
     ? 'global'
     : limits.every(limit => limit === NO_LIMIT) && noInactive
       ? 'none'

@@ -559,7 +559,6 @@
   "Force start off": "फ़ोर्स स्टार्ट बंद",
   "Force start on": "फ़ोर्स स्टार्ट चालू",
   "Incomplete files folder saved": "अधूरी फ़ाइलों का फ़ोल्डर सेव किया गया",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "केवल कतार वाले टोरेंट ही खिसकाए जा सकते हैं। सेटिंग्स > कतार में कतार चालू होनी चाहिए।",
   "Queue order changed": "कतार का क्रम बदला गया",
   "Queue position: not queued": "कतार में स्थान: कतार में नहीं",
   "Queue position: {position}": "कतार में स्थान: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "या .torrent फ़ाइलें यहाँ छोड़ें",
   "{count} results": "{count} परिणाम",
   "1 result": "1 परिणाम",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} सीडिंग के बाद और अनुपात {ratio} पर डिलीट होगा।"
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} सीडिंग के बाद और अनुपात {ratio} पर डिलीट होगा।",
+  "Couldn't log out": "लॉगआउट नहीं हो सका",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "फ़ीड लाना बंद है। इसे सेटिंग > RSS में चालू करें।",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "स्वतः डाउनलोड बंद है। इसे सेटिंग > RSS में चालू करें।",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "केवल कतार वाले टोरेंट ही खिसकाए जा सकते हैं। सेटिंग्स > बिटटॉरेंट > कतार में कतार चालू होनी चाहिए।",
+  "Saves the one entry shown as {file}.": "दिखाई गई एक प्रविष्टि को {file} के रूप में सहेजता है।"
 }

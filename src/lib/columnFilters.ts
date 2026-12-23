@@ -130,7 +130,8 @@ function formatBound(kind: FilterKind, value: number): string {
     case 'date': return toDateInput(value)
     case 'duration': {
       const unit = [...UNITS.duration!].sort((a, b) => b.factor - a.factor).find(u => value >= u.factor && value % u.factor === 0) ?? UNITS.duration![1]
-      return `${trimNumber(value / unit.factor)} ${unit.label}`
+      // Short, as the column shows it: "1h", which needs no singular.
+      return `${trimNumber(value / unit.factor)}${{ 60: 'm', 3600: 'h', 86400: 'd' }[unit.factor] ?? ` ${unit.label}`}`
     }
     default: return trimNumber(value)
   }

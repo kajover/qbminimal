@@ -559,7 +559,6 @@
   "Force start off": "Kényszerített indítás kikapcsolva",
   "Force start on": "Kényszerített indítás bekapcsolva",
   "Incomplete files folder saved": "Befejezetlen fájlok mappája mentve",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Csak a sorban álló torrentek helyezhetők át. A sorbaállításnak be kell lennie kapcsolva a Beállítások > Sorbaállítás részben.",
   "Queue order changed": "Sorrend módosítva",
   "Queue position: not queued": "Sorpozíció: nincs sorban",
   "Queue position: {position}": "Sorpozíció: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "vagy húzz ide .torrent fájlokat",
   "{count} results": "{count} találat",
   "1 result": "1 találat",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} seedelés után és {ratio} aránynál törlődik."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} seedelés után és {ratio} aránynál törlődik.",
+  "Couldn't log out": "Nem sikerült kijelentkezni",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "A csatornák lekérése ki van kapcsolva. Bekapcsolás: Beállítások > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Az automatikus letöltés ki van kapcsolva. Bekapcsolás: Beállítások > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Csak a sorban álló torrentek helyezhetők át. A sorbaállításnak be kell lennie kapcsolva a Beállítások > BitTorrent > Sorbaállítás részben.",
+  "Saves the one entry shown as {file}.": "Menti az egyetlen megjelenített bejegyzést {file} néven."
 }

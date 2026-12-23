@@ -4,14 +4,17 @@ import { Check, Pencil, Trash2 } from 'lucide-react'
 import { ConfirmAction } from '@/components/ConfirmAction'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { useTorrentAction, useWebSeeds } from '@/hooks/useApi'
+import { disguiseUrl, useIncognito } from '@/lib/incognito'
+import { useApiFeature, useTorrentAction, useWebSeeds } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { DetailsHeading } from './DetailsHeading'
 import { t } from '@/i18n'
 
-function WebSeedRow({ hash, url }: { hash: string; url: string }) {
+function WebSeedRow({ hash, url, canEdit }: { hash: string; url: string; canEdit: boolean }) {
+  const incognito = useIncognito()
+  const shown = incognito ? disguiseUrl(url) : url
   const action = useTorrentAction()
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState(url)
@@ -31,7 +34,8 @@ function WebSeedRow({ hash, url }: { hash: string; url: string }) {
       .then(() => { setEditing(false); toast.success(t('Web seed changed')) }, () => undefined)
   }
 
-  if (editing) {
+  // The form would show the real address.
+  if (editing && !incognito) {
     return (
       <li className="py-2">
         <form onSubmit={save} className="space-y-2">
@@ -47,17 +51,17 @@ function WebSeedRow({ hash, url }: { hash: string; url: string }) {
 
   return (
     <li className="flex items-start gap-1 py-1 hover:bg-muted/50">
-      <p className="min-w-0 flex-1 py-1 font-mono text-xs break-all" dir="ltr">{url}</p>
-      <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Edit {url}', { url })} title={t('Edit web seed')} onClick={() => { setValue(url); setEditing(true) }}>
+      <p className="min-w-0 flex-1 py-1 font-mono text-xs break-all" dir="ltr">{shown}</p>
+      <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Edit {url}', { url: shown })} title={t('Edit web seed')} disabled={!canEdit || incognito} onClick={() => { setValue(url); setEditing(true) }}>
         <Pencil className="size-3" />
       </Button>
       <ConfirmAction
         small
-        label={t('Remove {url}', { url })}
+        label={t('Remove {url}', { url: shown })}
         title={t('Remove this web seed?')}
-        message={t('{url} will no longer be used to download this torrent.', { url })}
+        message={t('{url} will no longer be used to download this torrent.', { url: shown })}
         confirmLabel={t('Remove')}
-        disabled={action.isPending}
+        disabled={action.isPending || !canEdit}
         onConfirm={() => action.mutateAsync({ work: () => qbitClient.removeWebSeeds(hash, [url]), failed: t('Failed to remove web seed') })
           .then(() => { toast.success(t('Web seed removed')) }, () => undefined)}
       >
@@ -81,6 +85,8 @@ export function AddButtonLabel({ webSeeds }: { webSeeds?: boolean }) {
 
 // Web seeds are HTTP servers that hold the same files as the torrent.
 export function WebSeedsSection({ hash }: { hash: string }) {
+  // qBittorrent before 5.1 only lists them.
+  const canEdit = useApiFeature('editWebSeeds')
   const { data: seeds, isLoading, isError } = useWebSeeds(hash)
   const action = useTorrentAction()
   const [newUrls, setNewUrls] = useState('')
@@ -106,10 +112,10 @@ export function WebSeedsSection({ hash }: { hash: string }) {
         : !seeds?.length ? status(t('No web seeds'))
         : (
           <ul className="divide-y text-xs">
-            {seeds.map(seed => <WebSeedRow key={seed.url} hash={hash} url={seed.url} />)}
+            {seeds.map(seed => <WebSeedRow key={seed.url} canEdit={canEdit} hash={hash} url={seed.url} />)}
           </ul>
         )}
-      <AddLinesForm id="new-web-seeds" label={t('Add web seeds, one URL per line')} placeholder={t('https://files.example.com/path/')} value={newUrls} onChange={setNewUrls} onSubmit={add} pending={action.isPending} button={<AddButtonLabel webSeeds />} className="pt-2" />
+      <AddLinesForm id="new-web-seeds" label={t('Add web seeds, one URL per line')} placeholder={t('https://files.example.com/path/')} value={newUrls} onChange={setNewUrls} onSubmit={add} pending={action.isPending} disabled={!canEdit} button={<AddButtonLabel webSeeds />} className="pt-2" />
     </section>
   )
 }

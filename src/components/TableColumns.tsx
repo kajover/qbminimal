@@ -153,8 +153,8 @@ export function useColumnDrag<K extends string>({ keys, onMove, busy }: {
       onDragEnd: clear,
       className: cn(
         dragging === key && 'opacity-50',
-        marker === 'before' && 'shadow-[inset_2px_0_0_var(--color-primary)]',
-        marker === 'after' && 'shadow-[inset_-2px_0_0_var(--color-primary)]',
+        marker === 'before' && 'shadow-[inset_2px_0_0_var(--color-primary)] rtl:shadow-[inset_-2px_0_0_var(--color-primary)]',
+        marker === 'after' && 'shadow-[inset_-2px_0_0_var(--color-primary)] rtl:shadow-[inset_2px_0_0_var(--color-primary)]',
       ),
     }
   }

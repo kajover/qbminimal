@@ -4,6 +4,9 @@ import { t } from '@/i18n'
 // qBittorrent 5 says 'stopped' where 4.x said 'paused'.
 export const isStoppedState = (state: string): boolean => /^(paused|stopped)/.test(state)
 
+// What starting changes: stopped torrents, and failed ones, which qBittorrent then tries again.
+export const isStartable = (state: string): boolean => isStoppedState(state) || state === 'error' || state === 'missingFiles'
+
 type Tone = 'blue' | 'green' | 'yellow' | 'red' | 'muted'
 
 function stateTone(state: string, completedOn: number): Tone {

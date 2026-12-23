@@ -559,7 +559,6 @@
   "Force start off": "شروع اجباری خاموش",
   "Force start on": "شروع اجباری روشن",
   "Incomplete files folder saved": "پوشه فایل‌های ناقص ذخیره شد",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "فقط تورنت‌های در صف قابل جابه‌جایی‌اند. صف‌بندی باید در تنظیم‌ها > صف‌بندی روشن باشد.",
   "Queue order changed": "ترتیب صف تغییر کرد",
   "Queue position: not queued": "جایگاه در صف: در صف نیست",
   "Queue position: {position}": "جایگاه در صف: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "یا فایل‌های ‎.torrent را اینجا رها کنید",
   "{count} results": "{count} نتیجه",
   "1 result": "1 نتیجه",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "پس از {time} سید و در نسبت {ratio} حذف می‌شود."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "پس از {time} سید و در نسبت {ratio} حذف می‌شود.",
+  "Couldn't log out": "خروج ممکن نبود",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "دریافت خوراک‌ها خاموش است. آن را در تنظیمات > RSS روشن کنید.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "دانلود خودکار خاموش است. آن را در تنظیمات > RSS روشن کنید.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "فقط تورنت‌های در صف قابل جابه‌جایی‌اند. صف‌بندی باید در تنظیم‌ها > بیت‌تورنت > صف‌بندی روشن باشد.",
+  "Saves the one entry shown as {file}.": "تنها ورودی نمایش‌داده‌شده را با نام {file} ذخیره می‌کند."
 }

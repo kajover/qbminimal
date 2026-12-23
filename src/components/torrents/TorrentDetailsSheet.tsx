@@ -414,6 +414,11 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
             onPointerMove={moveDrag}
             onPointerUp={endDrag}
             onPointerCancel={cancelDrag}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return
+              e.preventDefault()
+              if (!e.repeat) setDetent(large ? 'medium' : 'large')
+            }}
             className={cn('flex h-6 w-full shrink-0 cursor-grab touch-none items-center justify-center rounded-t-xl outline-hidden active:cursor-grabbing focus-visible:[&>span]:bg-primary', pinned, large && 'top-0 h-[calc(1.5rem+env(safe-area-inset-top))] rounded-none pt-[env(safe-area-inset-top)]')}
           >
             <span className="h-1.5 w-10 rounded-full bg-muted-foreground/40" />

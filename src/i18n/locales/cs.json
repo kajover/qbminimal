@@ -559,7 +559,6 @@
   "Force start off": "Vynucené spuštění vypnuto",
   "Force start on": "Vynucené spuštění zapnuto",
   "Incomplete files folder saved": "Složka pro nedokončené soubory uložena",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Přesouvat lze jen torrenty ve frontě. Fronta musí být zapnutá v Nastavení > Fronta.",
   "Queue order changed": "Pořadí ve frontě změněno",
   "Queue position: not queued": "Pozice ve frontě: není ve frontě",
   "Queue position: {position}": "Pozice ve frontě: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "nebo sem přetáhněte soubory .torrent",
   "{count} results": "Výsledky: {count}",
   "1 result": "1 výsledek",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Smaže se po {time} seedování a při ratio {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Smaže se po {time} seedování a při ratio {ratio}.",
+  "Couldn't log out": "Odhlášení se nezdařilo",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Načítání kanálů je vypnuté. Zapnete ho v Nastavení > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Automatické stahování je vypnuté. Zapnete ho v Nastavení > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Přesouvat lze jen torrenty ve frontě. Fronta musí být zapnutá v Nastavení > BitTorrent > Fronta.",
+  "Saves the one entry shown as {file}.": "Uloží jediný zobrazený záznam jako {file}."
 }

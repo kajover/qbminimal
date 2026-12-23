@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_PREFS, PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, toFormValue, toStoredValue, type PrefDef } from './preferences'
+import { ALL_PREFS, PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, switchedOff, toFormValue, toStoredValue, type PrefDef } from './preferences'
 
 const def = (key: string) => {
   const found = ALL_PREFS.find(p => p.key === key)
@@ -83,6 +83,8 @@ describe('getSupportedPrefs', () => {
       { key: 'export_dir', label: 'Old', type: 'path' },
       { key: 'torrent_files_backup_enabled', label: 'New', type: 'bool' },
       { key: 'web_ui_password', label: 'Password', type: 'custom', custom: 'webUiPassword' },
+      // Its switch is missing, so it could never be used.
+      { key: 'add_trackers_url_list', label: 'List', type: 'custom', custom: 'trackerUrlList', dependsOn: 'add_trackers_from_url_enabled' },
     ]
     expect(getSupportedPrefs(defs, { export_dir: '' }).map(def => def.key)).toEqual(['export_dir', 'web_ui_password'])
     expect(getSupportedPrefs(defs, { torrent_files_backup_enabled: false }).map(def => def.key)).toEqual(['torrent_files_backup_enabled', 'web_ui_password'])
@@ -127,4 +129,14 @@ describe('values qBittorrent would turn into something else', () => {
 it('lets a value out of range stay when qBittorrent has it already', () => {
   expect(getChangedPreferences({ web_ui_port: 0, web_ui_username: 'me' }, { web_ui_port: '0', web_ui_username: 'me' }).invalid).toEqual([])
   expect(getChangedPreferences({ web_ui_port: 0 }, { web_ui_port: '70000' }).invalid).toHaveLength(1)
+})
+
+it('turns a setting off with the switch above its own switch', () => {
+  const values: Record<string, unknown> = { queueing_enabled: false, dont_count_slow_torrents: true }
+  const off = () => switchedOff(def('slow_torrent_dl_rate_threshold'), key => values[key])
+  expect(off()).toBe(true)
+  values.queueing_enabled = true
+  expect(off()).toBe(false)
+  values.dont_count_slow_torrents = false
+  expect(off()).toBe(true)
 })

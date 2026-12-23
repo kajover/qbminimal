@@ -559,7 +559,6 @@
   "Force start off": "Buộc bắt đầu đang tắt",
   "Force start on": "Buộc bắt đầu đang bật",
   "Incomplete files folder saved": "Đã lưu thư mục tệp chưa hoàn tất",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Chỉ torrent trong hàng đợi mới có thể di chuyển. Phải bật hàng đợi trong Cài đặt > Hàng đợi.",
   "Queue order changed": "Đã đổi thứ tự hàng đợi",
   "Queue position: not queued": "Vị trí hàng đợi: không trong hàng đợi",
   "Queue position: {position}": "Vị trí hàng đợi: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "hoặc thả tệp .torrent vào đây",
   "{count} results": "{count} kết quả",
   "1 result": "1 kết quả",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Bị xóa sau {time} seed và ở tỉ lệ {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Bị xóa sau {time} seed và ở tỉ lệ {ratio}.",
+  "Couldn't log out": "Không thể đăng xuất",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Việc lấy nguồn cấp đang tắt. Bật trong Cài đặt > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Tự động tải xuống đang tắt. Bật trong Cài đặt > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Chỉ torrent trong hàng đợi mới có thể di chuyển. Phải bật hàng đợi trong Cài đặt > BitTorrent > Hàng đợi.",
+  "Saves the one entry shown as {file}.": "Lưu một mục đang hiển thị thành {file}."
 }

@@ -3,7 +3,7 @@ import type { Torrent } from '@/types'
 import { renameCategory, renameTag, type LabelClient } from './renameLabels'
 
 const client = (): LabelClient & Record<string, ReturnType<typeof vi.fn>> => ({
-  createCategory: vi.fn(async () => undefined), setCategory: vi.fn(async () => undefined), removeCategories: vi.fn(async () => undefined),
+  createCategory: vi.fn(async () => undefined), editCategory: vi.fn(async () => undefined), setCategory: vi.fn(async () => undefined), removeCategories: vi.fn(async () => undefined),
   createTags: vi.fn(async () => undefined), addTags: vi.fn(async () => undefined), removeTags: vi.fn(async () => undefined), deleteTags: vi.fn(async () => undefined),
   getRSSRules: vi.fn(async () => ({})), setRSSRule: vi.fn(async () => undefined),
 })
@@ -65,4 +65,13 @@ describe('renaming', () => {
     expect(api.addTags).not.toHaveBeenCalled()
     expect(api.deleteTags).toHaveBeenCalledWith(['unused'])
   })
+})
+
+it('finishes a rename that stopped halfway', async () => {
+  const api = client()
+  await renameCategory(api, [torrents[0]], 'Linux', 'Distros', '/new', undefined, { Linux: { name: 'Linux' }, Distros: { name: 'Distros' }, 'Linux/Arm': { name: 'Linux/Arm' }, 'Distros/Arm': { name: 'Distros/Arm' } })
+  expect(api.createCategory).not.toHaveBeenCalled()
+  expect(api.editCategory).toHaveBeenCalledWith('Distros', '/new', undefined)
+  expect(api.setCategory).toHaveBeenCalledWith(['a'], 'Distros')
+  expect(api.removeCategories).toHaveBeenCalledWith(['Linux'])
 })

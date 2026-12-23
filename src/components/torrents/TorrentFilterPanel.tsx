@@ -1,5 +1,5 @@
 import { foldCase } from '@/lib/collate'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Activity, Bookmark, Filter, RefreshCw, CircleOff, Eye, EyeOff, Folder, FolderPlus, FolderX, Globe, Pause, Pencil, Play, Plus, Tag, Tags, Trash2, Zap, type LucideIcon } from 'lucide-react'
 import { FilterItem, NothingMatches, Section, countOfAll, SidebarHeader } from '@/components/FilterSidebarParts'
 import { useSidebarSections } from '@/hooks/useSidebarSections'
@@ -132,15 +132,19 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
   // A category's settings, from the one being edited.
   const editing = prompt?.kind === 'editCategory' ? prompt.category : undefined
   const [path, setPath] = useState(editing?.savePath ?? '')
+  const takesUnchanged = useApiFeature('unchangedCategory')
   const [folder, setFolder] = useState(() => incompleteFolder(editing))
   const [limits, setLimits] = useState(() => categoryLimitForm(editing))
   const limitsSupported = useApiFeature('categoryShareLimits')
   const run = (work: () => Promise<unknown>, failed: string, done: string, after?: () => void) =>
     action.mutateAsync({ work, failed }).then(() => { toast.success(done); after?.(); whileShown(onClose) }, () => undefined)
+  // The new name a rename from this dialog has begun with. When it stopped halfway, the name is
+  // there already, and saving again finishes the rename.
+  const begun = useRef<string | null>(null)
   // Only a tag or view can change just its case: a category's folder would be the same one on some disks.
   const clash = (list: string[], from?: string, caseOnly = false) => {
     const wanted = name.trim()
-    return wanted !== from && list.some(existing => !(caseOnly && existing === from) && existing.toLowerCase() === wanted.toLowerCase())
+    return wanted !== from && wanted !== begun.current && list.some(existing => !(caseOnly && existing === from) && existing.toLowerCase() === wanted.toLowerCase())
   }
 
   const submit = (e: FormEvent) => {
@@ -158,12 +162,13 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
         extras.limits = parsed
       }
       if (!from) void run(() => qbitClient.createCategory(wanted, path.trim(), extras), t('Failed to create category'), t('Category created'))
-      else if (wanted === from) void run(() => qbitClient.editCategory(from, path.trim(), extras), t('Failed to change category'), t('Category saved'))
+      // qBittorrent before 5.2 refuses to save a category that didn't change.
+      else if (wanted === from) void run(async () => (takesUnchanged || path.trim() !== (editing?.savePath ?? '') || JSON.stringify(folder) !== JSON.stringify(incompleteFolder(editing))) && qbitClient.editCategory(from, path.trim(), extras), t('Failed to change category'), t('Category saved'))
       // qBittorrent deletes the old category's subcategories with it, the new one among them.
       else if (wanted.startsWith(`${from}/`)) return void toast.error(t('A category can\'t move into its own subcategory'))
       // Its subcategories move along, which needs them loaded.
       else if (!allCategories) return void toast.error(t('Categories are still loading. Try again in a moment.'))
-      else void run(() => renameCategory(qbitClient, torrents, from, wanted, path.trim(), extras, allCategories), t('Failed to change category'), t('Category saved'), () => onRenamed('categories', from, wanted))
+      else void run(() => renameCategory(qbitClient, torrents, from, wanted, path.trim(), extras, allCategories, () => { begun.current = wanted }), t('Failed to change category'), t('Category saved'), () => onRenamed('categories', from, wanted))
     } else if (prompt.kind === 'newTags') {
       const tags = parseTags(name)
       if (!tags.length) return void toast.error(t('Enter at least one tag'))
@@ -172,7 +177,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       if (!wanted || wanted.includes(',')) return void toast.error(t('Enter at least one tag'))
       if (wanted === prompt.name) return onClose()
       if (clash(taken.tags, prompt.name, true)) return void toast.error(t('There is already a tag called {name}', { name: wanted }))
-      void run(() => renameTag(qbitClient, torrents, prompt.name, wanted), t('Failed to rename tag'), t('Tag renamed'), () => onRenamed('tags', prompt.name, wanted))
+      void run(() => { begun.current = wanted; return renameTag(qbitClient, torrents, prompt.name, wanted) }, t('Failed to rename tag'), t('Tag renamed'), () => onRenamed('tags', prompt.name, wanted))
     } else if (prompt.kind === 'renameView') {
       if (!wanted) return
       if (clash(taken.views, prompt.name, true)) return void toast.error(t('There is already a view called {name}', { name: wanted }))

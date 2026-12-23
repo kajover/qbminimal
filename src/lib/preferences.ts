@@ -168,8 +168,17 @@ const LIMITS_WITH_SWITCH: [string, string, string][] = [
   ['max_inactive_seeding_time_enabled', 'max_inactive_seeding_time', 'Inactive time'],
 ]
 
+// Whether the switch a setting belongs to is off, or one that switch belongs to in turn.
+export function switchedOff(def: PrefDef, getValue: (key: string) => unknown): boolean {
+  if (!def.dependsOn) return false
+  if (!getValue(def.dependsOn)) return true
+  const parent = ALL_PREFS.find(pref => pref.key === def.dependsOn)
+  return !!parent && switchedOff(parent, getValue)
+}
+
 // Leaves out preferences this qBittorrent doesn't report, such as 5.3's options on 5.2, or ones
-// a newer version removed. The app's own fields that aren't stored preferences always stay.
+// a newer version removed. The app's own fields that aren't stored preferences stay, unless
+// the switch they belong to is missing.
 export function getSupportedPrefs(prefs: PrefDef[], reported: Record<string, unknown>): PrefDef[] {
-  return prefs.filter(def => def.type === 'custom' || def.key in reported)
+  return prefs.filter(def => (def.type === 'custom' ? !def.dependsOn || def.dependsOn in reported : def.key in reported))
 }

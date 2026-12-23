@@ -15,6 +15,25 @@ import { t } from '@/i18n'
 // comes on top.
 const PINNED_BUTTON = 2
 
+// An icon with its label on hover. One that isn't possible now is greyed out and does nothing, but
+// by aria-disabled, as a disabled button shows no label.
+export function BarButton({ label, keys, pressed, disabled = false, onClick, children }: {
+  label: string
+  keys?: string
+  pressed?: boolean
+  disabled?: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <Tooltip label={keys ? withKeys(label, keys) : label}>
+      <Button variant={pressed ? 'secondary' : 'ghost'} size="icon" className={cn('size-8 shrink-0', disabled && 'cursor-default opacity-50 hover:bg-transparent hover:text-current dark:hover:bg-transparent')} aria-label={label} aria-pressed={pressed} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick}>
+        {children}
+      </Button>
+    </Tooltip>
+  )
+}
+
 export function SelectionBar({ label, count, total, pinned = [], inHeader, centered = true, onWidth, onPlace, leading, trailing }: {
   // What the bar acts on, for screen readers.
   label: string
@@ -100,11 +119,7 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
       {visible.map(entry => {
         const Icon = entry.icon
         return Icon && (
-          <Tooltip key={entry.id} label={entry.keys ? withKeys(entry.label, entry.keys) : entry.label}>
-            <Button variant={entry.pressed || entry.checked ? 'secondary' : 'ghost'} size="icon" className="size-8 shrink-0" aria-label={entry.label} aria-pressed={entry.pressed ?? entry.checked} disabled={entry.disabled} onClick={entry.onSelect}>
-              <Icon className="size-4" />
-            </Button>
-          </Tooltip>
+          <BarButton key={entry.id} label={entry.label} keys={entry.keys} pressed={entry.pressed ?? entry.checked} disabled={entry.disabled} onClick={entry.onSelect}><Icon className="size-4" /></BarButton>
         )
       })}
       {trailing}

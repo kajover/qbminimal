@@ -98,3 +98,13 @@ describe('share limits mode', () => {
     expect(parseShareLimits(form)).not.toHaveProperty('shareLimitsMode')
   })
 })
+
+it('shows the global limits with an action or a mode of their own as custom, so saving keeps those', () => {
+  const global = { ratio_limit: -2, seeding_time_limit: -2, inactive_seeding_time_limit: -2, share_limit_action: 'Default', share_limits_mode: 'Default' }
+  expect(getShareLimitForm(global as never).mode).toBe('global')
+  for (const own of [{ share_limit_action: 'RemoveWithContent' }, { share_limits_mode: 'MatchAll' }]) {
+    const form = getShareLimitForm({ ...global, ...own } as never)
+    expect(form.mode).toBe('custom')
+    expect(parseShareLimits(form)).toMatchObject({ ratioLimit: -2, seedingTimeLimit: -2, inactiveSeedingTimeLimit: -2, shareLimitAction: form.action, shareLimitsMode: form.limitsMode })
+  }
+})

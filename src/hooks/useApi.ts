@@ -151,6 +151,11 @@ function useMainData<T>(select: (data: MainData) => T) {
       const previous = queryClient.getQueryData<MainData>(MAIN_DATA) ?? null
       // The whole list again means qBittorrent restarted, maybe as a newer version.
       if (previous?.rid && update.full_update) void queryClient.invalidateQueries({ queryKey: ['app'] })
+      // Made with a torrent that was added, by an RSS rule or in another browser.
+      if (previous?.rid) {
+        if (update.categories || update.categories_removed) void queryClient.invalidateQueries({ queryKey: ['categories'] })
+        if (update.tags || update.tags_removed) void queryClient.invalidateQueries({ queryKey: ['tags'] })
+      }
       const merged = applyMainDataUpdate(previous, update)
       // After the predictions: a torrent just deleted here can still be sent, without its name.
       const next = dropIncomplete({ ...merged, torrents: keepPredictions(merged.torrents, askedAt, update.full_update ? merged.torrents : update.torrents ?? {}) }, update)

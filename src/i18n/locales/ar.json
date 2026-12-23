@@ -559,7 +559,6 @@
   "Force start off": "تم إيقاف البدء الإجباري",
   "Force start on": "تم تفعيل البدء الإجباري",
   "Incomplete files folder saved": "تم حفظ مجلد الملفات غير المكتملة",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "يمكن نقل التورنتات التي في قائمة الانتظار فقط. يجب تفعيل قائمة الانتظار في الإعدادات > قائمة الانتظار.",
   "Queue order changed": "تم تغيير ترتيب قائمة الانتظار",
   "Queue position: not queued": "الموضع في قائمة الانتظار: ليس في قائمة الانتظار",
   "Queue position: {position}": "الموضع في قائمة الانتظار: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "أو أفلت ملفات ‎.torrent هنا",
   "{count} results": "{count} نتيجة",
   "1 result": "نتيجة واحدة",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "يُحذف بعد {time} من البذر وعند النسبة {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "يُحذف بعد {time} من البذر وعند النسبة {ratio}.",
+  "Couldn't log out": "تعذر تسجيل الخروج",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "جلب الخلاصات متوقف. شغّله من الإعدادات > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "التنزيل التلقائي متوقف. شغّله من الإعدادات > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "يمكن نقل التورنتات التي في قائمة الانتظار فقط. يجب تفعيل قائمة الانتظار في الإعدادات > بت تورنت > قائمة الانتظار.",
+  "Saves the one entry shown as {file}.": "يحفظ الإدخال الوحيد المعروض باسم {file}."
 }

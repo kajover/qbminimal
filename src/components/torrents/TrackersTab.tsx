@@ -5,6 +5,7 @@ import { ConfirmAction } from '@/components/ConfirmAction'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { disguiseText, useIncognito } from '@/lib/incognito'
 import { useTorrentAction, useTorrentTrackers } from '@/hooks/useApi'
 import { SearchInput } from '@/components/SearchInput'
 import { nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
@@ -97,6 +98,9 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
     }).then(() => { toast.success(t('Tracker removed')) }, () => undefined)
   }
 
+  // A tracker may name the torrent in what it says.
+  const incognito = useIncognito()
+  const message = incognito ? disguiseText(tracker.msg ?? '') : tracker.msg
   const seeds = countText(tracker.num_seeds)
   const peers = countText(tracker.num_leeches)
   const [statusLabel, statusClass] = statusOf(tracker)
@@ -143,7 +147,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <TrackerUrl url={tracker.url} />
-            {tracker.msg && <p className="mt-0.5 text-muted-foreground">{tracker.msg}</p>}
+            {message && <p className="mt-0.5 text-muted-foreground">{message}</p>}
             <p className="mt-0.5 text-muted-foreground tabular-nums">
               <span className={statusClass}>{statusLabel}</span>
               {' · '}{t('Seeds {seeds} · Peers {peers}', { seeds, peers })}
@@ -162,7 +166,7 @@ function TrackerRow({ hash, tracker, card }: { hash: string; tracker: TorrentTra
       {/* The tracker's own message, such as an error, under its address. */}
       <td className="min-w-0 px-2 py-1.5">
         <TrackerUrl url={tracker.url} />
-        {tracker.msg && <p className="mt-0.5 text-muted-foreground">{tracker.msg}</p>}
+        {message && <p className="mt-0.5 text-muted-foreground">{message}</p>}
       </td>
       <td className={cn('truncate px-2 py-1.5 whitespace-nowrap', statusClass)} title={statusLabel}>{statusLabel}</td>
       <td className="px-2 py-1.5 tabular-nums max-sm:hidden">{tracker.tier}</td>

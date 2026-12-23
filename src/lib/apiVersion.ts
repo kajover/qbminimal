@@ -1,5 +1,17 @@
 // Web API versions that added features this app uses. qBittorrent 5.2.3 reports 2.15.1, 5.3.1 2.16.2.
 const API_FEATURES = {
+  // torrents/addWebSeeds, editWebSeed and removeWebSeeds (qBittorrent 5.1)
+  editWebSeeds: [2, 11, 3],
+  // torrents/add's forced, ignored before (qBittorrent 5.1)
+  addForced: [2, 11, 3],
+  // app/cookies and app/setCookies (qBittorrent 5.1)
+  cookies: [2, 11, 3],
+  // rss/setFeedRefreshInterval (qBittorrent 5.2)
+  feedInterval: [2, 15, 1],
+  // Before it, saving a category without a change counts as failed (qBittorrent 5.2)
+  unchangedCategory: [2, 15, 1],
+  // app/rotateAPIKey and app/deleteAPIKey (qBittorrent 5.2)
+  apiKey: [2, 14, 1],
   // torrents/setComment (qBittorrent 5.2); older versions only show a torrent's comment
   setComment: [2, 12, 1],
   // clientdata/load and clientdata/store (qBittorrent 5.2)

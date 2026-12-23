@@ -406,7 +406,7 @@ export function LogsView() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('Export logs?')}</DialogTitle>
-            <DialogDescription>{t('Saves the {count} entries shown, with the search and filters applied, as {file}.', { count: rows.length, file: logFileName('main') })}</DialogDescription>
+            <DialogDescription>{rows.length === 1 ? t('Saves the one entry shown as {file}.', { file: logFileName('main') }) : t('Saves the {count} entries shown, with the search and filters applied, as {file}.', { count: rows.length, file: logFileName('main') })}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setExporting(false)}>{t('Cancel')}</Button>

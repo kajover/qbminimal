@@ -43,6 +43,7 @@ export function formatDateTime(seconds: number | undefined): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
+// With the digits of the rest of the page, which some languages have others for.
 const agoFormats = new Map<string, Intl.RelativeTimeFormat>()
 
 // How long ago in words for the last day, such as "2 hours ago", in the app's language; before that,
@@ -52,7 +53,7 @@ export function formatAgo(seconds: number, now = Date.now() / 1000): string {
   if (minutes < 0 || minutes >= 24 * 60) return formatDateTime(seconds)
   const language = currentLanguage()
   let format = agoFormats.get(language)
-  if (!format) agoFormats.set(language, format = new Intl.RelativeTimeFormat(language))
+  if (!format) agoFormats.set(language, format = new Intl.RelativeTimeFormat(`${language}-u-nu-latn`))
   return minutes < 60 ? format.format(-Math.max(minutes, 1), 'minute') : format.format(-Math.floor(minutes / 60), 'hour')
 }
 

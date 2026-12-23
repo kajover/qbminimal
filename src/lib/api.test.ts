@@ -98,3 +98,35 @@ it('sends a cookie for this session without a date, which would make it an expir
   await qbitClient.setCookies([{ ...cookie, expirationDate: -1 }, { ...cookie, expirationDate: 0 }, { ...cookie, expirationDate: 2_000_000_000 }])
   expect(JSON.parse(sent)).toEqual([cookie, cookie, { ...cookie, expirationDate: 2_000_000_000 }])
 })
+
+it('asks for all peers after another torrent, as qBittorrent remembers one list only', async () => {
+  const asked: string[] = []
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const query = new URL(url, 'http://localhost').searchParams
+    asked.push(`${query.get('hash')} ${query.get('rid')}`)
+    return new Response(JSON.stringify({ rid: 1, full_update: query.get('rid') === '0', peers: {} }), { headers: { 'Content-Type': 'application/json' } })
+  }))
+  const gone = { '1.1.1.1:1': { ip: '1.1.1.1' } } as never
+  const a = { rid: 1, showFlags: true, peers: gone }
+  await qbitClient.getTorrentPeers('a', a)
+  await qbitClient.getTorrentPeers('a', a)
+  await qbitClient.getTorrentPeers('b')
+  expect((await qbitClient.getTorrentPeers('a', a)).peers).toEqual({})
+  expect(asked).toEqual(['a 0', 'a 1', 'b 0', 'a 0'])
+})
+
+it('takes a proxy\'s web page for a failure, even with status 200', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('<!DOCTYPE html><html>Sign in</html>')))
+  await expect(qbitClient.addTorrentUrl('magnet:?xt=1')).rejects.toThrow()
+  await expect(qbitClient.login('u', 'p')).rejects.toThrow('status 200')
+  await expect(qbitClient.logout()).rejects.toThrow('status 200')
+})
+
+it('says when logging out did not reach qBittorrent, but not when the session was gone already', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch') }))
+  await expect(qbitClient.logout()).rejects.toThrow()
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 502 })))
+  await expect(qbitClient.logout()).rejects.toThrow()
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 403 })))
+  await expect(qbitClient.logout()).resolves.toBeUndefined()
+})

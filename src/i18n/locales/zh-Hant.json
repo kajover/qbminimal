@@ -559,7 +559,6 @@
   "Force start off": "強制開始：關閉",
   "Force start on": "強制開始：開啟",
   "Incomplete files folder saved": "已儲存未完成檔案的資料夾",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "只能移動佇列中的種子。必須在「設定 > 佇列」中開啟佇列功能。",
   "Queue order changed": "已變更佇列順序",
   "Queue position: not queued": "佇列位置：未排入佇列",
   "Queue position: {position}": "佇列位置：{position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "或將 .torrent 檔案拖放至此",
   "{count} results": "{count} 個結果",
   "1 result": "1 個結果",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "做種 {time} 且分享率達到 {ratio} 時刪除。"
+  "Deleted after {time} of seeding and at ratio {ratio}.": "做種 {time} 且分享率達到 {ratio} 時刪除。",
+  "Couldn't log out": "無法登出",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "摘要抓取已關閉。可在 設定 > RSS 中開啟。",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "自動下載已關閉。可在 設定 > RSS 中開啟。",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "只能移動佇列中的種子。必須在「設定 > BitTorrent > 佇列」中開啟佇列功能。",
+  "Saves the one entry shown as {file}.": "將顯示的 1 筆項目儲存為 {file}。"
 }

@@ -559,7 +559,6 @@
   "Force start off": "Erzwungener Start aus",
   "Force start on": "Erzwungener Start an",
   "Incomplete files folder saved": "Ordner für unvollständige Dateien gespeichert",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Nur Torrents in der Warteschlange lassen sich verschieben. Die Warteschlange muss unter Einstellungen > Warteschlange an sein.",
   "Queue order changed": "Reihenfolge der Warteschlange geändert",
   "Queue position: not queued": "Position in der Warteschlange: keine",
   "Queue position: {position}": "Position in der Warteschlange: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "oder .torrent-Dateien hier ablegen",
   "{count} results": "{count} Ergebnisse",
   "1 result": "1 Ergebnis",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Wird nach {time} Seeden und bei Verhältnis {ratio} gelöscht."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Wird nach {time} Seeden und bei Verhältnis {ratio} gelöscht.",
+  "Couldn't log out": "Abmelden fehlgeschlagen",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Das Abrufen der Feeds ist aus. Einschalten unter Einstellungen > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Das automatische Herunterladen ist aus. Einschalten unter Einstellungen > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Nur Torrents in der Warteschlange lassen sich verschieben. Die Warteschlange muss unter Einstellungen > BitTorrent > Warteschlange an sein.",
+  "Saves the one entry shown as {file}.": "Speichert den einen angezeigten Eintrag als {file}."
 }

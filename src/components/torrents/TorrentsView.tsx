@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactElement } from 'react'
 import { Button } from '@/components/ui/button'
 import { Pause, Play, Plus, Trash2 } from 'lucide-react'
+import { isStartable, isStoppedState } from '@/lib/torrentState'
 import { Tooltip } from '@/components/ui/tooltip'
 import { altKey, withKeys } from '@/lib/shortcutKeys'
 import { cn } from '@/lib/utils'
@@ -36,7 +37,7 @@ import { FilterChoices, FilterSidebar, type GroupActions } from './TorrentFilter
 import { FilterLayout } from '@/components/FilterSidebarParts'
 import { useMarkedTorrents } from '@/hooks/useTrackerIssues'
 import { MoreMenu, TorrentContextMenu } from './TorrentMenus'
-import { SelectionBar } from './SelectionBar'
+import { BarButton, SelectionBar } from './SelectionBar'
 import { useListShortcuts } from '@/hooks/useListShortcuts'
 import { ShortcutsDialog } from './ShortcutsDialog'
 import { TorrentTable } from './TorrentTable'
@@ -259,8 +260,11 @@ export function TorrentsView() {
   // While all transfers are paused, the warning stands in for "Started".
   const startTorrents = (targets: Torrent[]) => resume.mutate(targets.map(t => t.hash), { onSuccess: () => { if (!warnIfPaused()) done(targets, name => t('Started {name}', { name }), count => t('Torrents started: {count}', { count }))() } })
   const stopTorrents = (targets: Torrent[]) => pause.mutate(targets.map(t => t.hash), { onSuccess: done(targets, name => t('Stopped {name}', { name }), count => t('Torrents stopped: {count}', { count })) })
-  const start = () => startTorrents(selectedTorrents)
-  const stop = () => stopTorrents(selectedTorrents)
+  // As in the menus, only where it changes something; the keys too.
+  const canStart = selectedTorrents.some(torrent => isStartable(torrent.state))
+  const canStop = selectedTorrents.some(torrent => !isStoppedState(torrent.state))
+  const start = () => { if (canStart) startTorrents(selectedTorrents) }
+  const stop = () => { if (canStop) stopTorrents(selectedTorrents) }
   const groupActions: GroupActions = {
     start: startTorrents,
     forceStart: targets => void torrentAction.mutateAsync({ work: () => qbitClient.setForceStart(targets.map(t => t.hash), true), failed: t('Failed to change force start') })
@@ -386,12 +390,8 @@ export function TorrentsView() {
       pinned={pinnedEntries}
       leading={(
         <>
-          <Tooltip label={withKeys(t('Start'), altKey('S'))}>
-            <Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label={t('Start')} onClick={start}><Play className="size-4" /></Button>
-          </Tooltip>
-          <Tooltip label={withKeys(t('Stop'), altKey('P'))}>
-            <Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label={t('Stop')} onClick={stop}><Pause className="size-4" /></Button>
-          </Tooltip>
+          <BarButton label={t('Start')} keys={altKey('S')} disabled={!canStart} onClick={start}><Play className="size-4" /></BarButton>
+          <BarButton label={t('Stop')} keys={altKey('P')} disabled={!canStop} onClick={stop}><Pause className="size-4" /></BarButton>
         </>
       )}
       trailing={(
@@ -439,6 +439,10 @@ export function TorrentsView() {
   const addDialog = addOpen && <AddTorrentDialog open onOpenChange={setAddOpen} />
 
   if (total === 0) {
+    // The dialogs go with the last torrent, or they would open by themselves with the next one.
+    if (deleteOpen) setDeleteOpen(false)
+    if (prompt) setPrompt(null)
+    if (barDialogOpen) setBarDialogOpen(false)
     return (
       <div className="space-y-4">
         {header}

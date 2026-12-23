@@ -1,4 +1,5 @@
 import type { Torrent } from '@/types'
+import { hasStatus } from './api'
 import { parseTags } from './torrentFilters'
 import { categoryLimitForm, incompleteFolder, type CategoryExtras } from './categoryOptions'
 import { parseShareLimits } from './shareLimits'
@@ -8,6 +9,7 @@ import type { RSSRule, TorrentCategory } from '@/types'
 // which is then deleted. The category keeps its save path and other settings.
 export interface LabelClient {
   createCategory: (category: string, savePath: string, extras?: CategoryExtras) => Promise<unknown>
+  editCategory: (category: string, savePath: string, extras?: CategoryExtras) => Promise<unknown>
   setCategory: (hashes: string[], category: string) => Promise<unknown>
   removeCategories: (categories: string[]) => Promise<unknown>
   createTags: (tags: string[]) => Promise<unknown>
@@ -28,11 +30,16 @@ async function changeRules(client: LabelClient, change: (rule: RSSRule) => RSSRu
 
 // Its subcategories move along, with their own settings: deleting the old category deletes them
 // too, and their torrents would be left with none.
-export async function renameCategory(client: LabelClient, torrents: readonly Torrent[], from: string, to: string, savePath: string, extras?: CategoryExtras, categories: Record<string, TorrentCategory> = {}) {
+export async function renameCategory(client: LabelClient, torrents: readonly Torrent[], from: string, to: string, savePath: string, extras?: CategoryExtras, categories: Record<string, TorrentCategory> = {}, onCreated: () => void = () => {}) {
   const renamed = (name: string) => (name === from ? to : name.startsWith(`${from}/`) ? to + name.slice(from.length) : null)
-  await client.createCategory(to, savePath, extras)
+  // One already there is from a rename that stopped halfway.
+  const missing = (name: string) => !(name in categories)
+  if (missing(to)) await client.createCategory(to, savePath, extras)
+  // Its settings may have been changed since. Before 5.2, qBittorrent refuses to save the same ones.
+  else await client.editCategory(to, savePath, extras).catch((error: unknown) => { if (!hasStatus(error, 409)) throw error })
+  onCreated()
   for (const [name, category] of Object.entries(categories)) {
-    if (name === from || !renamed(name)) continue
+    if (name === from || !renamed(name) || !missing(renamed(name)!)) continue
     const limits = category.ratio_limit !== undefined ? parseShareLimits(categoryLimitForm(category)) ?? undefined : undefined
     await client.createCategory(renamed(name)!, category.savePath ?? '', { ...incompleteFolder(category), limits })
   }

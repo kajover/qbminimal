@@ -119,6 +119,26 @@ describe('install update', () => {
     expect(client.deleteTorrents).toHaveBeenCalledWith(['abc'], true)
   })
 
+  it('removes a torrent that qBittorrent lists only after the cancel, unless a new install took it over', async () => {
+    for (const again of [false, true]) {
+      const client = fakeClient([1])
+      const answer = client.getTorrentsInfo.getMockImplementation()!
+      let fetched = false
+      client.getTorrentsInfo.mockImplementation(async () => (await answer()).filter(torrent => fetched || torrent.hash === 'other'))
+      const control = new AbortController()
+      const done = run(client, { signal: control.signal, pollMs: 5 })
+      setTimeout(() => control.abort(), 10)
+      await expect(done).rejects.toMatchObject({ reason: 'canceled' })
+      expect(client.deleteTorrents).not.toHaveBeenCalled()
+      const next = again ? run(client) : null
+      fetched = true
+      await next
+      await new Promise(resolve => setTimeout(resolve, 40))
+      if (again) expect(client.deleteTorrents).not.toHaveBeenCalledWith(expect.anything(), true)
+      else expect(client.deleteTorrents).toHaveBeenCalledWith(['abc'], true)
+    }
+  })
+
   it('waits for files that are still moving into place', async () => {
     const client = fakeClient([1])
     let looks = 0

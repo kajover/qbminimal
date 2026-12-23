@@ -42,6 +42,8 @@ export function TorrentCreator() {
     queryFn: () => qbitClient.getTorrentCreatorTasks(),
     refetchInterval: (query) => (query.state.data?.some(task => task.status === 'Queued' || task.status === 'Running') ? 1000 : 10000),
   })
+  // Only a missing API means an older version; after a lost connection the list stays.
+  const tooOld = hasStatus(error, 404)
   const libtorrentV2 = isLibtorrentV2(build?.libtorrent)
   const supportsIgnoreDotfiles = useApiFeature('creatorIgnoreDotfiles')
   const set = <K extends keyof CreatorForm>(key: K, value: CreatorForm[K]) => setForm(prev => ({ ...prev, [key]: value }))
@@ -144,14 +146,16 @@ export function TorrentCreator() {
             </div>
           </Field>
 
-          <Button type="submit" className="w-full" disabled={creating}>
-            {creating ? <Loader2 className="me-2 size-4 animate-spin" /> : <Plus />}
-            {t('Create torrent')}
-          </Button>
+          {/* The label on what surrounds it, as a greyed out button shows none. */}
+          <span className="block" title={tooOld ? t('Torrent creation needs qBittorrent 5.0 or newer.') : undefined}>
+            <Button type="submit" className="w-full" disabled={creating || tooOld}>
+              {creating ? <Loader2 className="me-2 size-4 animate-spin" /> : <Plus />}
+              {t('Create torrent')}
+            </Button>
+          </span>
         </form>
 
-        {/* Only a missing API means an older version; after a lost connection the list stays. */}
-        {hasStatus(error, 404) ? (
+        {tooOld ? (
           <p className="text-xs text-muted-foreground">{t('Torrent creation needs qBittorrent 5.0 or newer.')}</p>
         ) : !!tasks?.length && (
           <section className="space-y-2 border-t pt-3">

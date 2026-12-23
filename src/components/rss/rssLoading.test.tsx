@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
+import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import type { RSSRule } from '@/types'
 import { RSSView } from './RSSView'
@@ -56,4 +57,27 @@ it('does not replace a rule that was made elsewhere with a new one of the same n
   await waitFor(() => expect(rules).toHaveBeenCalledTimes(2))
   await new Promise(resolve => { setTimeout(resolve, 30) })
   expect(setRule).not.toHaveBeenCalled()
+})
+
+it('says so when qBittorrent before 5.2 did not add an article it already has', async () => {
+  const feed = { uid: 'u', path: 'Feed', title: 'Feed', url: 'https://a.test/rss' }
+  const article = { id: '1', title: 'Article one', torrentUrl: 'magnet:?xt=urn:btih:1', date: '', isRead: false }
+  feeds.mockReset().mockResolvedValue({ feeds: [{ ...feed, articles: [article] }], folders: [], articles: { u: [article] } } as never)
+  vi.spyOn(qbitClient, 'addTorrentUrl').mockResolvedValue('Fails.' as never)
+  const [good, bad] = [vi.spyOn(toast, 'success'), vi.spyOn(toast, 'error')]
+  show(<RSSView />)
+  await screen.findAllByText('Article one')
+  await userEvent.click(screen.getByRole('button', { name: 'Download Article one' }))
+  await waitFor(() => expect(bad).toHaveBeenCalled())
+  expect(good).not.toHaveBeenCalled()
+})
+
+it('says that rules download nothing while automatic downloading is off', async () => {
+  rules.mockResolvedValue({})
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
+  client.setQueryData(['preferences'], { rss_auto_downloading_enabled: false, rss_processing_enabled: true })
+  render(<QueryClientProvider client={client}><RSSRules /></QueryClientProvider>)
+  expect(screen.getByText(/^Automatic downloading is off/)).toBeInTheDocument()
+  client.setQueryData(['preferences'], { rss_auto_downloading_enabled: true })
+  await waitFor(() => expect(screen.queryByText(/^Automatic downloading is off/)).toBeNull())
 })

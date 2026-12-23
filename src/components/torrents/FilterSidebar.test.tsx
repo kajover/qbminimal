@@ -127,6 +127,35 @@ describe('the filter sidebar', () => {
     expect(await screen.findByRole('dialog')).toHaveTextContent(text)
   })
 
+  it.each([['2.11.4', 0], ['2.15.1', 1]])('saves an unchanged category, which Web API %s may refuse', async (version, calls) => {
+    api.getWebApiVersion.mockResolvedValue(version)
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Edit category' }))
+    await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(api.editCategory).toHaveBeenCalledTimes(calls)
+  })
+
+  it('can save a rename again that stopped halfway', async () => {
+    const sidebar = await openSidebar()
+    fireEvent.contextMenu(within(sidebar).getByText('Linux', { selector: 'button span' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Edit category' }))
+    const dialog = await screen.findByRole('dialog')
+    const name = within(dialog).getByRole('textbox', { name: 'Name' })
+    await userEvent.clear(name)
+    await userEvent.type(name, 'Distros')
+    // qBittorrent makes the new one, then can't be reached.
+    api.createCategory.mockImplementationOnce(async () => { api.getCategories.mockResolvedValue({ ...CATEGORIES, Distros: { name: 'Distros', savePath: '/data/linux' } } as never); return undefined })
+    api.setCategory.mockRejectedValueOnce(new Error('Failed to fetch'))
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(api.setCategory).toHaveBeenCalledTimes(1))
+    await new Promise(resolve => { setTimeout(resolve, 50) })
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(api.removeCategories).toHaveBeenCalledWith(['Linux']))
+    api.getCategories.mockResolvedValue(CATEGORIES as never)
+  })
+
   it('creates a category with its save path', async () => {
     const sidebar = await openSidebar()
     await userEvent.click(within(sidebar).getByRole('button', { name: 'New category' }))

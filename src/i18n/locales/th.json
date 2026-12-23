@@ -559,7 +559,6 @@
   "Force start off": "บังคับเริ่ม ปิดอยู่",
   "Force start on": "บังคับเริ่ม เปิดอยู่",
   "Incomplete files folder saved": "บันทึกโฟลเดอร์ไฟล์ที่ยังไม่สมบูรณ์แล้ว",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "ย้ายได้เฉพาะทอร์เรนต์ที่อยู่ในคิว ต้องเปิดการจัดคิวใน การตั้งค่า > การจัดคิว",
   "Queue order changed": "เปลี่ยนลำดับคิวแล้ว",
   "Queue position: not queued": "ตำแหน่งในคิว: ไม่ได้อยู่ในคิว",
   "Queue position: {position}": "ตำแหน่งในคิว: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "หรือวางไฟล์ .torrent ที่นี่",
   "{count} results": "{count} ผลลัพธ์",
   "1 result": "1 ผลลัพธ์",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "ลบหลังซีด {time} และที่อัตราส่วน {ratio}"
+  "Deleted after {time} of seeding and at ratio {ratio}.": "ลบหลังซีด {time} และที่อัตราส่วน {ratio}",
+  "Couldn't log out": "ออกจากระบบไม่ได้",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "การดึงฟีดปิดอยู่ เปิดได้ที่ ตั้งค่า > RSS",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "การดาวน์โหลดอัตโนมัติปิดอยู่ เปิดได้ที่ ตั้งค่า > RSS",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "ย้ายได้เฉพาะทอร์เรนต์ที่อยู่ในคิว ต้องเปิดการจัดคิวใน การตั้งค่า > บิตทอร์เรนต์ > การจัดคิว",
+  "Saves the one entry shown as {file}.": "บันทึกรายการเดียวที่แสดงเป็น {file}"
 }

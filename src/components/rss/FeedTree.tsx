@@ -3,6 +3,7 @@ import { copyAndSay } from '@/components/CopyButton'
 import { CheckCheck, Clock, Copy, Folder, FolderInput, Link, MoreVertical, Pencil, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useApiFeature } from '@/hooks/useApi'
 import { getRSSParent } from '@/lib/rss'
 import { cn } from '@/lib/utils'
 import type { RSSFeed } from '@/types'
@@ -25,7 +26,9 @@ interface FeedTreeProps {
 
 // qBittorrent's feed folders as a tree, each feed and folder with its own menu.
 export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRefresh, onMarkRead, onPrompt }: FeedTreeProps) {
-  const menu = (label: string, items: [string, LucideIcon, () => void, boolean?][]) => (
+  // qBittorrent before 5.2 has one refresh time for all feeds, in Settings.
+  const canSetInterval = useApiFeature('feedInterval')
+  const menu = (label: string, items: [text: string, icon: LucideIcon, run: () => void, danger?: boolean, disabled?: boolean][]) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="size-7 shrink-0" aria-label={t('Actions for {label}', { label })} title={t('Actions')} onClick={(e) => e.stopPropagation()}>
@@ -33,7 +36,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
-        {items.map(([text, Icon, run, danger]) => <DropdownMenuItem key={text} variant={danger ? 'destructive' : 'default'} onClick={run}><Icon className="size-4" />{text}</DropdownMenuItem>)}
+        {items.map(([text, Icon, run, danger, disabled]) => <DropdownMenuItem key={text} disabled={disabled} variant={danger ? 'destructive' : 'default'} onClick={run}><Icon className="size-4" />{text}</DropdownMenuItem>)}
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -45,7 +48,8 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
         tabIndex={0}
         aria-pressed={selected === feed.uid}
         onClick={() => onSelect(feed.uid)}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(feed.uid) } }}
+        // Not from the menu's button or the menu, whose keys come through here too.
+        onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(feed.uid) } }}
         className={cn('flex cursor-pointer items-start gap-1 px-2 py-2 outline-hidden hover:bg-muted/60 focus-visible:bg-muted/60', selected === feed.uid && 'bg-muted')}
         style={{ marginInlineStart: depth * STEP }}
       >
@@ -70,7 +74,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
           [t('Move to folder'), FolderInput, () => onPrompt({ kind: 'move', path: feed.path })],
           [t('Change address'), Link, () => onPrompt({ kind: 'url', feed })],
           [t('Copy address'), Copy, () => void copyAndSay(feed.url, t('Feed address'))],
-          [t('Refresh time'), Clock, () => onPrompt({ kind: 'interval', feed })],
+          [t('Refresh time'), Clock, () => onPrompt({ kind: 'interval', feed }), false, !canSetInterval],
           [t('Delete'), Trash2, () => onPrompt({ kind: 'remove', path: feed.path, isFolder: false }), true],
         ])}
       </div>

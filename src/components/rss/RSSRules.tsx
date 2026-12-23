@@ -11,6 +11,7 @@ import { toast, reportFailure } from '@/hooks/use-toast'
 import type { RSSRule } from '@/types'
 import { RuleMenu } from './RuleExtras'
 import { SearchInput } from '@/components/SearchInput'
+import { SwitchedOffNote } from './SwitchedOffNote'
 import { RSS_LIST, RSS_SEARCH, RSS_TOOLS } from './rssActions'
 import { exportRules, parseRulesFile } from '@/lib/rssRulesFile'
 import { withKeys } from '@/lib/shortcutKeys'
@@ -168,6 +169,7 @@ export function RSSRules() {
         </div>
       </div>
 
+      <SwitchedOffNote of="rules" />
       <div className={RSS_LIST}>
       {!rules ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{isLoading ? t('Loading...') : t('Couldn\'t load RSS')}</p>

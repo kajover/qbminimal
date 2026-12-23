@@ -185,13 +185,13 @@ export function SearchView() {
       rememberPlaceForNext(place)
       rememberPath(place.savePath)
     }
-    if (added) toast.success(results.length === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
-    if (failed) toast.error(results.length === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
+    if (added) toast.success(added === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
+    if (failed) toast.error(failed === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
     if (!failed) {
       // Unless it was closed while qBittorrent answered, and asks about another result by now.
       setAdding(current => (current === results ? null : current))
       // Only those added: others may be ticked by then.
-      if (results.length > 1) selection.remove(results.map(resultKey))
+      selection.remove(results.map(resultKey))
     } else if (added) {
       // The dialog stays for another try with only those that failed: the others are in already.
       setAdding(current => (current === results || !current ? refused : current))

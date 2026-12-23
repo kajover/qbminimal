@@ -42,7 +42,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
 // A searchable list to pick from: one choice for a category, any number for tags. A name typed
 // that isn't there yet can be created from the list's last row.
-function PickList({ options, picked, mixed = [], multiple, onPick, query, onQuery, createLabel, counts }: {
+function PickList({ options: known, picked, mixed = [], multiple, onPick, query, onQuery, createLabel, counts }: {
   options: { value: string; label: string }[]
   picked: string[]
   // Choices some of the torrents have, left as they are: shown with a dash.
@@ -57,8 +57,10 @@ function PickList({ options, picked, mixed = [], multiple, onPick, query, onQuer
   counts?: ReadonlyMap<string, number>
 }) {
   const wanted = query.trim()
+  // A new name that was picked gets a row too, so it shows as ticked and can be unticked.
+  const options = [...known, ...picked.filter(value => !known.some(option => option.value === value)).map(value => ({ value, label: value }))]
   const shown = options.filter(option => foldCase(option.label).includes(foldCase(wanted)))
-  const canCreate = createLabel && wanted && !options.some(option => same(option.value, wanted)) && !picked.some(value => same(value, wanted))
+  const canCreate = createLabel && wanted && !options.some(option => same(option.value, wanted))
   return (
     <div className="space-y-2">
       <SearchInput aria-label={t('Search')} placeholder={createLabel ? t('Search or type a new name') : t('Search')} autoFocus value={query} onValueChange={onQuery} />

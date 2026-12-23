@@ -559,7 +559,6 @@
   "Force start off": "已关闭强制开始",
   "Force start on": "已开启强制开始",
   "Incomplete files folder saved": "已保存未完成文件的文件夹",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "只能移动排队中的种子。必须在设置 > 队列中开启队列。",
   "Queue order changed": "已更改队列顺序",
   "Queue position: not queued": "队列位置：未排队",
   "Queue position: {position}": "队列位置：{position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "或将 .torrent 文件拖放到此处",
   "{count} results": "{count} 个结果",
   "1 result": "1 个结果",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "做种 {time} 且比率达到 {ratio} 时删除。"
+  "Deleted after {time} of seeding and at ratio {ratio}.": "做种 {time} 且比率达到 {ratio} 时删除。",
+  "Couldn't log out": "无法注销",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "订阅源获取已关闭。可在 设置 > RSS 中开启。",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "自动下载已关闭。可在 设置 > RSS 中开启。",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "只能移动排队中的种子。必须在设置 > BitTorrent > 队列中开启队列。",
+  "Saves the one entry shown as {file}.": "将显示的 1 条记录保存为 {file}。"
 }

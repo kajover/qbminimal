@@ -4,7 +4,7 @@ import { Check, CheckCheck, ChevronDown, ChevronRight, Clock, Copy, Eye, ListOrd
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { isStoppedState } from '@/lib/torrentState'
+import { isStartable, isStoppedState } from '@/lib/torrentState'
 import type { Torrent } from '@/types'
 import type { MenuEntry, MenuGroup } from './bulkActions'
 import { t } from '@/i18n'
@@ -76,7 +76,7 @@ function MenuBody({ kit, torrents, groups, onDetails, detailsHash, onStart, onSt
   const roomBeside = useMediaQuery('(min-width: 640px)')
   const [openGroup, setOpenGroup] = useState<string | null>(null)
   const transfer: MenuEntry[] = [
-    { id: 'start', label: t('Start'), keys: altKey('S'), icon: Play, onSelect: onStart, disabled: !torrents.some(torrent => isStoppedState(torrent.state)) },
+    { id: 'start', label: t('Start'), keys: altKey('S'), icon: Play, onSelect: onStart, disabled: !torrents.some(torrent => isStartable(torrent.state)) },
     { id: 'stop', label: t('Stop'), keys: altKey('P'), icon: Pause, onSelect: onStop, disabled: torrents.every(torrent => isStoppedState(torrent.state)) },
     ...groups.filter(group => group.name === 'Transfer').flatMap(group => group.entries),
   ]

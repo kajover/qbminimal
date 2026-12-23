@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { SessionContext, type SessionStatus } from '@/hooks/useSession'
+import { reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { forgetShownSearch } from '@/hooks/useSearchJob'
 import { forgetPages } from '@/hooks/useRemembered'
@@ -69,7 +70,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const signOut = useCallback(async () => {
-    await qbitClient.logout()
+    try {
+      await qbitClient.logout()
+    } catch (error) {
+      reportFailure(t('Couldn\'t log out'), error)
+      return
+    }
     forgetAll()
     // Not when a session just expires: what was entered is still wanted then.
     forgetDraft()

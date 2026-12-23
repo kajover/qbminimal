@@ -559,7 +559,6 @@
   "Force start off": "Paksa mulai nonaktif",
   "Force start on": "Paksa mulai aktif",
   "Incomplete files folder saved": "Folder berkas tidak lengkap disimpan",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Hanya torrent dalam antrean yang dapat dipindahkan. Antrean harus aktif di Pengaturan > Antrean.",
   "Queue order changed": "Urutan antrean diubah",
   "Queue position: not queued": "Posisi antrean: tidak mengantre",
   "Queue position: {position}": "Posisi antrean: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "atau jatuhkan berkas .torrent di sini",
   "{count} results": "{count} hasil",
   "1 result": "1 hasil",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Dihapus setelah {time} seeding dan pada rasio {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Dihapus setelah {time} seeding dan pada rasio {ratio}.",
+  "Couldn't log out": "Tidak dapat keluar",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Pengambilan feed nonaktif. Aktifkan di Pengaturan > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Pengunduhan otomatis nonaktif. Aktifkan di Pengaturan > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Hanya torrent dalam antrean yang dapat dipindahkan. Antrean harus aktif di Pengaturan > BitTorrent > Antrean.",
+  "Saves the one entry shown as {file}.": "Menyimpan satu entri yang ditampilkan sebagai {file}."
 }

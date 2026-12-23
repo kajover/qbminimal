@@ -43,6 +43,8 @@ export function hasStatus(error: unknown, status: number): boolean {
 
 // What qBittorrent says about a refusal. A proxy in front of it answers with a web page, which says
 // nothing worth showing.
+const isWebPage = (text: string) => /^\s*<(!doctype html|html)/i.test(text)
+
 function refusal(status: number, text: string): ApiError {
   const reason = text.trim()
   return new ApiError(status, reason && !reason.startsWith('<') ? reason : t('qBittorrent answered with status {status}', { status }))
@@ -123,7 +125,8 @@ class QbitClient {
       this.sessionEnded?.()
       throw new ApiError(response.status, t('Your session has ended. Sign in again.'))
     }
-    if (!response.ok) throw refusal(response.status, text)
+    // A web page instead of an answer is a proxy's, such as its own login, and nothing was done.
+    if (!response.ok || isWebPage(text)) throw refusal(response.status, text)
     if (!text) return undefined as T
     try {
       return JSON.parse(text) as T
@@ -195,12 +198,16 @@ class QbitClient {
     const response = await fetch(`${API_ROOT}/auth/login`, { method: 'POST', credentials: 'same-origin', body: encode({ username, password }) })
     if (response.status === 204) return true
     const text = await response.text()
-    if (!response.ok && response.status !== 401) throw refusal(response.status, text)
+    if (response.ok ? isWebPage(text) : response.status !== 401) throw refusal(response.status, text)
     return response.ok && text.trim() === 'Ok.'
   }
 
+  // Fails when qBittorrent didn't get it, as the browser then still holds the session. Turned away
+  // because there is none any more is as good.
   async logout(): Promise<void> {
-    await fetch(`${API_ROOT}/auth/logout`, { method: 'POST', credentials: 'same-origin' }).catch(() => undefined)
+    const response = await fetch(`${API_ROOT}/auth/logout`, { method: 'POST', credentials: 'same-origin' })
+    const text = await response.text()
+    if (response.ok ? isWebPage(text) : response.status !== 401 && response.status !== 403) throw refusal(response.status, text)
   }
 
   // --- Application ---
@@ -325,8 +332,13 @@ class QbitClient {
   removeTrackers = (hash: string, urls: string[]) => this.post('torrents/removeTrackers', { hash, urls: encodeUrls(urls) })
 
   // With the list from the last refresh, qBittorrent sends only what changed since.
+  // It remembers one torrent's list only, and counts from 1 for each, so after another torrent it
+  // would tell the changes from that one's: then all of them are asked for.
+  private peersOf = ''
   async getTorrentPeers(hash: string, previous?: TorrentPeers): Promise<TorrentPeers> {
-    return applyPeersUpdate(previous, await this.get<PeersUpdate>('sync/torrentPeers', { hash, rid: previous?.rid ?? 0 }))
+    const known = this.peersOf === hash ? previous : undefined
+    this.peersOf = hash
+    return applyPeersUpdate(known, await this.get<PeersUpdate>('sync/torrentPeers', { hash, rid: known?.rid ?? 0 }))
   }
 
   addPeers = (hashes: string[], peers: string[]) =>

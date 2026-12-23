@@ -48,7 +48,7 @@ describe('column filters', () => {
 
   it('describes filters in the column units', () => {
     expect(describeFilter({ label: 'Size', kind: 'size' }, { type: 'range', min: 1024 ** 3, max: 4 * 1024 ** 3 })).toBe('Size: 1 GB – 4 GB')
-    expect(describeFilter({ label: 'ETA', kind: 'duration' }, { type: 'range', max: 7200 })).toBe('ETA ≤ 2 hours')
+    expect(describeFilter({ label: 'ETA', kind: 'duration' }, { type: 'range', max: 7200 })).toBe('ETA ≤ 2h')
     expect(describeFilter({ label: 'Tags', kind: 'set' }, { type: 'set', values: ['a', 'b', 'c'] })).toBe('Tags: a, b +1')
   })
 

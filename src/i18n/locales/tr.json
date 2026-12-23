@@ -559,7 +559,6 @@
   "Force start off": "Zorla başlatma kapalı",
   "Force start on": "Zorla başlatma açık",
   "Incomplete files folder saved": "Tamamlanmamış dosyalar klasörü kaydedildi",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Yalnızca kuyruğa alınmış torrentler taşınabilir. Ayarlar > Kuyruk bölümünde kuyruğa alma açık olmalıdır.",
   "Queue order changed": "Kuyruk sırası değiştirildi",
   "Queue position: not queued": "Kuyruk konumu: kuyruğa alınmadı",
   "Queue position: {position}": "Kuyruk konumu: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "veya .torrent dosyalarını buraya bırakın",
   "{count} results": "{count} sonuç",
   "1 result": "1 sonuç",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} gönderimden sonra ve {ratio} oranında silinir."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "{time} gönderimden sonra ve {ratio} oranında silinir.",
+  "Couldn't log out": "Oturum kapatılamadı",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "Akışları alma kapalı. Ayarlar > RSS bölümünden açın.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Otomatik indirme kapalı. Ayarlar > RSS bölümünden açın.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Yalnızca kuyruğa alınmış torrentler taşınabilir. Ayarlar > BitTorrent > Kuyruk bölümünde kuyruğa alma açık olmalıdır.",
+  "Saves the one entry shown as {file}.": "Gösterilen tek kaydı {file} adıyla kaydeder."
 }

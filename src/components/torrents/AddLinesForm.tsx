@@ -9,7 +9,7 @@ import { t } from '@/i18n'
 
 // Below a list in the details: a box for one address per line, with its button beside it, laid
 // out like the Comment field under Actions. Trackers, web seeds and peers add this way.
-export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit, pending, button, className }: {
+export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit, pending, disabled, button, className }: {
   id: string
   label: string
   placeholder: string
@@ -17,6 +17,7 @@ export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit
   onChange: (value: string) => void
   onSubmit: (event: FormEvent) => void
   pending: boolean
+  disabled?: boolean
   button: ReactNode
   className?: string
 }) {
@@ -26,6 +27,7 @@ export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit
       <div className="flex max-w-3xl items-start gap-2">
         <Textarea
           id={id}
+          disabled={disabled}
           rows={2}
           wrapperClassName="min-w-0 flex-1"
           value={value}
@@ -35,7 +37,7 @@ export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit
           className="min-h-14 px-2 py-1 font-mono text-xs"
           dir="ltr"
         />
-        <Button type="submit" size="sm" variant="outline" className="h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5" disabled={pending} title={t('Ctrl or ⌘ and Enter')}><Plus />{button}</Button>
+        <Button type="submit" size="sm" variant="outline" className="h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5" disabled={pending || disabled} title={t('Ctrl or ⌘ and Enter')}><Plus />{button}</Button>
       </div>
     </form>
   )

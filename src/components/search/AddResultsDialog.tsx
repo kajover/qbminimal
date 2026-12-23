@@ -7,8 +7,7 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/NativeSelect'
 import { useApiFeature, useCategories } from '@/hooks/useApi'
 import { lastPlace, type AddPlace } from '@/lib/addPlace'
-import { formatBytes } from '@/lib/format'
-import { countText, isMagnet, resultKey } from '@/lib/searchFilters'
+import { countText, isMagnet, resultKey, sizeText } from '@/lib/searchFilters'
 import type { SearchResult } from '@/types'
 import { t } from '@/i18n'
 
@@ -60,7 +59,7 @@ function Contents({ adding, busy, onClose, onAdd }: AddResultsDialogProps & { ad
             // min-w-0, so the dialog's grid lets the line shrink below the name's width.
             <div className="min-w-0 space-y-1 text-sm">
               <p className="truncate font-medium" title={adding[0].fileName}>{adding[0].fileName}</p>
-              <p className="text-muted-foreground">{formatBytes(adding[0].fileSize)} · {t('{seeds} seeds · {leeches} leeches', { seeds: countText(adding[0].nbSeeders), leeches: countText(adding[0].nbLeechers) })}</p>
+              <p className="text-muted-foreground">{sizeText(adding[0].fileSize)} · {t('{seeds} seeds · {leeches} leeches', { seeds: countText(adding[0].nbSeeders), leeches: countText(adding[0].nbLeechers) })}</p>
             </div>
           )}
           {adding.length > 1 && (
@@ -68,7 +67,7 @@ function Contents({ adding, busy, onClose, onAdd }: AddResultsDialogProps & { ad
               <ul className="max-h-32 space-y-1 overflow-y-auto">
                 {adding.map(result => <li key={resultKey(result)} className="truncate" title={result.fileName}>{result.fileName}</li>)}
               </ul>
-              <p className="text-muted-foreground">{formatBytes(adding.reduce((sum, result) => sum + Math.max(result.fileSize, 0), 0))}</p>
+              <p className="text-muted-foreground">{sizeText(adding.some(result => result.fileSize < 0) ? -1 : adding.reduce((sum, result) => sum + result.fileSize, 0))}</p>
             </div>
           )}
           {placeable && (

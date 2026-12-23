@@ -559,7 +559,6 @@
   "Force start off": "Início forçado desativado",
   "Force start on": "Início forçado ativado",
   "Incomplete files folder saved": "Pasta de arquivos incompletos salva",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Só é possível mover torrents na fila. A fila precisa estar ativada em Configurações > Fila.",
   "Queue order changed": "Ordem da fila alterada",
   "Queue position: not queued": "Posição na fila: fora da fila",
   "Queue position: {position}": "Posição na fila: {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "ou solte arquivos .torrent aqui",
   "{count} results": "{count} resultados",
   "1 result": "1 resultado",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Excluído após {time} de seed e na proporção {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Excluído após {time} de seed e na proporção {ratio}.",
+  "Couldn't log out": "Não foi possível fazer logout",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "A busca de feeds está desativada. Ative-a em Configurações > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "O download automático está desativado. Ative-o em Configurações > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Só é possível mover torrents na fila. A fila precisa estar ativada em Configurações > BitTorrent > Fila.",
+  "Saves the one entry shown as {file}.": "Salva a única entrada exibida como {file}."
 }

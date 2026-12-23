@@ -18,7 +18,7 @@ const api = vi.hoisted(() => ({
   getMainData: async () => ({
     rid: 1,
     full_update: true,
-    torrents: Object.fromEntries(['alpha', 'bravo', 'charlie', 'delta'].map((name, i) => [`h${i}`, torrent(`h${i}`, name)])),
+    torrents: Object.fromEntries(['alpha', 'bravo', 'charlie', 'delta'].map((name, i) => [`h${i}`, { ...torrent(`h${i}`, name), ...(name === 'delta' && { state: 'stoppedUP' }) }])),
     server_state: { dl_info_speed: 0, up_info_speed: 0 },
   }),
   getCategories: async () => ({}),
@@ -139,10 +139,15 @@ describe('the torrent list', () => {
     await user.click(row('bravo'))
     await user.keyboard('{Control>}s{/Control}')
     expect(api.resumeTorrents).not.toHaveBeenCalled()
+    // It runs already, so there is nothing to start.
     await user.keyboard('{Alt>}s{/Alt}')
-    expect(api.resumeTorrents).toHaveBeenCalledWith(['h1'])
+    expect(api.resumeTorrents).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Start' })).toHaveAttribute('aria-disabled', 'true')
     await user.keyboard('{Alt>}p{/Alt}')
     expect(api.pauseTorrents).toHaveBeenCalledWith(['h1'])
+    await user.click(row('delta'))
+    await user.keyboard('{Alt>}s{/Alt}')
+    expect(api.resumeTorrents).toHaveBeenCalledWith(['h3'])
     await user.keyboard('{Control>}o{/Control}')
     expect(screen.queryByRole('dialog')).toBeNull()
     await user.keyboard('n')
@@ -294,4 +299,22 @@ describe('the torrent list', () => {
       api.getMainData = full
     }
   })
+})
+
+it('lets no dialog open again by itself after the last torrent was removed elsewhere', async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(<QueryClientProvider client={client}><TorrentsView /></QueryClientProvider>)
+  await screen.findByText('alpha')
+  const key = ['torrents', 'maindata']
+  const data = client.getQueryData<object>(key)!
+  // Nothing asks again meanwhile, so the list is what's set here.
+  await client.cancelQueries()
+  await userEvent.click(row('bravo'))
+  await userEvent.keyboard('{Delete}')
+  await screen.findByRole('dialog', { name: /Delete/ })
+  act(() => { client.setQueryData(key, { ...data, torrents: {} }) })
+  await waitFor(() => expect(screen.queryByText('alpha')).toBeNull())
+  act(() => { client.setQueryData(key, data) })
+  await screen.findByText('alpha')
+  expect(screen.queryByRole('dialog', { name: /Delete/ })).toBeNull()
 })

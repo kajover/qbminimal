@@ -19,7 +19,8 @@ const WATCH_DURATION_MS = 30000
 export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [watchId, setWatchId] = useState(0)
   const [watching, setWatching] = useState(false)
-  const { data: plugins, isLoading, isError } = useSearchPlugins(open && watching ? WATCH_INTERVAL_MS : false)
+  // Also once it's closed: the page behind it says there are no plugins until the new one is listed.
+  const { data: plugins, isLoading, isError } = useSearchPlugins(watching ? WATCH_INTERVAL_MS : false)
   const action = useSearchPluginAction()
   const [source, setSource] = useState('')
 

@@ -17,7 +17,7 @@ import { UpdateCheck } from './UpdateCheck'
 import { useApiFeature, useAppVersion, useBuildInfo, usePreferences, useProcessInfo, useSavePreferences, useWebApiVersion } from '@/hooks/useApi'
 import { formatDuration } from '@/lib/format'
 import { toast } from '@/hooks/use-toast'
-import { PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, toFormValue, type PrefDef } from '@/lib/preferences'
+import { PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, switchedOff, toFormValue, type PrefDef } from '@/lib/preferences'
 import { PreferenceField } from './PreferenceField'
 import { PageHeader } from '@/components/PageHeader'
 import { NativeSelect } from '@/components/NativeSelect'
@@ -343,7 +343,7 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
           </CardHeader>
           <CardContent className="space-y-4">
             {group.prefs.map(def => {
-              const disabled = !!def.dependsOn && !getValue(def.dependsOn)
+              const disabled = switchedOff(def, getValue)
               return (
                 <div key={def.key} data-setting={def.key}>
                   <PreferenceField

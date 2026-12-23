@@ -559,7 +559,6 @@
   "Force start off": "Démarrage forcé désactivé",
   "Force start on": "Démarrage forcé activé",
   "Incomplete files folder saved": "Dossier des fichiers incomplets enregistré",
-  "Only queued torrents can be moved. Queueing must be on in Settings > Queueing.": "Seuls les torrents en file d'attente peuvent être déplacés. La file d'attente doit être activée dans Paramètres > File d'attente.",
   "Queue order changed": "Ordre de la file d'attente modifié",
   "Queue position: not queued": "Position dans la file : aucune",
   "Queue position: {position}": "Position dans la file : {position}",
@@ -1562,5 +1561,10 @@
   "or drop .torrent files here": "ou déposez des fichiers .torrent ici",
   "{count} results": "{count} résultats",
   "1 result": "1 résultat",
-  "Deleted after {time} of seeding and at ratio {ratio}.": "Supprimé après {time} de partage et au ratio {ratio}."
+  "Deleted after {time} of seeding and at ratio {ratio}.": "Supprimé après {time} de partage et au ratio {ratio}.",
+  "Couldn't log out": "Impossible de se déconnecter",
+  "Fetching feeds is off. Turn it on in Settings > RSS.": "La récupération des flux est désactivée. Activez-la dans Paramètres > RSS.",
+  "Automatic downloading is off. Turn it on in Settings > RSS.": "Le téléchargement automatique est désactivé. Activez-le dans Paramètres > RSS.",
+  "Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.": "Seuls les torrents en file d'attente peuvent être déplacés. La file d'attente doit être activée dans Paramètres > BitTorrent > File d'attente.",
+  "Saves the one entry shown as {file}.": "Enregistre la seule entrée affichée sous {file}."
 }
