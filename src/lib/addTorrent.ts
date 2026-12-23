@@ -71,9 +71,9 @@ export function defaultDownloadPath(prefs: Record<string, unknown> | undefined, 
   const base = typeof prefs?.temp_path === 'string' ? prefs.temp_path : ''
   const own = options?.download_path ?? options?.downloadPath
   if (!category || !categoryPathsCount(prefs, autoTMM) || own === false) return base
+  // Unlike a save path, also one of its own starts from the folder of the category above it.
+  if (category.includes('/')) return typeof own === 'string' && isAbsolutePath(own) ? own : ''
   if (typeof own === 'string') return inCategoryFolder(base, category, own)
-  // Follows the category above it, or qBittorrent's own setting.
-  if (category.includes('/')) return ''
   return prefs?.temp_path_enabled === true ? inCategoryFolder(base, category, '') : base
 }
 

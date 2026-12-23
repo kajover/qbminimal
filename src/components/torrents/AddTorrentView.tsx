@@ -309,8 +309,11 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       toast.error(t('Add a link or a .torrent file'))
       return
     }
-    // A .torrent read for its file list is added by hash, which picks up the copy qBittorrent kept.
-    const addByHash = activeMetadata?.hash && singleSource instanceof File ? activeMetadata.hash : null
+    // Every file at normal priority is what qBittorrent does anyway, so that choice isn't sent.
+    const chosen = activeMetadata && priorities.some(priority => priority !== 1) ? priorities : undefined
+    // A choice of files in a .torrent goes with its hash, which picks up the copy qBittorrent kept. Only then:
+    // it keeps none after a restart or a new sign-in, and takes the hash alone for a magnet link without trackers.
+    const addByHash = chosen && activeMetadata?.hash && singleSource instanceof File ? activeMetadata.hash : null
     const params = buildAddParams({ ...options, category, forced: canForce && options.forced }, addByHash ? [addByHash] : linkList, sourceCount)
     if (typeof params === 'string') {
       toast.error(params)
@@ -321,8 +324,6 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
       return
     }
 
-    // Every file at normal priority is what qBittorrent does anyway, so that choice isn't sent.
-    const chosen = activeMetadata && priorities.some(priority => priority !== 1) ? priorities : undefined
     const add = () => qbitClient.addTorrents(params, addByHash ? [] : files, chosen)
 
     // qBittorrent turns away a torrent it already has, saying only "Conflict", so that's checked first.

@@ -136,6 +136,7 @@ describe('the folder of a torrent added without a save path', () => {
   it('is left open when it can\'t be told', () => {
     expect(defaultSavePath(undefined, '', undefined, '')).toBe('')
     expect(defaultSavePath(prefs, 'films/old', '', 'true')).toBe('')
+    expect(defaultSavePath(prefs, 'films/old', 'older', 'true')).toBe('/downloads/older')
   })
 })
 
@@ -150,4 +151,6 @@ it('tells the folder for incomplete files as qBittorrent picks it, by the catego
   expect(defaultDownloadPath({ ...prefs, temp_path_enabled: false }, 'films', own(null), '')).toBe('/temp')
   expect(defaultDownloadPath({ ...prefs, use_category_paths_in_manual_mode: false }, 'films', own('/x'), 'false')).toBe('/temp')
   expect(defaultDownloadPath(prefs, 'films/old', undefined, '')).toBe('')
+  expect(defaultDownloadPath(prefs, 'films/old', own('part'), '')).toBe('')
+  expect(defaultDownloadPath(prefs, 'films/old', own('/part'), '')).toBe('/part')
 })

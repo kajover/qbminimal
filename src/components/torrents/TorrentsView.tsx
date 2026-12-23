@@ -439,7 +439,7 @@ export function TorrentsView() {
     )
   }
 
-  const addDialog = addOpen && <AddTorrentDialog open onOpenChange={setAddOpen} />
+  const addDialog = addOpen && <AddTorrentDialog key="add" open onOpenChange={setAddOpen} />
 
   if (total === 0) {
     // The dialogs go with the last torrent, or they would open by themselves with the next one.

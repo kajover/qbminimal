@@ -35,7 +35,9 @@ export function SSLParametersForm({ hash }: { hash: string }) {
   const save = (e: FormEvent) => {
     e.preventDefault()
     action.mutateAsync({
-      work: () => qbitClient.setSSLParameters(hash, values.certificate.trim(), values.privateKey.trim(), values.dhParams.trim()),
+      work: () => qbitClient.setSSLParameters(hash, values.certificate.trim(), values.privateKey.trim(), values.dhParams.trim())
+        // qBittorrent says only "Unsupported Media Type" when it can't read one of them.
+        .catch((error: unknown) => { throw hasStatus(error, 415) ? new Error(t('Only for SSL torrents. Paste each in PEM format.')) : error }),
       failed: t('Failed to save the SSL settings'),
     }).then(() => { toast.success(t('SSL settings saved')) }, () => undefined)
   }
