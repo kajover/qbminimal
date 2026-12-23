@@ -243,6 +243,8 @@ export async function installUpdate({ client, torrentUrl, version, currentPath, 
     } else if (hash && list) {
       throw new UpdateError('missing')
     }
+    // Out of reach, as after the computer slept, isn't standing still: the minute starts again.
+    if (!list) lastMoved = Date.now()
     if (Date.now() - lastMoved > stallMs) {
       await removeAll(true)
       throw new UpdateError('stalled')

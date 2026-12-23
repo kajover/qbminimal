@@ -71,6 +71,19 @@ describe('install update', () => {
     expect(client.setPreferences).toHaveBeenCalledWith({ alternative_webui_path: '/opt/qbminimal-1.2.3' })
   })
 
+  it('does not take time out of reach for a download standing still', async () => {
+    const client = fakeClient([0.4, 0.4, 1])
+    const answer = client.getTorrentsInfo.getMockImplementation()!
+    let asked = 0
+    client.getTorrentsInfo.mockImplementation(async () => {
+      if (++asked !== 3) return answer()
+      await new Promise(resolve => { setTimeout(resolve, 80) })
+      throw new TypeError('Failed to fetch')
+    })
+    await run(client, { stallMs: 50 })
+    expect(client.setPreferences).toHaveBeenCalled()
+  })
+
   it('adds the torrent, waits for it, switches the Web UI and removes the torrent but not its files', async () => {
     const client = fakeClient([0, 0.4, 1])
     const percents: number[] = []
