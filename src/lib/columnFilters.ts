@@ -1,4 +1,4 @@
-import { foldCase } from '@/lib/collate'
+import { compareNumbered, foldCase } from '@/lib/collate'
 import { readStored, writeStored } from './storage'
 import { formatBytes } from './format'
 import { t } from '@/i18n'
@@ -101,7 +101,7 @@ export function choiceOptions<Row>(rows: Row[], column: FilterColumn<Row>): { va
     const values = Array.isArray(raw) ? (raw.length ? raw : [NONE]) : [String(raw)]
     for (const value of new Set(values)) counts.set(value, (counts.get(value) ?? 0) + 1)
   }
-  return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value))
+  return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || compareNumbered(a.value, b.value))
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')

@@ -1,5 +1,6 @@
 import type { ApiClient } from '@/lib/api'
 import { parseTags } from '@/lib/torrentFilters'
+import { sortNames } from '@/lib/collate'
 import { isStoppedState } from '@/lib/torrentState'
 import type { ShareLimits } from '@/lib/shareLimits'
 import type { Torrent } from '@/types'
@@ -162,7 +163,7 @@ const finished = (torrent: Torrent) => torrent.progress >= 1
 const PLAIN_STATES = new Set(['uploading', 'stalledUP', 'queuedUP', 'forcedUP', 'downloading', 'stalledDL', 'queuedDL', 'forcedDL', 'stoppedUP', 'stoppedDL', 'pausedUP', 'pausedDL'])
 const plain = (torrent: Torrent) => PLAIN_STATES.has(torrent.state)
 const stoppedState = (torrent: Torrent) => (torrent.state.startsWith('paused') ? 'paused' : 'stopped') + (finished(torrent) ? 'UP' : 'DL')
-const joinTags = (tags: string[]) => [...new Set(tags)].sort((a, b) => a.localeCompare(b)).join(', ')
+const joinTags = (tags: string[]) => sortNames(new Set(tags)).join(', ')
 
 // Only fields the torrent reports, so a prediction never adds one qBittorrent doesn't send.
 function known(torrent: Torrent, fields: Partial<Torrent>): Partial<Torrent> {

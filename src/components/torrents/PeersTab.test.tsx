@@ -55,3 +55,10 @@ it('keeps asking about a ban when the peer disconnects meanwhile', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Ban' }))
   await waitFor(() => expect(qbitClient.banPeers).toHaveBeenCalledWith(['203.0.113.5:6881']))
 })
+
+it('sorts client versions by number, 4.9 before 4.10', async () => {
+  vi.mocked(qbitClient.getTorrentPeers).mockResolvedValue({ rid: 1, showFlags: true, peers: Object.fromEntries(['4.10', '4.9', '4.1'].map((version, i) => [`203.0.113.${i}:1`, { ip: `203.0.113.${i}`, client: `Client/${version}` }])) } as never)
+  render(<QueryClientProvider client={new QueryClient()}><PeersTab hash="h" /></QueryClientProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Client' }))
+  expect(screen.getAllByText(/^Client\/4/).map(cell => cell.textContent)).toEqual(['Client/4.1', 'Client/4.9', 'Client/4.10'])
+})

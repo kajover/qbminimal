@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { AddButtonLabel, WebSeedsSection } from './WebSeedsSection'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
+import { compareText, foldCase } from '@/lib/collate'
 import type { TorrentTracker } from '@/types'
 import { perLanguage, t } from '@/i18n'
 
@@ -212,12 +213,12 @@ export function TrackersTab({ hash }: { hash: string }) {
   const [search, setSearch] = useState('')
   const all = (trackers ?? []).filter(tracker => !tracker.url.startsWith('**'))
   // The search matches the address and the tracker's message.
-  const wanted = search.trim().toLowerCase()
-  const real = wanted ? all.filter(tracker => `${tracker.url} ${tracker.msg}`.toLowerCase().includes(wanted)) : all
+  const wanted = foldCase(search.trim())
+  const real = wanted ? all.filter(tracker => foldCase(`${tracker.url} ${tracker.msg ?? ''}`).includes(wanted)) : all
   if (sort) real.sort((a, b) => {
     const x = sortValue(a, sort.field)
     const y = sortValue(b, sort.field)
-    const order = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))
+    const order = typeof x === 'number' && typeof y === 'number' ? x - y : compareText(String(x), String(y))
     return sort.descending ? -order : order
   })
   const shownSort: ListSort<SortField> = sort ?? { field: 'tier', descending: false }

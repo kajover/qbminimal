@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useTorrentAction, useTorrentPeers } from '@/hooks/useApi'
 import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
+import { compareText, foldCase } from '@/lib/collate'
 import { parsePeerAddresses } from '@/lib/peers'
 import { formatBytes, wholePercent } from '@/lib/format'
 import { useIncognito } from '@/lib/incognito'
@@ -41,12 +42,12 @@ function compareIp(a: string, b: string) {
   if (x && y) return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3] - y[3]
   if (x) return -1
   if (y) return 1
-  return a.localeCompare(b)
+  return compareText(a, b)
 }
 
 function comparePeers(field: SortField, [idA, a]: [string, TorrentPeer], [idB, b]: [string, TorrentPeer]) {
   if (field === 'ip') return compareIp(a.ip ?? idA, b.ip ?? idB)
-  if (field === 'client') return (a.client ?? '').localeCompare(b.client ?? '')
+  if (field === 'client') return compareText(a.client ?? '', b.client ?? '')
   return (a[field] ?? 0) - (b[field] ?? 0)
 }
 
@@ -229,8 +230,8 @@ export function PeersTab({ hash }: { hash: string }) {
   const [search, setSearch] = useState('')
   const total = Object.keys(peers ?? {}).length
   const entries = useMemo(() => {
-    const wanted = search.trim().toLowerCase()
-    const list = Object.entries(peers ?? {}).filter(([id, peer]) => !wanted || [peer.ip ?? id, peer.client, peer.country, peer.host_name].some(value => value?.toLowerCase().includes(wanted)))
+    const wanted = foldCase(search.trim())
+    const list = Object.entries(peers ?? {}).filter(([id, peer]) => !wanted || [peer.ip ?? id, peer.client, peer.country, peer.host_name].some(value => value && foldCase(value).includes(wanted)))
     return list.sort((a, b) => (sort.descending ? -1 : 1) * comparePeers(sort.field, a, b))
   }, [peers, sort, search])
   const noSort = { field: '' as SortField, descending: false }

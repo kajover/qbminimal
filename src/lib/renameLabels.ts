@@ -46,7 +46,10 @@ export async function renameCategory(client: LabelClient, torrents: readonly Tor
   const moves = new Map<string, string[]>()
   for (const torrent of torrents) {
     const next = renamed(torrent.category ?? '')
-    if (next) moves.set(next, [...(moves.get(next) ?? []), torrent.hash])
+    if (!next) continue
+    const hashes = moves.get(next)
+    if (hashes) hashes.push(torrent.hash)
+    else moves.set(next, [torrent.hash])
   }
   for (const [name, hashes] of moves) await client.setCategory(hashes, name)
   await changeRules(client, (rule) => {

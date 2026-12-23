@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Clock, Lock, LockOpen, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -27,6 +27,15 @@ interface DeleteTorrentsDialogProps {
   onSchedule: (schedule: DeleteSchedule) => void
   onCancelSchedule: () => void
 }
+
+// Drawn once: with thousands selected, each tick and key in the dialog would draw them all again.
+const TorrentNames = memo(function TorrentNames({ torrents }: { torrents: Torrent[] }) {
+  return (
+    <ul className="max-h-40 space-y-1 overflow-y-auto text-sm">
+      {torrents.map(torrent => <li key={torrent.hash} className="wrap-anywhere">{torrent.name}</li>)}
+    </ul>
+  )
+})
 
 // One dialog for both kinds of delete. Whether files go too starts unticked each time, unless
 // the lock keeps the last choice.
@@ -73,9 +82,7 @@ export function DeleteTorrentsDialog({ torrents, open, onOpenChange, onConfirm, 
               : withFiles ? t('Torrent is deleted; files are deleted.') : t('Torrent is deleted; files stay on disk.')}
           </DialogDescription>
         </DialogHeader>
-        <ul className="max-h-40 space-y-1 overflow-y-auto text-sm">
-          {torrents.map(torrent => <li key={torrent.hash} className="wrap-anywhere">{torrent.name}</li>)}
-        </ul>
+        <TorrentNames torrents={torrents} />
         <div className="flex items-center gap-1">
           <Checkbox id="delete-files" checked={withFiles} onCheckedChange={(checked) => changeFiles(checked === true)} />
           <label htmlFor="delete-files" className="ps-1 text-sm font-medium">{t('Also delete the downloaded files')}</label>

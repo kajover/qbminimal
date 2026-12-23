@@ -23,8 +23,9 @@ export function rankTexts(texts: string[], ranks: ReadonlyMap<string, number>): 
   return next
 }
 
-// Names for a list to pick from, in the language's order: A, b, C, not the capitals first.
-export const sortNames = (names: Iterable<string>) => [...names].sort((a, b) => a.localeCompare(b))
+// Names for a list to pick from, in the language's order: A, b, C, not the capitals first, and
+// Season 2 before Season 10, as in the torrents' columns.
+export const sortNames = (names: Iterable<string>) => [...names].sort(compareNumbered)
 
 // Text to search in or for: in lower case, and with letters such as ü as one character. Names made on
 // a Mac can have them as two (u and its dots), which typing ü wouldn't find.
