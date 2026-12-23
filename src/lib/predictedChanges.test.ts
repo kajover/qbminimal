@@ -51,6 +51,26 @@ describe('predicted changes', () => {
     expect(list().a.category).toBe('')
   })
 
+  it('keeps the newest of two actions when the older one is answered last', async () => {
+    const { list } = setup()
+    const answer: (() => void)[] = []
+    const send = () => new Promise<void>((resolve) => { answer.push(resolve) })
+    const client = withPredictions({ setCategory: send, setAutoManagement: send } as unknown as ApiClient)
+    const older = client.setCategory(['a', 'b'], 'x')
+    const newer = client.setCategory(['a'], '')
+    answer[1]()
+    await newer
+    // qBittorrent sends nothing for a: its category is as before both.
+    const refresh = (askedAt: number) => { const next = keepPredictions({ ...list() }, askedAt, {}); setPredictionCache({ read: () => next, write: () => undefined }); return next }
+    let shown = refresh(performance.now() + 10_000)
+    expect(shown.a.category).toBe('')
+    expect(shown.b.category).toBe('x')
+    answer[0]()
+    await older
+    shown = keepPredictions(shown, performance.now() + 10_000, {})
+    expect(shown.a.category).toBe('')
+  })
+
   it('takes deleted torrents from the list, and brings them back on a refusal', async () => {
     const { client, list, finish } = setup(true)
     const done = client.deleteTorrents(['a'])

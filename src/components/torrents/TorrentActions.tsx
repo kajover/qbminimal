@@ -258,12 +258,12 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
           {queued ? t('Queue position: {position}', { position: torrent.priority }) : t('Queue position: not queued')}
         </div>
         <div className="flex gap-2" title={queued ? undefined : t('Only queued torrents can be moved. Queueing must be on in Settings > BitTorrent > Queueing.')}>
+          {/* Not greyed out while one is sent: the keyboard would lose its place. */}
           {([
             ['top', 'Move to top', ArrowUpToLine],
             ['up', 'Move up', ArrowUp],
             ['down', 'Move down', ArrowDown],
             ['bottom', 'Move to bottom', ArrowDownToLine],
-          // Not greyed out while one is sent: the keyboard would lose its place.
           ] as [QueueMove, string, typeof ArrowUp][]).map(([direction, label, Icon]) => (
             <Button key={direction} type="button" size="icon" variant="outline" className="size-7" aria-label={t(label)} title={queued ? t(label) : undefined} disabled={!queued} onClick={() => !action.isPending && run(() => qbitClient.moveInQueue(hashes, direction), t('Queue order changed'), t('Failed to change queue order'))}>
               <Icon className="size-4" />

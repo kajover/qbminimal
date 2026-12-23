@@ -109,6 +109,23 @@ function undo(entry: Held) {
   })
 }
 
+// An action made before this one but answered later no longer decides what this one changed: its
+// prediction would be laid over the newer value and stay, as qBittorrent sends only changes.
+function dropOlder(entry: Held) {
+  for (const older of held) {
+    if (older === entry) return
+    for (const [hash, change] of entry.after) {
+      const olderChange = older.after.get(hash)
+      if (!change || !olderChange) continue
+      const left = Object.fromEntries(Object.entries(olderChange).filter(([key]) => !(key in change)))
+      if (Object.keys(left).length) older.after.set(hash, left)
+      else older.after.delete(hash)
+      const sent = older.sent.get(hash)
+      if (sent) older.sent.set(hash, Object.fromEntries(Object.entries(sent).filter(([key]) => !(key in change))))
+    }
+  }
+}
+
 // Called with each refresh of the list, the fields it brought, and when it was asked for:
 // predictions it may predate are laid over it again; those it can't predate are let go, with
 // what qBittorrent sent meanwhile.
@@ -126,10 +143,8 @@ export function keepPredictions(torrents: Torrents, askedAt: number, changes: Re
       const kept = Object.fromEntries(Object.keys(change).filter(key => key in sent).map(key => [key, sent[key as keyof Torrent]]))
       if (Object.keys(kept).length) entry.sent.set(hash, { ...entry.sent.get(hash), ...kept })
     }
-    if (askedAt < entry.settledAt + SETTLE_MS) {
-      result = applyEntry(result, entry)
-      continue
-    }
+    if (askedAt < entry.settledAt + SETTLE_MS) continue
+    dropOlder(entry)
     held.delete(entry)
     // One copy of the list, not one per torrent: a stop on 10,000 torrents sends 10,000 states.
     if (entry.sent.size) {
@@ -139,6 +154,8 @@ export function keepPredictions(torrents: Torrents, askedAt: number, changes: Re
       }
     }
   }
+  // After those let go, which may be newer and have decided some of the same fields.
+  for (const entry of held) result = applyEntry(result, entry)
   return result
 }
 
