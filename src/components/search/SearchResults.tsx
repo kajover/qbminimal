@@ -113,7 +113,7 @@ function ResultCard({ result, size, source, date, isSelected, ticking, added, li
   // For screen readers the tick box does the ticking; the card's text is the larger place to tap.
   const tap = { type: 'button', tabIndex: -1, 'aria-hidden': true, ...press.handlers, onClick: (e: MouseEvent) => { if (!press.wasHeld() && ticking) toggle(e.shiftKey) } } as const
   return (
-    <li className={cn('rounded-xl border bg-card px-3 pt-2.5 pb-1.5', isSelected ? 'border-primary ring-1 ring-inset ring-primary' : 'list-card')}>
+    <li className={cn('rounded-xl border bg-card px-3 pt-2.5 pb-1.5', isSelected && 'border-primary ring-1 ring-inset ring-primary')}>
       {/* The name comes first and has the card's whole width; the buttons sit below it. */}
       <div className="flex items-center gap-2">
         {ticking && result.fileUrl && (
