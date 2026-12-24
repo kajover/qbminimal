@@ -71,7 +71,7 @@ export function CardName({ torrent }: { torrent: Torrent }) {
 
   // Until measured (or without a canvas), the browser's own "…" stands in.
   return (
-    <p ref={lineRef} dir="auto" className="own-direction-line flex w-0 min-w-full items-center text-sm font-medium" title={name}>
+    <p ref={lineRef} dir="auto" className="own-direction-line flex w-0 min-w-full items-center text-sm" title={name}>
       <ScheduledDeleteMark torrent={torrent} />
       <span ref={textRef} aria-hidden={cut ? true : undefined} className="min-w-0 truncate" style={cut ? { letterSpacing: `${cut.spacing}px`, textOverflow: 'clip' } : undefined}>
         {cut ? cut.text : name}

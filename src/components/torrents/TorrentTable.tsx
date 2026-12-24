@@ -49,7 +49,7 @@ const limit = (bytes: number) => (bytes > 0 ? `${formatBytes(bytes)}/s` : '∞')
 function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
   switch (id) {
     // One span: compact rows centre an svg that sits straight in a cell, as for the status icon.
-    case 'name': return <span dir="auto" className="own-direction block truncate font-medium text-foreground" title={torrent.name}><ScheduledDeleteMark torrent={torrent} />{torrent.name}</span>
+    case 'name': return <span dir="auto" className="own-direction block truncate text-foreground" title={torrent.name}><ScheduledDeleteMark torrent={torrent} />{torrent.name}</span>
     case 'size': return formatBytes(torrent.size)
     case 'progress': {
       // Whole percents, rounded down so only a finished torrent reads 100%.

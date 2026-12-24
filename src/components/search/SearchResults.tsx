@@ -37,7 +37,7 @@ import { t } from '@/i18n'
 
 // qBittorrent's search plugins only report these, so columns like a tracker's freeleech or group can't be shown.
 const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode; text?: (r: SearchResult) => string }[] = [
-  { key: 'fileName', get label() { return t('Name') }, className: 'truncate font-medium text-foreground', cell: r => r.fileName },
+  { key: 'fileName', get label() { return t('Name') }, className: 'truncate text-foreground', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => sizeText(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
   { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-blue-600 dark:text-blue-400', cell: r => countText(r.nbLeechers) },
@@ -120,7 +120,7 @@ function ResultCard({ result, size, source, date, isSelected, ticking, added, li
           <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
         )}
         {/* One line, clipped; hovering, or the add prompt, gives the whole name. */}
-        <button {...tap} dir="auto" className="own-direction min-w-0 flex-1 truncate text-sm font-medium" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
+        <button {...tap} dir="auto" className="own-direction min-w-0 flex-1 truncate text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
       </div>
       <div className="flex items-center gap-2">
         <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
