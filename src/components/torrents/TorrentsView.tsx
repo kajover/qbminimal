@@ -39,6 +39,7 @@ import { FilterLayout } from '@/components/FilterSidebarParts'
 import { useMarkedTorrents } from '@/hooks/useTrackerIssues'
 import { MoreMenu, TorrentContextMenu } from './TorrentMenus'
 import { BarButton, SelectionBar } from './SelectionBar'
+import { shortName } from '@/lib/format'
 import { useListShortcuts } from '@/hooks/useListShortcuts'
 import { ShortcutsDialog } from './ShortcutsDialog'
 import { TorrentTable } from './TorrentTable'
@@ -224,7 +225,7 @@ export function TorrentsView() {
   }
   // A short note once qBittorrent has done it: the torrent's name for one, or how many.
   const done = (targets: Torrent[], one: (name: string) => string, many: (count: number) => string) => () =>
-    toast.success(targets.length === 1 ? one(targets[0].name) : many(targets.length))
+    toast.success(targets.length === 1 ? one(shortName(targets[0].name)) : many(targets.length))
   const confirmDelete = (withFiles: boolean) => {
     const targets = deleteRequest.torrents
     const hashes = targets.map(t => t.hash)
@@ -245,7 +246,7 @@ export function TorrentsView() {
     setDeleteOpen(false)
     void torrentAction.mutateAsync({ work: () => qbitClient.setShareLimits(hashes, scheduleLimits(schedule, targets[0])), failed: t('Failed to schedule the delete') })
       .then(() => {
-        toast.success(targets.length === 1 ? t('Delete scheduled for {name}', { name: targets[0].name }) : t('Deletes scheduled: {count}', { count: targets.length }), {
+        toast.success(targets.length === 1 ? t('Delete scheduled for {name}', { name: shortName(targets[0].name) }) : t('Deletes scheduled: {count}', { count: targets.length }), {
           action: {
             label: t('Undo'),
             onClick: () => void torrentAction.mutateAsync({ work: () => Promise.all(before.map(group => qbitClient.setShareLimits(group.hashes, group.limits))), failed: t('Failed to undo') }).catch(() => undefined),

@@ -633,6 +633,39 @@
   }
 }
 
+/* A short confirmation ("Settings saved") is a small pill in the main colour, only as wide as its
+   text: easy to notice, and it covers little of the list. Errors, and notifications with details or
+   buttons, keep the box, as they need the room. A text on two lines keeps the same corners rather
+   than turning into an oval. */
+[data-sonner-toast][data-styled='true']:is([data-type='success'], [data-type='info']):not(:has([data-description], [data-button], [data-close-button])) {
+  --normal-bg: var(--primary);
+  --normal-text: var(--primary-foreground);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.6875rem 1.125rem;
+  border-color: transparent;
+  border-radius: 1.375rem;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+[data-sonner-toaster][data-x-position='center'] [data-sonner-toast][data-styled='true']:is([data-type='success'], [data-type='info']):not(:has([data-description], [data-button], [data-close-button])) {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+/* On phones sonner's own area is as wide as the screen but starts one margin in, so the pill leaves
+   both margins free at its end. */
+@media (max-width: 600px) {
+  [data-sonner-toaster][data-x-position='center'] [data-sonner-toast][data-styled='true']:is([data-type='success'], [data-type='info']):not(:has([data-description], [data-button], [data-close-button])) {
+    right: calc(var(--mobile-offset-left) * 2);
+    max-width: calc(100% - var(--mobile-offset-left) * 2);
+  }
+  [data-sonner-toaster][data-x-position='center'][dir='rtl'] [data-sonner-toast][data-styled='true']:is([data-type='success'], [data-type='info']):not(:has([data-description], [data-button], [data-close-button])) {
+    left: calc(var(--mobile-offset-left) * 2);
+    right: 0;
+  }
+}
+
 /* A hint too long for its field ends in dots, not in the middle of a letter. */
 input:placeholder-shown {
   text-overflow: ellipsis;

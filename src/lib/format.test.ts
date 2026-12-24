@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '@/i18n'
 import { setCatalogForTests } from '@/i18n'
-import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, fromKiB, percentOf, wholePercent } from './format'
+import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, fromKiB, percentOf, shortName, wholePercent } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
   for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
@@ -81,4 +81,11 @@ describe('formatBytes', () => {
 it('keeps a huge speed limit within what qBittorrent can hold', () => {
   expect(fromKiB(1.5)).toBe(1536)
   expect(fromKiB(4194304)).toBe(2147483647)
+})
+
+it('shortens a long name for a notification in its middle', () => {
+  expect(shortName('debian-13.1.0-amd64-netinst.iso')).toBe('debian-13.1.0-amd64-netinst.iso')
+  expect(shortName('A.Very.Long.Release.Name.2026.S01E01.1080p.WEB-DL.H.264-GROUP.mkv')).toBe('A.Very.Long.Release.Name…264-GROUP.mkv')
+  // Whole emoji, not halves.
+  expect(shortName('🎬'.repeat(60))).toBe(`${'🎬'.repeat(24)}…${'🎬'.repeat(14)}`)
 })

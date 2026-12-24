@@ -12,7 +12,7 @@ import { useApiFeature, useCategories, useSessionPausedWarning, useTorrentAction
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
 import { qbitClient, type QueueMove } from '@/lib/api'
 import { useIncognito } from '@/lib/incognito'
-import { fromKiB, toKiB } from '@/lib/format'
+import { fromKiB, shortName, toKiB } from '@/lib/format'
 import { parseTags } from '@/lib/torrentFilters'
 import { toast } from '@/hooks/use-toast'
 import { useFollowedField } from '@/hooks/useFollowedField'
@@ -207,10 +207,10 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Transfer')} first>
       {/* In the same order as the torrent menus: Start, Stop, Force start, Recheck, Reannounce. */}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'), undefined, warnIfPaused)}>
+        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: shortName(torrent.name) }), t('Failed to resume'), undefined, warnIfPaused)}>
           <Play />{t('Start')}
         </Button>
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: torrent.name }), t('Failed to pause'))}>
+        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: shortName(torrent.name) }), t('Failed to pause'))}>
           <Pause />{t('Stop')}
         </Button>
         <OptionButton label={t('Force start')} icon={Zap} on={isOn('force_start')} onFlip={() => flip('force_start', on => qbitClient.setForceStart(hashes, on), t('Failed to change force start'))} />

@@ -74,3 +74,11 @@ export const formatCount = (count: number) => count.toLocaleString(`${currentLan
 export const toKiB = (bytes: number) => (bytes > 0 ? String(Math.max(1, Math.round(bytes / 1024))) : '0')
 // Back to the bytes to send. qBittorrent keeps them in 32 bits: a larger limit would start again from 0.
 export const fromKiB = (kib: number) => Math.min(Math.round(kib * 1024), 2 ** 31 - 1)
+
+// A torrent's name for a notification: a long one keeps its start and its end, so the words around
+// it stay readable. Counted in whole characters, so an emoji isn't cut in half,
+// and without the dots or spaces beside the cut.
+export const shortName = (name: string) => {
+  const letters = [...name]
+  return letters.length <= 40 ? name : `${letters.slice(0, 24).join('').replace(/[\s._-]+$/, '')}…${letters.slice(-14).join('').replace(/^[\s._-]+/, '')}`
+}
