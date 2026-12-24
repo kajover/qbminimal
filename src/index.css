@@ -50,7 +50,7 @@
   --secondary: oklch(0.965 0.002 260);
   --secondary-foreground: var(--primary);
   --muted: oklch(0.965 0.002 260);
-  /* Grey things under the mouse (search fields, close buttons): as big a step as for other buttons. */
+  /* Grey things under the mouse (close buttons, an open panel's button): as big a step as for other buttons. */
   --muted-hover: oklch(0.92 0.004 260);
   --muted-foreground: oklch(0.51 0.006 260);
   --accent: oklch(0.955 0.003 260);

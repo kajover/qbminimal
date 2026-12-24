@@ -3,10 +3,10 @@ import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
-// Round and grey, so a search is told from a form's fields at a glance. With the focus it turns to
-// the page's background with a border in the primary color. The border is always there, only
-// transparent at rest, so nothing moves. That border is the focus mark, for the keyboard as well.
-const SEARCH_FIELD = 'rounded-full border-transparent bg-muted dark:bg-muted group-hover/search:not-focus:bg-muted-hover dark:group-hover/search:not-focus:bg-muted-hover focus:border-primary focus:bg-background dark:focus:bg-background focus-visible:border-primary focus-visible:ring-0'
+// Round, so a search is told from a form's fields at a glance. Otherwise like the outlined buttons
+// beside it, under the mouse too. With the focus its border takes the primary color, which is the
+// focus mark for the keyboard as well.
+const SEARCH_FIELD = 'rounded-full border-border bg-background dark:border-input dark:bg-input/30 group-hover/search:not-focus:bg-accent dark:group-hover/search:not-focus:bg-input/70 focus:border-primary dark:focus:border-primary dark:focus:bg-background focus-visible:border-primary focus-visible:ring-0'
 
 // A search field: the shared field with a magnifying glass and its ×, taking the text instead of
 // the change event.
