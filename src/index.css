@@ -57,6 +57,11 @@
   --border: oklch(0.915 0.003 260);
   --input: oklch(0.905 0.003 260);
   --ring: oklch(0.7 0.006 260);
+  /* The soft glow around popups, the only shadow in the app: even on all sides, so they stand out
+     from the page, which keeps its full brightness behind them. */
+  --glow-near: 0 0 4px rgb(0 0 0 / 0.08);
+  --glow-color: rgb(0 0 0 / 0.2);
+  --popup-glow: var(--glow-near), 0 0 28px var(--glow-color);
 }
 
 .dark {
@@ -76,6 +81,8 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.006 260);
+  --glow-near: 0 0 4px rgb(255 255 255 / 0.14);
+  --glow-color: rgb(255 255 255 / 0.24);
 }
 
 @theme inline {
@@ -86,6 +93,11 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Popups are a little rounder than the page: menus, the rows inside them (the menu's corner less
+     its border and padding, so both curves run side by side), and dialogs and sheets. */
+  --radius-menu: calc(var(--radius) + 2px);
+  --radius-menu-item: calc(var(--radius) - 3px);
+  --radius-dialog: calc(var(--radius) + 6px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -573,6 +585,17 @@
     }
   }
 }
+/* There, without the tab bar, the filters sheet ends just above Safari's cut-off, which would slice
+   its glow in a hard line. So its glow is made of a top, a left and a right part, each drawn in by
+   24px and moved back out to its own side: as strong there, and next to nothing below the sheet.
+   (Not a mask: Safari clips one to the sheet's own box, glow and all.) */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) and (orientation: portrait) and (max-width: 32rem) {
+    :root:not([data-menu-bar='on']) .filter-sheet {
+      box-shadow: var(--glow-near), 0 -24px 28px -24px var(--glow-color), -24px 0 28px -24px var(--glow-color), 24px 0 28px -24px var(--glow-color);
+    }
+  }
+}
 @media (min-width: 1200px), (min-width: 900px) and (min-height: 540px) and (orientation: landscape), (min-width: 660px) and (min-height: 840px) { /* wide */
   :root {
     --bottom-nav-height: 0px;
@@ -631,6 +654,12 @@
   [data-sonner-toast] :is(button, a) {
     pointer-events: auto;
   }
+}
+
+/* Notifications glow like the other popups, in place of sonner's own shadow. Focused by the
+   keyboard they keep sonner's, which holds the focus ring. */
+[data-sonner-toaster] [data-sonner-toast][data-styled='true']:not(:focus-visible) {
+  box-shadow: var(--popup-glow);
 }
 
 /* A hint too long for its field ends in dots, not in the middle of a letter. */
@@ -709,7 +738,7 @@ select:not([multiple]):not([size]) {
    downward when its toolbar hides, while the fixed sheet keeps its place: without this, the
    cards showed through the strip below it. */
 [data-details-sheet='medium'] {
-  box-shadow: 0 6rem 0 0 var(--card);
+  box-shadow: 0 6rem 0 0 var(--card), var(--popup-glow);
 }
 
 /* While the medium phone sheet is open, the list scrolls in <main> instead of the window, so
@@ -762,6 +791,10 @@ select:not([multiple]):not([size]) {
 /* The line at the start of the open torrent's row or card: the colour of a ticked checkbox. */
 :root {
   --open-line: var(--primary);
+}
+
+@utility popup-glow {
+  box-shadow: var(--popup-glow);
 }
 
 /* The cards of Torrents and Search: as many side by side as fit, sharing the width. At least

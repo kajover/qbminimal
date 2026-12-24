@@ -88,7 +88,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 outline-hidden sm:max-w-lg",
+          "bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-dialog border p-6 popup-glow outline-hidden sm:max-w-lg",
           // On a phone held sideways, a taller one would hide its title and its buttons.
           "max-h-[calc(100dvh-2rem)] overflow-y-auto",
           // Long words, as German has, break rather than make the dialog wider than its frame.
