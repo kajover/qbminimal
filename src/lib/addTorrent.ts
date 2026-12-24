@@ -151,10 +151,11 @@ export interface AddTorrentResult {
 }
 
 // qBittorrent 5.2 reports counts, and older versions answer "Ok." or "Fails.".
-export function describeAddResult(result: unknown, sourceCount: number): { ok: boolean; message: string } {
+// `added` is there only when all of them were added and nothing else needs saying.
+export function describeAddResult(result: unknown, sourceCount: number): { ok: boolean; message: string; added?: number } {
   if (typeof result === 'string') {
     const ok = result.trim() !== 'Fails.'
-    return { ok, message: ok ? (sourceCount === 1 ? t('Torrent added') : t('Torrents added')) : t('qBittorrent couldn\'t add them') }
+    return ok ? { ok, message: sourceCount === 1 ? t('Torrent added') : t('Torrents added'), added: sourceCount } : { ok, message: t('qBittorrent couldn\'t add them') }
   }
   const { success_count: added = 0, failure_count: failed = 0, pending_count: pending = 0 } = (result ?? {}) as AddTorrentResult
   const parts: string[] = []
@@ -162,7 +163,8 @@ export function describeAddResult(result: unknown, sourceCount: number): { ok: b
   if (pending) parts.push(t('{pending} still downloading the .torrent file', { pending }))
   if (failed) parts.push(t('{count} failed', { count: failed }))
   if (!parts.length) return { ok: true, message: t('Sent to qBittorrent') }
-  return { ok: failed === 0, message: parts.join(', ') }
+  const message = parts.join(', ')
+  return added && parts.length === 1 ? { ok: true, message, added } : { ok: failed === 0, message }
 }
 
 interface MetadataFile {

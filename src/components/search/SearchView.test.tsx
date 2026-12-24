@@ -388,7 +388,8 @@ describe('search', () => {
   })
 
   it('tries only the results that failed again', async () => {
-    const said = vi.spyOn(toast, 'success')
+    // Nothing shows them here, so those of earlier tests are still open and would be counted.
+    toast.dismiss()
     const failedToast = vi.spyOn(toast, 'error')
     renderView()
     await search()
@@ -405,7 +406,7 @@ describe('search', () => {
       expect(within(screen.getByRole('dialog')).queryByText('ubuntu-server.iso')).not.toBeInTheDocument()
       expect(api.downloadSearchTorrent).toHaveBeenCalledTimes(2)
       // One each, so neither says "1 torrents".
-      expect(said).toHaveBeenCalledWith('Added to qBittorrent')
+      expect(toast.getToasts().map(shown => 'title' in shown && shown.title)).toContain('Added to qBittorrent')
       expect(failedToast).toHaveBeenCalledWith('Couldn\'t add the torrent', expect.anything())
     } finally {
       api.downloadSearchTorrent.mockImplementation(async () => {})

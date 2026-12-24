@@ -74,7 +74,8 @@ describe('describeAddResult', () => {
   })
 
   it('reads older plain-text answers', () => {
-    expect(describeAddResult('Ok.', 1)).toEqual({ ok: true, message: 'Torrent added' })
+    expect(describeAddResult('Ok.', 1)).toEqual({ ok: true, message: 'Torrent added', added: 1 })
+    expect(describeAddResult({ success_count: 2 }, 2)).toEqual({ ok: true, message: '2 added', added: 2 })
     expect(describeAddResult('Fails.', 1).ok).toBe(false)
   })
 })

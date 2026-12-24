@@ -108,7 +108,7 @@ export default function App() {
     // Tabs and menus are set left to right by Radix unless they're told otherwise.
     <Direction.Provider dir={textDirection()}>
       <QueryClientProvider client={queryClient}>
-        <Toaster containerAriaLabel={t('Notifications')} position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
+        <Toaster visibleToasts={wide ? 3 : 2} containerAriaLabel={t('Notifications')} position={wide ? 'bottom-right' : 'bottom-center'} offset={wide ? undefined : PHONE_TOAST_OFFSET} mobileOffset={PHONE_TOAST_OFFSET} />
         <HoverLabels />
         <SessionProvider>
           <Screens key={language} onSettings={pickedLanguage()} />

@@ -15,7 +15,7 @@ import { TorrentFilePicker } from './TorrentFilePicker'
 import { Input, Textarea } from '@/components/ui/input'
 import { useAppVersion, useCategories, useFindTorrent, usePreferences, useTags, useWebApiVersion } from '@/hooks/useApi'
 import { supportsFeature } from '@/lib/apiVersion'
-import { toast, reportFailure } from '@/hooks/use-toast'
+import { confirmAdded, toast, reportFailure } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import {
   buildAddParams,
@@ -342,9 +342,10 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
         if (!chosen || !isForgottenFileList(error) || !(await rereadFileList(chosen.length))) throw error
         result = await add()
       }
-      const { ok, message } = describeAddResult(result, sourceCount)
+      const { ok, message, added } = describeAddResult(result, sourceCount)
       if (ok) {
-        toast.success(message)
+        if (added) confirmAdded(message, added)
+        else toast.success(message)
         rememberPlace({ ...options, category })
         rememberPath(options.savePath)
         clearAdded()

@@ -12,7 +12,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useSearchPlugins } from '@/hooks/useApi'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useSearchJob } from '@/hooks/useSearchJob'
-import { toast } from '@/hooks/use-toast'
+import { confirmAdded, toast } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import { rememberPlaceForNext } from '@/lib/addDraft'
 import type { AddPlace } from '@/lib/addPlace'
@@ -184,7 +184,7 @@ export function SearchView() {
       rememberPlaceForNext(place)
       rememberPath(place.savePath)
     }
-    if (added) toast.success(added === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }))
+    if (added) confirmAdded(added === 1 ? t('Added to qBittorrent') : t('{count} torrents added to qBittorrent', { count: added }), added)
     if (failed) toast.error(failed === 1 ? t('Couldn\'t add the torrent') : t('Couldn\'t add {count} torrents', { count: failed }), { description: reason })
     if (!failed) {
       // Unless it was closed while qBittorrent answered, and asks about another result by now.

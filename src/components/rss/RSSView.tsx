@@ -11,7 +11,7 @@ import { NativeSelect } from '@/components/NativeSelect'
 import { PageHeader } from '@/components/PageHeader'
 import { SearchInput } from '@/components/SearchInput'
 import { useRSSFeeds, useRSSItems } from '@/hooks/useApi'
-import { toast, reportFailure } from '@/hooks/use-toast'
+import { confirmAdded, toast, reportFailure } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import { useRemembered } from '@/hooks/useRemembered'
 import { FILL_PAGE } from '@/lib/pageScroll'
@@ -62,9 +62,10 @@ export function RSSView() {
   const addTorrent = async (article: RSSItem) => {
     try {
       // Before 5.2, qBittorrent says "Fails." for one it already has, and answers 200.
-      const { ok, message } = describeAddResult(await qbitClient.addTorrentUrl(article.torrentUrl!), 1)
+      const { ok, message, added } = describeAddResult(await qbitClient.addTorrentUrl(article.torrentUrl!), 1)
       if (ok) {
-        toast.success(message)
+        if (added) confirmAdded(message, added)
+        else toast.success(message)
         // Downloaded is read, as in qBittorrent itself.
         if (feed && !article.isRead) void markRead(feed.path, article.id)
       } else toast.error(message)
