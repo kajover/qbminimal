@@ -53,7 +53,7 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     const next = value.trim()
-    if (!next || next === name) return onClose()
+    if (next === name) return onClose()
     if (existing.includes(next)) return toast.error(t('A rule with this name already exists'))
     setSaving(true)
     try {
@@ -85,7 +85,7 @@ function NameDialog({ name, existing, clone, onClose }: { name: string; existing
           <DialogTitle>{clone ? t('Copy rule') : t('Rename rule')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3">
-          <Input aria-label={t('New rule name')} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />
+          <Input aria-label={t('New rule name')} autoFocus required value={value} onChange={(e) => setValue(e.target.value)} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>{t('Cancel')}</Button>
             <Button type="submit" disabled={saving}>{clone ? <Copy /> : <Pencil />}{clone ? t('Copy') : t('Rename')}</Button>

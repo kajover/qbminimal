@@ -205,7 +205,6 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
         if (commentsDiffer && value === '') return onClose()
         return apply(() => qbitClient.setComment(hashes, value.trim()), t('Comment saved'), t('Failed to save comment'))
       case 'location':
-        if (!value.trim()) return toast.error(t('Enter a folder'))
         return apply(() => qbitClient.setLocation(hashes, value.trim()), t('Move started'), t('Failed to move'))
       case 'limits': {
         // A box left as it was sends nothing: it shows whole KiB, which would round the limit.
@@ -274,7 +273,7 @@ function PromptForm({ prompt, torrents: opened, onClose }: { prompt: BulkPrompt;
           />
         )}
         {prompt === 'comment' && <Textarea aria-label={t('Comment')} placeholder={commentsDiffer ? t('Unchanged') : undefined} rows={6} autoFocus value={value} onChange={(e) => setValue(e.target.value)} className="text-sm" />}
-        {prompt === 'location' && <Input aria-label={t('Folder')} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />}
+        {prompt === 'location' && <Input aria-label={t('Folder')} autoFocus required value={value} onChange={(e) => setValue(e.target.value)} />}
         {prompt === 'queuePosition' && <Input aria-label={t('Queue position')} type="number" inputMode="numeric" min={1} max={length} step={1} autoFocus value={value} onChange={(e) => setValue(e.target.value)} />}
         {prompt === 'limits' && (
           // A label that wraps to more lines than its neighbour's keeps both fields on one level.

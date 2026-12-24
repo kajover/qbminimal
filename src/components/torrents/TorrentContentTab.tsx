@@ -84,7 +84,7 @@ function RenameRow({ path, depth, onSave, onCancel }: { path: string; depth: num
   return (
     <form onSubmit={submit} className="flex items-center gap-2 px-2 py-1" style={{ paddingInlineStart: 8 + depth * INDENT }}>
       {/* Wide enough for a long name, not the whole row. */}
-      <Input name="name" defaultValue={current} autoFocus aria-label={t('New name for {current}', { current })} wrapperClassName="max-w-md" className="h-7 text-xs" />
+      <Input name="name" defaultValue={current} autoFocus required aria-label={t('New name for {current}', { current })} wrapperClassName="max-w-md" className="h-7 text-xs" />
       <Button type="submit" size="sm" variant="outline" className="h-7 text-xs" disabled={busy}><Check />{t('Save')}</Button>
       <Button type="button" size="sm" variant="ghost" className="h-7 rounded-full text-xs" onClick={onCancel}>{t('Cancel')}</Button>
     </form>

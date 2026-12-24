@@ -38,10 +38,6 @@ export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onO
   const install = (e: FormEvent) => {
     e.preventDefault()
     const target = source.trim()
-    if (!target) {
-      toast.error(t('Enter a plugin link'))
-      return
-    }
     action.mutateAsync({
       work: () => qbitClient.installSearchPlugin([target]),
       failed: t('Failed to install plugin'),
@@ -117,7 +113,7 @@ export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onO
           <form onSubmit={install} className="space-y-1 border-t pt-3">
             <Label htmlFor="plugin-source" className="text-xs text-muted-foreground">{t('Install from a link to a plugin\'s .py file')}</Label>
             <div className="flex gap-2">
-              <Input id="plugin-source" value={source} placeholder={t('https://example.com/plugin.py')} onChange={(e) => setSource(e.target.value)} className="h-8 text-sm" />
+              <Input id="plugin-source" required value={source} placeholder={t('https://example.com/plugin.py')} onChange={(e) => setSource(e.target.value)} className="h-8 text-sm" />
               <Button type="submit" size="sm" variant="outline" disabled={action.isPending}><Download />{t('Install')}</Button>
             </div>
             <p className="text-xs text-muted-foreground">{t('Plugins run as code where qBittorrent is installed, so only install ones you trust.')}</p>

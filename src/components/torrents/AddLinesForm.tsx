@@ -27,6 +27,7 @@ export function AddLinesForm({ id, label, placeholder, value, onChange, onSubmit
       <div className="flex max-w-3xl flex-wrap items-start gap-2">
         <Textarea
           id={id}
+          required
           disabled={disabled}
           rows={2}
           wrapperClassName="min-w-0 flex-1 basis-40"

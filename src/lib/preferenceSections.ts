@@ -28,10 +28,11 @@ const PORT = { min: 0, max: 65535 }
 // qBittorrent takes 0 as no limit here.
 const LIMIT = { accepts: (value: unknown) => Number(value) !== 0, get help() { return t('-1 means no limit.') } }
 // qBittorrent stores the hour and the minute apart; Settings shows one field for both.
-const timeOfDay = (hour: string, minute: string, label: Label, dependsOn: string): PrefDef[] => [
-  int(hour, label, { min: 0, max: 23, minutes: minute, dependsOn }),
-  int(minute, label, { min: 0, max: 59, minutesOf: hour, dependsOn }),
+const timeOfDay = (hour: string, minute: string, label: Label, extra: Partial<PrefDef>): [PrefDef, PrefDef] => [
+  int(hour, label, { min: 0, max: 23, minutes: minute, ...extra }),
+  int(minute, label, { min: 0, max: 59, minutesOf: hour, ...extra }),
 ]
+const SCHEDULE_END = timeOfDay('schedule_to_hour', 'schedule_to_min', () => t('End time'), { untilOf: 'schedule_from_hour', dependsOn: 'scheduler_enabled' })
 
 export const PREFERENCE_SECTIONS: PrefSection[] = [
   {
@@ -225,8 +226,8 @@ export const PREFERENCE_SECTIONS: PrefSection[] = [
           int('alt_dl_limit', () => t('Download'), KIB_PER_SECOND),
           int('alt_up_limit', () => t('Upload'), KIB_PER_SECOND),
           bool('scheduler_enabled', () => t('Use the alternative limits on a schedule')),
-          ...timeOfDay('schedule_from_hour', 'schedule_from_min', () => t('Start time'), 'scheduler_enabled'),
-          ...timeOfDay('schedule_to_hour', 'schedule_to_min', () => t('End time'), 'scheduler_enabled'),
+          ...timeOfDay('schedule_from_hour', 'schedule_from_min', () => t('Start time'), { until: SCHEDULE_END[0], dependsOn: 'scheduler_enabled' }),
+          ...SCHEDULE_END,
           select('scheduler_days', () => t('When'), [
             { value: 0, get label() { return t('Every day') } }, { value: 1, get label() { return t('Weekdays') } }, { value: 2, get label() { return t('Weekends') } },
             { value: 3, get label() { return t('Monday') } }, { value: 4, get label() { return t('Tuesday') } }, { value: 5, get label() { return t('Wednesday') } }, { value: 6, get label() { return t('Thursday') } },

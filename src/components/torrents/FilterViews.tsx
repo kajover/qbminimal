@@ -40,11 +40,11 @@ export function SaveViewButton({ list, views, onViewsChange }: FilterViewsProps)
             <DialogTitle>{t('Save as view')}</DialogTitle>
           </DialogHeader>
           <form onSubmit={submit} className="space-y-3">
-            <Input aria-label={t('View name')} placeholder={t('For example: Downloading movies')} autoFocus maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
+            <Input aria-label={t('View name')} placeholder={t('For example: Downloading movies')} autoFocus required maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
             {replacing && <p className="text-sm text-muted-foreground">{t('A view with this name exists. Saving replaces it.')}</p>}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>{t('Cancel')}</Button>
-              <Button type="submit" disabled={!name.trim()}><Save />{replacing ? t('Replace') : t('Save')}</Button>
+              <Button type="submit"><Save />{replacing ? t('Replace') : t('Save')}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

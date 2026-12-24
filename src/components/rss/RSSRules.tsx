@@ -105,7 +105,6 @@ export function RSSRules() {
     e.preventDefault()
     if (!editing) return
     const name = editing.name.trim()
-    if (!name) return
     const episodes = episodeFilter(editing.rule.episodeFilter ?? '')
     if (episodes === null) {
       toast.error(t('Episode filter'), { description: EPISODE_HELP() })

@@ -71,10 +71,6 @@ function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; trac
   const save = (e: FormEvent) => {
     e.preventDefault()
     const newUrl = url.trim()
-    if (!newUrl) {
-      toast.error(t('Enter a tracker URL'))
-      return
-    }
     if (newUrl === tracker.url) {
       onType(null)
       return
@@ -105,7 +101,7 @@ function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; trac
   const editForm = (
     <form onSubmit={save} className="space-y-2">
           <Label htmlFor={fieldId} className="text-xs text-muted-foreground">{t('Tracker URL')}</Label>
-          <Input id={fieldId} value={url} autoFocus onChange={(e) => onType(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
+          <Input id={fieldId} value={url} autoFocus required onChange={(e) => onType(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-8 text-xs" disabled={action.isPending}><Check />{t('Save')}</Button>
             <Button type="button" size="sm" variant="ghost" className="h-8 rounded-full text-xs" onClick={() => onType(null)}>{t('Cancel')}</Button>
@@ -192,10 +188,6 @@ export function TrackersTab({ hash }: { hash: string }) {
   const add = (e: FormEvent) => {
     e.preventDefault()
     const urls = newUrls.trim()
-    if (!urls) {
-      toast.error(t('Enter at least one tracker URL'))
-      return
-    }
     action.mutateAsync({
       work: () => qbitClient.addTrackers(hash, urls),
       failed: t('Failed to add trackers'),

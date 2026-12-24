@@ -158,7 +158,6 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
     if (!prompt) return
     const wanted = name.trim()
     if (prompt.kind === 'newCategory' || prompt.kind === 'editCategory') {
-      if (!wanted) return void toast.error(t('Enter a category name'))
       const from = prompt.kind === 'editCategory' ? prompt.name : undefined
       if (clash(taken.categories, from)) return void toast.error(t('There is already a category called {name}', { name: wanted }))
       const extras: CategoryExtras = { ...folder }
@@ -180,12 +179,11 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
       if (!tags.length) return void toast.error(t('Enter at least one tag'))
       void run(() => qbitClient.createTags(tags), t('Failed to create tags'), tags.length === 1 ? t('Tag created') : t('Tags created'))
     } else if (prompt.kind === 'editTag') {
-      if (!wanted || wanted.includes(',')) return void toast.error(t('Enter at least one tag'))
+      if (wanted.includes(',')) return void toast.error(t('Enter at least one tag'))
       if (wanted === prompt.name) return onClose()
       if (clash(taken.tags, prompt.name, true)) return void toast.error(t('There is already a tag called {name}', { name: wanted }))
       void run(() => { begun.current = wanted; return renameTag(qbitClient, torrents, prompt.name, wanted) }, t('Failed to rename tag'), t('Tag renamed'), () => onRenamed('tags', prompt.name, wanted))
     } else if (prompt.kind === 'renameView') {
-      if (!wanted) return
       // The stored ones: another tab may have saved some since.
       if (clash(loadFilterViews().map(view => view.name), prompt.name, true)) return void toast.error(t('There is already a view called {name}', { name: wanted }))
       onRenameView(prompt.name, wanted)
@@ -250,7 +248,7 @@ function PromptDialog({ prompt, onClose, torrents, taken, onDeleted, onRenamed, 
           {!deleting && (
             <div className="grid gap-1.5">
               <Label htmlFor="prompt-name" className="text-xs text-muted-foreground">{nameLabel}</Label>
-              <Input id="prompt-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
+              <Input id="prompt-name" autoFocus required value={name} onChange={(e) => setName(e.target.value)} />
             </div>
           )}
           {category && (

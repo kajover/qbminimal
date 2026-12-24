@@ -73,13 +73,33 @@ describe('a field that needs an entry', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  it('drops the note when the field loses focus', async () => {
-    render(<form><Controlled required /></form>)
+  it('drops a note lying over other things when the field loses focus', () => {
+    render(<form style={{ display: 'flex' }}><Controlled required /></form>)
     const field = screen.getByRole('textbox', { name: 'Field' })
     fireEvent.invalid(field)
     expect(screen.getByRole('alert')).toBeInTheDocument()
     fireEvent.blur(field)
     expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('keeps a note with room of its own, so the buttons below stay under the pointer', async () => {
+    render(<form><Controlled required /></form>)
+    const field = screen.getByRole('textbox', { name: 'Field' })
+    fireEvent.invalid(field)
+    fireEvent.blur(field)
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    await userEvent.type(field, 'a')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('takes spaces alone for an empty field, except in a password', async () => {
+    render(<form><Controlled required /><Input aria-label="Password" type="password" required defaultValue="  " /></form>)
+    const field = screen.getByRole<HTMLInputElement>('textbox', { name: 'Field' })
+    await userEvent.type(field, '  ')
+    expect(field.validity.valid).toBe(false)
+    await userEvent.type(field, 'a')
+    expect(field.validity.valid).toBe(true)
+    expect(screen.getByLabelText<HTMLInputElement>('Password').validity.valid).toBe(true)
   })
 })
 

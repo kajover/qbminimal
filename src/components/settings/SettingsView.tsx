@@ -334,7 +334,7 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 
   return (
     <div className="space-y-3 pb-16">
-      {section.groups.map(group => ({ ...group, prefs: getSupportedPrefs(group.prefs, original).filter(def => !def.minutesOf) })).filter(group => group.prefs.length > 0).map(group => (
+      {section.groups.map(group => ({ ...group, prefs: getSupportedPrefs(group.prefs, original).filter(def => !def.minutesOf && !def.untilOf) })).filter(group => group.prefs.length > 0).map(group => (
         <Card key={group.title}>
           <CardHeader>
             <CardTitle className="text-base">{group.title}</CardTitle>
@@ -349,7 +349,8 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
                     def={def}
                     value={valueFor(def)}
                     getValue={getValue}
-                    onChange={(value, minutes) => setEdits(prev => ({ ...prev, [def.key]: value, ...(def.minutes && { [def.minutes]: minutes }), ...(def.key === 'current_network_interface' && { current_interface_address: addressFor(value) }) }))}
+                    onEdit={(changes) => setEdits(prev => ({ ...prev, ...changes }))}
+                    onChange={(value) => setEdits(prev => ({ ...prev, [def.key]: value, ...(def.key === 'current_network_interface' && { current_interface_address: addressFor(value) }) }))}
                     disabled={disabled}
                     hasUnsavedChanges={changeCount > 0}
                   />

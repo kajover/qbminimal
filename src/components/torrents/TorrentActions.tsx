@@ -39,11 +39,11 @@ function Section({ title, first, children }: { title: string; first?: boolean; c
 // The on/off options, as the torrent reports them.
 type Flag = 'force_start' | 'seq_dl' | 'f_l_piece_prio' | 'super_seeding' | 'auto_tmm'
 
-// One on/off option, as a button: its icon and name, and a check mark after them while it's on.
-// The mark's room is kept while off, so the buttons don't shift.
+// One on/off option, as a button: its icon and name, and a switch after them.
+// A long name wraps from its start, beside the icon.
 function OptionButton({ label, icon: Icon, on, hint, disabled, onFlip }: { label: string; icon: LucideIcon; on: boolean; hint?: string; disabled?: boolean; onFlip: () => void }) {
   const button = (
-    <Button type="button" size="sm" variant="outline" className={SMALL} aria-pressed={on} title={disabled ? undefined : hint} disabled={disabled} onClick={onFlip}>
+    <Button type="button" size="sm" variant="outline" className={cn(SMALL, 'text-start')} aria-pressed={on} title={disabled ? undefined : hint} disabled={disabled} onClick={onFlip}>
       <Icon />
       {label}
       <SwitchMark on={on} className="ms-0.5 text-base" />

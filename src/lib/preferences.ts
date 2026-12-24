@@ -36,6 +36,9 @@ export interface PrefDef {
   // An hour with its minute in another preference: shown as one time of day.
   minutes?: string
   minutesOf?: string
+  // The time a time of day lasts until, shown in the same row; there, the key it belongs to.
+  until?: PrefDef
+  untilOf?: string
   // Greyed out unless this boolean preference is on.
   dependsOn?: string
   custom?: CustomPref

@@ -17,8 +17,8 @@ function setFieldValue(field: HTMLInputElement | HTMLTextAreaElement, value: str
 }
 
 // A small note under a field the browser finds incomplete, in place of the browser's own bubble,
-// which can't be styled and differs in each browser. It looks like the hover labels,
-// with an edge where it lies over a button of the same color.
+// which can't be styled and differs in each browser. It looks like the hover labels, with an edge
+// where it lies over something of the same color.
 function InvalidNote({ message }: { message: string }) {
   return (
     <span role="alert" className="absolute start-0 top-full z-20 mt-1.5 flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs text-background ring-2 ring-background">
@@ -26,6 +26,20 @@ function InvalidNote({ message }: { message: string }) {
       {message}
     </span>
   )
+}
+
+// Room for the note below a field that has its line to itself, so it covers nothing. Beside a button
+// the note lies over what's below instead, as the row would grow with it.
+const NOTE_ROOM = "mb-10"
+function hasOwnLine(field: HTMLElement) {
+  const box = field.parentElement
+  const row = box?.parentElement
+  if (!row) return false
+  // The button wrapped onto a line below.
+  const next = box.nextElementSibling
+  if (next && next.getBoundingClientRect().top > box.getBoundingClientRect().bottom) return true
+  const { display, flexDirection } = getComputedStyle(row)
+  return !display.includes("flex") || flexDirection.startsWith("column")
 }
 
 // Passes the field on to a ref given by the caller, of either kind.
@@ -42,25 +56,36 @@ function useFieldExtras<T extends HTMLInputElement | HTMLTextAreaElement>(props:
   ownNote?: boolean
   onInvalid?: React.FormEventHandler<T>
   onBlur?: React.FocusEventHandler<T>
+  required?: boolean
+  type?: string
   ref?: React.Ref<T>
 }) {
   const field = React.useRef<T | null>(null)
   const [typed, setTyped] = React.useState(() => String(props.defaultValue ?? "") !== "")
-  const [invalid, setInvalid] = React.useState<string | null>(null)
+  const [note, setNote] = React.useState<{ message: string; room: boolean; value: typeof props.value } | null>(null)
+  // Gone once the field is filled in some other way, such as by picking a folder.
+  const shown = note && note.value === props.value ? note : null
   const filled = props.value !== undefined && props.value !== null ? String(props.value) !== "" : typed
   const { ref } = props
   const setRef = (node: T | null) => {
     field.current = node
     assignRef(ref, node)
   }
+  // Spaces alone are no entry either, which the browser doesn't mind. A password may be anything.
+  const refuseSpaces = (target: T) => {
+    if (props.type !== "password") target.setCustomValidity(props.required && target.value && !target.value.trim() ? t("Fill in this field") : "")
+  }
+  React.useLayoutEffect(() => { if (field.current) refuseSpaces(field.current) })
   return {
     filled,
-    invalid,
+    invalid: shown?.message,
+    room: shown?.room && NOTE_ROOM,
     fieldProps: {
       ref: setRef,
       onChange: (e: React.ChangeEvent<T>) => {
         setTyped(e.target.value !== "")
-        setInvalid(null)
+        setNote(null)
+        refuseSpaces(e.target)
         props.onChange?.(e)
       },
       onInvalid: (e: React.FormEvent<T>) => {
@@ -69,12 +94,14 @@ function useFieldExtras<T extends HTMLInputElement | HTMLTextAreaElement>(props:
         const first = [...target.form?.elements ?? []].find(field => "validity" in field && !(field as HTMLInputElement).validity.valid)
         if (!props.ownNote || (first && first !== target)) e.preventDefault()
         if (first && first !== target) return
-        setInvalid(target.validity.valueMissing ? t("Fill in this field") : target.validationMessage)
+        setNote({ message: target.validity.valueMissing ? t("Fill in this field") : target.validationMessage, room: hasOwnLine(target), value: props.value })
         target.focus()
         props.onInvalid?.(e)
       },
       onBlur: (e: React.FocusEvent<T>) => {
-        setInvalid(null)
+        // With its own room it stays until something is typed: leaving, a press on a button below would
+        // move that button away from under the pointer.
+        if (!note?.room) setNote(null)
         props.onBlur?.(e)
       },
     },
@@ -112,7 +139,7 @@ type FieldOptions = { wrapperClassName?: string; clearable?: boolean; icon?: Rea
 // `icon` shows at the field's start, such as a search field's magnifying glass.
 function Input({ className, wrapperClassName, clearable: allowClear = true, icon, type, ref, ...props }: React.ComponentProps<"input"> & FieldOptions) {
   const kind = type ?? "text"
-  const { filled, invalid, fieldProps, clear } = useFieldExtras<HTMLInputElement>({ ...props, ref, ownNote: UNWRAPPED.has(kind) })
+  const { filled, invalid, room, fieldProps, clear } = useFieldExtras<HTMLInputElement>({ ...props, type, ref, ownNote: UNWRAPPED.has(kind) })
   const withClear = allowClear && CLEARABLE.has(kind)
   const clearable = withClear && !props.disabled && !props.readOnly
   const input = (
@@ -136,7 +163,7 @@ function Input({ className, wrapperClassName, clearable: allowClear = true, icon
   )
   if (UNWRAPPED.has(kind)) return input
   return (
-    <div className={cn("relative w-full min-w-0", wrapperClassName)}>
+    <div className={cn("relative w-full min-w-0", wrapperClassName, room)}>
       {icon && <span aria-hidden className="pointer-events-none absolute inset-y-0 start-0 flex w-8 items-center justify-center text-muted-foreground">{icon}</span>}
       {input}
       {clearable && filled && <ClearButton onClear={clear} className="inset-y-0" />}
@@ -147,10 +174,10 @@ function Input({ className, wrapperClassName, clearable: allowClear = true, icon
 
 // A multi-line field with the same × in its top corner.
 function Textarea({ className, wrapperClassName, clearable: allowClear = true, ref, ...props }: React.ComponentProps<"textarea"> & FieldOptions) {
-  const { filled, invalid, fieldProps, clear } = useFieldExtras<HTMLTextAreaElement>({ ...props, ref })
+  const { filled, invalid, room, fieldProps, clear } = useFieldExtras<HTMLTextAreaElement>({ ...props, ref })
   const clearable = allowClear && !props.disabled && !props.readOnly
   return (
-    <div className={cn("relative w-full min-w-0", wrapperClassName)}>
+    <div className={cn("relative w-full min-w-0", wrapperClassName, room)}>
       <textarea
         data-slot="textarea"
         // Styled like the one-line fields, so every caller gets the same frame.

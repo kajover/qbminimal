@@ -22,13 +22,33 @@ interface PreferenceFieldProps {
   value: unknown
   // The current value of any other preference, edited or not.
   getValue: (key: string) => unknown
-  // A time of day sends its minutes along.
-  onChange: (value: unknown, minutes?: unknown) => void
+  onChange: (value: unknown) => void
+  // Changes several preferences at once, as a time of day does.
+  onEdit: (changes: Record<string, unknown>) => void
   disabled: boolean
   hasUnsavedChanges: boolean
 }
 
-export function PreferenceField({ def, value, getValue, onChange, disabled, hasUnsavedChanges }: PreferenceFieldProps) {
+// A time of day, stored as an hour and a minute.
+function TimeField({ id, def, minutes, getValue, onEdit, disabled }: { id: string; def: PrefDef; minutes: string } & Pick<PreferenceFieldProps, 'getValue' | 'onEdit' | 'disabled'>) {
+  const parts = [def.key, minutes].map(key => String(getValue(key) ?? ''))
+  return (
+    <Input
+      id={id}
+      type="time"
+      aria-label={def.label}
+      // Empty while a part of it is missing.
+      value={parts.includes('') ? '' : parts.map(part => part.padStart(2, '0')).join(':')}
+      disabled={disabled}
+      onChange={(e) => { const [hour = '', minute = ''] = e.target.value.split(':'); onEdit({ [def.key]: hour, [minutes]: minute }) }}
+      // iPhone Safari's own is taller, narrower and centered.
+      className="h-9 w-auto min-w-28 appearance-none [&::-webkit-date-and-time-value]:text-start"
+      wrapperClassName="w-auto"
+    />
+  )
+}
+
+export function PreferenceField({ def, value, getValue, onChange, onEdit, disabled, hasUnsavedChanges }: PreferenceFieldProps) {
   const [picking, setPicking] = useState(false)
   const id = `pref-${def.key}`
   const libtorrent = useBuildInfo().data?.libtorrent
@@ -43,14 +63,14 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
           <Label htmlFor={id} className="text-sm font-normal">{def.label}</Label>
           {help}
         </div>
-        <Switch id={id} checked={!!value} disabled={disabled} onCheckedChange={(checked) => onChange(checked)} />
+        <Switch id={id} checked={!!value} disabled={disabled} onCheckedChange={onChange} />
       </div>
     )
   }
 
   const label = (
     <Label htmlFor={id} className="text-sm font-normal">
-      {def.label}{def.unit ? ` (${def.unit})` : ''}
+      {def.until ? t('Time') : def.label}{def.unit ? ` (${def.unit})` : ''}
     </Label>
   )
 
@@ -58,20 +78,18 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
   // In the same row as the label, or below it across the card for paths, texts and lists.
   let beside = def.type === 'select' || def.type === 'int' || def.type === 'number'
   if (def.minutes) {
-    const parts = [value, getValue(def.minutes)].map(part => String(part ?? ''))
-    control = (
-      <Input
-        id={id}
-        type="time"
-        // Empty while a part of it is missing.
-        value={parts.includes('') ? '' : parts.map(part => part.padStart(2, '0')).join(':')}
-        disabled={disabled}
-        onChange={(e) => { const [hour = '', minute = ''] = e.target.value.split(':'); onChange(hour, minute) }}
-        // iPhone Safari's own is taller, narrower and centered.
-        className="h-9 w-auto min-w-28 appearance-none [&::-webkit-date-and-time-value]:text-start"
-        wrapperClassName="w-auto"
-      />
-    )
+    const field = { getValue, onEdit, disabled }
+    control = <TimeField id={id} def={def} minutes={def.minutes} {...field} />
+    // Its end stands in the same row. A search for it leads there.
+    if (def.until?.minutes) {
+      control = (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {control}
+          <span aria-hidden>–</span>
+          <span data-setting={def.until.key} className="rounded-md"><TimeField id={`pref-${def.until.key}`} def={def.until} minutes={def.until.minutes} {...field} /></span>
+        </div>
+      )
+    }
   } else switch (def.type) {
     case 'select':
       control = (
@@ -156,7 +174,8 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
   if (beside) {
     return (
       <div className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${disabled ? 'opacity-60' : ''}`}>
-        <div className="min-w-0 flex-1 basis-40 space-y-0.5 hyphens-auto wrap-break-word">
+        {/* Beside the two times there's room for their short label only as it is. */}
+        <div className={`min-w-0 space-y-0.5 hyphens-auto wrap-break-word ${def.until ? 'flex-auto' : 'flex-1 basis-40'}`}>
           {label}
           {help}
         </div>

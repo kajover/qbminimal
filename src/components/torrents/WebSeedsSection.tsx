@@ -22,10 +22,6 @@ function WebSeedRow({ hash, url, canEdit }: { hash: string; url: string; canEdit
   const save = (e: FormEvent) => {
     e.preventDefault()
     const newUrl = value.trim()
-    if (!newUrl) {
-      toast.error(t('Enter a web seed URL'))
-      return
-    }
     if (newUrl === url) {
       setEditing(false)
       return
@@ -39,7 +35,7 @@ function WebSeedRow({ hash, url, canEdit }: { hash: string; url: string; canEdit
     return (
       <li className="py-2">
         <form onSubmit={save} className="space-y-2">
-          <Input aria-label={t('Web seed URL')} value={value} autoFocus onChange={(e) => setValue(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
+          <Input required aria-label={t('Web seed URL')} value={value} autoFocus onChange={(e) => setValue(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-8 text-xs" disabled={action.isPending}><Check />{t('Save')}</Button>
             <Button type="button" size="sm" variant="ghost" className="h-8 rounded-full text-xs" onClick={() => setEditing(false)}>{t('Cancel')}</Button>
@@ -94,10 +90,6 @@ export function WebSeedsSection({ hash }: { hash: string }) {
   const add = (e: FormEvent) => {
     e.preventDefault()
     const urls = newUrls.split('\n').map(url => url.trim()).filter(Boolean)
-    if (urls.length === 0) {
-      toast.error(t('Enter at least one web seed URL'))
-      return
-    }
     action.mutateAsync({ work: () => qbitClient.addWebSeeds(hash, urls), failed: t('Failed to add web seeds') })
       .then(() => { setNewUrls(now => (now === newUrls ? '' : now)); toast.success(urls.length === 1 ? t('Web seed added') : t('Web seeds added')) }, () => undefined)
   }
