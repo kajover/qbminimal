@@ -1146,7 +1146,6 @@
   "No results match these filters": "Няма резултати за тези филтри",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal е с отворен код. Код, pull заявки, идеи, дискусии, преводи и доклади за грешки са добре дошли в GitHub.",
   "Clear links and files": "Изчисти връзките и файловете",
-  "No tracker": "Без тракер",
   "contains": "съдържа",
   "doesn't contain": "не съдържа",
   "is": "е",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Блокирало качване",
   "Stalled downloading": "Блокирало изтегляне",
   "Tracker error": "Грешка в тракера",
-  "Tracker down": "Тракерът не отговаря",
-  "Tracker warning": "Предупреждение от тракера",
   "Column filter (filters on)": "Филтър по колона (има филтри)",
   "Export logs": "Експортиране на дневника",
   "Date and time": "Дата и час",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Предишните търсения не се пазят.",
   "Searches listed": "Показани търсения",
   "The rest show under Show more.": "Останалите се показват под „Показване на повече“.",
-  "Unregistered": "Нерегистриран",
   "All levels": "Всички нива",
   "Auto Scroll": "Автоматично превъртане",
   "Copy JSON": "Копиране на JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Адрес на подателя",
   "To address": "Адрес на получателя",
   "Start time": "Начален час",
-  "End time": "Краен час"
+  "End time": "Краен час",
+  "Other error": "Друга грешка",
+  "Trackerless": "Без тракери"
 }

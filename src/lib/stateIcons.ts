@@ -1,16 +1,16 @@
-import { Ban, CircleArrowDown, CircleArrowRight, CircleArrowUp, CircleCheck, CircleExclamationPoint, CirclePause, CirclePlay, CirclePower, CircleQuestionMark, CircleX, Clock, type LucideIcon } from 'lucide-react'
+import { CircleArrowDown, CircleArrowRight, CircleArrowUp, CircleCheck, CircleEllipsis, CircleExclamationPoint, CirclePause, CirclePlay, CircleQuestionMark, CircleX, Clock, type LucideIcon } from 'lucide-react'
 import { CircleActivity, CircleFlat, CircleHardDrive, CircleHourglass, CircleRotate, CircleTriangle } from './circledIcons'
 import { isStoppedComplete, isStoppedState } from './torrentState'
 import type { StatusFilter } from './torrentFilters'
 
 // The icons of the sidebar's statuses, which the table's status icons reuse, each inside a circle.
 // Active and inactive are the same line, with and without a pulse; stalled is the same hourglass
-// either way; trackers have a cross (error), a power sign (down) and a triangle (warning). Simple
+// either way; trackers have a cross (error), three dots (other error) and a triangle (warning). Simple
 // shapes only: a folder or a server is a blur at this size.
 export const STATUS_ICONS: Record<StatusFilter, LucideIcon> = {
   downloading: CircleArrowDown, seeding: CircleArrowUp, completed: CircleCheck, running: CirclePlay, stopped: CirclePause, active: CircleActivity, inactive: CircleFlat,
   stalled: CircleHourglass, stalledUploading: CircleHourglass, stalledDownloading: CircleHourglass, checking: CircleRotate, moving: CircleArrowRight,
-  errored: CircleExclamationPoint, trackerError: CircleX, unregistered: Ban, trackerDown: CirclePower, trackerWarning: CircleTriangle,
+  errored: CircleExclamationPoint, trackerError: CircleX, otherError: CircleEllipsis, trackerWarning: CircleTriangle,
 }
 
 // The icon for a torrent's own state, as in the table's status icon column.

@@ -1146,7 +1146,6 @@
   "No results match these filters": "Κανένα αποτέλεσμα δεν ταιριάζει με αυτά τα φίλτρα",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "Το qbminimal είναι ανοιχτού κώδικα. Κώδικας, pull requests, ιδέες, συζητήσεις, μεταφράσεις και αναφορές σφαλμάτων είναι όλα ευπρόσδεκτα στο GitHub.",
   "Clear links and files": "Εκκαθάριση συνδέσμων και αρχείων",
-  "No tracker": "Χωρίς tracker",
   "contains": "περιέχει",
   "doesn't contain": "δεν περιέχει",
   "is": "είναι",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Αποστολή σε στασιμότητα",
   "Stalled downloading": "Λήψη σε στασιμότητα",
   "Tracker error": "Σφάλμα tracker",
-  "Tracker down": "Ο ιχνηλάτης δεν λειτουργεί",
-  "Tracker warning": "Προειδοποίηση ιχνηλάτη",
   "Column filter (filters on)": "Φίλτρο στήλης (ενεργά φίλτρα)",
   "Export logs": "Εξαγωγή καταγραφών",
   "Date and time": "Ημερομηνία και ώρα",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Οι προηγούμενες αναζητήσεις δεν διατηρούνται.",
   "Searches listed": "Εμφανιζόμενες αναζητήσεις",
   "The rest show under Show more.": "Οι υπόλοιπες εμφανίζονται στο «Εμφάνιση περισσότερων».",
-  "Unregistered": "Μη καταχωρισμένο",
   "All levels": "Όλα τα επίπεδα",
   "Auto Scroll": "Αυτόματη κύλιση",
   "Copy JSON": "Αντιγραφή JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Διεύθυνση αποστολέα",
   "To address": "Διεύθυνση παραλήπτη",
   "Start time": "Ώρα έναρξης",
-  "End time": "Ώρα λήξης"
+  "End time": "Ώρα λήξης",
+  "Other error": "Άλλο σφάλμα",
+  "Trackerless": "Χωρίς tracker"
 }

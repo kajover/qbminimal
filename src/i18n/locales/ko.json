@@ -1146,7 +1146,6 @@
   "No results match these filters": "이 필터와 일치하는 결과가 없습니다",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal은 오픈 소스입니다. 코드, 풀 리퀘스트, 아이디어, 토론, 번역, 버그 신고 모두 GitHub에서 환영합니다.",
   "Clear links and files": "링크 및 파일 지우기",
-  "No tracker": "트래커 없음",
   "contains": "포함",
   "doesn't contain": "포함하지 않음",
   "is": "일치",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "업로드 멈춤",
   "Stalled downloading": "다운로드 멈춤",
   "Tracker error": "트래커 오류",
-  "Tracker down": "트래커에 연결할 수 없음",
-  "Tracker warning": "트래커 경고",
   "Column filter (filters on)": "열 필터 (필터 사용 중)",
   "Export logs": "로그 내보내기",
   "Date and time": "날짜 및 시간",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "이전 검색은 보관되지 않습니다.",
   "Searches listed": "표시할 검색 수",
   "The rest show under Show more.": "나머지는 \"더 보기\"에서 표시됩니다.",
-  "Unregistered": "등록되지 않음",
   "All levels": "모든 수준",
   "Auto Scroll": "자동 스크롤",
   "Copy JSON": "JSON 복사",
@@ -1553,5 +1549,7 @@
   "From address": "발신 주소",
   "To address": "수신 주소",
   "Start time": "시작 시간",
-  "End time": "종료 시간"
+  "End time": "종료 시간",
+  "Other error": "기타 오류",
+  "Trackerless": "트래커 없음"
 }

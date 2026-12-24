@@ -36,7 +36,6 @@ import { TorrentCards } from './TorrentCards'
 import { viewLabel } from '@/lib/listSettings'
 import { FilterChoices, FilterSidebar, type GroupActions } from './TorrentFilterPanel'
 import { FilterLayout } from '@/components/FilterSidebarParts'
-import { useMarkedTorrents } from '@/hooks/useTrackerIssues'
 import { MoreMenu, TorrentContextMenu } from './TorrentMenus'
 import { BarButton, SelectionBar } from './SelectionBar'
 import { shortName } from '@/lib/format'
@@ -59,9 +58,7 @@ export function TorrentsView() {
   const { data: trackerMap } = useTrackerMap()
   const { data: categories } = useCategories()
   const { data: tags } = useTags()
-  // Marked with what their trackers say, for the Unregistered and Tracker down statuses.
-  const marked = useMarkedTorrents(torrents)
-  const list = useTorrentList(marked, trackerMap)
+  const list = useTorrentList(torrents, trackerMap)
   const pause = usePauseTorrents()
   const resume = useResumeTorrents()
   const warnIfPaused = useSessionPausedWarning()
@@ -169,7 +166,7 @@ export function TorrentsView() {
   // What each column's filter needs. A choice offers the values the torrents have, whatever
   // the other filters show, with what the empty value means for that column.
   const filterTargets = useMemo(() => {
-    const none: Record<string, string> = { category: t('No category'), tags: t('No tags'), tracker: t('No tracker') }
+    const none: Record<string, string> = { category: t('No category'), tags: t('No tags'), tracker: t('Trackerless') }
     // Columns the sidebar covers are filtered there only.
     return new Map(TORRENT_FILTER_COLUMNS.filter(column => !(column.id in SIDEBAR_COLUMNS)).map((column): [string, FilterTarget] => [column.id, {
       ...column,
@@ -465,7 +462,7 @@ export function TorrentsView() {
   const sidebar = (
     <FilterSidebar
       list={list}
-      torrents={marked}
+      torrents={torrents}
       categories={categories ?? {}}
       tags={tags ?? []}
       views={views}

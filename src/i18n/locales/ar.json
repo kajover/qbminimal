@@ -1146,7 +1146,6 @@
   "No results match these filters": "لا توجد نتائج تطابق هذه المرشحات",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal مفتوح المصدر. الشيفرة وطلبات الدمج والأفكار والنقاشات والترجمات وتقارير الأخطاء كلها مرحب بها على GitHub.",
   "Clear links and files": "مسح الروابط والملفات",
-  "No tracker": "بلا متتبع",
   "contains": "يحتوي على",
   "doesn't contain": "لا يحتوي على",
   "is": "يساوي",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "رفع عالق",
   "Stalled downloading": "تنزيل عالق",
   "Tracker error": "خطأ في المتتبع",
-  "Tracker down": "المتتبع لا يستجيب",
-  "Tracker warning": "تحذير من المتتبع",
   "Column filter (filters on)": "مرشح عمود (التصفية مفعّلة)",
   "Export logs": "تصدير السجل",
   "Date and time": "التاريخ والوقت",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "لا يتم الاحتفاظ بعمليات البحث السابقة.",
   "Searches listed": "عمليات البحث المعروضة",
   "The rest show under Show more.": "يظهر الباقي تحت «عرض المزيد».",
-  "Unregistered": "غير مسجّل",
   "All levels": "كل المستويات",
   "Auto Scroll": "تمرير تلقائي",
   "Copy JSON": "نسخ JSON",
@@ -1553,5 +1549,7 @@
   "From address": "عنوان المرسل",
   "To address": "عنوان المستلم",
   "Start time": "وقت البدء",
-  "End time": "وقت الانتهاء"
+  "End time": "وقت الانتهاء",
+  "Other error": "خطأ آخر",
+  "Trackerless": "بدون متتبعات"
 }

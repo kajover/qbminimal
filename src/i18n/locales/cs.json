@@ -1146,7 +1146,6 @@
   "No results match these filters": "Filtrům neodpovídají žádné výsledky",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal je open source. Kód, pull requesty, nápady, diskuze, překlady i hlášení chyb jsou na GitHubu vítány.",
   "Clear links and files": "Vymazat odkazy a soubory",
-  "No tracker": "Žádný tracker",
   "contains": "obsahuje",
   "doesn't contain": "neobsahuje",
   "is": "je",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Uvízlé odesílání",
   "Stalled downloading": "Uvízlé stahování",
   "Tracker error": "Chyba trackeru",
-  "Tracker down": "Tracker nedostupný",
-  "Tracker warning": "Varování trackeru",
   "Column filter (filters on)": "Filtr sloupce (filtry zapnuté)",
   "Export logs": "Exportovat protokol",
   "Date and time": "Datum a čas",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Předchozí hledání se neuchovávají.",
   "Searches listed": "Zobrazená hledání",
   "The rest show under Show more.": "Zbytek najdete pod „Zobrazit více“.",
-  "Unregistered": "Neregistrovaný",
   "All levels": "Všechny úrovně",
   "Auto Scroll": "Automatické posouvání",
   "Copy JSON": "Kopírovat JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Adresa odesílatele",
   "To address": "Adresa příjemce",
   "Start time": "Čas začátku",
-  "End time": "Čas konce"
+  "End time": "Čas konce",
+  "Other error": "Jiná chyba",
+  "Trackerless": "Bez trackeru"
 }

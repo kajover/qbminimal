@@ -1146,7 +1146,6 @@
   "No results match these filters": "Tidak ada hasil yang cocok dengan filter ini",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal bersifat sumber terbuka. Kode, pull request, ide, diskusi, terjemahan, dan laporan bug semuanya diterima di GitHub.",
   "Clear links and files": "Bersihkan tautan dan berkas",
-  "No tracker": "Tanpa tracker",
   "contains": "berisi",
   "doesn't contain": "tidak berisi",
   "is": "adalah",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Unggahan macet",
   "Stalled downloading": "Unduhan macet",
   "Tracker error": "Pelacak mengalami masalah",
-  "Tracker down": "Tracker tidak dapat dijangkau",
-  "Tracker warning": "Peringatan tracker",
   "Column filter (filters on)": "Filter kolom (filter aktif)",
   "Export logs": "Ekspor log",
   "Date and time": "Tanggal dan waktu",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Pencarian sebelumnya tidak disimpan.",
   "Searches listed": "Pencarian yang ditampilkan",
   "The rest show under Show more.": "Sisanya muncul di bawah Tampilkan lebih banyak.",
-  "Unregistered": "Tidak terdaftar",
   "All levels": "Semua tingkat",
   "Auto Scroll": "Gulir otomatis",
   "Copy JSON": "Salin JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Alamat pengirim",
   "To address": "Alamat penerima",
   "Start time": "Waktu mulai",
-  "End time": "Waktu selesai"
+  "End time": "Waktu selesai",
+  "Other error": "Masalah lain",
+  "Trackerless": "Tanpa pelacak"
 }

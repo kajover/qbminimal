@@ -1146,7 +1146,6 @@
   "No results match these filters": "Inga resultat matchar dessa filter",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal är öppen källkod. Kod, pull requests, idéer, diskussioner, översättningar och buggrapporter är alla välkomna på GitHub.",
   "Clear links and files": "Rensa länkar och filer",
-  "No tracker": "Ingen tracker",
   "contains": "innehåller",
   "doesn't contain": "innehåller inte",
   "is": "är",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Stillastående uppladdning",
   "Stalled downloading": "Stillastående nedladdning",
   "Tracker error": "Spårarfel",
-  "Tracker down": "Spåraren kan inte nås",
-  "Tracker warning": "Spårarvarning",
   "Column filter (filters on)": "Kolumnfilter (filter på)",
   "Export logs": "Exportera loggar",
   "Date and time": "Datum och tid",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Tidigare sökningar sparas inte.",
   "Searches listed": "Visade sökningar",
   "The rest show under Show more.": "Resten visas under Visa mer.",
-  "Unregistered": "Oregistrerad",
   "All levels": "Alla nivåer",
   "Auto Scroll": "Automatisk rullning",
   "Copy JSON": "Kopiera JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Avsändaradress",
   "To address": "Mottagaradress",
   "Start time": "Starttid",
-  "End time": "Sluttid"
+  "End time": "Sluttid",
+  "Other error": "Annat fel",
+  "Trackerless": "Utan spårare"
 }

@@ -1146,7 +1146,6 @@
   "No results match these filters": "ไม่มีผลลัพธ์ที่ตรงกับตัวกรองเหล่านี้",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal เป็นโอเพนซอร์ส ยินดีรับโค้ด pull request ไอเดีย การสนทนา คำแปล และรายงานข้อบกพร่องทั้งหมดบน GitHub",
   "Clear links and files": "ล้างลิงก์และไฟล์",
-  "No tracker": "ไม่มีเทรคเกอร์",
   "contains": "มี",
   "doesn't contain": "ไม่มี",
   "is": "เป็น",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "อัปโหลดหยุดชะงัก",
   "Stalled downloading": "ดาวน์โหลดหยุดชะงัก",
   "Tracker error": "แทรกเกอร์ผิดพลาด",
-  "Tracker down": "เข้าถึงแทรกเกอร์ไม่ได้",
-  "Tracker warning": "คำเตือนแทรกเกอร์",
   "Column filter (filters on)": "ตัวกรองคอลัมน์ (เปิดตัวกรองอยู่)",
   "Export logs": "ส่งออกบันทึก",
   "Date and time": "วันที่และเวลา",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "ไม่เก็บการค้นหาก่อนหน้าไว้",
   "Searches listed": "จำนวนการค้นหาที่แสดง",
   "The rest show under Show more.": "ที่เหลือจะแสดงใต้ \"แสดงเพิ่มเติม\"",
-  "Unregistered": "ไม่ได้ลงทะเบียน",
   "All levels": "ทุกระดับ",
   "Auto Scroll": "เลื่อนอัตโนมัติ",
   "Copy JSON": "คัดลอก JSON",
@@ -1553,5 +1549,7 @@
   "From address": "ที่อยู่ผู้ส่ง",
   "To address": "ที่อยู่ผู้รับ",
   "Start time": "เวลาเริ่มต้น",
-  "End time": "เวลาสิ้นสุด"
+  "End time": "เวลาสิ้นสุด",
+  "Other error": "ข้อผิดพลาดอื่น",
+  "Trackerless": "ไม่มีแทรกเกอร์"
 }

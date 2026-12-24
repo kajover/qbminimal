@@ -1146,7 +1146,6 @@
   "No results match these filters": "これらのフィルターに一致する結果はありません",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal はオープンソースです。コード、プルリクエスト、アイデア、ディスカッション、翻訳、バグ報告をGitHubでお待ちしています。",
   "Clear links and files": "リンクとファイルをクリア",
-  "No tracker": "トラッカーなし",
   "contains": "を含む",
   "doesn't contain": "を含まない",
   "is": "と一致",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "アップロード停滞",
   "Stalled downloading": "ダウンロード停滞",
   "Tracker error": "トラッカーエラー",
-  "Tracker down": "トラッカーに接続できません",
-  "Tracker warning": "トラッカー警告",
   "Column filter (filters on)": "列フィルター（絞り込み中）",
   "Export logs": "ログをエクスポート",
   "Date and time": "日時",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "過去の検索は保存されません。",
   "Searches listed": "表示する検索の数",
   "The rest show under Show more.": "残りは「詳しく表示」から表示されます。",
-  "Unregistered": "未登録",
   "All levels": "すべてのレベル",
   "Auto Scroll": "自動スクロール",
   "Copy JSON": "JSONをコピー",
@@ -1553,5 +1549,7 @@
   "From address": "送信元アドレス",
   "To address": "送信先アドレス",
   "Start time": "開始時刻",
-  "End time": "終了時刻"
+  "End time": "終了時刻",
+  "Other error": "その他のエラー",
+  "Trackerless": "トラッカーなし"
 }

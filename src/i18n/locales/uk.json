@@ -1146,7 +1146,6 @@
   "No results match these filters": "Немає результатів, що відповідають цим фільтрам",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal має відкритий код. Код, пул-реквести, ідеї, обговорення, переклади та звіти про помилки вітаються на GitHub.",
   "Clear links and files": "Очистити посилання та файли",
-  "No tracker": "Без трекера",
   "contains": "містить",
   "doesn't contain": "не містить",
   "is": "дорівнює",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Простій віддачі",
   "Stalled downloading": "Простій завантаження",
   "Tracker error": "Помилка трекера",
-  "Tracker down": "Трекер недоступний",
-  "Tracker warning": "Попередження трекера",
   "Column filter (filters on)": "Фільтр стовпця (фільтри ввімкнено)",
   "Export logs": "Експортувати журнал",
   "Date and time": "Дата й час",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Попередні пошуки не зберігаються.",
   "Searches listed": "Показувати пошуків",
   "The rest show under Show more.": "Решта — під кнопкою «Показати більше».",
-  "Unregistered": "Не зареєстровано",
   "All levels": "Усі рівні",
   "Auto Scroll": "Автопрокручування",
   "Copy JSON": "Копіювати JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Адреса відправника",
   "To address": "Адреса отримувача",
   "Start time": "Час початку",
-  "End time": "Час завершення"
+  "End time": "Час завершення",
+  "Other error": "Інша помилка",
+  "Trackerless": "Без трекера"
 }

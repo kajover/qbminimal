@@ -1146,7 +1146,6 @@
   "No results match these filters": "इन फ़िल्टरों से कोई परिणाम मेल नहीं खाता",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal ओपन सोर्स है। कोड, पुल रिक्वेस्ट, विचार, चर्चाएँ, अनुवाद और बग रिपोर्ट सभी का GitHub पर स्वागत है।",
   "Clear links and files": "लिंक और फ़ाइलें साफ़ करें",
-  "No tracker": "कोई ट्रैकर नहीं",
   "contains": "शामिल है",
   "doesn't contain": "शामिल नहीं है",
   "is": "है",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "अपलोड अटका हुआ",
   "Stalled downloading": "डाउनलोड अटका हुआ",
   "Tracker error": "ट्रैकर त्रुटि",
-  "Tracker down": "ट्रैकर नहीं मिल रहा",
-  "Tracker warning": "ट्रैकर चेतावनी",
   "Column filter (filters on)": "कॉलम फ़िल्टर (फ़िल्टर चालू)",
   "Export logs": "लॉग एक्सपोर्ट करें",
   "Date and time": "तारीख और समय",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "पिछली खोजें नहीं रखी जातीं।",
   "Searches listed": "दिखाई गई खोजें",
   "The rest show under Show more.": "बाकी \"और दिखाएँ\" के नीचे दिखती हैं।",
-  "Unregistered": "अपंजीकृत",
   "All levels": "सभी स्तर",
   "Auto Scroll": "अपने-आप स्क्रॉल",
   "Copy JSON": "JSON कॉपी करें",
@@ -1553,5 +1549,7 @@
   "From address": "प्रेषक का पता",
   "To address": "प्राप्तकर्ता का पता",
   "Start time": "शुरू होने का समय",
-  "End time": "समाप्त होने का समय"
+  "End time": "समाप्त होने का समय",
+  "Other error": "अन्य त्रुटि",
+  "Trackerless": "ट्रैकर रहित"
 }

@@ -1146,7 +1146,6 @@
   "No results match these filters": "没有与这些筛选器匹配的结果",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal 是开源项目。欢迎在 GitHub 上提交代码、拉取请求、想法、讨论、翻译和错误报告。",
   "Clear links and files": "清除链接和文件",
-  "No tracker": "无 Tracker",
   "contains": "包含",
   "doesn't contain": "不包含",
   "is": "等于",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "上传停滞",
   "Stalled downloading": "下载停滞",
   "Tracker error": "Tracker 错误",
-  "Tracker down": "Tracker 无法连接",
-  "Tracker warning": "Tracker 警告",
   "Column filter (filters on)": "列筛选器（筛选已开启）",
   "Export logs": "导出日志",
   "Date and time": "日期和时间",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "不保留以前的搜索。",
   "Searches listed": "显示的搜索数",
   "The rest show under Show more.": "其余的在“显示更多”中。",
-  "Unregistered": "未注册",
   "All levels": "所有级别",
   "Auto Scroll": "自动滚动",
   "Copy JSON": "复制 JSON",
@@ -1553,5 +1549,7 @@
   "From address": "发件人地址",
   "To address": "收件人地址",
   "Start time": "开始时间",
-  "End time": "结束时间"
+  "End time": "结束时间",
+  "Other error": "其他错误",
+  "Trackerless": "没有 Tracker"
 }

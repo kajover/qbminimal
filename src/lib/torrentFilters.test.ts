@@ -59,6 +59,9 @@ describe('excluded choices', () => {
   it('knows checking and tracker problems', () => {
     expect(names(list, { statuses: ['checking'] })).toEqual(['Checked'])
     expect(names(list, { statuses: ['trackerError'] })).toEqual(['Checked'])
+    const problems = [torrent({ name: 'Down', has_other_announce_error: true }), torrent({ name: 'Slow', has_tracker_warning: true })]
+    expect(names(problems, { statuses: ['otherError'] })).toEqual(['Down'])
+    expect(names(problems, { statuses: ['trackerWarning'] })).toEqual(['Slow'])
   })
   it('cycles a click between picked and neither, and a held click to excluded', () => {
     let filters = cycleChoice(NO_FILTERS, 'tags', 'iso')

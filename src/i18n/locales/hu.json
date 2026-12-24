@@ -1146,7 +1146,6 @@
   "No results match these filters": "Nincs a szűrőknek megfelelő találat",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "A qbminimal nyílt forráskódú. Kódot, pull requesteket, ötleteket, vitákat, fordításokat és hibajelentéseket is szívesen fogadunk a GitHubon.",
   "Clear links and files": "Hivatkozások és fájlok törlése",
-  "No tracker": "Nincs tracker",
   "contains": "tartalmazza",
   "doesn't contain": "nem tartalmazza",
   "is": "egyenlő",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Elakadt feltöltés",
   "Stalled downloading": "Elakadt letöltés",
   "Tracker error": "Tracker hiba",
-  "Tracker down": "A tracker nem érhető el",
-  "Tracker warning": "Tracker figyelmeztetés",
   "Column filter (filters on)": "Oszlopszűrő (szűrők bekapcsolva)",
   "Export logs": "Napló exportálása",
   "Date and time": "Dátum és idő",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "A korábbi keresések nem maradnak meg.",
   "Searches listed": "Megjelenített keresések",
   "The rest show under Show more.": "A többi a „Több megjelenítése” alatt jelenik meg.",
-  "Unregistered": "Nem regisztrált",
   "All levels": "Minden szint",
   "Auto Scroll": "Automatikus görgetés",
   "Copy JSON": "JSON másolása",
@@ -1553,5 +1549,7 @@
   "From address": "Feladó címe",
   "To address": "Címzett címe",
   "Start time": "Kezdés ideje",
-  "End time": "Befejezés ideje"
+  "End time": "Befejezés ideje",
+  "Other error": "Egyéb hiba",
+  "Trackerless": "Tracker nélküli"
 }

@@ -38,4 +38,10 @@ describe('filter views', () => {
     const both = [{ ...movies, name: 'Linux' }, { ...movies, name: 'linux' }]
     expect(upsertView(both, { ...updated, name: 'linux' })).toEqual([both[0], { ...updated, name: 'linux' }])
   })
+
+  it("keeps views saved with the app's older tracker statuses", () => {
+    const [view] = parseFilterViews(JSON.stringify([{ name: 'Broken', filters: { statuses: ['unregistered', 'trackerError', 'trackerDown'], excluded: { statuses: ['trackerDown'] } } }]))
+    expect(view.filters.statuses).toEqual(['trackerError', 'otherError'])
+    expect(view.filters.excluded).toEqual({ statuses: ['otherError'] })
+  })
 })

@@ -1146,7 +1146,6 @@
   "No results match these filters": "Bu filtrelerle eşleşen sonuç yok",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal açık kaynaklıdır. Kod, pull request, fikir, tartışma, çeviri ve hata bildirimlerinin hepsi GitHub'da memnuniyetle karşılanır.",
   "Clear links and files": "Bağlantıları ve dosyaları temizle",
-  "No tracker": "İzleyici yok",
   "contains": "içerir",
   "doesn't contain": "içermez",
   "is": "eşittir",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Yükleme duraksadı",
   "Stalled downloading": "İndirme duraksadı",
   "Tracker error": "İzleyici hatası",
-  "Tracker down": "İzleyiciye ulaşılamıyor",
-  "Tracker warning": "İzleyici uyarısı",
   "Column filter (filters on)": "Sütun filtresi (süzgeçler açık)",
   "Export logs": "Günlüğü dışa aktar",
   "Date and time": "Tarih ve saat",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Önceki aramalar saklanmıyor.",
   "Searches listed": "Gösterilen aramalar",
   "The rest show under Show more.": "Geri kalanı \"Daha fazla göster\" altında görünür.",
-  "Unregistered": "Kayıtsız",
   "All levels": "Tüm düzeyler",
   "Auto Scroll": "Otomatik kaydırma",
   "Copy JSON": "JSON'u kopyala",
@@ -1553,5 +1549,7 @@
   "From address": "Gönderen adresi",
   "To address": "Alıcı adresi",
   "Start time": "Başlangıç saati",
-  "End time": "Bitiş saati"
+  "End time": "Bitiş saati",
+  "Other error": "Diğer hata",
+  "Trackerless": "İzleyicisiz"
 }

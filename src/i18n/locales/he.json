@@ -1146,7 +1146,6 @@
   "No results match these filters": "אין תוצאות התואמות למסננים אלה",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal הוא קוד פתוח. קוד, בקשות משיכה, רעיונות, דיונים, תרגומים ודיווחי באגים מתקבלים בברכה ב-GitHub.",
   "Clear links and files": "נקה קישורים וקבצים",
-  "No tracker": "ללא עוקב",
   "contains": "מכיל",
   "doesn't contain": "אינו מכיל",
   "is": "הוא",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "העלאה תקועה",
   "Stalled downloading": "הורדה תקועה",
   "Tracker error": "שגיאת עוקבן",
-  "Tracker down": "העוקב לא זמין",
-  "Tracker warning": "אזהרת עוקב",
   "Column filter (filters on)": "מסנן עמודה (סינון פעיל)",
   "Export logs": "ייצוא יומנים",
   "Date and time": "תאריך ושעה",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "חיפושים קודמים לא נשמרים.",
   "Searches listed": "חיפושים מוצגים",
   "The rest show under Show more.": "השאר מופיעים תחת „הצג עוד”.",
-  "Unregistered": "לא רשום",
   "All levels": "כל הרמות",
   "Auto Scroll": "גלילה אוטומטית",
   "Copy JSON": "העתקת JSON",
@@ -1553,5 +1549,7 @@
   "From address": "כתובת השולח",
   "To address": "כתובת הנמען",
   "Start time": "שעת התחלה",
-  "End time": "שעת סיום"
+  "End time": "שעת סיום",
+  "Other error": "שגיאה אחרת",
+  "Trackerless": "ללא עוקבנים"
 }

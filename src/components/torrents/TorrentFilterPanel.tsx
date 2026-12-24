@@ -31,7 +31,7 @@ import { t } from '@/i18n'
 
 // The names of the "none" choices, shown first in their sections.
 const choiceLabel = (value: string) =>
-  value === UNCATEGORIZED ? t('Uncategorized') : value === UNTAGGED ? t('Untagged') : value === TRACKERLESS ? t('No tracker') : value
+  value === UNCATEGORIZED ? t('Uncategorized') : value === UNTAGGED ? t('Untagged') : value === TRACKERLESS ? t('Trackerless') : value
 
 
 interface Choice { value: string; label: string; icon: LucideIcon; count: number }

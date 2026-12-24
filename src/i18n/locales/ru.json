@@ -1146,7 +1146,6 @@
   "No results match these filters": "Нет результатов, подходящих под эти фильтры",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal — проект с открытым исходным кодом. Код, пул-реквесты, идеи, обсуждения, переводы и отчёты об ошибках приветствуются на GitHub.",
   "Clear links and files": "Очистить ссылки и файлы",
-  "No tracker": "Без трекера",
   "contains": "содержит",
   "doesn't contain": "не содержит",
   "is": "равно",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Отдача простаивает",
   "Stalled downloading": "Загрузка простаивает",
   "Tracker error": "Ошибка трекера",
-  "Tracker down": "Трекер недоступен",
-  "Tracker warning": "Предупреждение трекера",
   "Column filter (filters on)": "Фильтр столбца (фильтры включены)",
   "Export logs": "Экспортировать журнал",
   "Date and time": "Дата и время",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Прошлые поиски не сохраняются.",
   "Searches listed": "Показывать поисков",
   "The rest show under Show more.": "Остальные — под кнопкой «Показать больше».",
-  "Unregistered": "Не зарегистрирован",
   "All levels": "Все уровни",
   "Auto Scroll": "Автопрокрутка",
   "Copy JSON": "Копировать JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Адрес отправителя",
   "To address": "Адрес получателя",
   "Start time": "Время начала",
-  "End time": "Время окончания"
+  "End time": "Время окончания",
+  "Other error": "Иная ошибка",
+  "Trackerless": "Без трекера"
 }

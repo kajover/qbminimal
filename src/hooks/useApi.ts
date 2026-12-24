@@ -275,7 +275,7 @@ export const useTorrentPieces = (hash: string, torrentComplete: boolean) => useQ
 // Any torrent action. Afterwards the list, the open details, and the lists an action can change
 // are refreshed.
 export const useTorrentAction = () =>
-  useServerChange(({ work }: Job) => work(), [['torrents'], ['torrent'], ['bannedPeers'], ['categories'], ['tags'], ['trackerIssue']], job => job.failed)
+  useServerChange(({ work }: Job) => work(), [['torrents'], ['torrent'], ['bannedPeers'], ['categories'], ['tags']], job => job.failed)
 
 export const usePauseTorrents = () => useServerChange((hashes: string[]) => qbitClient.pauseTorrents(hashes), [['torrents']], t('Failed to pause'))
 export const useResumeTorrents = () => useServerChange((hashes: string[]) => qbitClient.resumeTorrents(hashes), [['torrents']], t('Failed to resume'))

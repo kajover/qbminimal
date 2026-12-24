@@ -4,10 +4,10 @@ import type { ColumnFilters } from './columnFilters'
 import { t } from '@/i18n'
 
 export type StatusFilter = 'downloading' | 'seeding' | 'completed' | 'running' | 'stopped' | 'active' | 'inactive' | 'stalled' |
-  'stalledUploading' | 'stalledDownloading' | 'checking' | 'moving' | 'errored' | 'trackerError' | 'unregistered' | 'trackerDown' | 'trackerWarning'
+  'stalledUploading' | 'stalledDownloading' | 'checking' | 'moving' | 'errored' | 'trackerError' | 'otherError' | 'trackerWarning'
 
-// qBittorrent's own statuses, then the tracker problems it reports from version 5.1 on, with what
-// the trackers' messages say about them (see lib/trackerIssues).
+// qBittorrent's own statuses, then the tracker problems it reports from version 5.1 on, named as in
+// its own list of trackers.
 export const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'downloading', get label() { return t('Downloading') } },
   { value: 'seeding', get label() { return t('Seeding') } },
@@ -23,13 +23,12 @@ export const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'moving', get label() { return t('Moving') } },
   { value: 'errored', get label() { return t('Errored') } },
   { value: 'trackerError', get label() { return t('Tracker error') } },
-  { value: 'unregistered', get label() { return t('Unregistered') } },
-  { value: 'trackerDown', get label() { return t('Tracker down') } },
-  { value: 'trackerWarning', get label() { return t('Tracker warning') } },
+  { value: 'otherError', get label() { return t('Other error') } },
+  { value: 'trackerWarning', get label() { return t('Warning') } },
 ]
 
 // These need what qBittorrent says about each torrent's trackers since 5.2. Before, none would ever match.
-export const TRACKER_STATUSES: ReadonlySet<StatusFilter> = new Set<StatusFilter>(['trackerError', 'unregistered', 'trackerDown', 'trackerWarning'])
+export const TRACKER_STATUSES: ReadonlySet<StatusFilter> = new Set<StatusFilter>(['trackerError', 'otherError', 'trackerWarning'])
 
 // The lists the sidebar can toggle choices in.
 export type FilterList = 'statuses' | 'categories' | 'tags' | 'trackers'
@@ -190,11 +189,9 @@ function matchesStatus(torrent: Torrent, status: StatusFilter): boolean {
       return state === 'error' || state === 'missingFiles'
     case 'trackerError':
       return !!torrent.has_tracker_error
-    case 'unregistered':
-      return torrent.tracker_issue === 'unregistered'
     // Problems reaching the tracker at all, like a timeout.
-    case 'trackerDown':
-      return !!torrent.has_other_announce_error || torrent.tracker_issue === 'down'
+    case 'otherError':
+      return !!torrent.has_other_announce_error
     case 'trackerWarning':
       return !!torrent.has_tracker_warning
   }

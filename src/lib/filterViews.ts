@@ -11,6 +11,10 @@ export interface FilterView {
 export const VIEWS_KEY = 'qbminimal.filterViews'
 const text = (value: unknown) => (typeof value === 'string' ? value : '')
 const isStatus = (value: unknown): value is StatusFilter => STATUS_FILTERS.some(option => option.value === value)
+// Statuses views were saved with before the app had qBittorrent's own: without these such a view would
+// show every torrent.
+const RENAMED: Record<string, StatusFilter> = { unregistered: 'trackerError', trackerDown: 'otherError' }
+const knownStatuses = (values: string[]) => [...new Set(values.map(value => (Object.hasOwn(RENAMED, value) ? RENAMED[value] : value)))].filter(isStatus)
 // A list of texts, or, from views saved before the sidebar allowed several, a single one ('' or
 // 'all' meaning none).
 const texts = (list: unknown, single: unknown): string[] =>
@@ -22,7 +26,7 @@ function parseExcluded(raw: unknown): Partial<Record<FilterList, string[]>> {
   const lists = raw as Record<string, unknown>
   return Object.fromEntries(FILTER_LISTS.map(list => {
     const values = texts(lists[list], undefined)
-    return [list, list === 'statuses' ? values.filter(isStatus) : values]
+    return [list, list === 'statuses' ? knownStatuses(values) : values]
   }).filter(([, values]) => values.length > 0))
 }
 
@@ -43,7 +47,7 @@ export function parseFilterViews(raw: string | null): FilterView[] {
       name: name.trim(),
       filters: {
         name: text(filters.name),
-        statuses: texts(filters.statuses, filters.status).filter(isStatus),
+        statuses: knownStatuses(texts(filters.statuses, filters.status)),
         categories: texts(filters.categories, filters.category),
         tags: texts(filters.tags, filters.tag),
         trackers: texts(filters.trackers, filters.tracker),

@@ -1146,7 +1146,6 @@
   "No results match these filters": "Aucun résultat ne correspond à ces filtres",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal est open source. Code, pull requests, idées, discussions, traductions et rapports de bogues sont les bienvenus sur GitHub.",
   "Clear links and files": "Effacer les liens et fichiers",
-  "No tracker": "Aucun tracker",
   "contains": "contient",
   "doesn't contain": "ne contient pas",
   "is": "est",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Envoi en dormance",
   "Stalled downloading": "Téléchargement en dormance",
   "Tracker error": "Erreur du tracker",
-  "Tracker down": "Tracker injoignable",
-  "Tracker warning": "Avertissement du tracker",
   "Column filter (filters on)": "Filtre de colonne (filtres actifs)",
   "Export logs": "Exporter le journal",
   "Date and time": "Date et heure",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Les recherches précédentes ne sont pas conservées.",
   "Searches listed": "Recherches affichées",
   "The rest show under Show more.": "Les autres apparaissent sous « Afficher plus ».",
-  "Unregistered": "Non enregistré",
   "All levels": "Tous les niveaux",
   "Auto Scroll": "Défilement automatique",
   "Copy JSON": "Copier le JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Adresse de l'expéditeur",
   "To address": "Adresse du destinataire",
   "Start time": "Heure de début",
-  "End time": "Heure de fin"
+  "End time": "Heure de fin",
+  "Other error": "Autre erreur",
+  "Trackerless": "Sans tracker"
 }

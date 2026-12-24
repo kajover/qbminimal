@@ -1146,7 +1146,6 @@
   "No results match these filters": "Niciun rezultat nu se potrivește cu aceste filtre",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal este open source. Cod, pull request-uri, idei, discuții, traduceri și rapoarte de erori sunt binevenite pe GitHub.",
   "Clear links and files": "Golește linkurile și fișierele",
-  "No tracker": "Fără tracker",
   "contains": "conține",
   "doesn't contain": "nu conține",
   "is": "este",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Încărcare blocată",
   "Stalled downloading": "Descărcare blocată",
   "Tracker error": "Eroare urmăritor",
-  "Tracker down": "Urmăritor indisponibil",
-  "Tracker warning": "Avertisment urmăritor",
   "Column filter (filters on)": "Filtru de coloană (filtre active)",
   "Export logs": "Exportă jurnalul",
   "Date and time": "Data și ora",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Căutările anterioare nu sunt păstrate.",
   "Searches listed": "Căutări afișate",
   "The rest show under Show more.": "Restul apar sub „Arată mai mult”.",
-  "Unregistered": "Neînregistrat",
   "All levels": "Toate nivelurile",
   "Auto Scroll": "Derulare automată",
   "Copy JSON": "Copiază JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Adresa expeditorului",
   "To address": "Adresa destinatarului",
   "Start time": "Ora de început",
-  "End time": "Ora de sfârșit"
+  "End time": "Ora de sfârșit",
+  "Other error": "Altă eroare",
+  "Trackerless": "Fără urmăritor"
 }

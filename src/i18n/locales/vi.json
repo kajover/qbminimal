@@ -1146,7 +1146,6 @@
   "No results match these filters": "Không có kết quả nào khớp với các bộ lọc này",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal là mã nguồn mở. Mã, pull request, ý tưởng, thảo luận, bản dịch và báo cáo lỗi đều được chào đón trên GitHub.",
   "Clear links and files": "Xóa liên kết và tệp",
-  "No tracker": "Không có tracker",
   "contains": "chứa",
   "doesn't contain": "không chứa",
   "is": "là",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "Tải lên bị đình trệ",
   "Stalled downloading": "Tải xuống bị đình trệ",
   "Tracker error": "Lỗi máy theo dõi",
-  "Tracker down": "Không kết nối được tracker",
-  "Tracker warning": "Cảnh báo tracker",
   "Column filter (filters on)": "Bộ lọc cột (đang lọc)",
   "Export logs": "Xuất nhật ký",
   "Date and time": "Ngày và giờ",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "Các tìm kiếm trước không được giữ lại.",
   "Searches listed": "Số tìm kiếm hiển thị",
   "The rest show under Show more.": "Phần còn lại nằm dưới Hiện thêm.",
-  "Unregistered": "Chưa đăng ký",
   "All levels": "Mọi mức độ",
   "Auto Scroll": "Tự động cuộn",
   "Copy JSON": "Sao chép JSON",
@@ -1553,5 +1549,7 @@
   "From address": "Địa chỉ người gửi",
   "To address": "Địa chỉ người nhận",
   "Start time": "Giờ bắt đầu",
-  "End time": "Giờ kết thúc"
+  "End time": "Giờ kết thúc",
+  "Other error": "Lỗi khác",
+  "Trackerless": "Không có máy theo dõi"
 }

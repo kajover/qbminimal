@@ -1146,7 +1146,6 @@
   "No results match these filters": "هیچ نتیجه‌ای با این فیلترها مطابقت ندارد",
   "qbminimal is open source. Code, pull requests, ideas, discussions, translations and bug reports are all welcome on GitHub.": "qbminimal متن‌باز است. کد، پول‌ریکوئست، ایده، بحث، ترجمه و گزارش اشکال همگی در GitHub خوش‌آمدند.",
   "Clear links and files": "پاک کردن پیوندها و فایل‌ها",
-  "No tracker": "بدون ترکر",
   "contains": "شامل",
   "doesn't contain": "شامل نیست",
   "is": "برابر است با",
@@ -1262,8 +1261,6 @@
   "Stalled uploading": "آپلود بدون پیشرفت",
   "Stalled downloading": "دانلود بدون پیشرفت",
   "Tracker error": "خطای ردیاب",
-  "Tracker down": "ردیاب در دسترس نیست",
-  "Tracker warning": "هشدار ردیاب",
   "Column filter (filters on)": "فیلتر ستون (فیلترها فعال)",
   "Export logs": "برون‌بری گزارش‌ها",
   "Date and time": "تاریخ و زمان",
@@ -1276,7 +1273,6 @@
   "Past searches aren't kept.": "جستجوهای قبلی نگه داشته نمی‌شوند.",
   "Searches listed": "جستجوهای نمایش‌داده‌شده",
   "The rest show under Show more.": "بقیه زیر «نمایش بیشتر» می‌آیند.",
-  "Unregistered": "ثبت‌نشده",
   "All levels": "همه سطح‌ها",
   "Auto Scroll": "پیمایش خودکار",
   "Copy JSON": "کپی JSON",
@@ -1553,5 +1549,7 @@
   "From address": "نشانی فرستنده",
   "To address": "نشانی گیرنده",
   "Start time": "زمان شروع",
-  "End time": "زمان پایان"
+  "End time": "زمان پایان",
+  "Other error": "خطای دیگر",
+  "Trackerless": "بدون ردیاب"
 }
