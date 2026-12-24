@@ -199,11 +199,15 @@ export function selectedSize(files: { length: number }[], priorities: number[]):
 const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 
 // A magnet link's info hash, in hex: v1 from its hex or base32 btih, or for a v2-only torrent the
-// first 40 digits of its btmh, which qBittorrent knows it by. Null for anything else.
+// first 40 digits of its btmh, which qBittorrent knows it by. Null for anything else. As qBittorrent
+// reads them, a hash can be percent-encoded (xt=urn%3Abtih%3A...) or numbered (xt.1=...).
 export function magnetHash(link: string): string | null {
-  const match = /[?&]xt=urn:btih:([0-9a-f]{40}|[a-z2-7]{32})(?:&|$)/i.exec(link.trim())
-  if (!match) return /[?&]xt=urn:btmh:1220([0-9a-f]{40})[0-9a-f]{24}(?:&|$)/i.exec(link.trim())?.[1].toLowerCase() ?? null
-  const value = match[1].toUpperCase()
+  const [scheme, ...rest] = link.trim().split('?')
+  if (!/^magnet:$/i.test(scheme)) return null
+  const topics = [...new URLSearchParams(rest.join('?'))].filter(([name]) => /^xt(\.\d+)?$/i.test(name)).map(([, topic]) => topic)
+  const find = (pattern: RegExp) => topics.map(topic => pattern.exec(topic)?.[1]).find(Boolean)
+  const value = find(/^urn:btih:([0-9a-f]{40}|[a-z2-7]{32})$/i)?.toUpperCase()
+  if (!value) return find(/^urn:btmh:1220([0-9a-f]{40})[0-9a-f]{24}$/i)?.toLowerCase() ?? null
   if (value.length === 40) return value.toLowerCase()
   let bits = ''
   for (const char of value) bits += BASE32.indexOf(char).toString(2).padStart(5, '0')

@@ -50,11 +50,11 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
             <Rss className={cn('mt-0.5 size-4 shrink-0', article.isRead ? 'text-muted-foreground' : 'text-primary')} aria-label={article.isRead ? t('Read') : t('Unread')} />
             <div className="min-w-0 flex-1">
               {link ? (
-                <a href={link} target="_blank" rel="noopener noreferrer" className={cn('text-sm hover:underline', !article.isRead && 'font-semibold')} title={title} {...opens(article)}>{shown(title)}</a>
+                <a href={link} target="_blank" rel="noopener noreferrer" className={cn('text-sm hover:underline', !article.isRead && 'font-semibold')} title={title} {...opens(article)}><bdi>{shown(title)}</bdi></a>
               ) : (
-                <p className={cn('text-sm', !article.isRead && 'font-semibold')} title={title}>{shown(title)}</p>
+                <p className={cn('text-sm', !article.isRead && 'font-semibold')} title={title}><bdi>{shown(title)}</bdi></p>
               )}
-              {date && !Number.isNaN(date.getTime()) && <p className="text-xs text-muted-foreground"><time dateTime={date.toISOString()} title={formatDateTime(date.getTime() / 1000)}>{formatAgo(date.getTime() / 1000)}</time></p>}
+              {date && !Number.isNaN(date.getTime()) && <p className="text-xs text-muted-foreground"><time className="tabular-nums" dateTime={date.toISOString()} title={formatDateTime(date.getTime() / 1000)}>{formatAgo(date.getTime() / 1000)}</time></p>}
               {article.description && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{article.description}</p>}
             </div>
             {article.torrentUrl && (

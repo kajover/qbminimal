@@ -160,7 +160,7 @@ function Message({ row }: { row: LogRow }) {
       {row.fields.length > 0 && (
         <span className="block text-muted-foreground">
           {row.fields.map((field, index) => (
-            <span key={index} className="me-2">{field.key}<span className="opacity-60">=</span>{field.value}</span>
+            <span key={index} className="me-2">{field.key}<span className="opacity-60">=</span><bdi>{field.value}</bdi></span>
           ))}
         </span>
       )}
@@ -363,9 +363,10 @@ export function LogsView() {
       {/* It ends where the torrent table does on phones (see FILL_BOTTOM). */}
       <Card className={FILL_BOTTOM}>
         <CardContent className="space-y-3">
-          <div className="flex items-center gap-1">
-            {/* The search keeps room to type in; on a phone the filter's label is cut short first. */}
+          <div className="flex flex-wrap items-center gap-1">
+            {/* With a long label or larger text the filter goes below the search, rather than being cut to nothing. */}
             <SearchInput className="me-1 min-w-32 flex-1" aria-label={t('Filter log messages')} placeholder={t('Search')} title={withKeys(t('Search'), 'S')} data-key="s" value={search} onValueChange={setSearch} />
+            <div className="ms-auto flex max-w-full min-w-0 items-center gap-1">
             <LogFilter shown={shown} onShownChange={setShown} counts={counts} peerCount={peers.data?.length} hidden={hidden} onHiddenChange={changeHidden} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -384,6 +385,7 @@ export function LogsView() {
                 <DropdownMenuItem disabled={rows.length === 0} onSelect={() => setExporting(true)}><Download />{t('Export logs')}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </div>
           </div>
           <LogWindow
             rows={rows}

@@ -123,7 +123,7 @@ function Input({ className, wrapperClassName, clearable: allowClear = true, icon
         "file:text-foreground h-9 px-3 py-1 text-sm file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium",
         className,
         // Room for the ×, kept over any padding the field sets, and no second × from the browser.
-        withClear && "pe-8",
+        withClear && (filled || invalid) && "pe-8",
         icon && "ps-8",
         // iPhone Safari draws its own, taller search field; this keeps the height set here.
         kind === "search" && "appearance-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"

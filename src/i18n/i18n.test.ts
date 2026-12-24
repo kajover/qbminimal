@@ -55,3 +55,10 @@ describe('translations', () => {
     }
   })
 })
+
+it('keeps the order of sizes and paths put into a right-to-left sentence', () => {
+  setCatalogForTests({ '{count} files ({size})': 'الملفات: {count} ({size})' }, 'ar')
+  expect(t('{count} files ({size})', { count: 3, size: '2.3 GB' })).toBe('الملفات: 3 (\u20682.3 GB\u2069)')
+  setCatalogForTests({}, 'de')
+  expect(t('{count} files ({size})', { count: 3, size: '2.3 GB' })).toBe('3 files (2.3 GB)')
+})

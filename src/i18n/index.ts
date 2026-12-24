@@ -155,11 +155,19 @@ export function perLanguage<T>(build: () => T): () => T {
   }
 }
 
+// Right to left, a name, path, size or date put into a sentence keeps its own order: without these
+// invisible marks around it, "2.3 GB" turned into "GB 2.3" and a path lost its first slash to the other end.
+const keepOrder = (value: string) => (value && RIGHT_TO_LEFT.has(current) ? `\u2068${value}\u2069` : value)
+
 // Text in the current language. {name} in it is replaced with vars.name.
 export function t(text: string, vars?: Record<string, string | number | null | undefined>): string {
   const template = catalog[text] || text
   if (!vars) return template
-  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name] ?? '') : match))
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
+    if (!(name in vars)) return match
+    const value = vars[name] ?? ''
+    return typeof value === 'string' ? keepOrder(value) : String(value)
+  })
 }
 
 // For tests: use a catalog directly.

@@ -17,7 +17,7 @@ import type { Torrent } from '@/types'
 import { useTransferInfo } from '@/hooks/useApi'
 import { ColumnsContextMenu } from '@/components/ColumnMenuItems'
 import { ScheduledDeleteMark } from './ScheduledDeleteMark'
-import { COMPACT_ROWS, fittedWidth, textWidth, useColumnDrag, useColumnResize, TableEdge } from '@/components/TableColumns'
+import { COMPACT_ROWS, fittedWidth, textWidth, useColumnDrag, useColumnResize, useTitleScroll, TableEdge } from '@/components/TableColumns'
 import { ColumnFilterButton, SidebarFilterButton, type FilterTarget } from '@/components/ColumnFilters'
 import type { ColumnFilter, ColumnFilters } from '@/lib/columnFilters'
 import { modKey, withKeys } from '@/lib/shortcutKeys'
@@ -255,9 +255,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   // The titles are a table of their own, kept in view below the header while the rows scroll
   // under them (a sticky row can't be inside the rows' sideways scroller), and scrolled sideways
   // along with the rows.
-  const syncScroll = (from: HTMLDivElement | null, to: HTMLDivElement | null) => {
-    if (!LINKED_SCROLL && from && to && to.scrollLeft !== from.scrollLeft) to.scrollLeft = from.scrollLeft
-  }
+  const titleScroll = useTitleScroll(head, scroller)
   const rows = useRowWindow(scroller, torrents.length)
   const handlersFor = useRowHandlers(torrents, rowProps, onToggle)
   const drawn = torrents.slice(rows.start, rows.end)
@@ -304,6 +302,8 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
         <TableEdge />
       <div
         ref={head}
+        onScroll={titleScroll.onScroll}
+        onFocus={titleScroll.onFocus}
         // Only the titles' own wheel: the right-click menu's bubbles here through React too.
         onWheel={(e) => { if (e.currentTarget.contains(e.target as Node)) wheelOnHead(e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) }}
         className="shrink-0 overflow-hidden rounded-t-xl border-b bg-card"
@@ -369,7 +369,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
       </table>
       </div>
       {/* Rows scroll here, both ways; the titles above follow sideways. */}
-      <div ref={scroller} data-row-scroller onScroll={() => syncScroll(scroller.current, head.current)} style={linked ? { scrollTimeline: '--table-x inline' } as CSSProperties : undefined} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
+      <div ref={scroller} data-row-scroller onScroll={LINKED_SCROLL ? undefined : titleScroll.follow} style={linked ? { scrollTimeline: '--table-x inline' } as CSSProperties : undefined} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
       {/* Compact: the rows lose most of their padding (about 25px instead of 37px, as qui's dense
           rows), so more fit in the same height. */}
       {/* A grid, whose rows can be selected: screen readers say so only there. */}

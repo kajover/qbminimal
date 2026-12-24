@@ -45,6 +45,8 @@ export function exportTorrents(torrents: Torrent[]) {
 }
 
 const EXPORTS_AT_ONCE = 6
+// More names than this would fill a phone's screen.
+const MISSING_NAMED = 5
 async function exportZip(torrents: Torrent[]) {
   const names = uniqueFileNames(torrents.map(torrent => torrent.name), '.torrent')
   const loaded: (Uint8Array<ArrayBuffer> | undefined)[] = []
@@ -54,7 +56,10 @@ async function exportZip(torrents: Torrent[]) {
     while (next < torrents.length) {
       const i = next++
       try {
-        loaded[i] = new Uint8Array(await (await qbitClient.exportTorrent(torrents[i].hash)).arrayBuffer())
+        const bytes = new Uint8Array(await (await qbitClient.exportTorrent(torrents[i].hash)).arrayBuffer())
+        // Every .torrent starts with a "d". A proxy's sign-in page doesn't, and would be saved as one.
+        if (bytes[0] !== 0x64) throw new Error()
+        loaded[i] = bytes
       } catch (error) {
         problem = error
       }
@@ -65,8 +70,9 @@ async function exportZip(torrents: Torrent[]) {
   if (files.length) saveFile(zipFiles(files), 'torrents.zip')
   if (files.length === torrents.length) return
   // With some of them saved, which ones are missing says more than the reason.
-  const missing = names.filter((_, i) => !loaded[i]).join(', ')
-  reportFailure(t('Couldn\'t save the .torrent file'), files.length ? new Error(missing) : problem)
+  const missing = names.filter((_, i) => !loaded[i])
+  const named = missing.slice(0, MISSING_NAMED).join(', ') + (missing.length > MISSING_NAMED ? ', …' : '')
+  reportFailure(t('Couldn\'t save the .torrent file'), files.length ? new Error(named) : problem)
 }
 
 function saveTorrentFile(torrent: Torrent) {

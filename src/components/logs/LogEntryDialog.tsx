@@ -61,7 +61,7 @@ export function LogEntryDialog({ row, onClose, onHide }: { row: LogRow; onClose:
             {row.fields.map((field, index) => (
               <div key={index} className="items-center gap-x-3 py-1 ps-3 pe-1 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] sm:flex max-sm:*:last:col-start-2 max-sm:*:last:row-span-2 max-sm:*:last:row-start-1">
                 <dt className="text-muted-foreground sm:w-32 sm:shrink-0">{field.key}</dt>
-                <dd className="min-w-0 flex-1 font-mono text-xs [overflow-wrap:anywhere]">{field.value}</dd>
+                <dd className="min-w-0 flex-1 font-mono text-xs [overflow-wrap:anywhere]"><bdi>{field.value}</bdi></dd>
                 <CopyButton text={field.value} label={field.key} />
               </div>
             ))}

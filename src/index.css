@@ -162,6 +162,11 @@
   [dir='rtl'] :where(.tabular-nums:not(table), .tabular-nums:not(table) *) {
     unicode-bidi: plaintext;
   }
+  /* So do links and paths in fields: "/downloads" would show its slash at the other end. */
+  [dir='rtl'] :where(input, textarea, select),
+  [dir='rtl'] :where(input, textarea)::placeholder {
+    unicode-bidi: plaintext;
+  }
 
   body {
     @apply bg-background text-foreground;
@@ -628,11 +633,17 @@
   }
 }
 
+/* A hint too long for its field ends in dots, not in the middle of a letter. */
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
 /* Every drop-down's arrow sits 12px in from its edge, small and quiet, as in qui, rather than the
    browser's own arrow against the border. Outside the layers, so it wins over a field's own
    padding. */
 select:not([multiple]):not([size]) {
   appearance: none;
+  text-overflow: ellipsis;
   padding-inline-end: 2.25rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;

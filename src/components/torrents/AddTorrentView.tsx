@@ -445,8 +445,8 @@ function AddTorrentForm({ onAdded }: { onAdded?: () => void }) {
             {canChooseFiles && (
               // The part of the form that gives way so the whole form fits the window. It scrolls as
               // one, so a long torrent name scrolls away with the files instead of crowding them out;
-              // with the list open it keeps 10rem when the window is short.
-              <div className="relative flex min-h-0 flex-col gap-2 overflow-y-auto rounded-md border p-3 text-sm has-[[role=list]]:min-h-40">
+              // with the list open it keeps 10rem when the window is short, and without one its whole height.
+              <div className="relative flex min-h-0 flex-col gap-2 overflow-y-auto rounded-md border p-3 text-sm not-has-[[role=list]]:shrink-0 has-[[role=list]]:min-h-40">
                 {!activeMetadata ? (
                   <div className="flex flex-wrap items-center gap-2" aria-live="polite">
                     {fetchingMetadata ? (

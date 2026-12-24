@@ -1,4 +1,4 @@
-import { useRef, useState, type DragEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { useRef, useState, type DragEvent, type FocusEvent, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
 import { useHeldCursor } from '@/hooks/useHeldCursor'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
@@ -182,4 +182,50 @@ export const COMPACT_ROWS = '[&_td]:py-0.5 [&_td_[data-pill]]:px-1.5 [&_td_[data
 // needs `relative`.
 export function TableEdge() {
   return <span aria-hidden className="pointer-events-none absolute -inset-px z-20 rounded-xl border shadow-[inset_1px_0_0_var(--card)] rtl:shadow-[inset_-1px_0_0_var(--card)]" />
+}
+
+// How far a table's rows have to scroll sideways to show one of its titles whole. "pinned" is the
+// room the checkboxes take at the start.
+export function scrollToTitle(title: { left: number; width: number }, { scroll, room, total, pinned, rtl }: { scroll: number; room: number; total: number; pinned: number; rtl: boolean }): number {
+  // Right to left, scrolling counts down from 0, which is the right end.
+  const from = rtl ? total - room + scroll : scroll + pinned
+  const to = rtl ? total + scroll - pinned : scroll + room
+  if (title.left < from) return title.left - from
+  return title.left + title.width > to ? title.left + title.width - to : 0
+}
+
+const scrollSideways = (element: HTMLElement, left: number) => { element.scrollLeft = left }
+
+// The titles are a table of their own above the rows, and only the rows scroll. Moving to a title out
+// of view with the keyboard would have the browser scroll the titles alone, away from their columns:
+// they're put back, and the rows scroll to that column instead.
+export function useTitleScroll(titles: RefObject<HTMLDivElement | null>, rows: RefObject<HTMLDivElement | null>) {
+  const placed = useRef(0)
+  const show = (target: Element | null) => {
+    const cell = target?.closest('th')
+    const row = cell?.parentElement
+    const body = rows.current
+    // The first is the pinned checkbox, always in view.
+    if (!cell || !row || !body || cell === row.firstElementChild) return
+    scrollSideways(body, body.scrollLeft + scrollToTitle({ left: cell.offsetLeft, width: cell.offsetWidth }, {
+      scroll: body.scrollLeft, room: body.clientWidth, total: row.offsetWidth, rtl: getComputedStyle(body).direction === 'rtl',
+      pinned: (row.firstElementChild as HTMLElement).offsetWidth,
+    }))
+  }
+  return {
+    // Scrolls the titles along with the rows, where they don't follow on their own.
+    follow: () => {
+      if (!titles.current || !rows.current) return
+      scrollSideways(titles.current, rows.current.scrollLeft)
+      placed.current = titles.current.scrollLeft
+    },
+    onScroll: () => {
+      const head = titles.current
+      if (!head || head.scrollLeft === placed.current) return
+      scrollSideways(head, placed.current)
+      if (head.contains(document.activeElement)) show(document.activeElement)
+    },
+    // Not for a click, which would move the title from under the mouse.
+    onFocus: (e: FocusEvent) => { if (e.currentTarget.contains(e.target) && e.target.matches(':focus-visible')) show(e.target) },
+  }
 }

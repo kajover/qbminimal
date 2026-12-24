@@ -11,7 +11,7 @@ const JSON_COLORS: Record<JsonTokenKind, string> = {
 // JSON as a block of colored text, to read and copy, as in a log entry or a file's info.
 export function JsonView({ json }: { json: string }) {
   return (
-    <pre className="min-w-0 whitespace-pre-wrap rounded-md border bg-muted/40 p-3 font-mono text-xs leading-relaxed [overflow-wrap:anywhere]">
+    <pre dir="ltr" className="min-w-0 whitespace-pre-wrap rounded-md border bg-muted/40 p-3 font-mono text-xs leading-relaxed [overflow-wrap:anywhere]">
       {jsonTokens(json).map((token, index) => <span key={index} className={JSON_COLORS[token.kind]}>{token.text}</span>)}
     </pre>
   )

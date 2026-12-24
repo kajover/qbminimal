@@ -33,7 +33,7 @@ it('leaves out torrents qBittorrent has no .torrent for yet', () => {
 
 it('saves several as one .zip, as browsers drop some of many downloads at once', async () => {
   const clicked = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReset().mockImplementation(() => undefined)
-  mocks.exportTorrent.mockImplementation((hash: string) => (hash === 'h7' ? Promise.reject(new Error('gone')) : Promise.resolve({ arrayBuffer: async () => new TextEncoder().encode(hash).buffer })))
+  mocks.exportTorrent.mockImplementation((hash: string) => (hash === 'h7' ? Promise.reject(new Error('gone')) : Promise.resolve({ arrayBuffer: async () => new TextEncoder().encode(`d${hash}`).buffer })))
   exportTorrents(torrents(13))
   await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled())
   expect(clicked).not.toHaveBeenCalled()
@@ -45,4 +45,12 @@ it('saves several as one .zip, as browsers drop some of many downloads at once',
   // A single one needs no .zip.
   exportTorrents(torrents(1))
   expect(clicked).toHaveBeenCalledTimes(1)
+})
+
+it('leaves out what is no .torrent file, and names only the first few missing', async () => {
+  mocks.exportTorrent.mockImplementation(async (hash: string) => new Blob([hash === 'h0' ? 'd4:infodee' : '<html>Sign in</html>']))
+  exportTorrents(torrents(9))
+  await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled())
+  expect(mocks.saveFile).toHaveBeenCalledTimes(1)
+  expect(mocks.error.mock.lastCall?.[1]).toEqual({ description: 't1.torrent, t2.torrent, t3.torrent, t4.torrent, t5.torrent, …' })
 })

@@ -113,6 +113,11 @@ describe('magnetHash', () => {
     // A hybrid torrent goes by its v1 hash.
     expect(magnetHash(`magnet:?xt=urn:btmh:1220${v2}&xt=urn:btih:aa3156d6d0c719a83429d3dba9918579360c217e`)).toBe('aa3156d6d0c719a83429d3dba9918579360c217e')
   })
+  it('reads an encoded or numbered hash, as qBittorrent does', () => {
+    const hash = 'aa3156d6d0c719a83429d3dba9918579360c217e'
+    expect(magnetHash(`magnet:?dn=x&xt=urn%3Abtih%3A${hash}`)).toBe(hash)
+    expect(magnetHash(`magnet:?xt.1=urn:btih:${hash}&xt.2=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7`)).toBe(hash)
+  })
   it('gives null for links without one', () => {
     expect(magnetHash('https://example.com/a.torrent')).toBeNull()
     expect(magnetHash('magnet:?xt=urn:btmh:1220abcd')).toBeNull()

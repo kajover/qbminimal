@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { ColumnFilterButton, type FilterTarget } from '@/components/ColumnFilters'
 import { ColumnsContextMenu, ColumnsMenu, type ColumnChoices } from '@/components/ColumnMenuItems'
-import { canMeasureText, COMPACT_ROWS, fittedWidth, moveInOrder, textWidth, useColumnDrag, useColumnResize, TableEdge } from '@/components/TableColumns'
+import { canMeasureText, COMPACT_ROWS, fittedWidth, moveInOrder, textWidth, useColumnDrag, useColumnResize, useTitleScroll, TableEdge } from '@/components/TableColumns'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { searchFilterTargets } from '@/lib/searchFilters'
 import { DEFAULT_SEARCH_HIDDEN, DEFAULT_SEARCH_SORT, FALLBACK_SEARCH_WIDTHS, loadSearchHidden, loadSearchOrder, loadSearchView, saveSearchOrder, SEARCH_SORT_KEYS, saveSearchView, loadSearchWidths, MIN_SEARCH_WIDTH, saveSearchHidden, saveSearchWidths, type ResizableSearchColumn as ResizableKey, type SearchSort, type SearchSortKey as SortKey, type SearchWidths } from '@/lib/searchSettings'
@@ -252,7 +252,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
   const drag = useColumnDrag<SortKey>({ keys: visible.map(c => c.key), onMove: (key, target) => setOrder(moveInOrder(order, key, target)), busy: resize.busy })
   // The titles sit in a table of their own, so they stay in view below the header while the rows
   // scroll sideways along with them.
-  const syncScroll = () => { if (head.current && scroller.current) head.current.scrollLeft = scroller.current.scrollLeft }
+  const titleScroll = useTitleScroll(head, scroller)
   const colgroup = (
     <colgroup>
       <col style={{ width: SELECT_WIDTH * scale }} />
@@ -393,6 +393,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
         <TableEdge />
         <div
           ref={head}
+          onScroll={titleScroll.onScroll}
+          onFocus={titleScroll.onFocus}
           // Only the titles' own wheel: the right-click menu's bubbles here through React too.
           onWheel={(e) => { const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX; if (dx && scroller.current && e.currentTarget.contains(e.target as Node)) scroller.current.scrollLeft += dx }}
           // Placed, so the hidden "Actions" title stays inside it, not in the page, which it would widen.
@@ -439,7 +441,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
             </ContextMenu>
           </table>
         </div>
-        <div ref={scroller} onScroll={syncScroll} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
+        <div ref={scroller} onScroll={titleScroll.follow} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
           <table className={cn('table-fixed text-sm tabular-nums', compact && COMPACT_ROWS)} style={{ width: `max(100%, ${total}px)` }}>
             {colgroup}
             <tbody>
