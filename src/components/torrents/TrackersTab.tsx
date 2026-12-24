@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { disguiseText, useIncognito } from '@/lib/incognito'
 import { useTorrentAction, useTorrentTrackers } from '@/hooks/useApi'
 import { SearchInput } from '@/components/SearchInput'
-import { ariaSort, nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
+import { ariaSort, nextSort, SortMenu, SortTitle, titleWidth, type ListSort } from './DetailsSort'
 import { cn } from '@/lib/utils'
 import { AddButtonLabel, WebSeedsSection } from './WebSeedsSection'
 import { toast } from '@/hooks/use-toast'
@@ -247,11 +247,11 @@ export function TrackersTab({ hash }: { hash: string }) {
               <thead>
                 <tr className="border-b">
                   <th aria-sort={ariaSort(sort, 'url')} className={headCell}>{title('url', t('Tracker'))}</th>
-                  <th aria-sort={ariaSort(sort, 'status')} className={cn(headCell, 'w-34')}>{title('status', t('Status'))}</th>
-                  <th aria-sort={ariaSort(sort, 'tier')} className={cn(headCell, 'w-14')}>{title('tier', t('Tier'))}</th>
-                  <th aria-sort={ariaSort(sort, 'seeds')} className={cn(headCell, 'w-18')}>{title('seeds', t('Seeds'))}</th>
-                  <th aria-sort={ariaSort(sort, 'peers')} className={cn(headCell, 'w-18')}>{title('peers', t('Peers'))}</th>
-                  <th aria-sort={ariaSort(sort, 'downloaded')} className={cn(headCell, 'w-28')} title={t('How many have downloaded it in full, as the tracker says')}>{title('downloaded', t('Downloaded'))}</th>
+                  <th aria-sort={ariaSort(sort, 'status')} className={headCell} style={titleWidth(t('Status'), 8.5)}>{title('status', t('Status'))}</th>
+                  <th aria-sort={ariaSort(sort, 'tier')} className={headCell} style={titleWidth(t('Tier'), 3.5)}>{title('tier', t('Tier'))}</th>
+                  <th aria-sort={ariaSort(sort, 'seeds')} className={headCell} style={titleWidth(t('Seeds'), 4.5)}>{title('seeds', t('Seeds'))}</th>
+                  <th aria-sort={ariaSort(sort, 'peers')} className={headCell} style={titleWidth(t('Peers'), 4.5)}>{title('peers', t('Peers'))}</th>
+                  <th aria-sort={ariaSort(sort, 'downloaded')} className={headCell} style={titleWidth(t('Downloaded'), 7)} title={t('How many have downloaded it in full, as the tracker says')}>{title('downloaded', t('Downloaded'))}</th>
                   <th className={cn(headCell, 'w-16')}><span className="sr-only">{t('Edit tracker')}</span></th>
                 </tr>
               </thead>

@@ -13,12 +13,21 @@ export interface FoundSetting {
 // Without accents and capitals, so "lange" finds "Länge".
 const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
-// The settings with every word in their name, help, group or section, those with all of them in
-// the name first.
+// Whether a word of the text starts with this one: "end" in "End time", not in "Spend".
+const startsWord = (text: string, word: string) => (' ' + text).split(word).slice(0, -1).some(before => !/[\p{L}\p{N}]$/u.test(before))
+
+// The settings with every word in their name, help, group or section. Those with all of them in the
+// name come first, and among these the ones where they start a word.
 export function findSettings(settings: readonly FoundSetting[], query: string): FoundSetting[] {
   const words = plain(query).split(/\s+/).filter(Boolean)
   if (!words.length) return []
-  const holds = (text: string) => { const p = plain(text); return words.every(word => p.includes(word)) }
-  const found = settings.filter(s => holds([s.label, s.help, s.group, s.sectionTitle].join(' ')))
-  return [...found.filter(s => holds(s.label)), ...found.filter(s => !holds(s.label))]
+  const rank = (setting: FoundSetting) => {
+    const label = plain(setting.label)
+    if (words.every(word => startsWord(label, word))) return 0
+    if (words.every(word => label.includes(word))) return 1
+    const all = plain([setting.label, setting.help, setting.group, setting.sectionTitle].join(' '))
+    return words.every(word => all.includes(word)) ? 2 : 3
+  }
+  const ranked = settings.map(setting => ({ setting, rank: rank(setting) }))
+  return [0, 1, 2].flatMap(wanted => ranked.filter(found => found.rank === wanted).map(found => found.setting))
 }

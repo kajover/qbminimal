@@ -20,8 +20,11 @@ function setFieldValue(field: HTMLInputElement | HTMLTextAreaElement, value: str
 // which can't be styled and differs in each browser. It looks like the hover labels, with an edge
 // where it lies over something of the same color.
 function InvalidNote({ message }: { message: string }) {
+  const note = React.useRef<HTMLSpanElement>(null)
+  // Below the last field of a list that scrolls, it would start out of sight.
+  React.useEffect(() => note.current?.scrollIntoView?.({ block: "nearest" }), [])
   return (
-    <span role="alert" className="absolute start-0 top-full z-20 mt-1.5 flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs text-background ring-2 ring-background">
+    <span ref={note} role="alert" className="absolute start-0 top-full z-20 mt-1.5 flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs text-background ring-2 ring-background">
       <CircleAlert className="size-3 shrink-0" aria-hidden />
       {message}
     </span>

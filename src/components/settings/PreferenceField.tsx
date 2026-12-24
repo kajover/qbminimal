@@ -80,13 +80,13 @@ export function PreferenceField({ def, value, getValue, onChange, onEdit, disabl
   if (def.minutes) {
     const field = { getValue, onEdit, disabled }
     control = <TimeField id={id} def={def} minutes={def.minutes} {...field} />
-    // Its end stands in the same row. A search for it leads there.
+    // Its end stands in the same row.
     if (def.until?.minutes) {
       control = (
         <div className="flex flex-wrap items-center justify-end gap-2">
           {control}
           <span aria-hidden>–</span>
-          <span data-setting={def.until.key} className="rounded-md"><TimeField id={`pref-${def.until.key}`} def={def.until} minutes={def.until.minutes} {...field} /></span>
+          <TimeField id={`pref-${def.until.key}`} def={def.until} minutes={def.until.minutes} {...field} />
         </div>
       )
     }

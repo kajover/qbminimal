@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { textWidth } from '@/components/TableColumns'
 import { cn } from '@/lib/utils'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { t } from '@/i18n'
@@ -17,6 +18,14 @@ export const ariaSort = <F extends string>(sort: ListSort<F> | null, field: F) =
 
 export function nextSort<F extends string>(sort: ListSort<F>, field: F, descendingFirst = false): ListSort<F> {
   return { field, descending: field === sort.field ? !sort.descending : descendingFirst }
+}
+
+// A column's width in the details' tables, in rem: at least `rem`, and up to what its title needs in
+// this language with its arrow, as far as the table (in a @container) has room to spare over 40rem.
+export function titleWidth(label: string, rem: number) {
+  // The letters are 0.3px apart; the cell's padding is 16px and the arrow 16px.
+  const needed = Math.ceil(textWidth(label.toLocaleUpperCase(), 12) + label.length * 0.3 + 34) / 16
+  return { width: needed <= rem ? `${rem}rem` : `clamp(${rem}rem, ${rem}rem + (100cqw - 40rem) / 4, ${needed}rem)` }
 }
 
 // The sort menu of every list of cards: the details' tabs, the torrent cards and Search's.
@@ -71,10 +80,10 @@ export function SortTitle<F extends string>({ field, sort, onSort, children, cla
       type="button"
       onClick={() => onSort(field)}
       title={t('Sort by {label}', { label: children })}
-      className={cn('inline-flex items-center gap-1 whitespace-nowrap uppercase hover:text-foreground', sorted && 'text-foreground', className)}
+      className={cn('inline-flex max-w-full items-center gap-1 align-bottom whitespace-nowrap uppercase hover:text-foreground', sorted && 'text-foreground', className)}
     >
-      {/* Never cut short: the columns leave room for the title and its arrow. */}
-      <span>{children}</span>
+      {/* Cut only where the column has no room to grow, and then its arrow still shows. */}
+      <span className="truncate">{children}</span>
       {sorted && (sort.descending ? <ArrowDown className="size-3 shrink-0" /> : <ArrowUp className="size-3 shrink-0" />)}
     </button>
   )

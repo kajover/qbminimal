@@ -401,7 +401,7 @@ function useAllSettings(): FoundSetting[] {
   return useMemo(() => [
     ...appSettings(menuBar, canShare).map(([id, label, group]) => ({ id, label, group, section: 'app', sectionTitle: t('App') })),
     ...(original ? PREFERENCE_SECTIONS.flatMap(section => section.groups.flatMap(group =>
-      getSupportedPrefs(group.prefs, original).filter(def => !def.minutesOf).map(def => ({ id: def.key, label: def.label, help: def.help, group: group.title, section: section.id, sectionTitle: section.title })))) : []),
+      getSupportedPrefs(group.prefs, original).filter(def => !def.minutesOf && !def.untilOf).map(def => ({ id: def.key, label: def.until ? `${t('Time')} (${def.label} – ${def.until.label})` : def.label, help: def.help, group: group.title, section: section.id, sectionTitle: section.title })))) : []),
   ], [original, menuBar, canShare])
 }
 

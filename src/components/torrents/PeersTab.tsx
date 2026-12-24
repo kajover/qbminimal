@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 import { DOWN_SPEED_COLOR, UP_SPEED_COLOR } from '@/lib/torrentState'
 import type { TorrentPeer } from '@/types'
 import { SearchInput } from '@/components/SearchInput'
-import { ariaSort, nextSort, SortMenu, SortTitle, type ListSort } from './DetailsSort'
+import { ariaSort, nextSort, SortMenu, SortTitle, titleWidth, type ListSort } from './DetailsSort'
 import { PeerFlag } from './PeerFlag'
 import { t } from '@/i18n'
 
@@ -257,7 +257,7 @@ export function PeersTab({ hash }: { hash: string }) {
 
 
   return (
-    <div ref={room} className="space-y-4 pt-1 pb-3">
+    <div ref={room} className="@container space-y-4 pt-1 pb-3">
       <section>
         {/* The search, how many peers there are, and the sorting, on one row, as in Content. */}
         <div className="flex items-center gap-2 px-2 pb-1.5">
@@ -291,10 +291,10 @@ export function PeersTab({ hash }: { hash: string }) {
                   <thead>
                     <tr className="border-b">
                       <th aria-sort={ariaSort(picked, 'ip')} className={headCell}><SortTitle field="ip" sort={picked ?? noSort} onSort={sortBy}>{t('IP address')}</SortTitle></th>
-                      <th aria-sort={ariaSort(picked, 'client')} className={cn(headCell, 'w-34')}><SortTitle field="client" sort={picked ?? noSort} onSort={sortBy}>{t('Client')}</SortTitle></th>
-                      <th aria-sort={ariaSort(picked, 'progress')} className={cn(headCell, 'w-24')}><SortTitle field="progress" sort={picked ?? noSort} onSort={sortBy}>{t('Progress')}</SortTitle></th>
-                      <th aria-sort={ariaSort(picked, 'dl_speed')} className={cn(headCell, 'w-28')}><SortTitle field="dl_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Down speed')}</SortTitle></th>
-                      <th aria-sort={ariaSort(picked, 'up_speed')} className={cn(headCell, 'w-28')}><SortTitle field="up_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Up speed')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'client')} className={headCell} style={titleWidth(t('Client'), 8.5)}><SortTitle field="client" sort={picked ?? noSort} onSort={sortBy}>{t('Client')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'progress')} className={headCell} style={titleWidth(t('Progress'), 6)}><SortTitle field="progress" sort={picked ?? noSort} onSort={sortBy}>{t('Progress')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'dl_speed')} className={headCell} style={titleWidth(t('Down speed'), 7)}><SortTitle field="dl_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Down speed')}</SortTitle></th>
+                      <th aria-sort={ariaSort(picked, 'up_speed')} className={headCell} style={titleWidth(t('Up speed'), 7)}><SortTitle field="up_speed" sort={picked ?? noSort} onSort={sortBy}>{t('Up speed')}</SortTitle></th>
                       <th className={cn(headCell, 'w-14')}><span className="sr-only">{t('Show more')}</span></th>
                     </tr>
                   </thead>
