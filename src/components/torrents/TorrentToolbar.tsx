@@ -95,7 +95,7 @@ function QuickSearch({ list, open, onOpenChange }: { list: TorrentList; open: bo
   const roomy = useMediaQuery(ROOM_FOR_HEADER_SEARCH)
   if (roomy) return <QuickSearchField list={list} wide />
   return (
-    <Button variant={open ? 'secondary' : 'outline'} size="icon" className="relative size-8" aria-label={t('Search')} title={withKeys(t('Search'), 'S')} aria-expanded={open} aria-controls="torrent-search" onClick={() => onOpenChange(!open)}>
+    <Button variant={open ? 'open' : 'outline'} size="icon" className="relative size-8" aria-label={t('Search')} title={withKeys(t('Search'), 'S')} aria-expanded={open} aria-controls="torrent-search" onClick={() => onOpenChange(!open)}>
       <Search className="size-4" />
       {list.searched && <span aria-hidden className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full bg-primary ring-2 ring-background" />}
     </Button>
@@ -127,7 +127,7 @@ export function TorrentToolbar({ list, filtersOpen, onToggleFilters, searchOpen,
 
       <ViewSwitch shown={list.shown} onNext={list.switchView} />
       {/* Last, at the edge where the filter sidebar opens. */}
-      <Button variant={filtersOpen ? 'secondary' : 'outline'} size="icon" className="relative size-8" aria-label={list.narrowed ? t('Filters (on)') : t('Filters')} title={withKeys(list.narrowed ? t('Filters (on)') : t('Filters'), 'F')} aria-expanded={filtersOpen} aria-controls="torrent-filters" onClick={onToggleFilters}>
+      <Button variant={filtersOpen ? 'open' : 'outline'} size="icon" className="relative size-8" aria-label={list.narrowed ? t('Filters (on)') : t('Filters')} title={withKeys(list.narrowed ? t('Filters (on)') : t('Filters'), 'F')} aria-expanded={filtersOpen} aria-controls="torrent-filters" onClick={onToggleFilters}>
         {/* Opens the filter sidebar. */}
         <PanelRight className="size-4" />
         {/* A dot while any filter hides torrents, as the chips above the list may be out of view. */}

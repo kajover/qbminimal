@@ -19,6 +19,9 @@ const buttonVariants = cva(
           "border bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/70",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-muted-hover",
+        // An outlined button while what it opens shows. The border stays, unseen: without it, the dot
+        // in the button's corner would move by its width.
+        open: "border border-transparent bg-secondary text-secondary-foreground hover:bg-muted-hover",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
