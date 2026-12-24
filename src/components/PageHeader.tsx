@@ -35,18 +35,24 @@ export function PageHeader({ title, middle, middleWidth, actions, className, ref
     if (!box || !title) return
     const measure = () => {
       const gap = parseFloat(getComputedStyle(box).columnGap) || 0
+      // The buttons' full width, also while the search among them gives way to the selection bar.
+      // With the narrowed one the bar would seem to fit in the middle, go there, and come back, forever.
+      const group = buttons.current
+      if (group) group.style.flexShrink = '0'
+      const buttonsWidth = group?.offsetWidth ?? 0
+      if (group) group.style.flexShrink = ''
       // scrollWidth is the title's full width, even while it's hidden or cut short.
-      const room = box.clientWidth - (buttons.current?.offsetWidth ?? 0) - 2 * gap
+      const room = box.clientWidth - buttonsWidth - 2 * gap
       setCrowded(title.scrollWidth > room)
       setFree(room - title.scrollWidth)
       const header = box.closest('header')?.getBoundingClientRect()
       // The room left between the title and the buttons, from the title's end.
       const start = title.getBoundingClientRect()
-      const end = buttons.current?.getBoundingClientRect()
+      const edges = box.getBoundingClientRect()
       if (header && middleWidth !== undefined) {
         const rtl = getComputedStyle(box).direction === 'rtl'
-        const left = (rtl ? end?.right : start.right) ?? header.left
-        const right = (rtl ? start.left : end?.left) ?? header.right
+        const left = rtl ? edges.left + buttonsWidth : start.right
+        const right = rtl ? start.left : edges.right - buttonsWidth
         const center = header.left + header.width / 2
         setCentered(center - middleWidth / 2 >= left + gap && center + middleWidth / 2 <= right - gap)
       }
@@ -79,8 +85,9 @@ export function PageHeader({ title, middle, middleWidth, actions, className, ref
           // Tighter on phones, so the title keeps room beside the buttons.
           <div ref={setRow} className="flex min-w-0 flex-1 items-center gap-2 wide:gap-3">
             {/* Just the title: the header has no room for a line below it. Its capitals sit on the
-                buttons' middle (index.css, .page-title). */}
-            <h2 ref={heading} className={cn('page-title min-w-0 shrink truncate', crowded && 'sr-only')}>{title}</h2>
+                buttons' middle (index.css, .page-title). It gives way last: a fraction of a pixel less
+                already cuts it to dots. */}
+            <h2 ref={heading} className={cn('page-title min-w-0 shrink-[0.001] truncate', crowded && 'sr-only')}>{title}</h2>
             <div className="flex min-w-0 flex-1 justify-center">{inHeader && place(true)}</div>
             {/* As close together as the buttons above the search results. */}
             {/* The search among them gives way to a selection bar that would otherwise cover it. */}

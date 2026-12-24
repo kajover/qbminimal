@@ -84,7 +84,8 @@ export function QuickSearchField({ list, wide, onClose }: { list: TorrentList; w
         if (e.key === 'Enter') setQuery(draft)
         if (e.key === 'Escape') { empty(); onClose?.() }
       }}
-      className={wide ? 'w-56 min-w-24 shrink' : undefined}
+      // On phones as wide as the list below it.
+      className={wide ? 'w-56 min-w-24 shrink' : 'max-sm:-mx-2 max-sm:w-auto'}
       inputClassName="h-8"
     />
   )

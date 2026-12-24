@@ -37,6 +37,14 @@ export function BarButton({ label, keys, pressed, disabled = false, tone, onClic
   )
 }
 
+// How much narrower the header's buttons can get: only the search field among them has a least width.
+function narrowable(buttons: Element | null): number {
+  return [...buttons?.children ?? []].reduce((sum, item) => {
+    const least = parseFloat(getComputedStyle(item).minWidth)
+    return least > 0 ? sum + Math.max(0, item.getBoundingClientRect().width - least) : sum
+  }, 0)
+}
+
 export function SelectionBar({ label, count, total, pinned = [], inHeader, centered = true, onWidth, onPlace, leading, trailing }: {
   // What the bar acts on, for screen readers.
   label: string
@@ -90,8 +98,15 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
       // The hundredth is for rounding, which could tip the sum either way.
       const needed = Math.ceil(base + withIcons.length * perAction - 0.01)
       onWidth(needed)
-      // The least it needs there: with larger text the header's search field narrows to leave it.
-      if (inHeader && box.parentElement) box.parentElement.style.minWidth = centered ? '' : `${Math.ceil(base)}px`
+      // Beside the header's search field, that one narrows for as many of the actions as it can make
+      // room for, and for the rest of the bar in any case (with larger text).
+      if (inHeader && box.parentElement) {
+        // Without the room kept so far, or it would hold on to it in a window made narrower.
+        box.parentElement.style.minWidth = ''
+        const available = box.parentElement.clientWidth + narrowable(box.parentElement.nextElementSibling)
+        const fitting = Math.max(0, Math.min(withIcons.length, Math.floor((available - base + 0.01) / perAction)))
+        box.parentElement.style.minWidth = centered ? '' : `${Math.ceil(base + fitting * perAction - 0.01)}px`
+      }
       // In the header it may take the room between the title and the buttons; at the bottom, its own width.
       const room = inHeader ? box.parentElement?.clientWidth ?? 0 : box.clientWidth
       const fit = Math.max(0, Math.min(withIcons.length, Math.floor((room - base + 0.01) / perAction)))
@@ -101,6 +116,8 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
     for (const item of box.children) observer.observe(item)
     observer.observe(box)
     if (box.parentElement) observer.observe(box.parentElement)
+    // The header's row too: with the room kept, its middle stays as wide when the window narrows.
+    if (inHeader && box.parentElement?.parentElement) observer.observe(box.parentElement.parentElement)
     measure()
     return () => observer.disconnect()
   })

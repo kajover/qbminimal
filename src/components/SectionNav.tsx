@@ -6,11 +6,12 @@ const SLIDE_MS = 150
 
 // A page's section buttons, as on Settings, Add and RSS: the open one in bold with a line below it.
 // Narrow buttons, so Settings' nine fit in two rows on a phone.
-export function SectionNav<I extends string>({ label, sections, current, onChange }: {
+export function SectionNav<I extends string>({ label, sections, current, onChange, className }: {
   label: string
   sections: readonly { id: I; title: string }[]
   current: I
   onChange: (id: I) => void
+  className?: string
 }) {
   const lines = useRef(new Map<I, HTMLSpanElement>())
   const shown = useRef(current)
@@ -35,7 +36,7 @@ export function SectionNav<I extends string>({ label, sections, current, onChang
   }, [current])
 
   return (
-    <nav aria-label={label} className="flex flex-wrap gap-0.5">
+    <nav aria-label={label} className={cn('flex flex-wrap gap-0.5', className)}>
       {sections.map(({ id, title }) => {
         const open = current === id
         return (

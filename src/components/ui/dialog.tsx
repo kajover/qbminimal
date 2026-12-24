@@ -121,7 +121,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2 text-center sm:text-start", className)}
+      className={cn("flex flex-col gap-2 text-start", className)}
       {...props}
     />
   )
@@ -147,8 +147,8 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      // Clear of the close button in the corner: on both sides where the title is centered.
-      className={cn("text-lg leading-none font-semibold hyphens-auto max-sm:px-7 sm:pe-7", className)}
+      // Clear of the close button in the corner.
+      className={cn("text-lg leading-none font-semibold hyphens-auto pe-7", className)}
       {...props}
     />
   )

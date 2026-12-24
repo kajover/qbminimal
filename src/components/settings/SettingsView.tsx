@@ -466,8 +466,8 @@ export function SettingsView() {
     // The whole page scrolls, like the torrent cards, rather than a box that stops at the screen's bottom.
     <div className="flex flex-col gap-4">
       <PageHeader title={t('Settings')} />
-      {/* Beside the sections where there's room, above them otherwise. */}
-      <div className="flex flex-wrap-reverse items-center gap-x-4 gap-y-3">
+      {/* Beside the sections where there's room, above them otherwise. On phones as wide as the cards below. */}
+      <div className="flex flex-wrap-reverse items-center gap-x-4 gap-y-3 max-sm:-mx-2">
         <div className="min-w-0 flex-1 basis-88"><SectionNav label={t('Settings sections')} sections={SECTIONS} current={sectionId} onChange={(id) => { setQuery(''); setSectionId(id) }} /></div>
         <SearchInput
           aria-label={t('Search')}

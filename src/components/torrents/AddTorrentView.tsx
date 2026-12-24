@@ -608,7 +608,7 @@ export function AddTorrentView() {
   return (
     <div className={section === 'add' ? FIT_PAGE : 'space-y-4'}>
       <PageHeader title={t('Add')} />
-      <SectionNav label={t('Add sections')} sections={SECTIONS} current={section} onChange={setSection} />
+      <SectionNav label={t('Add sections')} sections={SECTIONS} current={section} onChange={setSection} className="max-sm:-mx-2" />
       {section === 'add' ? (
         // Held to the window, so an opened file list scrolls inside the form instead of the page.
         <Card className="min-h-0">

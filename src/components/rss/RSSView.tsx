@@ -90,7 +90,7 @@ export function RSSView() {
     // The page fills the screen and the section's list scrolls on its own.
     <div className={FILL_PAGE}>
       <PageHeader title={t('RSS')} />
-      <SectionNav label={t('RSS sections')} sections={SECTIONS} current={section} onChange={setSection} />
+      <SectionNav label={t('RSS sections')} sections={SECTIONS} current={section} onChange={setSection} className="max-sm:-mx-2" />
 
       <Card className="min-h-0 flex-1">
         <CardContent className="flex min-h-0 flex-1 flex-col gap-3">
