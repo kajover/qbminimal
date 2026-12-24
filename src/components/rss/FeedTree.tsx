@@ -97,7 +97,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
               [t('Delete'), Trash2, () => onPrompt({ kind: 'remove', path, isFolder: true }), true],
             ])}
           </div>
-          <ul className="divide-y border-t">{level(path, depth + 1)}</ul>
+          <ul className="list-lines">{level(path, depth + 1)}</ul>
         </li>
       ))}
       {feeds.filter(feed => getRSSParent(feed.path) === parent).map(feed => feedRow(feed, depth))}
@@ -108,7 +108,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
   const needle = foldCase(search.trim())
   if (needle) {
     const found = feeds.filter(feed => foldCase(feed.title).includes(needle) || feed.url.toLowerCase().includes(needle))
-    return found.length ? <ul className="divide-y">{found.map(feed => feedRow(feed, 0))}</ul> : note(t('No matching entries'))
+    return found.length ? <ul className="list-lines">{found.map(feed => feedRow(feed, 0))}</ul> : note(t('No matching entries'))
   }
-  return <ul className="divide-y">{level('', 0)}</ul>
+  return <ul className="list-lines">{level('', 0)}</ul>
 }

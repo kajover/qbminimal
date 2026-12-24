@@ -36,12 +36,12 @@ import { t } from '@/i18n'
 
 // qBittorrent's search plugins only report these, so columns like a tracker's freeleech or group can't be shown.
 const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode }[] = [
-  { key: 'fileName', get label() { return t('Name') }, className: 'truncate', cell: r => r.fileName },
+  { key: 'fileName', get label() { return t('Name') }, className: 'truncate font-medium text-foreground', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => sizeText(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
   { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-blue-600 dark:text-blue-400', cell: r => countText(r.nbLeechers) },
-  { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate text-muted-foreground', cell: r => r.engineName || '-' },
-  { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate text-muted-foreground', cell: r => formatDateTime(published(r)) },
+  { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate', cell: r => r.engineName || '-' },
+  { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate', cell: r => formatDateTime(published(r)) },
 ]
 
 const ACTIONS_WIDTH = 96
@@ -111,14 +111,14 @@ function ResultCard({ result, size, source, isSelected, ticking, added, links, o
   // For screen readers the tick box does the ticking; the card's text is the larger place to tap.
   const tap = { type: 'button', tabIndex: -1, 'aria-hidden': true, ...press.handlers, onClick: (e: MouseEvent) => { if (!press.wasHeld() && ticking) toggle(e.shiftKey) } } as const
   return (
-    <li className={cn('rounded-xl border bg-card px-3 pt-2.5 pb-1.5', isSelected && 'border-primary ring-1 ring-inset ring-primary')}>
+    <li className={cn('rounded-xl border bg-card px-3 pt-2.5 pb-1.5', isSelected ? 'border-primary ring-1 ring-inset ring-primary' : 'list-card')}>
       {/* The name comes first and has the card's whole width; the buttons sit below it. */}
       <div className="flex items-center gap-2">
         {ticking && result.fileUrl && (
           <Checkbox aria-label={t('Select {name}', { name: result.fileName })} checked={isSelected} onClick={(e) => { e.preventDefault(); toggle(e.shiftKey) }} />
         )}
         {/* One line, clipped; hovering, or the add prompt, gives the whole name. */}
-        <button {...tap} dir="auto" className="own-direction min-w-0 flex-1 truncate text-sm" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
+        <button {...tap} dir="auto" className="own-direction min-w-0 flex-1 truncate text-sm font-medium" title={result.fileName}>{added && <AddedMark />}{result.fileName}</button>
       </div>
       <div className="flex items-center gap-2">
         <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
@@ -442,7 +442,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
           </table>
         </div>
         <div ref={scroller} onScroll={titleScroll.follow} className="min-h-0 overflow-auto overscroll-x-none rounded-b-xl">
-          <table className={cn('table-fixed text-sm tabular-nums', compact && COMPACT_ROWS)} style={{ width: `max(100%, ${total}px)` }}>
+          <table className={cn('list-table table-fixed text-sm tabular-nums', compact && COMPACT_ROWS)} style={{ width: `max(100%, ${total}px)` }}>
             {colgroup}
             <tbody>
               {/* Space for the rows above and below those drawn, so the scrollbar is as for all of them. */}
@@ -454,7 +454,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
                   // Shift ticks a range, where the browser would select the text in between.
                   onMouseDown={(e) => { if (e.shiftKey) e.preventDefault() }}
                   onClick={(e) => { if (result.fileUrl && !window.getSelection()?.toString()) toggle(resultKey(result), e.shiftKey) }}
-                  className={cn('group border-b last:border-0', result.fileUrl && 'cursor-pointer', selected.has(resultKey(result)) ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/50')}
+                  className={cn('group text-muted-foreground', result.fileUrl && 'cursor-pointer', selected.has(resultKey(result)) ? 'list-row-tinted bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/50')}
                 >
                   {/* Pinned while the other columns scroll sideways, as on the torrent table: a solid
                       background that mixes the row's tint into the card. */}
@@ -473,7 +473,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
                         : c.cell(result)}
                     </td>
                   ))}
-                  <td className="px-1 py-0.5">{links(result, true)}</td>
+                  <td className="px-1 py-0.5 text-foreground">{links(result, true)}</td>
                   <td aria-hidden />
                 </tr>
               ))}

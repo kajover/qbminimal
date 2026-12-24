@@ -55,6 +55,8 @@
   --accent-foreground: var(--primary);
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.915 0.003 260);
+  /* The lines between rows and around cards in the lists: fainter than other borders. */
+  --separator: oklch(0.935 0.003 260);
   --input: oklch(0.905 0.003 260);
   --ring: oklch(0.7 0.006 260);
 }
@@ -74,6 +76,7 @@
   --accent-foreground: oklch(0.975 0 0);
   --destructive: oklch(0.7 0.19 22);
   --border: oklch(1 0 0 / 10%);
+  --separator: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.006 260);
 }
@@ -456,6 +459,45 @@
     content: '';
     position: absolute;
     inset: -6px;
+  }
+}
+
+/* The lists' lines, alike on every page. Each keeps the 1px it takes up, so no row or card changes
+   height; sharp screens draw half of it, a hairline. Table lines belong to the cells, as only a
+   table with separate borders can draw them that thin, and they stay on the pinned cells. */
+.list-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.list-table > tbody > tr:not(:last-child) > td,
+.list-lines > :not(:last-child) {
+  border-bottom: 1px solid var(--separator);
+}
+/* A folder's own list, under its name. */
+.list-lines .list-lines {
+  border-top: 1px solid var(--separator);
+}
+/* On a tinted row, darker still under the mouse, muted text needs a little more to stay readable. */
+:root:not(.dark) .list-row-tinted {
+  --muted-foreground: oklch(0.47 0.006 260);
+}
+.list-card {
+  border-color: var(--separator);
+}
+@media (resolution >= 2dppx) {
+  .list-table > tbody > tr:not(:last-child) > td,
+  .list-lines > :not(:last-child) {
+    border-image: linear-gradient(to top, var(--separator) 0.5px, transparent 0.5px) 0 0 1 / 0 0 1px;
+  }
+  .list-lines .list-lines {
+    border-image: linear-gradient(to bottom, var(--separator) 0.5px, transparent 0.5px) 1 0 0 / 1px 0 0;
+  }
+  /* A border can't be thinner than 1px in every browser, so the line is drawn just inside a clear one,
+     together with the focus ring, which is a box-shadow too. */
+  .list-card {
+    border-color: transparent;
+    background-clip: padding-box;
+    box-shadow: inset 0 0 0 0.5px var(--separator), var(--tw-ring-shadow, 0 0 #0000);
   }
 }
 

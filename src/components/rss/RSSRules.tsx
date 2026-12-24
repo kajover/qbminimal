@@ -194,7 +194,7 @@ export function RSSRules() {
       ) : shownRules.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{t('No matching entries')}</p>
       ) : (
-        <ul className="divide-y">
+        <ul className="list-lines">
         {shownRules.map(([name, rule]) => (
           <li key={name} className="flex items-center gap-2 px-2 py-2 hover:bg-muted/60">
               <div className="min-w-0 flex-1">
