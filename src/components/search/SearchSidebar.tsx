@@ -212,7 +212,7 @@ export function SearchSidebar(props: SearchSidebarProps) {
                         <RefreshCw className="size-4" />
                       </Button>
                     )}
-                    <Button type="button" variant="ghost" size="icon" className="size-7 shrink-0" aria-label={t('Delete search {value}', { value: label })} title={t('Delete')} onClick={() => void remove(search.id)}>
+                    <Button type="button" variant="ghost" size="icon" tone="red" className="size-7 shrink-0" aria-label={t('Delete search {value}', { value: label })} title={t('Delete')} onClick={() => void remove(search.id)}>
                       <Trash2 className="size-4" />
                     </Button>
                   </>

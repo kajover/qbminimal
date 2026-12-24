@@ -210,7 +210,7 @@ export function SearchView() {
       trailing={(
         <>
           <Tooltip label={t('Add')}>
-            <Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label={t('Add')} onClick={() => setAdding(selectedResults)}><Download className="size-4" /></Button>
+            <Button variant="ghost" size="icon" tone="blue" className="size-8 shrink-0" aria-label={t('Add')} onClick={() => setAdding(selectedResults)}><Download className="size-4" /></Button>
           </Tooltip>
           <Tooltip label={`${t('Clear selection')} (Esc)`}>
             <Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label={t('Clear selection')} onClick={selection.clear}><X className="size-4" /></Button>

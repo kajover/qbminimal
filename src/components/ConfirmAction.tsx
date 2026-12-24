@@ -57,7 +57,7 @@ export function ConfirmAction({ label, title, message, confirmLabel, disabled, o
           {buttonLabel}
         </Button>
       ) : (
-        <Button type="button" variant="ghost" size="icon" className={cn(small ? 'size-6' : 'size-7', 'shrink-0')} aria-label={label} title={label} disabled={disabled} onClick={() => setOpen(true)}>
+        <Button type="button" variant="ghost" size="icon" tone={safe ? undefined : 'red'} className={cn(small ? 'size-6' : 'size-7', 'shrink-0')} aria-label={label} title={label} disabled={disabled} onClick={() => setOpen(true)}>
           {children}
         </Button>
       )}

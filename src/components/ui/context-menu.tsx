@@ -3,6 +3,7 @@ import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 
 import { menuOpeners } from "@/lib/menuOpeners"
+import { TONES, type Tone } from "@/lib/tones"
 import { cn } from "@/lib/utils"
 
 // The right-click menu, styled like the dropdown menus.
@@ -52,10 +53,10 @@ function ContextMenuContent({ className, children, ...props }: React.ComponentPr
   )
 }
 
-function ContextMenuItem({ className, destructive, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & { destructive?: boolean }) {
+function ContextMenuItem({ className, destructive, tone = destructive ? "red" : undefined, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & { destructive?: boolean; tone?: Tone }) {
   return (
     <ContextMenuPrimitive.Item
-      className={cn(row, destructive && "text-destructive focus:bg-destructive/10 focus:text-destructive dark:focus:bg-destructive/20 *:[svg]:!text-destructive", className)}
+      className={cn(row, destructive && "text-destructive", tone && TONES[tone], className)}
       {...props}
     />
   )

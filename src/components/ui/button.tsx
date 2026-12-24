@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 
+import { TONES, type Tone } from "@/lib/tones"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
@@ -43,10 +44,13 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  tone,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    // The action's own color, shown on hover.
+    tone?: Tone
   }) {
   const Comp = asChild ? Slot.Root : "button"
 
@@ -55,7 +59,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }), tone && TONES[tone])}
       {...props}
     />
   )

@@ -9,6 +9,7 @@ import { uniqueFileNames, zipFiles } from '@/lib/zip'
 import type { Torrent } from '@/types'
 import { useIncognito } from '@/lib/incognito'
 import { altKey } from '@/lib/shortcutKeys'
+import type { Tone } from '@/lib/tones'
 import { t } from '@/i18n'
 
 // Actions that need a value first open a small dialog.
@@ -22,6 +23,8 @@ export interface MenuEntry {
   keys?: string
   onSelect: () => void
   icon?: LucideIcon
+  // Its own color, shown while it's highlighted.
+  tone?: Tone
   // For an entry that turns something off again, shown pressed in a row of icons.
   pressed?: boolean
   // For an on/off option: whether it's on for every torrent, shown with a check mark.

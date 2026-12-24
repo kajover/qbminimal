@@ -49,7 +49,7 @@ function DownloadLink({ hash, file, canServe }: { hash: string; file: TorrentFil
     )
   }
   return (
-    <Button variant="ghost" size="icon" className="size-6" asChild>
+    <Button variant="ghost" size="icon" tone="blue" className="size-6" asChild>
       <a href={getFileDownloadUrl(hash, file.index)} download={file.name.split('/').pop()} target="_blank" rel="noopener" title={t('Download')} aria-label={t('Download {name}', { name: file.name })} onClick={(e) => e.stopPropagation()}>
         <Download className="size-3" />
       </a>

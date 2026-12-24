@@ -7,6 +7,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { isStartable, isStoppedState } from '@/lib/torrentState'
 import type { Torrent } from '@/types'
 import type { MenuEntry, MenuGroup } from './bulkActions'
+import type { Tone } from '@/lib/tones'
 import { t } from '@/i18n'
 import { scheduleOf } from '@/lib/scheduledDelete'
 import { altKey, modKey, withKeys } from '@/lib/shortcutKeys'
@@ -17,7 +18,7 @@ const SUBMENUS: [name: string, icon: LucideIcon][] = [['Options', Settings2], ['
 
 const countLabel = (torrents: Torrent[]) => (torrents.length === 1 ? torrents[0].name : t('{count} torrents', { count: torrents.length }))
 
-type Item = ComponentType<{ className?: string; title?: string; disabled?: boolean; destructive?: boolean; variant?: 'default' | 'destructive'; onSelect?: (event: Event) => void; role?: string; 'aria-checked'?: boolean; 'aria-expanded'?: boolean; children?: ReactNode }>
+type Item = ComponentType<{ className?: string; title?: string; disabled?: boolean; destructive?: boolean; variant?: 'default' | 'destructive'; tone?: Tone; onSelect?: (event: Event) => void; role?: string; 'aria-checked'?: boolean; 'aria-expanded'?: boolean; children?: ReactNode }>
 
 // The parts of the dropdown or the right-click menu, so both build the same menu.
 interface MenuKit {
@@ -44,7 +45,7 @@ const EntryItems = ({ entries, kit, className }: { entries: MenuEntry[]; kit: Me
   const Icon = entry.icon
   const toggle = entry.checked !== undefined
   return (
-    <Item key={entry.id} className={className} title={keyTitle(entry.label, entry.keys)} disabled={entry.disabled} onSelect={entry.onSelect} {...(toggle ? { role: 'menuitemcheckbox', 'aria-checked': entry.checked } : {})}>
+    <Item key={entry.id} className={className} title={keyTitle(entry.label, entry.keys)} disabled={entry.disabled} tone={entry.tone} onSelect={entry.onSelect} {...(toggle ? { role: 'menuitemcheckbox', 'aria-checked': entry.checked } : {})}>
       {Icon && <Icon />}
       {entry.label}
       {entry.checked && <Check className="ms-auto !text-foreground" />}
@@ -76,8 +77,8 @@ function MenuBody({ kit, torrents, groups, onDetails, detailsHash, onStart, onSt
   const roomBeside = useMediaQuery('(min-width: 640px)')
   const [openGroup, setOpenGroup] = useState<string | null>(null)
   const transfer: MenuEntry[] = [
-    { id: 'start', label: t('Start'), keys: altKey('S'), icon: Play, onSelect: onStart, disabled: !torrents.some(torrent => isStartable(torrent.state)) },
-    { id: 'stop', label: t('Stop'), keys: altKey('P'), icon: Pause, onSelect: onStop, disabled: torrents.every(torrent => isStoppedState(torrent.state)) },
+    { id: 'start', label: t('Start'), keys: altKey('S'), icon: Play, tone: 'green', onSelect: onStart, disabled: !torrents.some(torrent => isStartable(torrent.state)) },
+    { id: 'stop', label: t('Stop'), keys: altKey('P'), icon: Pause, tone: 'yellow', onSelect: onStop, disabled: torrents.every(torrent => isStoppedState(torrent.state)) },
     ...groups.filter(group => group.name === 'Transfer').flatMap(group => group.entries),
   ]
   const organize = groups.filter(group => group.name === 'Organize').flatMap(group => group.entries)

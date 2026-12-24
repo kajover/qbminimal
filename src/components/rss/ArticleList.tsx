@@ -58,7 +58,7 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
               {article.description && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{article.description}</p>}
             </div>
             {article.torrentUrl && (
-              <Button variant="ghost" size="icon" className="size-8" aria-label={t('Download {title}', { title })} title={t('Add the torrent')} onClick={() => onDownload(article)}>
+              <Button variant="ghost" size="icon" tone="blue" className="size-8" aria-label={t('Download {title}', { title })} title={t('Add the torrent')} onClick={() => onDownload(article)}>
                 <Download className="size-4" />
               </Button>
             )}

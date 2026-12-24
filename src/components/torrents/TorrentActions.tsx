@@ -207,10 +207,10 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       <Section title={t('Transfer')} first>
       {/* In the same order as the torrent menus: Start, Stop, Force start, Recheck, Reannounce. */}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'), undefined, warnIfPaused)}>
+        <Button type="button" size="sm" variant="outline" tone="green" className={SMALL} disabled={!isStartable(torrent.state)} onClick={() => run(() => qbitClient.resumeTorrents(hashes), t('Started {name}', { name: torrent.name }), t('Failed to resume'), undefined, warnIfPaused)}>
           <Play />{t('Start')}
         </Button>
-        <Button type="button" size="sm" variant="outline" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: torrent.name }), t('Failed to pause'))}>
+        <Button type="button" size="sm" variant="outline" tone="yellow" className={SMALL} disabled={stopped} onClick={() => run(() => qbitClient.pauseTorrents(hashes), t('Stopped {name}', { name: torrent.name }), t('Failed to pause'))}>
           <Pause />{t('Stop')}
         </Button>
         <OptionButton label={t('Force start')} icon={Zap} on={isOn('force_start')} onFlip={() => flip('force_start', on => qbitClient.setForceStart(hashes, on), t('Failed to change force start'))} />
@@ -330,7 +330,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
       {/* Last and apart, as in the menus; it asks first. */}
       {onDelete && (
         <Section title={t('Delete')}>
-          <Button type="button" size="sm" variant="outline" className={cn(SMALL, 'text-destructive hover:text-destructive')} onClick={onDelete}><Trash2 />{t('Delete')}</Button>
+          <Button type="button" size="sm" variant="outline" tone="red" className={cn(SMALL, 'text-destructive')} onClick={onDelete}><Trash2 />{t('Delete')}</Button>
         </Section>
       )}
     </div>
