@@ -228,8 +228,6 @@
   "Magnet links": "Магнитни връзки",
   "Magnet links you click on other websites open here, on the Add page.": "Магнитните връзки, върху които щракнете в други сайтове, се отварят тук, на страницата за добавяне.",
   "Open them here": "Отваряне тук",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Получавайте известие, когато торент завърши изтеглянето. На iPhone и iPad това работи само докато приложението е отворено: iOS го спира скоро след като преминете към друго приложение.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "На iPhone и iPad известията работят само в приложението, добавено на началния екран (Споделяне, после Добавяне към началния екран, iOS 16.4 или по-нова), и само докато е отворено. В Safari завършените изтегляния се показват на тази страница.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Този браузър не може да показва известия, затова завършените изтегляния се показват на тази страница, докато е отворена.",
   "Shown on this page only": "Показва се само на тази страница",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Браузърът блокира известията за този сайт, затова завършените изтегляния се показват тук, докато страницата е отворена.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Проверка на данните за продължаване",
   "Unknown": "Неизвестен",
   "Other tracker error": "Друга грешка в тракера",
-  "Tracker warning": "Предупреждение от тракера"
+  "Tracker warning": "Предупреждение от тракера",
+  "Get a notification when a torrent finishes, while the app is open.": "Известие при завършване на торент, докато приложението е отворено.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "За известия приложението трябва да е на началния екран: докоснете Споделяне, после Добавяне към началния екран."
 }

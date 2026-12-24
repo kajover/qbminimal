@@ -228,8 +228,6 @@
   "Magnet links": "Σύνδεσμοι magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Οι σύνδεσμοι magnet που πατάτε σε άλλους ιστότοπους ανοίγουν εδώ, στη σελίδα Προσθήκης.",
   "Open them here": "Άνοιγμα εδώ",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Λάβετε ειδοποίηση όταν ολοκληρωθεί η λήψη ενός torrent. Σε iPhone και iPad λειτουργεί μόνο όσο η εφαρμογή είναι ανοιχτή: το iOS την αναστέλλει λίγο αφότου μεταβείτε σε άλλη εφαρμογή.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Σε iPhone και iPad, οι ειδοποιήσεις λειτουργούν μόνο στην εφαρμογή που έχει προστεθεί στην Αρχική οθόνη (Κοινοποίηση, μετά Προσθήκη στην αρχική οθόνη, iOS 16.4 ή νεότερο) και μόνο όσο είναι ανοιχτή. Στο Safari, οι ολοκληρωμένες λήψεις εμφανίζονται σε αυτή τη σελίδα.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εμφανίσει ειδοποιήσεις, γι' αυτό οι ολοκληρωμένες λήψεις εμφανίζονται σε αυτή τη σελίδα όσο είναι ανοιχτή.",
   "Shown on this page only": "Εμφανίζεται μόνο σε αυτή τη σελίδα",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Το πρόγραμμα περιήγησης μπλοκάρει τις ειδοποιήσεις για αυτόν τον ιστότοπο, γι' αυτό οι ολοκληρωμένες λήψεις εμφανίζονται εδώ όσο η σελίδα είναι ανοιχτή.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Έλεγχος δεδομένων συνέχισης",
   "Unknown": "Άγνωστο",
   "Other tracker error": "Άλλο σφάλμα tracker",
-  "Tracker warning": "Προειδοποίηση tracker"
+  "Tracker warning": "Προειδοποίηση tracker",
+  "Get a notification when a torrent finishes, while the app is open.": "Ειδοποίηση όταν ολοκληρώνεται ένα torrent, όσο η εφαρμογή είναι ανοιχτή.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Οι ειδοποιήσεις χρειάζονται την εφαρμογή στην Αρχική οθόνη: πατήστε Κοινοποίηση, μετά Προσθήκη στην αρχική οθόνη."
 }

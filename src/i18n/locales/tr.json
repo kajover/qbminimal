@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "Gizli dosyaları atla (adı nokta ile başlayanlar)",
   "Software": "Yazılım",
   "Speed limits": "Hız sınırları",
-  "Stalled": "Durdu",
+  "Stalled": "Duraksadı",
   "Start seeding it right away": "Hemen göndermeye başla",
   "TV shows": "TV programları",
   "Connecting...": "Bağlanılıyor...",
@@ -228,8 +228,6 @@
   "Magnet links": "Magnet bağlantıları",
   "Magnet links you click on other websites open here, on the Add page.": "Diğer sitelerde tıkladığınız magnet bağlantıları burada, Ekle sayfasında açılır.",
   "Open them here": "Burada aç",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Bir torrent indirmesi bittiğinde bildirim alın. iPhone ve iPad'de bu yalnızca uygulama açıkken çalışır: başka bir uygulamaya geçtiğinizde iOS uygulamayı kısa süre sonra duraklatır.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "iPhone ve iPad'de bildirimler yalnızca Ana Ekran'a eklenen uygulamada çalışır (Paylaş, ardından Ana Ekrana Ekle, iOS 16.4 veya üstü) ve yalnızca uygulama açıkken. Safari'de biten indirmeler bu sayfada gösterilir.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Bu tarayıcı bildirim gösteremiyor; bu yüzden biten indirmeler sayfa açıkken bu sayfada gösterilir.",
   "Shown on this page only": "Yalnızca bu sayfada gösterilir",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Tarayıcı bu sitenin bildirimlerini engelliyor. Bu nedenle biten indirmeler, sayfa açıkken burada gösterilir.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "Boş durumları göster",
   "Running": "Çalışıyor",
   "Inactive": "Etkin Değil",
-  "Stalled uploading": "Duran Gönderme",
-  "Stalled downloading": "Duran İndirme",
+  "Stalled uploading": "Yükleme duraksadı",
+  "Stalled downloading": "İndirme duraksadı",
   "Tracker error": "İzleyici hatası",
   "Column filter (filters on)": "Sütun filtresi (süzgeçler açık)",
   "Export logs": "Günlüğü dışa aktar",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Devam etme verisi denetleniyor",
   "Unknown": "Bilinmiyor",
   "Other tracker error": "Diğer izleyici hatası",
-  "Tracker warning": "İzleyici uyarısı"
+  "Tracker warning": "İzleyici uyarısı",
+  "Get a notification when a torrent finishes, while the app is open.": "Uygulama açıkken bir torrent bittiğinde bildirim alın.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Bildirimler için uygulama Ana Ekran'da olmalı: Paylaş'a, ardından Ana Ekrana Ekle'ye dokunun."
 }

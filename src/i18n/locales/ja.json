@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "隠しファイルをスキップ (ドットで始まる名前)",
   "Software": "ソフトウェア",
   "Speed limits": "速度制限",
-  "Stalled": "ダウンロード待ち",
+  "Stalled": "停滞中",
   "Start seeding it right away": "すぐにシードを開始",
   "TV shows": "テレビ番組",
   "Connecting...": "接続中...",
@@ -228,8 +228,6 @@
   "Magnet links": "マグネットリンク",
   "Magnet links you click on other websites open here, on the Add page.": "他のウェブサイトでクリックしたマグネットリンクは、ここの追加ページで開きます。",
   "Open them here": "ここで開く",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "トレントのダウンロードが完了すると通知します。iPhone と iPad ではアプリを開いている間だけ動作します。別のアプリに切り替えると、まもなく iOS がアプリを一時停止します。",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "iPhone と iPad では、通知はホーム画面に追加したアプリでのみ動作し（共有、ホーム画面に追加、iOS 16.4 以降）、アプリを開いている間だけ使えます。Safari では、完了したダウンロードはこのページに表示されます。",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "このブラウザは通知を表示できないため、完了したダウンロードはページを開いている間このページに表示されます。",
   "Shown on this page only": "このページにのみ表示されます",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "ブラウザーがこのサイトの通知をブロックしているため、完了したダウンロードはページを開いている間ここに表示されます。",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "空のステータスを表示",
   "Running": "実行中",
   "Inactive": "未稼働中",
-  "Stalled uploading": "アップロード停止中",
-  "Stalled downloading": "ダウンロード停止中",
+  "Stalled uploading": "アップロード停滞",
+  "Stalled downloading": "ダウンロード停滞",
   "Tracker error": "トラッカーエラー",
   "Column filter (filters on)": "列フィルター（絞り込み中）",
   "Export logs": "ログをエクスポート",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "再開データのチェック中",
   "Unknown": "不明",
   "Other tracker error": "その他のトラッカーエラー",
-  "Tracker warning": "トラッカー警告"
+  "Tracker warning": "トラッカー警告",
+  "Get a notification when a torrent finishes, while the app is open.": "アプリを開いている間、Torrent が完了すると通知します。",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "通知にはホーム画面のアプリが必要です。「共有」、「ホーム画面に追加」の順にタップしてください。"
 }

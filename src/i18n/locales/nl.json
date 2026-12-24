@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "Verborgen bestanden overslaan (namen die met een punt beginnen)",
   "Software": "Software",
   "Speed limits": "Snelheidsbegrenzing",
-  "Stalled": "Onderbroken",
+  "Stalled": "Vastgelopen",
   "Start seeding it right away": "Meteen beginnen met seeden",
   "TV shows": "Tv-shows",
   "Connecting...": "Verbinden...",
@@ -228,8 +228,6 @@
   "Magnet links": "Magneetlinks",
   "Magnet links you click on other websites open here, on the Add page.": "Magneetlinks van andere websites openen hier, op de pagina Toevoegen.",
   "Open them here": "Hier openen",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Een melding krijgen wanneer een torrent klaar is met downloaden. Op iPhone en iPad werkt dit alleen zolang de app open is: iOS pauzeert de app kort na het overschakelen naar een andere app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Op iPhone en iPad werken meldingen alleen in de app die op het beginscherm is gezet (Deel, dan Zet op beginscherm, iOS 16.4 of nieuwer), en alleen zolang die open is. In Safari verschijnen voltooide downloads op deze pagina.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Deze browser kan geen meldingen tonen, dus voltooide downloads verschijnen op deze pagina zolang die open is.",
   "Shown on this page only": "Alleen op deze pagina getoond",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "De browser blokkeert meldingen voor deze site, dus voltooide downloads verschijnen hier zolang de pagina open is.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "Lege statussen tonen",
   "Running": "Gestart",
   "Inactive": "Niet actief",
-  "Stalled uploading": "Onderbroken uploaden",
-  "Stalled downloading": "Onderbroken downloaden",
+  "Stalled uploading": "Vastgelopen uploaden",
+  "Stalled downloading": "Vastgelopen downloaden",
   "Tracker error": "Tracker-fout",
   "Column filter (filters on)": "Kolomfilter (filters aan)",
   "Export logs": "Logboek exporteren",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Hervattingsgegevens controleren",
   "Unknown": "Onbekend",
   "Other tracker error": "Andere tracker-fout",
-  "Tracker warning": "Tracker-waarschuwing"
+  "Tracker warning": "Tracker-waarschuwing",
+  "Get a notification when a torrent finishes, while the app is open.": "Krijg een melding als een torrent klaar is, zolang de app open is.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Voor meldingen moet de app op je beginscherm staan: tik op Deel en dan op Zet op beginscherm."
 }

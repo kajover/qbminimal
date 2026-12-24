@@ -228,8 +228,6 @@
   "Magnet links": "Links magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Os links magnet em que você clica em outros sites abrem aqui, na página Adicionar.",
   "Open them here": "Abrir aqui",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Receba uma notificação quando um torrent terminar de ser baixado. No iPhone e no iPad, isso só funciona enquanto o app está aberto: o iOS o pausa logo depois que você muda para outro app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "No iPhone e no iPad, as notificações só funcionam no app adicionado à Tela de Início (Compartilhar, depois Adicionar à Tela de Início, iOS 16.4 ou posterior) e somente enquanto ele estiver aberto. No Safari, os downloads concluídos aparecem nesta página.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Este navegador não consegue mostrar notificações, então os downloads concluídos aparecem nesta página enquanto ela estiver aberta.",
   "Shown on this page only": "Mostrado apenas nesta página",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "O navegador bloqueia as notificações deste site, então os downloads concluídos aparecem aqui enquanto a página estiver aberta.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Verificando dados de retomada",
   "Unknown": "Desconhecido",
   "Other tracker error": "Outro erro de rastreador",
-  "Tracker warning": "Aviso de rastreador"
+  "Tracker warning": "Aviso de rastreador",
+  "Get a notification when a torrent finishes, while the app is open.": "Receba uma notificação quando um torrent terminar, enquanto o app estiver aberto.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "As notificações exigem o app na Tela de Início: toque em Compartilhar e depois em Adicionar à Tela de Início."
 }

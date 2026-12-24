@@ -228,8 +228,6 @@
   "Magnet links": "Collegamenti magnet",
   "Magnet links you click on other websites open here, on the Add page.": "I collegamenti magnet su cui clicchi in altri siti si aprono qui, nella pagina Aggiungere.",
   "Open them here": "Aprirli qui",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Ricevi una notifica quando un torrent termina il download. Su iPhone e iPad funziona solo finché l'app è aperta: iOS la sospende poco dopo il passaggio a un'altra app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Su iPhone e iPad le notifiche funzionano solo nell'app aggiunta alla schermata Home (Condividi, poi Aggiungi a Home, iOS 16.4 o successivo) e solo finché è aperta. In Safari i download completati compaiono in questa pagina.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Questo browser non può mostrare notifiche, quindi i download completati compaiono in questa pagina finché è aperta.",
   "Shown on this page only": "Mostrato solo in questa pagina",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Il browser blocca le notifiche per questo sito, quindi i download completati compaiono qui mentre la pagina è aperta.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Verifica dati recupero download",
   "Unknown": "Sconosciuto",
   "Other tracker error": "Altro errore tracker",
-  "Tracker warning": "Avviso tracker"
+  "Tracker warning": "Avviso tracker",
+  "Get a notification when a torrent finishes, while the app is open.": "Ricevi una notifica quando un torrent termina, finché l'app è aperta.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Le notifiche richiedono l'app nella schermata Home: tocca Condividi, poi Aggiungi a Home."
 }

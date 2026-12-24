@@ -228,8 +228,6 @@
   "Magnet links": "मैग्नेट लिंक",
   "Magnet links you click on other websites open here, on the Add page.": "दूसरी वेबसाइटों पर क्लिक किए गए मैग्नेट लिंक यहाँ, जोड़ें पेज पर खुलते हैं।",
   "Open them here": "उन्हें यहाँ खोलें",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "टोरेंट का डाउनलोड पूरा होने पर नोटिफ़िकेशन पाएँ। iPhone और iPad पर यह केवल ऐप खुला होने पर काम करता है: दूसरे ऐप में जाने के कुछ ही देर बाद iOS इसे रोक देता है।",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "iPhone और iPad पर सूचनाएँ केवल होम स्क्रीन पर जोड़े गए ऐप में काम करती हैं (शेयर, फिर होम स्क्रीन में जोड़ें, iOS 16.4 या नया संस्करण), और केवल तब जब वह खुला हो। Safari में पूरे हुए डाउनलोड इसी पृष्ठ पर दिखते हैं।",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "यह ब्राउज़र सूचनाएँ नहीं दिखा सकता, इसलिए पृष्ठ खुला रहने पर पूरे हुए डाउनलोड इसी पृष्ठ पर दिखते हैं।",
   "Shown on this page only": "केवल इसी पेज पर दिखाया जाता है",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "ब्राउज़र इस साइट के नोटिफ़िकेशन ब्लॉक करता है, इसलिए पेज खुला रहने पर पूरे हुए डाउनलोड यहीं दिखते हैं।",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "प्रारम्भ करनें की जानकारी को जांचा जा रहा है",
   "Unknown": "अज्ञात",
   "Other tracker error": "अन्य ट्रैकर त्रुटि",
-  "Tracker warning": "ट्रैकर चेतावनी"
+  "Tracker warning": "ट्रैकर चेतावनी",
+  "Get a notification when a torrent finishes, while the app is open.": "ऐप खुला रहने पर, टॉरेंट पूरा होते ही सूचना पाएँ।",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "सूचनाओं के लिए ऐप होम स्क्रीन पर होना चाहिए: शेयर, फिर होम स्क्रीन में जोड़ें पर टैप करें।"
 }

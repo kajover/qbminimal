@@ -228,8 +228,6 @@
   "Magnet links": "Magnet-посилання",
   "Magnet links you click on other websites open here, on the Add page.": "Magnet-посилання, на які ви клацаєте на інших сайтах, відкриваються тут, на сторінці додавання.",
   "Open them here": "Відкривати тут",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Отримуйте сповіщення, коли торент завершить завантаження. На iPhone та iPad це працює лише поки застосунок відкритий: iOS призупиняє його невдовзі після переходу до іншого застосунку.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "На iPhone та iPad сповіщення працюють лише в застосунку, доданому на початковий екран (Поділитися, потім «На початковий екран», iOS 16.4 або новіша), і лише поки він відкритий. У Safari завершені завантаження показуються на цій сторінці.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Цей браузер не може показувати сповіщення, тож завершені завантаження показуються на цій сторінці, поки вона відкрита.",
   "Shown on this page only": "Показуються лише на цій сторінці",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Браузер блокує сповіщення для цього сайту, тож завершені завантаження показуються тут, поки сторінка відкрита.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Перевірка даних відновлення",
   "Unknown": "Невідомо",
   "Other tracker error": "Інша помилка трекера",
-  "Tracker warning": "Попередження трекера"
+  "Tracker warning": "Попередження трекера",
+  "Get a notification when a torrent finishes, while the app is open.": "Сповіщення про завершення торрента, поки застосунок відкритий.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Для сповіщень потрібен застосунок на початковому екрані: торкніться «Поділитися», потім «На початковий екран»."
 }

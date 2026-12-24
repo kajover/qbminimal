@@ -228,8 +228,6 @@
   "Magnet links": "Liens magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Les liens magnet d'autres sites web s'ouvrent ici, dans la page Ajouter.",
   "Open them here": "Les ouvrir ici",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Recevoir une notification quand un torrent a fini de se télécharger. Sur iPhone et iPad, cela ne fonctionne que tant que l'app est ouverte : iOS la met en pause peu après le passage à une autre app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Sur iPhone et iPad, les notifications ne fonctionnent que dans l'app ajoutée à l'écran d'accueil (Partager, puis Sur l'écran d'accueil, iOS 16.4 ou version ultérieure), et seulement tant qu'elle est ouverte. Dans Safari, les téléchargements terminés s'affichent sur cette page.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Ce navigateur ne peut pas afficher de notifications ; les téléchargements terminés s'affichent donc sur cette page tant qu'elle est ouverte.",
   "Shown on this page only": "Affiché sur cette page uniquement",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Le navigateur bloque les notifications de ce site, les téléchargements terminés s'affichent donc ici tant que la page est ouverte.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "En vérification des données de reprise",
   "Unknown": "Inconnu",
   "Other tracker error": "Autre erreur du tracker",
-  "Tracker warning": "Avertissement du tracker"
+  "Tracker warning": "Avertissement du tracker",
+  "Get a notification when a torrent finishes, while the app is open.": "Recevez une notification quand un torrent est terminé, tant que l'app est ouverte.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Les notifications nécessitent l'app sur l'écran d'accueil : touchez Partager, puis Sur l'écran d'accueil."
 }

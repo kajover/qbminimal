@@ -228,8 +228,6 @@
   "Magnet links": "Magnet-ссылки",
   "Magnet links you click on other websites open here, on the Add page.": "Magnet-ссылки с других сайтов открываются здесь, на странице добавления.",
   "Open them here": "Открывать здесь",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Показывать уведомление, когда торрент завершил загрузку. На iPhone и iPad это работает, только пока приложение открыто: iOS приостанавливает его вскоре после переключения на другое приложение.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "На iPhone и iPad уведомления работают только в приложении, добавленном на экран «Домой» (Поделиться, затем «На экран Домой», iOS 16.4 или новее), и только пока оно открыто. В Safari завершённые загрузки показываются на этой странице.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Этот браузер не может показывать уведомления, поэтому завершённые загрузки показываются на этой странице, пока она открыта.",
   "Shown on this page only": "Показывается только на этой странице",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Браузер блокирует уведомления для этого сайта, поэтому завершённые загрузки показываются здесь, пока страница открыта.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "Показать пустые статусы",
   "Running": "Запущены",
   "Inactive": "Неактивны",
-  "Stalled uploading": "Отдача стоит",
-  "Stalled downloading": "Загрузка стоит",
+  "Stalled uploading": "Отдача простаивает",
+  "Stalled downloading": "Загрузка простаивает",
   "Tracker error": "Ошибка трекера",
   "Column filter (filters on)": "Фильтр столбца (фильтры включены)",
   "Export logs": "Экспортировать журнал",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Сверка данных возобновления",
   "Unknown": "Неизвестно",
   "Other tracker error": "Другая ошибка трекера",
-  "Tracker warning": "Предупреждение трекера"
+  "Tracker warning": "Предупреждение трекера",
+  "Get a notification when a torrent finishes, while the app is open.": "Уведомление о завершении торрента, пока приложение открыто.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Для уведомлений нужно приложение на экране «Домой»: нажмите «Поделиться», затем «На экран Домой»."
 }

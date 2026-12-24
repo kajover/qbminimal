@@ -228,8 +228,6 @@
   "Magnet links": "Liên kết magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Liên kết magnet bạn nhấp trên các trang web khác sẽ mở tại đây, trên trang Thêm.",
   "Open them here": "Mở tại đây",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Nhận thông báo khi torrent tải xong. Trên iPhone và iPad, tính năng này chỉ hoạt động khi ứng dụng đang mở: iOS sẽ tạm dừng nó ngay sau khi bạn chuyển sang ứng dụng khác.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Trên iPhone và iPad, thông báo chỉ hoạt động trong ứng dụng đã thêm vào Màn hình chính (Chia sẻ, rồi Thêm vào Màn hình chính, iOS 16.4 trở lên) và chỉ khi ứng dụng đang mở. Trong Safari, các tải xuống hoàn tất hiển thị trên trang này.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Trình duyệt này không thể hiển thị thông báo, nên các tải xuống hoàn tất sẽ hiện trên trang này khi trang đang mở.",
   "Shown on this page only": "Chỉ hiển thị trên trang này",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Trình duyệt chặn thông báo của trang này, nên các tải xuống hoàn tất hiện ở đây khi trang đang mở.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Kiểm tra dữ liệu tiếp tục",
   "Unknown": "Không rõ",
   "Other tracker error": "Lỗi máy theo dõi khác",
-  "Tracker warning": "Cảnh báo máy theo dõi"
+  "Tracker warning": "Cảnh báo máy theo dõi",
+  "Get a notification when a torrent finishes, while the app is open.": "Nhận thông báo khi một torrent hoàn tất, trong khi ứng dụng đang mở.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Thông báo cần có ứng dụng trên Màn hình chính: chạm Chia sẻ, rồi Thêm vào Màn hình chính."
 }

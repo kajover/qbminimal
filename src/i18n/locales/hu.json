@@ -228,8 +228,6 @@
   "Magnet links": "Magnet linkek",
   "Magnet links you click on other websites open here, on the Add page.": "Más webhelyeken rákattintott magnet linkek itt, a Hozzáadás oldalon nyílnak meg.",
   "Open them here": "Megnyitás itt",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Értesítést kapsz, amikor egy torrent letöltése befejeződik. iPhone-on és iPaden ez csak az app megnyitott állapotában működik: az iOS röviddel másik appra váltás után szünetelteti.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "iPhone-on és iPaden az értesítések csak a Főképernyőhöz adott appban működnek (Megosztás, majd Főképernyőre, iOS 16.4 vagy újabb), és csak amíg meg van nyitva. Safariban a befejezett letöltések ezen az oldalon jelennek meg.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Ez a böngésző nem tud értesítéseket megjeleníteni, ezért a befejezett letöltések ezen az oldalon jelennek meg, amíg nyitva van.",
   "Shown on this page only": "Csak ezen az oldalon jelenik meg",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "A böngésző letiltja az értesítéseket ennél a webhelynél, ezért a befejezett letöltések itt jelennek meg, amíg az oldal nyitva van.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Folytatási adatok ellenőrzése",
   "Unknown": "Ismeretlen",
   "Other tracker error": "Egyéb tracker hiba",
-  "Tracker warning": "Tracker figyelmeztetés"
+  "Tracker warning": "Tracker figyelmeztetés",
+  "Get a notification when a torrent finishes, while the app is open.": "Értesítés, ha egy torrent elkészül, amíg az app meg van nyitva.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Az értesítésekhez az appnak a Főképernyőn kell lennie: koppints a Megosztás, majd a Főképernyőre lehetőségre."
 }

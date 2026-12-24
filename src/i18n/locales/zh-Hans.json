@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "跳过隐藏文件（以点开头的名称）",
   "Software": "软件",
   "Speed limits": "速度限制",
-  "Stalled": "等待",
+  "Stalled": "停滞",
   "Start seeding it right away": "立即开始做种",
   "TV shows": "电视节目",
   "Connecting...": "正在连接...",
@@ -228,8 +228,6 @@
   "Magnet links": "磁力链接",
   "Magnet links you click on other websites open here, on the Add page.": "在其他网站上点击的磁力链接会在此处的添加页面中打开。",
   "Open them here": "在此打开",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "种子下载完成时发出通知。在 iPhone 和 iPad 上，仅在应用打开时有效：切换到其他应用后不久，iOS 就会暂停它。",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "在 iPhone 和 iPad 上，通知只在已添加到主屏幕的应用中有效（分享，然后添加到主屏幕，需要 iOS 16.4 或更高版本），且仅在应用打开时有效。在 Safari 中，已完成的下载会显示在此页面上。",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "此浏览器无法显示通知，因此页面打开期间，已完成的下载会显示在此页面上。",
   "Shown on this page only": "仅在此页面显示",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "浏览器已阻止此网站的通知，因此页面打开时，已完成的下载会显示在这里。",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "显示空状态",
   "Running": "正运行",
   "Inactive": "空闲",
-  "Stalled uploading": "上传已暂停",
-  "Stalled downloading": "下载已暂停",
+  "Stalled uploading": "上传停滞",
+  "Stalled downloading": "下载停滞",
   "Tracker error": "Tracker 错误",
   "Column filter (filters on)": "列筛选器（筛选已开启）",
   "Export logs": "导出日志",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "校验恢复数据",
   "Unknown": "未知",
   "Other tracker error": "其他 Tracker 错误",
-  "Tracker warning": "Tracker 警告"
+  "Tracker warning": "Tracker 警告",
+  "Get a notification when a torrent finishes, while the app is open.": "应用打开时，种子完成后会收到通知。",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "通知需要将应用添加到主屏幕：轻点“分享”，然后轻点“添加到主屏幕”。"
 }

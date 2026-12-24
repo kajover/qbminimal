@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "דילוג על קבצים מוסתרים (שמות שמתחילים בנקודה)",
   "Software": "תוכנות",
   "Speed limits": "מגבלות מהירות",
-  "Stalled": "ממתין",
+  "Stalled": "תקוע",
   "Start seeding it right away": "התחלת זריעה מיד",
   "TV shows": "סדרות",
   "Connecting...": "מתחבר...",
@@ -228,8 +228,6 @@
   "Magnet links": "קישורי מגנט",
   "Magnet links you click on other websites open here, on the Add page.": "קישורי מגנט שאתה לוחץ עליהם באתרים אחרים נפתחים כאן, בעמוד ההוספה.",
   "Open them here": "פתיחה כאן",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "קבלת התראה כשהורדת טורנט מסתיימת. ב-iPhone וב-iPad זה עובד רק כשהאפליקציה פתוחה: iOS משהה אותה זמן קצר לאחר המעבר לאפליקציה אחרת.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "ב-iPhone וב-iPad התראות עובדות רק באפליקציה שנוספה למסך הבית (שיתוף, ואז הוספה למסך הבית, iOS 16.4 ואילך), ורק כשהיא פתוחה. ב-Safari הורדות שהסתיימו מוצגות בעמוד זה.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "דפדפן זה אינו יכול להציג התראות, לכן הורדות שהסתיימו מוצגות בעמוד זה כל עוד הוא פתוח.",
   "Shown on this page only": "מוצג בעמוד זה בלבד",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "הדפדפן חוסם התראות עבור אתר זה, לכן הורדות שהסתיימו מוצגות כאן כל עוד העמוד פתוח.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "הצגת מצבים ריקים",
   "Running": "רץ",
   "Inactive": "לא פעיל",
-  "Stalled uploading": "העלאה ממתינה",
-  "Stalled downloading": "הורדה ממתינה",
+  "Stalled uploading": "העלאה תקועה",
+  "Stalled downloading": "הורדה תקועה",
   "Tracker error": "שגיאת עוקבן",
   "Column filter (filters on)": "מסנן עמודה (סינון פעיל)",
   "Export logs": "ייצוא יומנים",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "בודק נתוני המשכה",
   "Unknown": "לא ידוע",
   "Other tracker error": "שגיאת עוקבן אחרת",
-  "Tracker warning": "אזהרת עוקבן"
+  "Tracker warning": "אזהרת עוקבן",
+  "Get a notification when a torrent finishes, while the app is open.": "קבלת התראה כשטורנט מסתיים, כל עוד האפליקציה פתוחה.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "להתראות נדרשת האפליקציה במסך הבית: הקישו על שיתוף, ואז על הוספה למסך הבית."
 }

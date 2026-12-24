@@ -228,8 +228,6 @@
   "Magnet links": "پیوندهای مگنت",
   "Magnet links you click on other websites open here, on the Add page.": "پیوندهای مگنتی که در وب‌سایت‌های دیگر کلیک می‌کنید اینجا، در صفحه افزودن، باز می‌شوند.",
   "Open them here": "باز کردن در اینجا",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "وقتی دانلود یک تورنت تمام شد، اعلان بگیرید. در iPhone و iPad این فقط تا زمانی کار می‌کند که برنامه باز باشد: iOS کمی پس از رفتن به برنامه دیگر آن را متوقف می‌کند.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "در iPhone و iPad، اعلان‌ها فقط در برنامه‌ای کار می‌کنند که به Home Screen افزوده شده باشد (Share، سپس Add to Home Screen، iOS 16.4 یا بالاتر) و فقط تا وقتی که باز است. در Safari، دانلودهای تمام‌شده در همین صفحه نشان داده می‌شوند.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "این مرورگر نمی‌تواند اعلان نشان دهد؛ بنابراین دانلودهای تمام‌شده تا وقتی این صفحه باز است در همین صفحه نشان داده می‌شوند.",
   "Shown on this page only": "فقط در همین صفحه نشان داده می‌شود",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "مرورگر اعلان‌های این سایت را مسدود کرده است؛ بنابراین دانلودهای تمام‌شده تا وقتی صفحه باز است اینجا نشان داده می‌شوند.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "بررسی داده های رزومه",
   "Unknown": "ناشناخته",
   "Other tracker error": "خطای دیگر ردیاب",
-  "Tracker warning": "هشدار ردیاب"
+  "Tracker warning": "هشدار ردیاب",
+  "Get a notification when a torrent finishes, while the app is open.": "وقتی تورنتی تمام شود اعلان بگیرید، تا زمانی که برنامه باز است.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "برای اعلان‌ها، برنامه باید در Home Screen باشد: Share و سپس Add to Home Screen را بزنید."
 }

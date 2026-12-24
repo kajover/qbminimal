@@ -73,10 +73,10 @@ export function BrowserSettings() {
         )}
         <Row setting="notices" icon={<Bell className="size-4" />} title={t('Finished downloads')} description={notificationsSupported()
             ? needsHomeScreen()
-              ? t('Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.')
+              ? t('Get a notification when a torrent finishes, while the app is open.')
               : t('Get a notification when a torrent finishes downloading, as long as this page is open in a tab.')
             : needsHomeScreen()
-              ? t('On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.')
+              ? t('Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.')
               : t('This browser can\'t show notifications, so finished downloads show on this page while it is open.')}>
           <Switch aria-label={t('Finished downloads')} checked={notices} onCheckedChange={() => void toggleNotices()} />
         </Row>

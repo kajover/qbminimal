@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "Pomijaj ukryte pliki (nazwy zaczynające się od kropki)",
   "Software": "Oprogramowanie",
   "Speed limits": "Limity prędkości",
-  "Stalled": "Oczekujący",
+  "Stalled": "Zablokowany",
   "Start seeding it right away": "Od razu zacznij seedować",
   "TV shows": "Seriale TV",
   "Connecting...": "Łączenie...",
@@ -228,8 +228,6 @@
   "Magnet links": "Linki magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Linki magnet klikane na innych stronach otwierają się tutaj, na stronie Dodaj.",
   "Open them here": "Otwieraj tutaj",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Powiadamiaj o ukończeniu pobierania torrenta. Na iPhonie i iPadzie działa to tylko przy otwartej aplikacji: iOS wstrzymuje ją wkrótce po przełączeniu na inną aplikację.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Na iPhonie i iPadzie powiadomienia działają tylko w aplikacji dodanej do ekranu początkowego (Udostępnij, potem Dodaj do ekranu początkowego, iOS 16.4 lub nowszy) i tylko gdy jest otwarta. W Safari ukończone pobierania są widoczne na tej stronie.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Ta przeglądarka nie może wyświetlać powiadomień, więc ukończone pobierania są widoczne na tej stronie, dopóki jest otwarta.",
   "Shown on this page only": "Wyświetlane tylko na tej stronie",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Przeglądarka blokuje powiadomienia z tej witryny, więc ukończone pobierania są widoczne tutaj, dopóki strona jest otwarta.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "Pokaż puste statusy",
   "Running": "Uruchomione",
   "Inactive": "Nieaktywne",
-  "Stalled uploading": "Oczekujące wysyłanie",
-  "Stalled downloading": "Oczekujące pobieranie",
+  "Stalled uploading": "Zablokowane wysyłanie",
+  "Stalled downloading": "Zablokowane pobieranie",
   "Tracker error": "Błąd trackera",
   "Column filter (filters on)": "Filtr kolumny (filtry włączone)",
   "Export logs": "Eksportuj dziennik",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Sprawdzanie danych wznawiania",
   "Unknown": "Nieznany",
   "Other tracker error": "Inny błąd trackera",
-  "Tracker warning": "Ostrzeżenie trackera"
+  "Tracker warning": "Ostrzeżenie trackera",
+  "Get a notification when a torrent finishes, while the app is open.": "Powiadomienie po ukończeniu torrenta, gdy aplikacja jest otwarta.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Powiadomienia wymagają aplikacji na ekranie początkowym: stuknij Udostępnij, potem Dodaj do ekranu początkowego."
 }

@@ -228,8 +228,6 @@
   "Magnet links": "Legături magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Legăturile magnet pe care le apeși pe alte site-uri se deschid aici, în pagina Adaugă.",
   "Open them here": "Deschide-le aici",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Primești o notificare când un torent s-a descărcat. Pe iPhone și iPad funcționează doar cât timp aplicația este deschisă: iOS o suspendă la scurt timp după ce treci la altă aplicație.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Pe iPhone și iPad, notificările funcționează doar în aplicația adăugată pe ecranul principal (Partajare, apoi Adaugă pe ecranul principal, iOS 16.4 sau mai nou) și doar cât timp este deschisă. În Safari, descărcările finalizate apar în această pagină.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Acest browser nu poate afișa notificări, așa că descărcările finalizate apar în această pagină cât timp este deschisă.",
   "Shown on this page only": "Afișat doar în această pagină",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Browserul blochează notificările pentru acest site, așa că descărcările finalizate apar aici cât timp pagina este deschisă.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Se verifică datele de reluare",
   "Unknown": "Necunoscut",
   "Other tracker error": "Altă eroare urmăritor",
-  "Tracker warning": "Avertisment urmăritor"
+  "Tracker warning": "Avertisment urmăritor",
+  "Get a notification when a torrent finishes, while the app is open.": "Primești o notificare când se termină un torrent, cât timp aplicația este deschisă.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Notificările au nevoie de aplicație pe ecranul principal: atinge Partajare, apoi Adaugă pe ecranul principal."
 }

@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "숨김 파일 건너뛰기 (점으로 시작하는 이름)",
   "Software": "소프트웨어",
   "Speed limits": "속도 제한",
-  "Stalled": "중지됨",
+  "Stalled": "멈춤",
   "Start seeding it right away": "바로 시딩 시작",
   "TV shows": "TV 프로그램",
   "Connecting...": "연결 중...",
@@ -228,8 +228,6 @@
   "Magnet links": "마그넷 링크",
   "Magnet links you click on other websites open here, on the Add page.": "다른 웹사이트에서 클릭한 마그넷 링크가 여기의 추가 페이지에서 열립니다.",
   "Open them here": "여기서 열기",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "토렌트 다운로드가 완료되면 알림을 받습니다. iPhone과 iPad에서는 앱이 열려 있는 동안에만 작동합니다. 다른 앱으로 전환하면 곧 iOS가 앱을 일시 중지하기 때문입니다.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "iPhone과 iPad에서는 홈 화면에 추가한 앱에서만 알림이 작동하며(공유, 홈 화면에 추가, iOS 16.4 이상) 앱이 열려 있는 동안에만 받을 수 있습니다. Safari에서는 완료된 다운로드가 이 페이지에 표시됩니다.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "이 브라우저는 알림을 표시할 수 없어, 완료된 다운로드는 페이지가 열려 있는 동안 이 페이지에 표시됩니다.",
   "Shown on this page only": "이 페이지에만 표시됨",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "브라우저가 이 사이트의 알림을 차단하고 있으므로, 완료된 다운로드는 페이지가 열려 있는 동안 여기에 표시됩니다.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "빈 상태 표시",
   "Running": "실행 중",
   "Inactive": "비활성",
-  "Stalled uploading": "중지된 업로드",
-  "Stalled downloading": "중지된 다운로드",
+  "Stalled uploading": "업로드 멈춤",
+  "Stalled downloading": "다운로드 멈춤",
   "Tracker error": "트래커 오류",
   "Column filter (filters on)": "열 필터 (필터 사용 중)",
   "Export logs": "로그 내보내기",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "이어받기 데이터 확인 중",
   "Unknown": "알 수 없음",
   "Other tracker error": "기타 트래커 오류",
-  "Tracker warning": "트래커 경고"
+  "Tracker warning": "트래커 경고",
+  "Get a notification when a torrent finishes, while the app is open.": "앱이 열려 있는 동안 토렌트가 완료되면 알림을 받습니다.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "알림을 받으려면 홈 화면에 앱이 있어야 합니다. 공유, 홈 화면에 추가를 차례로 탭하세요."
 }

@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "Lewati berkas tersembunyi (nama diawali titik)",
   "Software": "Software",
   "Speed limits": "Batas kecepatan",
-  "Stalled": "Terhenti",
+  "Stalled": "Macet",
   "Start seeding it right away": "Langsung mulai seeding",
   "TV shows": "TV show",
   "Connecting...": "Menyambung...",
@@ -228,8 +228,6 @@
   "Magnet links": "Tautan magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Tautan magnet yang Anda klik di situs web lain terbuka di sini, di halaman Tambah.",
   "Open them here": "Buka di sini",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Dapatkan notifikasi saat torrent selesai diunduh. Di iPhone dan iPad, ini hanya berfungsi saat aplikasi terbuka: iOS menjedanya segera setelah Anda beralih ke aplikasi lain.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Di iPhone dan iPad, notifikasi hanya berfungsi di aplikasi yang ditambahkan ke Layar Utama (Bagikan, lalu Tambah ke Layar Utama, iOS 16.4 atau lebih baru), dan hanya saat terbuka. Di Safari, unduhan selesai ditampilkan di halaman ini.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Browser ini tidak dapat menampilkan notifikasi, jadi unduhan selesai ditampilkan di halaman ini selama terbuka.",
   "Shown on this page only": "Hanya ditampilkan di halaman ini",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Browser memblokir notifikasi untuk situs ini, jadi unduhan selesai ditampilkan di sini selama halaman terbuka.",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "Tampilkan status kosong",
   "Running": "Berjalan",
   "Inactive": "Tidak aktif",
-  "Stalled uploading": "Pengunggahan terhenti",
-  "Stalled downloading": "Pengunduhan terhenti",
+  "Stalled uploading": "Unggahan macet",
+  "Stalled downloading": "Unduhan macet",
   "Tracker error": "Pelacak mengalami masalah",
   "Column filter (filters on)": "Filter kolom (filter aktif)",
   "Export logs": "Ekspor log",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Memeriksa data kelanjutan",
   "Unknown": "Tidak diketahui",
   "Other tracker error": "Masalah pelacak lain",
-  "Tracker warning": "Peringatan pelacak"
+  "Tracker warning": "Peringatan pelacak",
+  "Get a notification when a torrent finishes, while the app is open.": "Dapatkan notifikasi saat torrent selesai, selama aplikasi terbuka.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Notifikasi memerlukan aplikasi di Layar Utama: ketuk Bagikan, lalu Tambah ke Layar Utama."
 }

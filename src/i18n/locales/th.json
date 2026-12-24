@@ -33,7 +33,7 @@
   "Skip hidden files (names starting with a dot)": "ข้ามไฟล์ที่ซ่อน (ชื่อที่ขึ้นต้นด้วยจุด)",
   "Software": "ซอฟต์แวร์",
   "Speed limits": "ขีดจำกัดความเร็ว",
-  "Stalled": "ทำให้หยุด",
+  "Stalled": "หยุดชะงัก",
   "Start seeding it right away": "เริ่มซีดทันที",
   "TV shows": "รายการทีวี",
   "Connecting...": "กำลังเชื่อมต่อ...",
@@ -228,8 +228,6 @@
   "Magnet links": "ลิงก์ magnet",
   "Magnet links you click on other websites open here, on the Add page.": "ลิงก์ magnet ที่คุณคลิกในเว็บไซต์อื่นจะเปิดที่นี่ ในหน้าเพิ่ม",
   "Open them here": "เปิดที่นี่",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "รับการแจ้งเตือนเมื่อทอร์เรนต์ดาวน์โหลดเสร็จ บน iPhone และ iPad ใช้ได้เฉพาะขณะที่แอปเปิดอยู่ เพราะ iOS จะหยุดแอปไม่นานหลังจากที่คุณสลับไปแอปอื่น",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "บน iPhone และ iPad การแจ้งเตือนใช้ได้เฉพาะในแอปที่เพิ่มไว้ที่หน้าจอโฮม (แชร์ แล้วเพิ่มลงในหน้าจอโฮม, iOS 16.4 ขึ้นไป) และเฉพาะขณะที่เปิดอยู่ ใน Safari ดาวน์โหลดที่เสร็จแล้วจะแสดงในหน้านี้",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "เบราว์เซอร์นี้แสดงการแจ้งเตือนไม่ได้ ดาวน์โหลดที่เสร็จแล้วจึงแสดงในหน้านี้ขณะที่เปิดอยู่",
   "Shown on this page only": "แสดงในหน้านี้เท่านั้น",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "เบราว์เซอร์บล็อกการแจ้งเตือนของไซต์นี้ ดาวน์โหลดที่เสร็จแล้วจึงแสดงที่นี่ขณะที่หน้าเปิดอยู่",
@@ -1255,8 +1253,8 @@
   "Show empty statuses": "แสดงสถานะที่ว่าง",
   "Running": "กำลังดำเนินการ",
   "Inactive": "ไม่ทำงาน",
-  "Stalled uploading": "ปิดกั้นการอัพโหลด",
-  "Stalled downloading": "ปิดกั้นการดาวน์โหลด",
+  "Stalled uploading": "อัปโหลดหยุดชะงัก",
+  "Stalled downloading": "ดาวน์โหลดหยุดชะงัก",
   "Tracker error": "แทรกเกอร์ผิดพลาด",
   "Column filter (filters on)": "ตัวกรองคอลัมน์ (เปิดตัวกรองอยู่)",
   "Export logs": "ส่งออกบันทึก",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "ตรวจสอบข้อมูลต่อ",
   "Unknown": "ไม่ทราบ",
   "Other tracker error": "ข้อผิดพลาดอื่นของแทรกเกอร์",
-  "Tracker warning": "คำเตือนแทรกเกอร์"
+  "Tracker warning": "คำเตือนแทรกเกอร์",
+  "Get a notification when a torrent finishes, while the app is open.": "รับการแจ้งเตือนเมื่อทอร์เรนต์เสร็จ ขณะที่แอปเปิดอยู่",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "การแจ้งเตือนต้องมีแอปที่หน้าจอโฮม: แตะแชร์ แล้วแตะเพิ่มลงในหน้าจอโฮม"
 }

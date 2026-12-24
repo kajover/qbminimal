@@ -228,8 +228,6 @@
   "Magnet links": "Magnet-Links",
   "Magnet links you click on other websites open here, on the Add page.": "Magnet-Links von anderen Websites werden hier auf der Seite Hinzufügen geöffnet.",
   "Open them here": "Hier öffnen",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Benachrichtigung erhalten, wenn ein Torrent fertig heruntergeladen ist. Auf iPhone und iPad funktioniert das nur, solange die App geöffnet ist: iOS hält sie kurz nach dem Wechsel zu einer anderen App an.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "Auf iPhone und iPad funktionieren Benachrichtigungen nur in der App, die zum Home-Bildschirm hinzugefügt wurde (Teilen, dann Zum Home-Bildschirm, iOS 16.4 oder neuer), und nur solange sie geöffnet ist. In Safari erscheinen fertige Downloads auf dieser Seite.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Dieser Browser kann keine Benachrichtigungen anzeigen. Fertige Downloads erscheinen auf dieser Seite, solange sie offen ist.",
   "Shown on this page only": "Nur auf dieser Seite angezeigt",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Der Browser blockiert Benachrichtigungen für diese Seite, daher erscheinen fertige Downloads hier, solange die Seite offen ist.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Überprüfe Fortsetzungsdaten",
   "Unknown": "Unbekannt",
   "Other tracker error": "Anderer Tracker-Fehler",
-  "Tracker warning": "Tracker-Warnung"
+  "Tracker warning": "Tracker-Warnung",
+  "Get a notification when a torrent finishes, while the app is open.": "Benachrichtigung, wenn ein Torrent fertig ist, solange die App geöffnet ist.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Für Benachrichtigungen muss die App auf dem Home-Bildschirm sein: Teilen, dann Zum Home-Bildschirm."
 }

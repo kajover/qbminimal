@@ -228,8 +228,6 @@
   "Magnet links": "Links magnet",
   "Magnet links you click on other websites open here, on the Add page.": "Os links magnet de outros sites abrem aqui, na página Adicionar.",
   "Open them here": "Abrir aqui",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Receber uma notificação quando um torrent terminar o download. No iPhone e no iPad, só funciona enquanto a app estiver aberta: o iOS pausa-a pouco depois de mudar para outra app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "No iPhone e no iPad, as notificações só funcionam na app adicionada ao Ecrã Principal (Partilhar, depois Adicionar ao Ecrã Principal, iOS 16.4 ou posterior) e só enquanto estiver aberta. No Safari, os downloads concluídos aparecem nesta página.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Este navegador não consegue mostrar notificações, por isso os downloads concluídos aparecem nesta página enquanto estiver aberta.",
   "Shown on this page only": "Mostrado apenas nesta página",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "O navegador bloqueia as notificações deste site, por isso as transferências concluídas aparecem aqui enquanto a página estiver aberta.",
@@ -1552,8 +1550,10 @@
   "(F) Downloading metadata": "(F) A transferir os metadados",
   "(F) Downloading": "(F) A transferir",
   "(F) Seeding": "(F) A seed",
-  "Checking resume data": "A analisar dados",
+  "Checking resume data": "A verificar os dados de retoma",
   "Unknown": "Desconhecido(a)",
   "Other tracker error": "Outro erro do tracker",
-  "Tracker warning": "Aviso do tracker"
+  "Tracker warning": "Aviso do tracker",
+  "Get a notification when a torrent finishes, while the app is open.": "Receba uma notificação quando um torrent terminar, enquanto a app estiver aberta.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "As notificações precisam da app no Ecrã Principal: toque em Partilhar e depois em Adicionar ao Ecrã Principal."
 }

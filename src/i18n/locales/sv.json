@@ -228,8 +228,6 @@
   "Magnet links": "Magnetlänkar",
   "Magnet links you click on other websites open here, on the Add page.": "Magnetlänkar du klickar på andra webbplatser öppnas här, på sidan Lägg till.",
   "Open them here": "Öppna dem här",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "Få en avisering när en torrent har laddats ner. På iPhone och iPad fungerar det bara medan appen är öppen: iOS pausar den strax efter att du byter till en annan app.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "På iPhone och iPad fungerar aviseringar bara i appen som lagts till på hemskärmen (Dela, sedan Lägg till på hemskärmen, iOS 16.4 eller senare), och bara medan den är öppen. I Safari visas slutförda nedladdningar på den här sidan.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "Den här webbläsaren kan inte visa aviseringar, så slutförda nedladdningar visas på den här sidan medan den är öppen.",
   "Shown on this page only": "Visas bara på den här sidan",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "Webbläsaren blockerar aviseringar för den här webbplatsen, så slutförda nedladdningar visas här medan sidan är öppen.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "Kontrollerar återupptagningsdata",
   "Unknown": "Okänd",
   "Other tracker error": "Annat spårarfel",
-  "Tracker warning": "Spårarvarning"
+  "Tracker warning": "Spårarvarning",
+  "Get a notification when a torrent finishes, while the app is open.": "Få en avisering när en torrent är klar, medan appen är öppen.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "Aviseringar kräver appen på hemskärmen: tryck på Dela, sedan Lägg till på hemskärmen."
 }

@@ -228,8 +228,6 @@
   "Magnet links": "الروابط المغناطيسية",
   "Magnet links you click on other websites open here, on the Add page.": "الروابط المغناطيسية التي تنقر عليها في مواقع أخرى تُفتح هنا، في صفحة الإضافة.",
   "Open them here": "فتحها هنا",
-  "Get a notification when a torrent finishes downloading. On iPhone and iPad this only works while the app is open: iOS pauses it soon after you switch to another app.": "تلقّي إشعار عند انتهاء تنزيل تورنت. على iPhone وiPad يعمل هذا فقط أثناء فتح التطبيق: يوقفه iOS بعد وقت قصير من التبديل إلى تطبيق آخر.",
-  "On iPhone and iPad, notifications only work in the app added to the Home Screen (Share, then Add to Home Screen, iOS 16.4 or later), and only while it is open. In Safari, finished downloads show on this page.": "على iPhone وiPad لا تعمل الإشعارات إلا في التطبيق المضاف إلى الشاشة الرئيسية (مشاركة، ثم إضافة إلى الشاشة الرئيسية، مع iOS 16.4 أو أحدث)، ولا تعمل إلا أثناء فتحه. في Safari تظهر التنزيلات المكتملة في هذه الصفحة.",
   "This browser can't show notifications, so finished downloads show on this page while it is open.": "لا يستطيع هذا المتصفح عرض الإشعارات، لذا تظهر التنزيلات المكتملة في هذه الصفحة ما دامت مفتوحة.",
   "Shown on this page only": "يظهر في هذه الصفحة فقط",
   "The browser blocks notifications for this site, so finished downloads show here while the page is open.": "يحظر المتصفح الإشعارات لهذا الموقع، لذا تظهر التنزيلات المكتملة هنا ما دامت الصفحة مفتوحة.",
@@ -1555,5 +1553,7 @@
   "Checking resume data": "يتحقق من بيانات الاستئناف",
   "Unknown": "غير معروف",
   "Other tracker error": "خطأ آخر في المتتبع",
-  "Tracker warning": "تحذير من المتتبع"
+  "Tracker warning": "تحذير من المتتبع",
+  "Get a notification when a torrent finishes, while the app is open.": "احصل على إشعار عند اكتمال تورنت، أثناء فتح التطبيق.",
+  "Notifications need the app on your Home Screen: tap Share, then Add to Home Screen.": "تتطلب الإشعارات إضافة التطبيق إلى الشاشة الرئيسية: اضغط على مشاركة، ثم إضافة إلى الشاشة الرئيسية."
 }
