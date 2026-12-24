@@ -5,17 +5,6 @@ import { createLucideIcon, type IconNode, type LucideIcon } from 'lucide-react'
 
 type Shape = [tag: 'path', attrs: { d: string }][]
 
-const SERVER_FRAME: Shape = [
-  ['path', { d: 'M6 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2' }],
-  ['path', { d: 'M6 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2' }],
-  ['path', { d: 'M6 6h.01' }],
-  ['path', { d: 'M6 18h.01' }],
-]
-
-// Like Lucide's crashed server, with an exclamation mark where the lightning bolt is: a tracker
-// that answered with a warning.
-const SERVER_ALERT: Shape = [...SERVER_FRAME, ['path', { d: 'M12 5v8' }], ['path', { d: 'M12 18h.01' }]]
-
 const SHAPES = {
   hourglass: [
     ['path', { d: 'M5 22h14' }], ['path', { d: 'M5 2h14' }],
@@ -26,13 +15,7 @@ const SHAPES = {
   // The same line as the pulse, flat: inactive.
   flat: [['path', { d: 'M22 12H2' }]],
   rotate: [['path', { d: 'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8' }], ['path', { d: 'M21 3v5h-5' }]],
-  serverCrash: [...SERVER_FRAME, ['path', { d: 'm13 6-4 6h6l-4 6' }]],
-  serverAlert: SERVER_ALERT,
-  serverOff: [
-    ['path', { d: 'M7 2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5' }], ['path', { d: 'M10 10 2.5 2.5C2 2 2 2.5 2 5v3a2 2 0 0 0 2 2h6z' }],
-    ['path', { d: 'M22 17v-1a2 2 0 0 0-2-2h-1' }], ['path', { d: 'M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16.5l1-.5.5.5-8-8H4z' }],
-    ['path', { d: 'M6 18h.01' }], ['path', { d: 'm2 2 20 20' }],
-  ],
+  triangle: [['path', { d: 'M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z' }]],
   hardDrive: [
     ['path', { d: 'M10 16h.01' }], ['path', { d: 'M6 16h.01' }], ['path', { d: 'M21.946 12.013H2.054' }],
     ['path', { d: 'M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z' }],
@@ -49,7 +32,5 @@ export const CircleHourglass = circled('hourglass')
 export const CircleActivity = circled('activity')
 export const CircleFlat = circled('flat')
 export const CircleRotate = circled('rotate')
-export const CircleServerCrash = circled('serverCrash')
-export const CircleServerAlert = circled('serverAlert')
-export const CircleServerOff = circled('serverOff')
 export const CircleHardDrive = circled('hardDrive')
+export const CircleTriangle = circled('triangle')

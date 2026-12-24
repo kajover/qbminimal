@@ -48,7 +48,7 @@ async function openSidebar() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(<QueryClientProvider client={client}><TorrentsView /></QueryClientProvider>)
   await screen.findByText('alpha')
-  await userEvent.click(screen.getByRole('button', { name: /^Search and filter/ }))
+  await userEvent.click(screen.getByRole('button', { name: /^Filters/ }))
   const sidebar = screen.getByRole('complementary', { name: 'Filters' })
   await within(sidebar).findByRole('checkbox', { name: /Video/ })
   return sidebar
@@ -371,7 +371,7 @@ describe('the filter sidebar', () => {
     await userEvent.keyboard('{Escape}')
 
     // The same choice is ticked in the sidebar, and there's no column filter for it.
-    await userEvent.click(screen.getByRole('button', { name: /^Search and filter/ }))
+    await userEvent.click(screen.getByRole('button', { name: /^Filters/ }))
     const sidebar = screen.getByRole('complementary', { name: 'Filters' })
     expect(within(sidebar).getByRole('checkbox', { name: /Errored/ })).toHaveAttribute('aria-checked', 'true')
     expect(within(sidebar).queryByRole('group', { name: 'Column filters' })).toBeNull()

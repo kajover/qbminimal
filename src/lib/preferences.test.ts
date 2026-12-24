@@ -157,3 +157,17 @@ it('shows a password qBittorrent takes but no longer tells, and leaves it when i
   expect(getChangedPreferences({ ...reported, proxy_password: 'x' }, { proxy_password: '' }).changes).toHaveProperty('proxy_password', '')
   expect(getChangedPreferences({}, { web_ui_password: '' }).edited).toEqual([])
 })
+
+describe('a time of day', () => {
+  const stored = { schedule_from_hour: 8, schedule_from_min: 30 }
+
+  it('counts as one change and sends both parts', () => {
+    const { changes, edited } = getChangedPreferences(stored, { schedule_from_hour: '09', schedule_from_min: '05' })
+    expect(changes).toEqual({ schedule_from_hour: 9, schedule_from_min: 5 })
+    expect(edited).toEqual(['schedule_from_hour'])
+  })
+
+  it('names an empty one once, without the numbers of its parts', () => {
+    expect(getChangedPreferences(stored, { schedule_from_hour: '', schedule_from_min: '' }).invalid).toEqual(['Start time'])
+  })
+})

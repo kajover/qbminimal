@@ -1,4 +1,4 @@
-import { Activity, Download, FileText, Plus, Rss, Search, Settings, type LucideIcon } from 'lucide-react'
+import { ChartNoAxesColumn, Download, FileText, Plus, Rss, Search, Settings, type LucideIcon } from 'lucide-react'
 import { t } from '@/i18n'
 
 export type PageId = 'torrents' | 'add' | 'rss' | 'search' | 'logs' | 'statistics' | 'settings'
@@ -9,7 +9,7 @@ const PAGES: { id: PageId; label: string; icon: LucideIcon }[] = [
   { id: 'rss', label: 'RSS', icon: Rss },
   { id: 'search', get label() { return t('Search') }, icon: Search },
   { id: 'logs', get label() { return t('Logs') }, icon: FileText },
-  { id: 'statistics', get label() { return t('Statistics') }, icon: Activity },
+  { id: 'statistics', get label() { return t('Statistics') }, icon: ChartNoAxesColumn },
   { id: 'settings', get label() { return t('Settings') }, icon: Settings },
 ]
 

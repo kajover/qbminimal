@@ -22,7 +22,8 @@ interface PreferenceFieldProps {
   value: unknown
   // The current value of any other preference, edited or not.
   getValue: (key: string) => unknown
-  onChange: (value: unknown) => void
+  // A time of day sends its minutes along.
+  onChange: (value: unknown, minutes?: unknown) => void
   disabled: boolean
   hasUnsavedChanges: boolean
 }
@@ -42,7 +43,7 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
           <Label htmlFor={id} className="text-sm font-normal">{def.label}</Label>
           {help}
         </div>
-        <Switch id={id} checked={!!value} disabled={disabled} onCheckedChange={onChange} />
+        <Switch id={id} checked={!!value} disabled={disabled} onCheckedChange={(checked) => onChange(checked)} />
       </div>
     )
   }
@@ -56,7 +57,22 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
   let control
   // In the same row as the label, or below it across the card for paths, texts and lists.
   let beside = def.type === 'select' || def.type === 'int' || def.type === 'number'
-  switch (def.type) {
+  if (def.minutes) {
+    const parts = [value, getValue(def.minutes)].map(part => String(part ?? ''))
+    control = (
+      <Input
+        id={id}
+        type="time"
+        // Empty while a part of it is missing.
+        value={parts.includes('') ? '' : parts.map(part => part.padStart(2, '0')).join(':')}
+        disabled={disabled}
+        onChange={(e) => { const [hour = '', minute = ''] = e.target.value.split(':'); onChange(hour, minute) }}
+        // iPhone Safari's own is taller, narrower and centered.
+        className="h-9 w-28 appearance-none [&::-webkit-date-and-time-value]:text-start"
+        wrapperClassName="w-auto"
+      />
+    )
+  } else switch (def.type) {
     case 'select':
       control = (
         <select id={id} value={value === undefined || value === null ? '' : String(value)} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={selectClass}>

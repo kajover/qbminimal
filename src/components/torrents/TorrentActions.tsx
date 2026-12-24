@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { SwitchMark } from '@/components/ui/switch'
 import { getStateLabel, isReannounceable, isStartable, isStoppedState } from '@/lib/torrentState'
 import { useApiFeature, useCategories, useSessionPausedWarning, useTorrentAction, useTorrents } from '@/hooks/useApi'
 import { moveToQueuePosition, planQueueMoves, queueLength } from '@/lib/queuePosition'
@@ -45,7 +46,7 @@ function OptionButton({ label, icon: Icon, on, hint, disabled, onFlip }: { label
     <Button type="button" size="sm" variant="outline" className={SMALL} aria-pressed={on} title={disabled ? undefined : hint} disabled={disabled} onClick={onFlip}>
       <Icon />
       {label}
-      <Check className={cn('text-foreground', !on && 'invisible')} />
+      <SwitchMark on={on} className="ms-0.5 text-base" />
     </Button>
   )
   // A disabled button shows no tooltip, so a wrapper carries it.

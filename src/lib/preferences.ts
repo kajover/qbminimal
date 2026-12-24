@@ -33,6 +33,9 @@ export interface PrefDef {
   // Whether qBittorrent takes the text.
   accepts?: (value: unknown) => boolean
   help?: string
+  // An hour with its minute in another preference: shown as one time of day.
+  minutes?: string
+  minutesOf?: string
   // Greyed out unless this boolean preference is on.
   dependsOn?: string
   custom?: CustomPref
@@ -116,7 +119,7 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
     const noFolder = def.custom === 'scanDirs' && Object.values(value ?? {}).some(target => typeof target === 'string' && !target.trim())
     if (stored === undefined || noFolder || outside || (!kept && def.accepts?.(value) === false)) {
       // With both ends of the range, it says which numbers it can be.
-      invalid.push(def.min !== undefined && def.max !== undefined ? `${def.label} (${def.min}\u2013${def.max})` : def.label)
+      invalid.push(def.min !== undefined && def.max !== undefined && !def.minutes && !def.minutesOf ? `${def.label} (${def.min}\u2013${def.max})` : def.label)
       edited.push(key)
       continue
     }
@@ -152,7 +155,9 @@ export function getChangedPreferences(original: Record<string, unknown>, edits: 
       if (!String(changes[key] ?? original[key] ?? '').trim()) invalid.push(ALL_PREFS.find(p => p.key === key)!.label)
     }
   }
-  return { changes, invalid: [...new Set(invalid)], edited }
+  // A time of day is one setting, whichever part of it changed.
+  const settings = edited.map(key => ALL_PREFS.find(p => p.key === key)?.minutesOf ?? key)
+  return { changes, invalid: [...new Set(invalid)], edited: [...new Set(settings)] }
 }
 
 const SENT_TOGETHER: string[][] = [

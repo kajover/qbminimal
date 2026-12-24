@@ -127,7 +127,7 @@ export function TorrentToolbar({ list, filtersOpen, onToggleFilters, searchOpen,
 
       <ViewSwitch shown={list.shown} onNext={list.switchView} />
       {/* Last, at the edge where the filter sidebar opens. */}
-      <Button variant={filtersOpen ? 'secondary' : 'outline'} size="icon" className="relative size-8" aria-label={list.narrowed ? t('Search and filter (filters on)') : t('Search and filter')} title={withKeys(list.narrowed ? t('Search and filter (filters on)') : t('Search and filter'), 'F')} aria-expanded={filtersOpen} aria-controls="torrent-filters" onClick={onToggleFilters}>
+      <Button variant={filtersOpen ? 'secondary' : 'outline'} size="icon" className="relative size-8" aria-label={list.narrowed ? t('Filters (on)') : t('Filters')} title={withKeys(list.narrowed ? t('Filters (on)') : t('Filters'), 'F')} aria-expanded={filtersOpen} aria-controls="torrent-filters" onClick={onToggleFilters}>
         {/* Opens the filter sidebar. */}
         <PanelRight className="size-4" />
         {/* A dot while any filter hides torrents, as the chips above the list may be out of view. */}

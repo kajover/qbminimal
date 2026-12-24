@@ -4,6 +4,7 @@ import { Check, CheckCheck, ChevronDown, ChevronRight, Clock, Copy, Eye, ListOrd
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { SwitchMark } from '@/components/ui/switch'
 import { isStartable, isStoppedState } from '@/lib/torrentState'
 import type { Torrent } from '@/types'
 import type { MenuEntry, MenuGroup } from './bulkActions'
@@ -38,8 +39,8 @@ const CONTEXT: MenuKit = { Item: ContextMenuItem as Item, Separator: ContextMenu
 // A menu item's shortcut shows only on hover, so the menu stays as short as its names.
 const keyTitle = (label: string, keys?: string) => (keys ? withKeys(label, keys) : undefined)
 
-// Every entry starts with its icon. On/off options end with a check mark while they're on, like
-// the option buttons in a torrent's details.
+// Every entry starts with its icon. On/off options end with a switch, like the
+// option buttons in a torrent's details.
 const EntryItems = ({ entries, kit, className }: { entries: MenuEntry[]; kit: MenuKit; className?: string }) => entries.map(entry => {
   const { Item } = kit
   const Icon = entry.icon
@@ -48,7 +49,7 @@ const EntryItems = ({ entries, kit, className }: { entries: MenuEntry[]; kit: Me
     <Item key={entry.id} className={className} title={keyTitle(entry.label, entry.keys)} disabled={entry.disabled} tone={entry.tone} onSelect={entry.onSelect} {...(toggle ? { role: 'menuitemcheckbox', 'aria-checked': entry.checked } : {})}>
       {Icon && <Icon />}
       {entry.label}
-      {entry.checked && <Check className="ms-auto !text-foreground" />}
+      {entry.checked !== undefined && <SwitchMark on={entry.checked} className="ms-auto text-base" />}
     </Item>
   )
 })
@@ -126,7 +127,7 @@ function MenuBody({ kit, torrents, groups, onDetails, detailsHash, onStart, onSt
           menu is as wide on phones and desktop, and opening a group never widens it. */}
       <div aria-hidden className="invisible h-0 overflow-hidden">
         {SUBMENUS.flatMap(([name]) => groups.find(group => group.name === name)?.entries ?? []).map(entry => (
-          <div key={entry.id} className="flex items-center gap-2 px-2 ps-8 text-sm">{entry.icon && <entry.icon className="size-4" />}{entry.label}{entry.checked !== undefined && <Check className="size-4" />}</div>
+          <div key={entry.id} className="flex items-center gap-2 px-2 ps-8 text-sm">{entry.icon && <entry.icon className="size-4" />}{entry.label}{entry.checked !== undefined && <SwitchMark on={false} className="text-base" />}</div>
         ))}
       </div>
       <Separator />

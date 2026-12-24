@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/PageHeader'
 import { Card, CardContent } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { SwitchMark } from '@/components/ui/switch'
 import { usePreferences, useTorrents, useTrackerMap, useTransferInfo } from '@/hooks/useApi'
 import { toast, reportFailure } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
@@ -66,7 +67,7 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
       title={rates ? `${label}: ${rates}` : label}
       // Not greyed out while it's sent: the keyboard would lose its place.
       onClick={() => { if (!pending) void toggle() }}
-      className={cn('h-auto min-h-11 max-w-full grow justify-start gap-3 rounded-md px-3 has-[>svg]:px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
+      className={cn('h-auto min-h-11 max-w-full grow justify-start gap-3 rounded-md px-3 has-[>svg]:px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:border-amber-500/40 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-400')}
     >
       {/* A rabbit at full speed, a turtle while the slower limits apply. */}
       {on ? <Turtle className="size-5" /> : <Rabbit className="size-5" />}
@@ -74,6 +75,7 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
         <span className={cn('block text-xs wrap-anywhere', !on && 'text-muted-foreground')}>{t('Alternative speed limits')}</span>
         <span className="block">{on ? t('On') : t('Off')}</span>
       </span>
+      <SwitchMark on={on} className="ms-auto text-[1.625rem]" />
     </Button>
   )
 }

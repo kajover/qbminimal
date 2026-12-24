@@ -408,7 +408,17 @@
 
 /* On/off switches. Safari 17.4 and newer draw their own iOS switch in the system's color; main.tsx
    marks the page .native-switch there. Other browsers get the same shape from these rules, filled
-   with the system's accent color. */
+   with the system's accent color, or the app's main one where the browser doesn't know that (Chrome). */
+:root {
+  --switch-on: var(--primary);
+  --switch-knob-on: var(--primary-foreground);
+}
+@supports (color: AccentColor) {
+  :root {
+    --switch-on: AccentColor;
+    --switch-knob-on: white;
+  }
+}
 .switch {
   flex-shrink: 0;
   cursor: pointer;
@@ -448,14 +458,51 @@
   transition: translate 0.2s;
 }
 :root:not(.native-switch) .switch:checked {
-  background: AccentColor;
+  background: var(--switch-on);
 }
 :root:not(.native-switch) .switch:checked::before {
+  background: var(--switch-knob-on);
   translate: 1.125rem 0;
 }
 :root:not(.native-switch) [dir='rtl'] .switch:checked::before,
 :root:not(.native-switch)[dir='rtl'] .switch:checked::before {
   translate: -1.125rem 0;
+}
+/* The same switch as a picture (SwitchMark), sized by its font: 1em high. Safari can't show its own
+   there, so on iPhone it takes that one's green. */
+.switch-mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.7em;
+  height: 1em;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  transition: background-color 0.2s;
+}
+@supports (-webkit-touch-callout: none) {
+  .switch-mark {
+    --switch-on: -apple-system-green;
+  }
+}
+.switch-mark::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.09em;
+  inset-inline-start: 0.09em;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: white;
+  transition: translate 0.2s;
+}
+.switch-mark[data-on] {
+  background: var(--switch-on);
+}
+.switch-mark[data-on]::before {
+  background: var(--switch-knob-on);
+  translate: 0.7em 0;
+}
+[dir='rtl'] .switch-mark[data-on]::before {
+  translate: -0.7em 0;
 }
 :root:not([data-pointer]) .switch:focus-visible {
   outline: 2px solid var(--ring);
@@ -585,6 +632,12 @@
 .tone-red[role^='menuitem'] svg,
 :root:not([data-colors='off']) .tone[role^='menuitem']:focus svg {
   color: inherit;
+}
+
+/* A button or menu row darkens a little while it's pressed, or lightens where it's dark: a veil of its
+   text's color over whatever background it has. On a phone it's the only sign a tap was noticed. */
+:is([data-slot='button']:not([data-variant='link']), [role^='menuitem']):active:not(:disabled, [aria-disabled='true']) {
+  background-image: linear-gradient(0deg, color-mix(in oklab, currentColor 14%, transparent), color-mix(in oklab, currentColor 14%, transparent));
 }
 
 /* A name that may be in another direction than the page (dir="auto" beside it): cut at its own end,

@@ -181,7 +181,7 @@ describe('the torrent list', () => {
     expect(row('bravo')).toBeTruthy()
     expect(screen.queryByRole('complementary', { name: 'Filters' })).toBeNull()
     // A search isn't a filter, so the filter button shows none.
-    expect(screen.getByRole('button', { name: 'Search and filter' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Filters' })).toBeInTheDocument()
     await user.keyboard('{Escape}')
     expect(search).toHaveValue('')
     expect(row('alpha')).toBeTruthy()
@@ -307,7 +307,7 @@ describe('the torrent list', () => {
       // The button in the header and the one under the text.
       expect(screen.getAllByRole('button', { name: 'Add torrents' })).toHaveLength(2)
       // There's nothing to filter, so no sidebar.
-      expect(screen.queryByRole('button', { name: /^Search and filter/ })).toBeNull()
+      expect(screen.queryByRole('button', { name: /^Filters/ })).toBeNull()
       fireEvent.keyDown(document.body, { key: '?' })
       expect(await screen.findByRole('dialog')).toBeInTheDocument()
     } finally {
