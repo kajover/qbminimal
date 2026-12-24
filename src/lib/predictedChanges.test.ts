@@ -111,6 +111,22 @@ describe('predicted changes', () => {
     expect(list().a.state).toBe('error')
   })
 
+  it('takes the F away when force start is turned off', async () => {
+    const { list } = setup()
+    const client = withPredictions({ setForceStart: vi.fn(async () => undefined) } as unknown as ApiClient)
+    // On and off before qBittorrent reported it: it sends no state, as none changed.
+    await client.setForceStart(['a', 'b'], true)
+    expect([list().a.state, list().b.state]).toEqual(['forcedUP', 'forcedDL'])
+    await client.setForceStart(['a', 'b'], false)
+    expect(list().a).toMatchObject({ state: 'uploading', force_start: false })
+    expect(list().b.state).toBe('downloading')
+    // Reported long ago: by its speed until qBittorrent says more.
+    forgetPredictions()
+    Object.assign(list(), { c: torrent('c', { state: 'forcedUP', upspeed: 0 }), d: torrent('d', { state: 'forcedMetaDL', progress: 0 }), e: torrent('e', { state: 'error' }) })
+    await client.setForceStart(['c', 'd', 'e'], false)
+    expect([list().c.state, list().d.state, list().e.state]).toEqual(['stalledUP', 'metaDL', 'error'])
+  })
+
   it('predicts nothing when the tags don\'t change', () => {
     const { client, list } = setup()
     list().a = torrent('a', { tags: 'z, b' })

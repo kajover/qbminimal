@@ -15,10 +15,7 @@
   "Checking": "Memeriksa",
   "Diffie-Hellman parameters": "Parameter Diffie-Hellman",
   "Error": "Galat",
-  "Forced DL": "DL paksa",
-  "Forced UP": "UP paksa",
   "Games": "Games",
-  "Meta DL": "Meta DL",
   "Missing Files": "Berkas Hilang",
   "Move files": "Pindahkan berkas",
   "Movies": "Movie",
@@ -1550,6 +1547,13 @@
   "To address": "Alamat penerima",
   "Start time": "Waktu mulai",
   "End time": "Waktu selesai",
-  "Other error": "Masalah lain",
-  "Trackerless": "Tanpa pelacak"
+  "Trackerless": "Tanpa pelacak",
+  "Downloading metadata": "Mengunduh metadata",
+  "(F) Downloading metadata": "(F) Mengunduh metadata",
+  "(F) Downloading": "(F) Mengunduh",
+  "(F) Seeding": "(F) Pembibitan",
+  "Checking resume data": "Memeriksa data kelanjutan",
+  "Unknown": "Tidak diketahui",
+  "Other tracker error": "Masalah pelacak lain",
+  "Tracker warning": "Peringatan pelacak"
 }

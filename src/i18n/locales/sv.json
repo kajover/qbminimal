@@ -15,10 +15,7 @@
   "Checking": "Kontrollerar",
   "Diffie-Hellman parameters": "Diffie-Hellman-parametrar",
   "Error": "Fel",
-  "Forced DL": "Tvingad nedladdning",
-  "Forced UP": "Tvingad uppladdning",
   "Games": "Spel",
-  "Meta DL": "Metadatanedladdning",
   "Missing Files": "Filer saknas",
   "Move files": "Flytta filer",
   "Movies": "Filmer",
@@ -1550,6 +1547,13 @@
   "To address": "Mottagaradress",
   "Start time": "Starttid",
   "End time": "Sluttid",
-  "Other error": "Annat fel",
-  "Trackerless": "Utan spårare"
+  "Trackerless": "Utan spårare",
+  "Downloading metadata": "Hämtar metadata",
+  "(F) Downloading metadata": "(F) Hämtar metadata",
+  "(F) Downloading": "(F) Hämtar",
+  "(F) Seeding": "(F) Distribuerar",
+  "Checking resume data": "Kontrollerar återupptagningsdata",
+  "Unknown": "Okänd",
+  "Other tracker error": "Annat spårarfel",
+  "Tracker warning": "Spårarvarning"
 }

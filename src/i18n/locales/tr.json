@@ -15,10 +15,7 @@
   "Checking": "Denetleniyor",
   "Diffie-Hellman parameters": "Diffie-Hellman parametreleri",
   "Error": "Hata",
-  "Forced DL": "Zorla İnd.",
-  "Forced UP": "Zorla Gön.",
   "Games": "Oyunlar",
-  "Meta DL": "Meta İnd.",
   "Missing Files": "Eksik Dosyalar",
   "Move files": "Dosyaları taşı",
   "Movies": "Filmler",
@@ -1550,6 +1547,13 @@
   "To address": "Alıcı adresi",
   "Start time": "Başlangıç saati",
   "End time": "Bitiş saati",
-  "Other error": "Diğer hata",
-  "Trackerless": "İzleyicisiz"
+  "Trackerless": "İzleyicisiz",
+  "Downloading metadata": "Üstveri indiriliyor",
+  "(F) Downloading metadata": "(F) Üstveri indiriliyor",
+  "(F) Downloading": "(F) İndiriliyor",
+  "(F) Seeding": "(F) Gönderiliyor",
+  "Checking resume data": "Devam etme verisi denetleniyor",
+  "Unknown": "Bilinmiyor",
+  "Other tracker error": "Diğer izleyici hatası",
+  "Tracker warning": "İzleyici uyarısı"
 }

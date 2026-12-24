@@ -15,10 +15,7 @@
   "Checking": "Đang kiểm tra",
   "Diffie-Hellman parameters": "Tham số Diffie-Hellman",
   "Error": "Lỗi",
-  "Forced DL": "Buộc tải xuống",
-  "Forced UP": "Buộc tải lên",
   "Games": "Trò chơi",
-  "Meta DL": "Tải siêu dữ liệu",
   "Missing Files": "Thiếu tệp",
   "Move files": "Di chuyển tệp",
   "Movies": "Phim",
@@ -1550,6 +1547,13 @@
   "To address": "Địa chỉ người nhận",
   "Start time": "Giờ bắt đầu",
   "End time": "Giờ kết thúc",
-  "Other error": "Lỗi khác",
-  "Trackerless": "Không có máy theo dõi"
+  "Trackerless": "Không có máy theo dõi",
+  "Downloading metadata": "Đang tải xuống siêu dữ liệu",
+  "(F) Downloading metadata": "(F) Đang tải xuống siêu dữ liệu",
+  "(F) Downloading": "(F) Đang tải xuống",
+  "(F) Seeding": "(F) Đang chia sẻ",
+  "Checking resume data": "Đang kiểm tra dữ liệu tiếp tục",
+  "Unknown": "Không rõ",
+  "Other tracker error": "Lỗi máy theo dõi khác",
+  "Tracker warning": "Cảnh báo máy theo dõi"
 }

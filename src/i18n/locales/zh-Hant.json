@@ -15,10 +15,7 @@
   "Checking": "正在檢查",
   "Diffie-Hellman parameters": "Diffie-Hellman 參數",
   "Error": "錯誤",
-  "Forced DL": "強制下載",
-  "Forced UP": "強制上傳",
   "Games": "遊戲",
-  "Meta DL": "下載中繼資料",
   "Missing Files": "遺失的檔案",
   "Move files": "移動檔案",
   "Movies": "電影",
@@ -1550,6 +1547,13 @@
   "To address": "收件者地址",
   "Start time": "開始時間",
   "End time": "結束時間",
-  "Other error": "其他錯誤",
-  "Trackerless": "沒有 Tracker"
+  "Trackerless": "沒有 Tracker",
+  "Downloading metadata": "正在下載詮釋資料",
+  "(F) Downloading metadata": "(F) 正在下載詮釋資料",
+  "(F) Downloading": "(F) 下載中",
+  "(F) Seeding": "(F) 正在做種",
+  "Checking resume data": "正在檢查復原資料",
+  "Unknown": "未知",
+  "Other tracker error": "其他 Tracker 錯誤",
+  "Tracker warning": "Tracker 警告"
 }

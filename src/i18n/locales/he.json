@@ -15,10 +15,7 @@
   "Checking": "בודק",
   "Diffie-Hellman parameters": "פרמטרים של Diffie-Hellman",
   "Error": "שגיאה",
-  "Forced DL": "הורדה מאולצת",
-  "Forced UP": "העלאה מאולצת",
   "Games": "משחקים",
-  "Meta DL": "הורדת מטא-נתונים",
   "Missing Files": "קבצים חסרים",
   "Move files": "העברת קבצים",
   "Movies": "סרטים",
@@ -1550,6 +1547,13 @@
   "To address": "כתובת הנמען",
   "Start time": "שעת התחלה",
   "End time": "שעת סיום",
-  "Other error": "שגיאה אחרת",
-  "Trackerless": "ללא עוקבנים"
+  "Trackerless": "ללא עוקבנים",
+  "Downloading metadata": "מוריד מטא־נתונים",
+  "(F) Downloading metadata": "(א) מוריד מטא־נתונים",
+  "(F) Downloading": "(א) מוריד",
+  "(F) Seeding": "(א) זורע",
+  "Checking resume data": "בודק נתוני המשכה",
+  "Unknown": "לא ידוע",
+  "Other tracker error": "שגיאת עוקבן אחרת",
+  "Tracker warning": "אזהרת עוקבן"
 }

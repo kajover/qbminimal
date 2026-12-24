@@ -15,10 +15,7 @@
   "Checking": "Kontroluji",
   "Diffie-Hellman parameters": "Parametry Diffie-Hellman",
   "Error": "Chyba",
-  "Forced DL": "Vynucené stahování",
-  "Forced UP": "Vynucené odesílání",
   "Games": "Hry",
-  "Meta DL": "Stahování metadat",
   "Missing Files": "Chybějící soubory",
   "Move files": "Přesunout soubory",
   "Movies": "Filmy",
@@ -1550,6 +1547,13 @@
   "To address": "Adresa příjemce",
   "Start time": "Čas začátku",
   "End time": "Čas konce",
-  "Other error": "Jiná chyba",
-  "Trackerless": "Bez trackeru"
+  "Trackerless": "Bez trackeru",
+  "Downloading metadata": "Stahuji metadata",
+  "(F) Downloading metadata": "(F) Stahuji metadata",
+  "(F) Downloading": "(F) Stahuji",
+  "(F) Seeding": "(F) Sdílím",
+  "Checking resume data": "Kontrola dat pro obnovení",
+  "Unknown": "Neznámý",
+  "Other tracker error": "Jiná chyba trackeru",
+  "Tracker warning": "Varování trackeru"
 }

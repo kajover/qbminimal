@@ -15,10 +15,7 @@
   "Checking": "校验",
   "Diffie-Hellman parameters": "Diffie-Hellman 参数",
   "Error": "错误",
-  "Forced DL": "强制下载",
-  "Forced UP": "强制上传",
   "Games": "游戏",
-  "Meta DL": "下载元数据",
   "Missing Files": "丢失文件",
   "Move files": "移动文件",
   "Movies": "电影",
@@ -1550,6 +1547,13 @@
   "To address": "收件人地址",
   "Start time": "开始时间",
   "End time": "结束时间",
-  "Other error": "其他错误",
-  "Trackerless": "没有 Tracker"
+  "Trackerless": "没有 Tracker",
+  "Downloading metadata": "下载元数据",
+  "(F) Downloading metadata": "(F) 下载元数据",
+  "(F) Downloading": "(F) 下载",
+  "(F) Seeding": "(F) 做种",
+  "Checking resume data": "校验恢复数据",
+  "Unknown": "未知",
+  "Other tracker error": "其他 Tracker 错误",
+  "Tracker warning": "Tracker 警告"
 }

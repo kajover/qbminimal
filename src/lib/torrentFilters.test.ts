@@ -63,6 +63,17 @@ describe('excluded choices', () => {
     expect(names(problems, { statuses: ['otherError'] })).toEqual(['Down'])
     expect(names(problems, { statuses: ['trackerWarning'] })).toEqual(['Slow'])
   })
+  it("matches each state to the statuses qBittorrent's filters do", () => {
+    const statuses = (state: string) => (['downloading', 'seeding', 'completed', 'running', 'stopped', 'stalled', 'checking', 'errored'] as const)
+      .filter(status => names([torrent({ name: 'x', state: state as Torrent['state'] })], { statuses: [status] }).length)
+    expect(statuses('stoppedDL')).toEqual(['downloading', 'stopped'])
+    expect(statuses('checkingDL')).toEqual(['downloading', 'running', 'checking'])
+    expect(statuses('stoppedUP')).toEqual(['completed', 'stopped'])
+    expect(statuses('checkingUP')).toEqual(['seeding', 'completed', 'running', 'checking'])
+    expect(statuses('stalledUP')).toEqual(['seeding', 'completed', 'running', 'stalled'])
+    expect(statuses('missingFiles')).toEqual(['running', 'errored'])
+    expect(statuses('unknown')).toEqual(['running', 'errored'])
+  })
   it('cycles a click between picked and neither, and a held click to excluded', () => {
     let filters = cycleChoice(NO_FILTERS, 'tags', 'iso')
     expect(choiceState(filters, 'tags', 'iso')).toBe('in')
@@ -109,7 +120,7 @@ describe('countFilterOptions', () => {
   it('counts each status, category, tag, and tracker on its own', () => {
     const list = [
       { hash: 'a', name: 'a', state: 'uploading', progress: 1, dlspeed: 0, upspeed: 5, category: 'Linux', tags: 'iso, stable' },
-      { hash: 'b', name: 'b', state: 'stoppedDL', progress: 0.5, dlspeed: 0, upspeed: 0, category: '', tags: 'iso' },
+      { hash: 'b', name: 'b', state: 'stoppedDL', progress: 0.5, dlspeed: 0, upspeed: 0, category: '', tags: 'iso', has_tracker_error: true },
     ] as Torrent[]
     const counts = countFilterOptions(list, new Map([['tracker.example', new Set(['a'])]]))
     expect(counts.all).toBe(2)
@@ -119,6 +130,7 @@ describe('countFilterOptions', () => {
     expect(counts.tag).toEqual({ iso: 2, stable: 1 })
     expect(counts.tracker).toEqual({ 'tracker.example': 1 })
     expect(counts.trackerless).toBe(1)
+    expect(counts.status.trackerError).toBe(1)
   })
 })
 

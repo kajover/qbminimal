@@ -15,10 +15,7 @@
   "Checking": "확인 중",
   "Diffie-Hellman parameters": "Diffie-Hellman 매개변수",
   "Error": "오류",
-  "Forced DL": "강제 DL",
-  "Forced UP": "강제 UP",
   "Games": "게임",
-  "Meta DL": "메타 DL",
   "Missing Files": "파일 누락",
   "Move files": "파일 이동",
   "Movies": "영화",
@@ -1550,6 +1547,13 @@
   "To address": "수신 주소",
   "Start time": "시작 시간",
   "End time": "종료 시간",
-  "Other error": "기타 오류",
-  "Trackerless": "트래커 없음"
+  "Trackerless": "트래커 없음",
+  "Downloading metadata": "메타데이터 다운로드 중",
+  "(F) Downloading metadata": "(F) 메타데이터 다운로드 중",
+  "(F) Downloading": "(F) 다운로드 중",
+  "(F) Seeding": "(F) 시드 중",
+  "Checking resume data": "이어받기 데이터 확인 중",
+  "Unknown": "알 수 없음",
+  "Other tracker error": "기타 트래커 오류",
+  "Tracker warning": "트래커 경고"
 }

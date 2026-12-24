@@ -1,13 +1,14 @@
 import { foldCase } from '@/lib/collate'
 import type { Torrent } from '@/types'
 import type { ColumnFilters } from './columnFilters'
+import { isStoppedComplete } from './torrentState'
 import { t } from '@/i18n'
 
 export type StatusFilter = 'downloading' | 'seeding' | 'completed' | 'running' | 'stopped' | 'active' | 'inactive' | 'stalled' |
   'stalledUploading' | 'stalledDownloading' | 'checking' | 'moving' | 'errored' | 'trackerError' | 'otherError' | 'trackerWarning'
 
-// qBittorrent's own statuses, then the tracker problems it reports from version 5.1 on, named as in
-// its own list of trackers.
+// qBittorrent's own statuses, in its order, then the tracker problems it reports from version 5.2 on.
+// It lists those with the trackers, as Other error and Warning; here each says it's about a tracker.
 export const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'downloading', get label() { return t('Downloading') } },
   { value: 'seeding', get label() { return t('Seeding') } },
@@ -23,8 +24,8 @@ export const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'moving', get label() { return t('Moving') } },
   { value: 'errored', get label() { return t('Errored') } },
   { value: 'trackerError', get label() { return t('Tracker error') } },
-  { value: 'otherError', get label() { return t('Other error') } },
-  { value: 'trackerWarning', get label() { return t('Warning') } },
+  { value: 'otherError', get label() { return t('Other tracker error') } },
+  { value: 'trackerWarning', get label() { return t('Tracker warning') } },
 ]
 
 // These need what qBittorrent says about each torrent's trackers since 5.2. Before, none would ever match.
@@ -158,15 +159,20 @@ const matchesTag = (tags: string[], tag: string) => (tag === UNTAGGED ? tags.len
 const isStopped = (state: string) => state.startsWith('paused') || state.startsWith('stopped')
 const isActive = (torrent: Torrent) => torrent.dlspeed > 0 || torrent.upspeed > 0
 
+// As qBittorrent's own filters: stopped and checking downloads count as Downloading, checking ones
+// with everything there as Seeding and Completed. pausedDL and pausedUP are version 4's stopped ones.
+const DOWNLOADING = new Set(['downloading', 'forcedDL', 'metaDL', 'forcedMetaDL', 'stalledDL', 'queuedDL', 'checkingDL', 'stoppedDL', 'pausedDL', 'allocating'])
+const SEEDING = new Set(['uploading', 'forcedUP', 'stalledUP', 'queuedUP', 'checkingUP'])
+
 function matchesStatus(torrent: Torrent, status: StatusFilter): boolean {
   const state: string = torrent.state
   switch (status) {
     case 'downloading':
-      return ['downloading', 'forcedDL', 'metaDL', 'forcedMetaDL', 'stalledDL', 'queuedDL', 'allocating'].includes(state)
+      return DOWNLOADING.has(state)
     case 'seeding':
-      return ['uploading', 'forcedUP', 'stalledUP', 'queuedUP'].includes(state)
+      return SEEDING.has(state)
     case 'completed':
-      return torrent.progress >= 1
+      return SEEDING.has(state) || isStoppedComplete(state)
     case 'running':
       return !isStopped(state)
     case 'stopped':
@@ -186,10 +192,10 @@ function matchesStatus(torrent: Torrent, status: StatusFilter): boolean {
     case 'moving':
       return state === 'moving'
     case 'errored':
-      return state === 'error' || state === 'missingFiles'
+      return state === 'error' || state === 'missingFiles' || state === 'unknown'
     case 'trackerError':
       return !!torrent.has_tracker_error
-    // Problems reaching the tracker at all, like a timeout.
+    // Not reaching the tracker at all, like a timeout.
     case 'otherError':
       return !!torrent.has_other_announce_error
     case 'trackerWarning':

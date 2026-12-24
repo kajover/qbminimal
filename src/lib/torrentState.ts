@@ -10,18 +10,18 @@ export const isStartable = (state: string): boolean => isStoppedState(state) || 
 // Queued and checking torrents don't contact trackers either, and qBittorrent ignores the request.
 export const isReannounceable = (state: string): boolean => !isStoppedState(state) && !/^(queued|checking)/.test(state)
 
-// Stopped with everything downloaded. One finished before may miss something again, after more of its
-// files were picked or a check: qBittorrent then says stoppedDL, but keeps the date.
-export const isStoppedComplete = (state: string, completedOn: number): boolean => isStoppedState(state) && !state.endsWith('DL') && completedOn > 0
+// Stopped with everything downloaded, which qBittorrent calls Completed. One finished before may miss
+// something again, after more of its files were picked or a check: it's stoppedDL then.
+export const isStoppedComplete = (state: string): boolean => isStoppedState(state) && state.endsWith('UP')
 
 type Tone = 'blue' | 'green' | 'yellow' | 'red' | 'muted'
 
-function stateTone(state: string, completedOn: number): Tone {
-  if (isStoppedComplete(state, completedOn)) return 'green'
+function stateTone(state: string): Tone {
+  if (isStoppedComplete(state)) return 'green'
   if (state === 'downloading' || state === 'forcedDL' || state === 'metaDL' || state === 'forcedMetaDL') return 'blue'
-  if (state === 'uploading' || state === 'forcedUP' || state === 'checkingUP' || state === 'completed' || state === 'seeding') return 'green'
+  if (state === 'uploading' || state === 'forcedUP' || state === 'checkingUP') return 'green'
   if (isStoppedState(state)) return 'yellow'
-  if (state === 'error' || state === 'missingFiles') return 'red'
+  if (state === 'error' || state === 'missingFiles' || state === 'unknown') return 'red'
   return 'muted'
 }
 
@@ -30,7 +30,7 @@ function stateTone(state: string, completedOn: number): Tone {
 // seeding, stalled, queued, paused (qBittorrent 4) and errors. The rest, such as stopped (completed
 // too), checking, moving and forced, only have a border in their color. Every color is marked
 // "tint", so Monochrome under Settings > App makes it plain (index.css).
-const FILLED_STATES = new Set(['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'pausedDL', 'pausedUP', 'error', 'missingFiles'])
+const FILLED_STATES = new Set(['downloading', 'uploading', 'stalledDL', 'stalledUP', 'queuedDL', 'queuedUP', 'pausedDL', 'pausedUP', 'error', 'missingFiles', 'unknown'])
 
 // The text color of each tone, shared by the pill and the icon.
 const TEXT: Record<Tone, string> = {
@@ -59,8 +59,8 @@ const BORDERED: Record<Tone, string> = {
 
 // The pill's shape and colors. The compact table and the cards make it lower, as qui's dense rows
 // do (COMPACT_ROWS finds it by its data-pill mark).
-export function getStatePill(state: string, completedOn: number): string {
-  const tone = stateTone(state, completedOn)
+export function getStatePill(state: string): string {
+  const tone = stateTone(state)
   const colors = FILLED_STATES.has(state) ? `tint-fill border-transparent ${FILLED[tone]}` : `tint-border ${BORDERED[tone]}`
   return `inline-flex w-fit max-w-full items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap tint ${colors} ${TEXT[tone]}`
 }
@@ -88,14 +88,16 @@ const RING: Record<Tone, string> = {
   muted: '[&>circle:first-child]:stroke-border',
 }
 
-export function getStateIconStyle(state: string, completedOn: number): string {
-  const tone = stateTone(state, completedOn)
+export function getStateIconStyle(state: string): string {
+  const tone = stateTone(state)
   const circle = FILLED_STATES.has(state)
     ? `tint-icon-fill [&>circle:first-child]:[r:10.75] [&>circle:first-child]:stroke-transparent ${DISC[tone]}`
     : `tint-icon-border [&>circle:first-child]:[stroke-width:1.5] ${RING[tone]}`
   return `tint ${circle} ${TEXT[tone]}`
 }
 
+// qBittorrent's own words, with (F) for forced in round brackets as in qui. A torrent seeding with
+// nobody to upload to is Seeding there too, its icon and pill in grey.
 const LABELS: Record<string, string> = {
   downloading: 'Downloading',
   pausedDL: 'Paused',
@@ -103,19 +105,18 @@ const LABELS: Record<string, string> = {
   stoppedDL: 'Stopped',
   stoppedUP: 'Stopped',
   uploading: 'Seeding',
-  completed: 'Completed',
-  seeding: 'Seeding',
   stalledDL: 'Stalled',
-  stalledUP: 'Stalled',
+  stalledUP: 'Seeding',
   checkingUP: 'Checking',
   checkingDL: 'Checking',
-  error: 'Error',
-  forcedDL: 'Forced DL',
-  forcedUP: 'Forced UP',
-  forcedMetaDL: 'Meta DL',
-  metaDL: 'Meta DL',
+  error: 'Errored',
+  unknown: 'Unknown',
+  forcedDL: '(F) Downloading',
+  forcedUP: '(F) Seeding',
+  forcedMetaDL: '(F) Downloading metadata',
+  metaDL: 'Downloading metadata',
   allocating: 'Allocating',
-  checkingResumeData: 'Checking',
+  checkingResumeData: 'Checking resume data',
   moving: 'Moving',
   missingFiles: 'Missing Files',
   queuedDL: 'Queued',
@@ -125,8 +126,8 @@ const LABELS: Record<string, string> = {
 // Every label a torrent's status can show, in the current language, so its column can fit them.
 export const stateLabels = (): string[] => [...new Set([...Object.values(LABELS), 'Completed'])].map(label => t(label))
 
-export function getStateLabel(state: string, completedOn: number): string {
-  if (isStoppedComplete(state, completedOn)) return t('Completed')
+export function getStateLabel(state: string): string {
+  if (isStoppedComplete(state)) return t('Completed')
   return LABELS[state] ? t(LABELS[state]) : state
 }
 

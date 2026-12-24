@@ -14,7 +14,7 @@ describe('torrentOverview', () => {
       torrent({ name: 'two', state: 'uploading', uploaded: 300, category: 'Linux', tracker: 'https://a.example/announce', private: true }),
       torrent({ name: 'three', state: 'stoppedDL', progress: 0.2, amount_left: 80, downloaded: 20, size: 100, completion_on: 0, tracker: 'https://b.example/announce' }),
     ], 10, { 'https://a.example/announce': ['a'], 'https://b.example/announce': ['b'], 'udp://b.example:80': ['b'], 'https://down.example/announce': ['b'] })
-    expect(overview).toMatchObject({ total: 3, size: 300, downloading: 1, seeding: 1, stopped: 1, private: 1, remaining: 130, eta: 13, downloaded: 170, uploaded: 310, trackers: 3 })
+    expect(overview).toMatchObject({ total: 3, size: 300, downloading: 2, seeding: 1, stopped: 1, private: 1, remaining: 130, eta: 13, downloaded: 170, uploaded: 310, trackers: 3 })
     expect(overview.ratio).toBeCloseTo(310 / 170)
   })
 

@@ -180,6 +180,19 @@ const finished = (torrent: Torrent) => torrent.progress >= 1
 const PLAIN_STATES = new Set(['uploading', 'stalledUP', 'queuedUP', 'forcedUP', 'downloading', 'stalledDL', 'queuedDL', 'forcedDL', 'stoppedUP', 'stoppedDL', 'pausedUP', 'pausedDL'])
 const plain = (torrent: Torrent) => PLAIN_STATES.has(torrent.state)
 const stoppedState = (torrent: Torrent) => (torrent.state.startsWith('paused') ? 'paused' : 'stopped') + (finished(torrent) ? 'UP' : 'DL')
+// The state a torrent goes back to once it's no longer forced. When the F was only predicted, and
+// qBittorrent never reported it, it sends no state either: then it's the one from before. Else by its
+// speed, until qBittorrent says more, such as Queued.
+function unforced(torrent: Torrent): string {
+  for (const entry of held) {
+    if (!entry.after.get(torrent.hash)?.state?.startsWith('forced')) continue
+    const real: string | undefined = entry.sent.get(torrent.hash)?.state ?? entry.before.get(torrent.hash)?.state
+    if (real && !real.startsWith('forced') && !isStoppedState(real)) return real
+  }
+  if (torrent.state === 'forcedMetaDL') return 'metaDL'
+  if (finished(torrent)) return torrent.upspeed > 0 ? 'uploading' : 'stalledUP'
+  return torrent.dlspeed > 0 ? 'downloading' : 'stalledDL'
+}
 const joinTags = (tags: string[]) => sortNames(new Set(tags)).join(', ')
 
 // Only fields the torrent reports, so a prediction never adds one qBittorrent doesn't send.
@@ -191,7 +204,10 @@ const PREDICTIONS: { [K in keyof ApiClient]?: (...args: Parameters<ApiClient[K]>
   pauseTorrents: hashes => [hashes, t => (isStoppedState(t.state) || !plain(t) ? {} : { state: stoppedState(t), dlspeed: 0, upspeed: 0 })],
   // Stalled until qBittorrent says more: the torrent has started but moves nothing yet.
   resumeTorrents: hashes => [hashes, t => (isStoppedState(t.state) ? { state: finished(t) ? 'stalledUP' : 'stalledDL' } : {})],
-  setForceStart: (hashes, value) => [hashes, t => ({ force_start: value, ...(value && plain(t) && { state: finished(t) ? 'forcedUP' : 'forcedDL' }) })],
+  setForceStart: (hashes, value) => [hashes, t => ({
+    force_start: value,
+    ...(value ? plain(t) && { state: finished(t) ? 'forcedUP' : 'forcedDL' } : t.state.startsWith('forced') && { state: unforced(t) }),
+  })],
   toggleSequentialDownload: hashes => [hashes, t => ({ seq_dl: !t.seq_dl })],
   toggleFirstLastPiecePrio: hashes => [hashes, t => ({ f_l_piece_prio: !t.f_l_piece_prio })],
   // qBittorrent turns it on only for finished torrents.

@@ -15,10 +15,7 @@
   "Checking": "Controleren",
   "Diffie-Hellman parameters": "Diffie-Hellman-parameters",
   "Error": "Fout",
-  "Forced DL": "Geforceerd DL",
-  "Forced UP": "Geforceerd UP",
   "Games": "Spellen",
-  "Meta DL": "Meta DL",
   "Missing Files": "Ontbrekende bestanden",
   "Move files": "Bestanden verplaatsen",
   "Movies": "Films",
@@ -1550,6 +1547,13 @@
   "To address": "Adres van ontvanger",
   "Start time": "Begintijd",
   "End time": "Eindtijd",
-  "Other error": "Andere fout",
-  "Trackerless": "Zonder trackers"
+  "Trackerless": "Zonder trackers",
+  "Downloading metadata": "Metadata downloaden",
+  "(F) Downloading metadata": "(F) Metadata downloaden",
+  "(F) Downloading": "(F) Downloaden",
+  "(F) Seeding": "(F) Seeden",
+  "Checking resume data": "Hervattingsgegevens controleren",
+  "Unknown": "Onbekend",
+  "Other tracker error": "Andere tracker-fout",
+  "Tracker warning": "Tracker-waarschuwing"
 }

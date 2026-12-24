@@ -15,10 +15,7 @@
   "Checking": "जाँच कर रहे हैं",
   "Diffie-Hellman parameters": "Diffie-Hellman पैरामीटर",
   "Error": "त्रुटि",
-  "Forced DL": "फ़ोर्स्ड DL",
-  "Forced UP": "फ़ोर्स्ड UP",
   "Games": "गेम्स",
-  "Meta DL": "मेटा DL",
   "Missing Files": "अनुपस्थित फाइलें",
   "Move files": "फ़ाइलें ले जाएँ",
   "Movies": "फिल्में",
@@ -1550,6 +1547,13 @@
   "To address": "प्राप्तकर्ता का पता",
   "Start time": "शुरू होने का समय",
   "End time": "समाप्त होने का समय",
-  "Other error": "अन्य त्रुटि",
-  "Trackerless": "ट्रैकर रहित"
+  "Trackerless": "ट्रैकर रहित",
+  "Downloading metadata": "मेटाडाटा डाउनलोड हो रहा है",
+  "(F) Downloading metadata": "(ब) मेटाडाटा डाउनलोड हो रहा है",
+  "(F) Downloading": "(ब) डाउनलोड हो रहा है",
+  "(F) Seeding": "(ब) स्रोत बना हुआ है",
+  "Checking resume data": "पुनः आरंभ डेटा जाँच रहे हैं",
+  "Unknown": "अज्ञात",
+  "Other tracker error": "अन्य ट्रैकर त्रुटि",
+  "Tracker warning": "ट्रैकर चेतावनी"
 }

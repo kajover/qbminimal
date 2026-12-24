@@ -69,15 +69,14 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     }
     case 'state':
       return (
-        // Inline, so its text sits on the same line as the text in the other columns; the cell cuts
-        // off a label too long for it.
-        <span data-pill className={getStatePill(torrent.state, torrent.completion_on)} title={torrent.error || undefined}>
-          {getStateLabel(torrent.state, torrent.completion_on)}
+        // Inline, so its text sits on the same line as the text in the other columns.
+        <span data-pill className={getStatePill(torrent.state)} title={torrent.error || undefined}>
+          {getStateLabel(torrent.state)}
         </span>
       )
     case 'state_icon': {
-      const label = getStateLabel(torrent.state, torrent.completion_on)
-      return createElement(getStateIcon(torrent.state, torrent.completion_on), { role: 'img', 'aria-label': label, className: cn('inline size-4 align-text-bottom', getStateIconStyle(torrent.state, torrent.completion_on)) }, <title>{label}</title>)
+      const label = getStateLabel(torrent.state)
+      return createElement(getStateIcon(torrent.state), { role: 'img', 'aria-label': label, className: cn('inline size-4 align-text-bottom', getStateIconStyle(torrent.state)) }, <title>{label}</title>)
     }
     case 'num_seeds': return pair(torrent.num_seeds, torrent.num_complete)
     case 'num_leechs': return pair(torrent.num_leechs, torrent.num_incomplete)
@@ -234,8 +233,8 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
     [def.id, Math.max(
       Math.ceil((def.icon ? 16 : textWidth(def.header ?? def.label, 12 * scale)) + 16 + (def.unsorted || def.id === 'priority' ? 0 : 18 + 22) + 4),
       // The status column also fits its longest label in this language: 12px text, the badge's
-      // padding (12px), the cell's (16px), and a margin.
-      def.id === 'state' ? Math.ceil(Math.max(...stateLabels().map(label => textWidth(label, 12 * textScale()))) + 12 + 16 + 4)
+      // padding and the cell's (16px each, larger with the text), its border (2px), and a margin.
+      def.id === 'state' ? Math.ceil(Math.max(...stateLabels().map(label => textWidth(label, 12 * textScale()))) + 32 * textScale() + 2 + 4)
         // A long queue's positions show whole.
         : def.id === 'priority' ? Math.ceil(textWidth('0'.repeat(queueDigits), 12 * scale)) + 16 + 2 : 0,
     )])) as Partial<Record<ColumnId, number>>,

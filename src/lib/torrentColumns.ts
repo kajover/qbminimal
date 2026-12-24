@@ -294,7 +294,7 @@ function filterValue(torrent: Torrent, id: ColumnId): number | string | string[]
   switch (id) {
     case 'priority': return torrent.priority > 0 ? torrent.priority : NaN
     case 'progress': return percentOf(torrent.progress)
-    case 'state': case 'state_icon': return getStateLabel(torrent.state, torrent.completion_on)
+    case 'state': case 'state_icon': return getStateLabel(torrent.state)
     case 'eta': return torrent.eta >= 0 && torrent.eta < 8640000 ? torrent.eta : Infinity
     case 'ratio': return ratioValue(torrent.ratio)
     case 'popularity': return torrent.popularity === undefined ? NaN : torrent.popularity < 0 ? Infinity : torrent.popularity

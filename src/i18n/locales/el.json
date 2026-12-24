@@ -15,10 +15,7 @@
   "Checking": "Γίνεται έλεγχος",
   "Diffie-Hellman parameters": "Παράμετροι Diffie-Hellman",
   "Error": "Σφάλμα",
-  "Forced DL": "Αναγκαστική λήψη",
-  "Forced UP": "Αναγκαστικός διαμοιρασμός",
   "Games": "Παιχνίδια",
-  "Meta DL": "Λήψη μεταδεδομένων",
   "Missing Files": "Ελλιπή αρχεία",
   "Move files": "Μετακίνηση αρχείων",
   "Movies": "Ταινίες",
@@ -1550,6 +1547,13 @@
   "To address": "Διεύθυνση παραλήπτη",
   "Start time": "Ώρα έναρξης",
   "End time": "Ώρα λήξης",
-  "Other error": "Άλλο σφάλμα",
-  "Trackerless": "Χωρίς tracker"
+  "Trackerless": "Χωρίς tracker",
+  "Downloading metadata": "Γίνεται λήψη μεταδεδομένων",
+  "(F) Downloading metadata": "(Ε) Γίνεται λήψη μεταδεδομένων",
+  "(F) Downloading": "(Ε) Γίνεται λήψη",
+  "(F) Seeding": "(Ε) Γίνεται Seeding",
+  "Checking resume data": "Έλεγχος δεδομένων συνέχισης",
+  "Unknown": "Άγνωστο",
+  "Other tracker error": "Άλλο σφάλμα tracker",
+  "Tracker warning": "Προειδοποίηση tracker"
 }

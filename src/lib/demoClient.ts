@@ -81,8 +81,10 @@ interface DemoTorrent {
   comment?: string
   // The on/off options, which the demo keeps so menus and the details show them changing.
   options?: Partial<Record<'seq_dl' | 'f_l_piece_prio' | 'super_seeding' | 'force_start' | 'auto_tmm', boolean>>
-  // A problem its tracker reports, to show the sidebar's tracker statuses.
+  // A problem its tracker reports, to show the sidebar's tracker problems.
   trackerIssue?: 'error' | 'unregistered' | 'warning' | 'down'
+  // A magnet link's torrent has no size and no files until this time (ms), as it gets them from peers.
+  metadataAt?: number
   // Its own seeding limits once set, so a scheduled delete shows its clock. Nothing is removed.
   limits?: ShareLimits
 }
@@ -170,15 +172,29 @@ function changedFields<T extends object>(before: T | undefined, next: T): Partia
   return any ? changed : null
 }
 
+const METADATA_MS = 15_000
+
+// `?metadata` adds two magnet links that never find their metadata, one forced, to look at that status.
+const waitingForMetadata = (): DemoTorrent[] => (new URLSearchParams(globalThis.location?.search ?? '').has('metadata')
+  ? ['Magnet link without metadata', 'Forced magnet link without metadata'].map((name, i) => ({ name, size: 900 * MiB, progress: 0, down: 0, up: 0, category: '', tags: '', tracker: 'udp://tracker.opentrackr.org:1337/announce', addedDaysAgo: 0, ratio: 0, metadataAt: Infinity, options: { force_start: i === 1 } }))
+  : [])
+const lacksMetadata = (t: DemoTorrent) => (t.metadataAt ?? 0) > Date.now()
+
+const folderOf = (t: DemoTorrent) => t.savePath || (t.category ? `/downloads/${t.category.toLowerCase()}` : '/downloads')
 const hashOf = (t: DemoTorrent) => fakeHash(t.firstName ?? t.name)
 
 function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torrent {
+  if (lacksMetadata(t)) {
+    // What qBittorrent says of one: nothing to download yet, and -1 for what it can't know.
+    const waiting = toTorrent({ ...t, metadataAt: undefined, size: 0, progress: 0, down: 0, up: 0 }, jitter, queuePosition)
+    return { ...waiting, state: t.stopped ? 'stoppedDL' : t.options?.force_start ? 'forcedMetaDL' : 'metaDL', has_metadata: false, total_size: -1, pieces_num: -1, pieces_have: 0, piece_size: -1, availability: 0 }
+  }
   const done = t.progress >= 1
   const running = !t.stopped
   const dlspeed = running && !done ? Math.round(t.down * jitter) : 0
   const upspeed = running ? Math.round(t.up * (2 - jitter)) : 0
   const left = Math.round(t.size * (1 - t.progress))
-  const state = !running ? (done ? 'stoppedUP' : 'stoppedDL') : done ? (upspeed > 0 ? 'uploading' : 'stalledUP') : dlspeed > 0 ? 'downloading' : 'stalledDL'
+  const state = !running ? (done ? 'stoppedUP' : 'stoppedDL') : t.options?.force_start ? (done ? 'forcedUP' : 'forcedDL') : done ? (upspeed > 0 ? 'uploading' : 'stalledUP') : dlspeed > 0 ? 'downloading' : 'stalledDL'
   const added = Math.round(NOW - t.addedDaysAgo * 86400)
   const downloaded = Math.round(t.size * t.progress)
   return {
@@ -196,7 +212,7 @@ function toTorrent(t: DemoTorrent, jitter: number, queuePosition: number): Torre
     added_on: added, completion_on: done ? added + 3600 : 0, last_activity: running ? NOW : added, seen_complete: running || done ? NOW - 300 : added,
     downloaded_session: running ? Math.round(downloaded * 0.4) : 0, uploaded_session: running ? Math.round(downloaded * t.ratio * 0.4) : 0, time_active: Math.round(t.addedDaysAgo * 86400), seeding_time: done ? Math.round(t.addedDaysAgo * 80000) : 0, reannounce: 1200,
     has_tracker_error: t.trackerIssue === 'error' || t.trackerIssue === 'unregistered', has_tracker_warning: t.trackerIssue === 'warning', has_other_announce_error: t.trackerIssue === 'down',
-    save_path: t.savePath ?? `/downloads/${t.category.toLowerCase()}`, download_path: '', content_path: `${t.savePath ?? `/downloads/${t.category.toLowerCase()}`}/${t.name}`,
+    save_path: folderOf(t), download_path: '', content_path: `${folderOf(t)}/${t.name}`,
   }
 }
 
@@ -242,7 +258,7 @@ const SEARCH_HITS: SearchResult[] = demoTorrents().map((t, i) => ({
 }))
 
 class DemoClient implements ApiClient {
-  private torrents = demoTorrents()
+  private torrents = [...waitingForMetadata(), ...demoTorrents()]
   private prefs: Record<string, unknown> | null = null
   private banned: string[] = []
   // Bans in the order they were made, as the peer log keeps them after an unban.
@@ -395,14 +411,19 @@ class DemoClient implements ApiClient {
     return SEARCH_HITS.find(hit => hit.fileUrl === url)?.fileName
       ?? FEEDS.flatMap(f => f.articles).find(article => article.torrentUrl === url)?.title
       ?? this.readNames.get(url)
-      ?? (/^magnet:/i.test(url) ? new URLSearchParams(url.slice(url.indexOf('?') + 1)).get('dn') || url : url.split('/').pop()?.replace(/\.torrent$/i, '') || url)
+      ?? (/^magnet:/i.test(url) ? new URLSearchParams(url.slice(url.indexOf('?') + 1)).get('dn') || /btih:([^&]+)/i.exec(url)?.[1] || url : url.split('/').pop()?.replace(/\.torrent$/i, '') || url)
   }
 
   async addTorrents(params: Record<string, string>, files: File[]) {
-    const names = [...(params.urls ?? '').split('\n').filter(Boolean).map(url => this.nameFor(url)), ...files.map(f => f.name.replace(/\.torrent$/, ''))]
+    const magnets = new Set<string>()
+    const names = [...(params.urls ?? '').split('\n').filter(Boolean).map(url => {
+      const name = this.nameFor(url)
+      if (/^magnet:/i.test(url)) magnets.add(name)
+      return name
+    }), ...files.map(f => f.name.replace(/\.torrent$/, ''))]
     for (const name of names) {
       if (!this.torrents.some(t => t.name === name)) {
-        this.torrents.push({ name, size: 900 * MiB, progress: 0, down: 1_800_000, up: 20_000, category: params.category ?? '', tags: params.tags ?? '', tracker: 'udp://tracker.opentrackr.org:1337/announce', addedDaysAgo: 0, ratio: 0, stopped: params.stopped === 'true', savePath: params.savepath })
+        this.torrents.push({ name, size: 900 * MiB, progress: 0, down: 1_800_000, up: 20_000, category: params.category ?? '', tags: params.tags ?? '', tracker: 'udp://tracker.opentrackr.org:1337/announce', addedDaysAgo: 0, ratio: 0, stopped: params.stopped === 'true', savePath: params.savepath, ...(magnets.has(name) && { metadataAt: Date.now() + METADATA_MS }) })
       }
     }
     return { success_count: Math.max(names.length, 1), failure_count: 0, pending_count: 0 }
@@ -496,7 +517,7 @@ class DemoClient implements ApiClient {
 
   async getTorrentFiles(hash: string): Promise<TorrentFile[]> {
     const t = this.find(hash)
-    if (!t) return []
+    if (!t || lacksMetadata(t)) return []
     const many = manyFiles(t.name)
     if (many.length) return many.map(({ path, length }, index) => ({ index, name: path, size: length, progress: t.progress, priority: index % 40 === 7 ? 0 : 1 }))
     return [
@@ -511,7 +532,9 @@ class DemoClient implements ApiClient {
   async renameFolder() {}
 
   async getPieceStates(hash: string) {
-    const progress = this.find(hash)?.progress ?? 0
+    const t = this.find(hash)
+    if (t && lacksMetadata(t)) return []
+    const progress = t?.progress ?? 0
     return Array.from({ length: 480 }, (_, i) => (i / 480 < progress ? 2 : progress > 0 && i / 480 < progress + 0.02 ? 1 : 0))
   }
 

@@ -15,10 +15,7 @@
   "Checking": "กำลังตรวจสอบ",
   "Diffie-Hellman parameters": "พารามิเตอร์ Diffie-Hellman",
   "Error": "ล้มเหลว",
-  "Forced DL": "บังคับดาวน์โหลด",
-  "Forced UP": "บังคับอัปโหลด",
   "Games": "เกม",
-  "Meta DL": "ดาวน์โหลดเมทาดาทา",
   "Missing Files": "ไม่มีไฟล์",
   "Move files": "ย้ายไฟล์",
   "Movies": "ภาพยนตร์",
@@ -1550,6 +1547,13 @@
   "To address": "ที่อยู่ผู้รับ",
   "Start time": "เวลาเริ่มต้น",
   "End time": "เวลาสิ้นสุด",
-  "Other error": "ข้อผิดพลาดอื่น",
-  "Trackerless": "ไม่มีแทรกเกอร์"
+  "Trackerless": "ไม่มีแทรกเกอร์",
+  "Downloading metadata": "กำลังดาวน์โหลดข้อมูลเมตา",
+  "(F) Downloading metadata": "(F) กำลังดาวน์โหลดข้อมูลเมตา",
+  "(F) Downloading": "(F) กำลังดาวน์โหลด",
+  "(F) Seeding": "(F) กำลังส่ง",
+  "Checking resume data": "ตรวจสอบข้อมูลต่อ",
+  "Unknown": "ไม่ทราบ",
+  "Other tracker error": "ข้อผิดพลาดอื่นของแทรกเกอร์",
+  "Tracker warning": "คำเตือนแทรกเกอร์"
 }

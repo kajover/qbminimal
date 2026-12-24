@@ -15,10 +15,7 @@
   "Checking": "يفحص",
   "Diffie-Hellman parameters": "معاملات Diffie-Hellman",
   "Error": "خطأ",
-  "Forced DL": "تنزيل إجباري",
-  "Forced UP": "رفع إجباري",
   "Games": "ألعاب",
-  "Meta DL": "تنزيل البيانات",
   "Missing Files": "ملفات مفقودة",
   "Move files": "نقل الملفات",
   "Movies": "أفلام",
@@ -1550,6 +1547,13 @@
   "To address": "عنوان المستلم",
   "Start time": "وقت البدء",
   "End time": "وقت الانتهاء",
-  "Other error": "خطأ آخر",
-  "Trackerless": "بدون متتبعات"
+  "Trackerless": "بدون متتبعات",
+  "Downloading metadata": "ينزّل البيانات الوصفية",
+  "(F) Downloading metadata": "(إجباري) ينزّل البيانات الوصفية",
+  "(F) Downloading": "(إجباري) يُنزّل",
+  "(F) Seeding": "(إجباري) يبذُر",
+  "Checking resume data": "يتحقق من بيانات الاستئناف",
+  "Unknown": "غير معروف",
+  "Other tracker error": "خطأ آخر في المتتبع",
+  "Tracker warning": "تحذير من المتتبع"
 }

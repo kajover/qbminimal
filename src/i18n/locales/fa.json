@@ -15,10 +15,7 @@
   "Checking": "در حال چک کردن",
   "Diffie-Hellman parameters": "پارامترهای Diffie-Hellman",
   "Error": "خطا",
-  "Forced DL": "دانلود اجباری",
-  "Forced UP": "آپلود اجباری",
   "Games": "بازی",
-  "Meta DL": "دریافت فراداده",
   "Missing Files": "فایل های گم شده",
   "Move files": "انتقال فایل‌ها",
   "Movies": "فیلم",
@@ -1550,6 +1547,13 @@
   "To address": "نشانی گیرنده",
   "Start time": "زمان شروع",
   "End time": "زمان پایان",
-  "Other error": "خطای دیگر",
-  "Trackerless": "بدون ردیاب"
+  "Trackerless": "بدون ردیاب",
+  "Downloading metadata": "در حال بارگیری فراداده",
+  "(F) Downloading metadata": "(F) در حال بارگیری فراداده",
+  "(F) Downloading": "(F) در حال بارگیری",
+  "(F) Seeding": "(F) در حال سید کردن",
+  "Checking resume data": "در حال بررسی داده‌های ازسرگیری",
+  "Unknown": "ناشناخته",
+  "Other tracker error": "خطای دیگر ردیاب",
+  "Tracker warning": "هشدار ردیاب"
 }

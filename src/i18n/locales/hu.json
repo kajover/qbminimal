@@ -15,10 +15,7 @@
   "Checking": "Ellenőrzés",
   "Diffie-Hellman parameters": "Diffie-Hellman paraméterek",
   "Error": "Hiba",
-  "Forced DL": "Kényszerített letöltés",
-  "Forced UP": "Kényszerített feltöltés",
   "Games": "Játékok",
-  "Meta DL": "Metaadat letöltése",
   "Missing Files": "Hiányzó fájlok",
   "Move files": "Fájlok áthelyezése",
   "Movies": "Filmek",
@@ -1550,6 +1547,13 @@
   "To address": "Címzett címe",
   "Start time": "Kezdés ideje",
   "End time": "Befejezés ideje",
-  "Other error": "Egyéb hiba",
-  "Trackerless": "Tracker nélküli"
+  "Trackerless": "Tracker nélküli",
+  "Downloading metadata": "Metaadatok letöltése",
+  "(F) Downloading metadata": "(K) Metaadatok letöltése",
+  "(F) Downloading": "(K) Letöltés",
+  "(F) Seeding": "(K) Seedelés",
+  "Checking resume data": "Folytatási adatok ellenőrzése",
+  "Unknown": "Ismeretlen",
+  "Other tracker error": "Egyéb tracker hiba",
+  "Tracker warning": "Tracker figyelmeztetés"
 }

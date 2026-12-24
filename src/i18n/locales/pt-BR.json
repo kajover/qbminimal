@@ -15,10 +15,7 @@
   "Checking": "Verificando",
   "Diffie-Hellman parameters": "Parâmetros Diffie-Hellman",
   "Error": "Erro",
-  "Forced DL": "DL forçado",
-  "Forced UP": "UP forçado",
   "Games": "Jogos",
-  "Meta DL": "Meta DL",
   "Missing Files": "Arquivos ausentes",
   "Move files": "Mover arquivos",
   "Movies": "Filmes",
@@ -1550,6 +1547,13 @@
   "To address": "Endereço do destinatário",
   "Start time": "Hora de início",
   "End time": "Hora de término",
-  "Other error": "Outro erro",
-  "Trackerless": "Sem rastreador"
+  "Trackerless": "Sem rastreador",
+  "Downloading metadata": "Baixando metadados",
+  "(F) Downloading metadata": "(F) Baixando metadados",
+  "(F) Downloading": "(F) Baixando",
+  "(F) Seeding": "(F) Semeando",
+  "Checking resume data": "Verificando dados de retomada",
+  "Unknown": "Desconhecido",
+  "Other tracker error": "Outro erro de rastreador",
+  "Tracker warning": "Aviso de rastreador"
 }

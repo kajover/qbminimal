@@ -223,7 +223,7 @@ export function TorrentActions({ torrent, onDelete }: { torrent: Torrent; onDele
           />
         </span>
         {/* A disabled button shows no tooltip, so the wrapper carries it. */}
-        <span className={reannounceable ? undefined : 'cursor-not-allowed'} title={stopped ? t('Start the torrent first: stopped torrents don\'t contact trackers') : !reannounceable ? getStateLabel(torrent.state, torrent.completion_on) : t('Ask the trackers for more peers now')}>
+        <span className={reannounceable ? undefined : 'cursor-not-allowed'} title={stopped ? t('Start the torrent first: stopped torrents don\'t contact trackers') : !reannounceable ? getStateLabel(torrent.state) : t('Ask the trackers for more peers now')}>
           <Button type="button" size="sm" variant="outline" className={SMALL} disabled={!reannounceable} onClick={() => run(() => qbitClient.reannounceTorrents(hashes), t('Reannounce sent'), t('Failed to reannounce'))}>
             <Megaphone />{t('Reannounce')}
           </Button>

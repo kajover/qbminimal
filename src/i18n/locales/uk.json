@@ -15,10 +15,7 @@
   "Checking": "Перевіряється",
   "Diffie-Hellman parameters": "Параметри Діффі-Геллмана",
   "Error": "Помилка",
-  "Forced DL": "Примусове завантаження",
-  "Forced UP": "Примусова роздача",
   "Games": "Ігри",
-  "Meta DL": "Завантаження метаданих",
   "Missing Files": "Відсутні файли",
   "Move files": "Перемістити файли",
   "Movies": "Фільми",
@@ -1550,6 +1547,13 @@
   "To address": "Адреса отримувача",
   "Start time": "Час початку",
   "End time": "Час завершення",
-  "Other error": "Інша помилка",
-  "Trackerless": "Без трекера"
+  "Trackerless": "Без трекера",
+  "Downloading metadata": "Завантажуються метадані",
+  "(F) Downloading metadata": "(П) Завантажуються метадані",
+  "(F) Downloading": "(П) Завантажується",
+  "(F) Seeding": "(П) Роздається",
+  "Checking resume data": "Перевірка даних відновлення",
+  "Unknown": "Невідомо",
+  "Other tracker error": "Інша помилка трекера",
+  "Tracker warning": "Попередження трекера"
 }

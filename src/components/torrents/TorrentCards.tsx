@@ -95,9 +95,10 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
               onClick={(e) => { e.preventDefault(); onToggle(e.shiftKey) }}
             />
           )}
-          {createElement(getStateIcon(torrent.state, torrent.completion_on), { 'aria-hidden': true, className: cn('size-4 shrink-0', getStateIconStyle(torrent.state, torrent.completion_on)) })}
-          <span data-pill className={cn(getStatePill(torrent.state, torrent.completion_on), 'px-1.5 py-0')} title={torrent.error || undefined}>
-            {getStateLabel(torrent.state, torrent.completion_on)}
+          {createElement(getStateIcon(torrent.state), { 'aria-hidden': true, className: cn('size-4 shrink-0', getStateIconStyle(torrent.state)) })}
+          <span data-pill className={cn(getStatePill(torrent.state), 'min-w-0 px-1.5 py-0')} title={torrent.error || undefined}>
+            {/* Long ones end in dots on a small phone with large text. */}
+            <span className="truncate">{getStateLabel(torrent.state)}</span>
           </span>
         </div>
         {/* One line of facts, each with an icon. Hovering or a screen reader gives the words. */}

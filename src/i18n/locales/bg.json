@@ -15,10 +15,7 @@
   "Checking": "Проверява се",
   "Diffie-Hellman parameters": "Параметри на Diffie-Hellman",
   "Error": "Грешка",
-  "Forced DL": "Принудително изтегляне",
-  "Forced UP": "Принудително качване",
   "Games": "Игри",
-  "Meta DL": "Изтегляне на метаданни",
   "Missing Files": "Липсващи файлове",
   "Move files": "Преместване на файлове",
   "Movies": "Филми",
@@ -1550,6 +1547,13 @@
   "To address": "Адрес на получателя",
   "Start time": "Начален час",
   "End time": "Краен час",
-  "Other error": "Друга грешка",
-  "Trackerless": "Без тракери"
+  "Trackerless": "Без тракери",
+  "Downloading metadata": "Сваляне на метаданните",
+  "(F) Downloading metadata": "(П) Сваляне на метаданните",
+  "(F) Downloading": "(П) Сваляне",
+  "(F) Seeding": "(П) Споделяне",
+  "Checking resume data": "Проверка на данните за продължаване",
+  "Unknown": "Неизвестен",
+  "Other tracker error": "Друга грешка в тракера",
+  "Tracker warning": "Предупреждение от тракера"
 }

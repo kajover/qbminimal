@@ -16,19 +16,23 @@ describe('torrent state helpers', () => {
     expect(isStoppedState('pausedUP')).toBe(true)
     expect(isStoppedState('stoppedDL')).toBe(true)
     expect(isStoppedState('uploading')).toBe(false)
-    expect(getStateLabel('stoppedUP', 1700000000)).toBe('Completed')
-    expect(getStateLabel('stoppedDL', 0)).toBe('Stopped')
+    expect(getStateLabel('stoppedUP')).toBe('Completed')
+    expect(getStateLabel('stoppedDL')).toBe('Stopped')
   })
 })
 
 it('says Completed only for a stopped torrent with nothing missing', () => {
-  expect(getStateLabel('stoppedUP', 1)).toBe('Completed')
-  expect(getStateLabel('pausedUP', 1)).toBe('Completed')
-  // Finished once, then more of its files were picked.
-  expect(getStateLabel('stoppedDL', 1)).toBe('Stopped')
+  expect(getStateLabel('stoppedUP')).toBe('Completed')
+  expect(getStateLabel('pausedUP')).toBe('Completed')
+  expect(getStateLabel('stoppedDL')).toBe('Stopped')
 })
 
 it('asks trackers only for torrents that contact them', () => {
   for (const state of ['downloading', 'stalledUP', 'forcedDL', 'metaDL']) expect(isReannounceable(state), state).toBe(true)
   for (const state of ['stoppedDL', 'pausedUP', 'queuedDL', 'queuedUP', 'checkingUP', 'checkingResumeData']) expect(isReannounceable(state), state).toBe(false)
+})
+
+it("names states with qBittorrent's words", () => {
+  const words = { stalledDL: 'Stalled', stalledUP: 'Seeding', forcedUP: '(F) Seeding', metaDL: 'Downloading metadata', checkingResumeData: 'Checking resume data', error: 'Errored', missingFiles: 'Missing Files', unknown: 'Unknown' }
+  for (const [state, word] of Object.entries(words)) expect(getStateLabel(state), state).toBe(word)
 })

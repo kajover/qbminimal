@@ -34,3 +34,11 @@ export const CircleFlat = circled('flat')
 export const CircleRotate = circled('rotate')
 export const CircleHardDrive = circled('hardDrive')
 export const CircleTriangle = circled('triangle')
+
+// Lucide's circled arrows with the circle dashed: stalled, ready to go but nothing moving.
+const dashed = (name: string, ...paths: string[]) => createLucideIcon(name, [
+  ['circle', { cx: '12', cy: '12', r: '10', strokeDasharray: '2.2 4.083', key: 'c' }], ...paths.map((d, i) => ['path', { d, key: `p${i}` }]),
+] as IconNode)
+
+export const CircleDashedUp = dashed('circle-dashed-up', 'm16 12-4-4-4 4', 'M12 16V8')
+export const CircleDashedDown = dashed('circle-dashed-down', 'M12 8v8', 'm8 12 4 4 4-4')
