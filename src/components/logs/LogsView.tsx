@@ -190,7 +190,7 @@ function LogWindow({ rows, note, latest, autoScroll, onOpen }: { rows: LogRow[];
           </div>
           {/* The browser's own scroll anchoring is left out, as useNewEntries keeps the rows in place. */}
           <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]">
-            <ul className="divide-y">
+            <ul className="list-lines">
               {rows.map(row => (
                 <li key={row.key} data-log-key={row.key}>
                   <button type="button" onClick={() => onOpen(row)} className="flex w-full flex-wrap items-center gap-x-2 gap-y-1 px-2 py-2 @lg:gap-x-3 text-start hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring @lg:flex-nowrap @lg:items-start">

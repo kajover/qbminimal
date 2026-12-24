@@ -75,7 +75,7 @@ const TorrentCard = memo(function TorrentCard({ torrent, isSelected, isOpen, sho
         'flex cursor-pointer touch-manipulation items-start gap-2 rounded-xl border bg-card px-2.5 py-2.5 outline-hidden select-none focus-visible:ring-2 focus-visible:ring-ring [-webkit-touch-callout:none]',
         // Selected or open, a card only gets a stronger border all round, the same everywhere. It's
         // drawn inside the card (inset), so it never reaches past it, as beside the docked details.
-        (isSelected || isOpen) && 'border-primary ring-1 ring-inset ring-primary',
+        isSelected || isOpen ? 'border-primary ring-1 ring-inset ring-primary' : 'list-card',
       )}
     >
       <div role="gridcell" className="@container min-w-0 flex-1">

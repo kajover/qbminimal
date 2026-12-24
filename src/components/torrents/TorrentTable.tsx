@@ -48,7 +48,7 @@ const limit = (bytes: number) => (bytes > 0 ? `${formatBytes(bytes)}/s` : '∞')
 function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
   switch (id) {
     // One span: compact rows centre an svg that sits straight in a cell, as for the status icon.
-    case 'name': return <span dir="auto" className="own-direction block truncate" title={torrent.name}><ScheduledDeleteMark torrent={torrent} />{torrent.name}</span>
+    case 'name': return <span dir="auto" className="own-direction block truncate font-medium text-foreground" title={torrent.name}><ScheduledDeleteMark torrent={torrent} />{torrent.name}</span>
     case 'size': return formatBytes(torrent.size)
     case 'progress': {
       // Whole percents, rounded down so only a finished torrent reads 100%.
@@ -98,10 +98,10 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     case 'dl_limit': return limit(torrent.dl_limit)
     case 'up_limit': return limit(torrent.up_limit)
     case 'ratio_limit': {
-      // A limit from the global setting is muted, so a torrent's own limit stands out.
+      // A limit from the global setting is muted like the other facts, so a torrent's own limit stands out.
       const shown = ratioLimitShown(torrent)
       if (!shown) return '-'
-      return shown.inherited ? <span className="text-muted-foreground" title={t('Default')}>{shown.text}</span> : shown.text
+      return shown.inherited ? <span title={t('Default')}>{shown.text}</span> : <span className="text-foreground">{shown.text}</span>
     }
     case 'save_path': return <span title={torrent.save_path}>{torrent.save_path}</span>
     case 'total_size': return formatBytes(torrent.total_size)
@@ -140,9 +140,9 @@ const TorrentRow = memo(function TorrentRow({ torrent, columnIds, isSelected, is
       aria-selected={isSelected}
       aria-current={isOpen ? 'true' : undefined}
       className={cn(
-        'group cursor-pointer border-b outline-hidden select-none last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
+        'group cursor-pointer text-muted-foreground outline-hidden select-none hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
         isSelected && 'bg-muted hover:bg-muted',
-        isOpen && 'bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
+        isOpen && 'list-row-tinted bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
       )}
     >
       {/* The whole cell toggles the tick box, without opening the details. */}
@@ -373,7 +373,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
       {/* Compact: the rows lose most of their padding (about 25px instead of 37px, as qui's dense
           rows), so more fit in the same height. */}
       {/* A grid, whose rows can be selected: screen readers say so only there. */}
-      <table role="grid" aria-label={t('Torrents')} aria-multiselectable className={cn('table-fixed caption-bottom text-sm tabular-nums', compact && COMPACT_ROWS)} style={tableWidth}>
+      <table role="grid" aria-label={t('Torrents')} aria-multiselectable className={cn('list-table table-fixed caption-bottom text-sm tabular-nums', compact && COMPACT_ROWS)} style={tableWidth}>
         {colgroup}
         {wrapBody(
           <tbody>
