@@ -7,8 +7,8 @@ import { TONES, type Tone } from "@/lib/tones"
 import { cn } from "@/lib/utils"
 
 // The right-click menu, styled like the dropdown menus.
-const panel = "bg-popover text-popover-foreground z-50 min-w-[10rem] overflow-x-hidden overflow-y-auto rounded-md border p-1 "
-const row = "focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+const panel = "bg-popover text-popover-foreground z-50 min-w-[10rem] overflow-x-hidden overflow-y-auto rounded-menu border p-1 popup-glow"
+const row = "focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-pointer items-center gap-2 rounded-menu-item px-2 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 const ContextMenu = ContextMenuPrimitive.Root
 const ContextMenuTrigger = ContextMenuPrimitive.Trigger

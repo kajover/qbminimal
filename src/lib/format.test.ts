@@ -2,20 +2,26 @@
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '@/i18n'
 import { setCatalogForTests } from '@/i18n'
-import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, fromKiB, percentOf, shortName, wholePercent } from './format'
+import { formatBytes, formatCount, formatDateTime, formatDuration, formatShortTime, fromKiB, percentOf, shortName, wholePercent } from './format'
 
 it('shows a dash for a time that is unset or impossible', () => {
   for (const seconds of [undefined, 0, -1, 9e15]) expect(formatDateTime(seconds)).toBe('-')
 })
 
-it('says how long ago for the last day, then gives the date', () => {
-  const now = Date.UTC(2026, 11, 22, 12) / 1000
-  expect(formatAgo(now - 5, now)).toBe('1 minute ago')
-  expect(formatAgo(now - 2.9 * 3600, now)).toBe('2 hours ago')
+it('gives a short time for the last day, then the day, with the year unless it is this one', () => {
+  const now = new Date(2026, 11, 22, 12).getTime() / 1000
+  expect(formatShortTime(now - 5, now)).toBe('1m')
+  expect(formatShortTime(now - 35 * 60, now)).toBe('35m')
+  expect(formatShortTime(now - 2.9 * 3600, now)).toBe('2h')
+  expect(formatShortTime(now - 86400, now)).toBe('Dec 21')
+  expect(formatShortTime(now + 600, now)).toBe('Dec 22')
+  expect(formatShortTime(now - 366 * 86400, now)).toBe('Dec 21, 2025')
+  for (const seconds of [undefined, 0, -1, 9e15]) expect(formatShortTime(seconds, now)).toBe('-')
+  // The usual digits and calendar in every language, as in the exact dates.
   setCatalogForTests({}, 'fa')
-  expect(formatAgo(now - 2.9 * 3600, now)).toMatch(/2/)
+  expect(formatShortTime(now - 2.9 * 3600, now)).toMatch(/2/)
+  expect(formatShortTime(now - 366 * 86400, now)).toMatch(/2025/)
   setCatalogForTests({}, 'en')
-  for (const then of [now - 86400, now + 600]) expect(formatAgo(then, now)).toBe(formatDateTime(then))
 })
 
 it('gives every whole percent as it is, and 100 only when done', () => {

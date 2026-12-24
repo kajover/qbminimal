@@ -62,10 +62,10 @@ export const COLUMNS: ColumnDef[] = [
   col('tags', () => t('Tags'), 150, false),
   // Dates always show whole: "2026-11-06 19:11" with a margin for wider fonts, even when a narrower
   // width was saved.
-  col('added_on', () => t('Added'), 160, true, { minWidth: 152 }),
-  col('completion_on', () => t('Completed on'), 160, false, { minWidth: 152 }),
+  col('added_on', () => t('Added'), 132, true, { minWidth: 132 }),
+  col('completion_on', () => t('Completed on'), 132, false, { minWidth: 132 }),
   // When the .torrent file was made.
-  col('creation_date', () => t('Created on'), 160, false, { minWidth: 152 }),
+  col('creation_date', () => t('Created on'), 132, false, { minWidth: 132 }),
   col('tracker', () => t('Tracker'), 150, false),
   col('private', () => t('Private'), 72, false),
   col('downloaded', () => t('Downloaded'), 100, false, { numeric: true }),
@@ -77,9 +77,9 @@ export const COLUMNS: ColumnDef[] = [
   col('completed', () => t('Completed'), 100, false, { numeric: true }),
   col('time_active', () => t('Time active'), 100, false, { numeric: true }),
   col('seeding_time', () => t('Seeding time'), 104, false, { numeric: true }),
-  col('last_activity', () => t('Last activity'), 160, false, { minWidth: 152 }),
+  col('last_activity', () => t('Last activity'), 132, false, { minWidth: 132 }),
   // When a peer last had the whole torrent.
-  col('seen_complete', () => t('Last seen complete'), 160, false, { minWidth: 152 }),
+  col('seen_complete', () => t('Last seen complete'), 132, false, { minWidth: 132 }),
   col('reannounce', () => t('Next announce'), 100, false, { numeric: true }),
   col('availability', () => t('Availability'), 96, false, { numeric: true }),
   col('dl_limit', () => t('Down limit'), 100, false, { numeric: true }),

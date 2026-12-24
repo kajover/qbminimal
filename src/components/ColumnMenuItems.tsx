@@ -33,7 +33,7 @@ function ColumnMenuItems<K extends string>({ order, shown, locked, label, onTogg
       <div
         key={key}
         data-column-key={key}
-        className={cn('flex items-center rounded-sm', drag?.key === key && 'opacity-50', marker === 'before' && 'shadow-[inset_0_2px_0_var(--color-primary)]', marker === 'after' && 'shadow-[inset_0_-2px_0_var(--color-primary)]')}
+        className={cn('flex items-center rounded-menu-item', drag?.key === key && 'opacity-50', marker === 'before' && 'shadow-[inset_0_2px_0_var(--color-primary)]', marker === 'after' && 'shadow-[inset_0_-2px_0_var(--color-primary)]')}
       >
         <span
           aria-hidden

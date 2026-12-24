@@ -26,7 +26,8 @@ import { countText, published, resultKey, SEARCH_FILTER_COLUMNS, sizeText } from
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useAddedMatcher } from '@/hooks/useApi'
 import { Tooltip } from '@/components/ui/tooltip'
-import { formatDateTime } from '@/lib/format'
+import { ShortTime } from '@/components/ShortTime'
+import { formatShortTime } from '@/lib/format'
 import { webLink } from '@/lib/webLink'
 import { textScale } from '@/lib/textSize'
 import { cn } from '@/lib/utils'
@@ -35,13 +36,13 @@ import { t } from '@/i18n'
 
 
 // qBittorrent's search plugins only report these, so columns like a tracker's freeleech or group can't be shown.
-const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode }[] = [
+const COLUMNS: { key: SortKey; label: string; numeric?: boolean; className?: string; cell: (r: SearchResult) => ReactNode; text?: (r: SearchResult) => string }[] = [
   { key: 'fileName', get label() { return t('Name') }, className: 'truncate font-medium text-foreground', cell: r => r.fileName },
   { key: 'fileSize', get label() { return t('Size') }, numeric: true, cell: r => sizeText(r.fileSize) },
   { key: 'nbSeeders', get label() { return t('Seeds') }, numeric: true, className: 'text-green-600 dark:text-green-400', cell: r => countText(r.nbSeeders) },
   { key: 'nbLeechers', get label() { return t('Leeches') }, numeric: true, className: 'text-blue-600 dark:text-blue-400', cell: r => countText(r.nbLeechers) },
   { key: 'engineName', get label() { return t('Plugin') }, className: 'truncate', cell: r => r.engineName || '-' },
-  { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate', cell: r => formatDateTime(published(r)) },
+  { key: 'pubDate', get label() { return t('Published') }, numeric: true, className: 'truncate', cell: r => <ShortTime seconds={published(r)} />, text: r => formatShortTime(published(r)) },
 ]
 
 const ACTIONS_WIDTH = 96
@@ -64,7 +65,7 @@ function fittedWidths(results: SearchResult[]): SearchWidths {
     if (column.key === 'fileName') continue
     let widest = textWidth(column.label, 14, 500, family) + TITLE_EXTRAS
     for (const result of results) {
-      widest = Math.max(widest, textWidth(String(column.cell(result)), 14, 400, family) + CELL_PADDING)
+      widest = Math.max(widest, textWidth(column.text?.(result) ?? String(column.cell(result)), 14, 400, family) + CELL_PADDING)
     }
     widths[column.key] = Math.max(MIN_SEARCH_WIDTH, Math.ceil(widest))
   }
@@ -92,11 +93,12 @@ interface ResultSelection {
 
 // A card in the list. As on the torrent cards: with a mouse a click ticks it; on touch screens a
 // finger held on it starts ticking, and taps tick once some are ticked. Only its add icon asks to add it.
-function ResultCard({ result, size, source, isSelected, ticking, added, links, onToggle }: {
+function ResultCard({ result, size, source, date, isSelected, ticking, added, links, onToggle }: {
   result: SearchResult
   // As far as their columns are shown: the size, then the plugin and date.
   size: string | false
-  source: string
+  source?: string
+  date?: number
   isSelected: boolean
   // A click or tap ticks it, and its box shows: always with a mouse, on touch screens once one is ticked.
   ticking: boolean
@@ -123,7 +125,7 @@ function ResultCard({ result, size, source, isSelected, ticking, added, links, o
       <div className="flex items-center gap-2">
         <button {...tap} className="min-w-0 flex-1 text-start text-xs text-muted-foreground tabular-nums">
           <span className="block truncate">{[size, t('{seeds} seeds · {leeches} leeches', { seeds: countText(result.nbSeeders), leeches: countText(result.nbLeechers) })].filter(Boolean).join(' · ')}</span>
-          {source && <span className="block truncate">{source}</span>}
+          {(source || date) && <span className="block truncate">{source}{source && date && ' · '}{date && <ShortTime seconds={date} />}</span>}
         </button>
         <span className="-me-1.5 shrink-0">{links}</span>
       </div>
@@ -494,7 +496,8 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
             key={resultKey(result)}
             result={result}
             size={shows('fileSize') && sizeText(result.fileSize)}
-            source={[shows('engineName') && result.engineName, shows('pubDate') && published(result) > 0 && formatDateTime(published(result))].filter(Boolean).join(' · ')}
+            source={shows('engineName') ? result.engineName : undefined}
+            date={shows('pubDate') && published(result) > 0 ? published(result) : undefined}
             isSelected={selected.has(resultKey(result))}
             ticking={mouse || selected.size > 0}
             added={isAdded(result)}

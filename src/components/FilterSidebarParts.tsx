@@ -233,7 +233,7 @@ function useListBox(list: HTMLElement | null | undefined, open: boolean): CSSPro
 
 // On phones the sidebar slides in over the list, under the filter button, as tall as the list and
 // at its end edge, like the sidebar beside it on wider screens.
-// As wide as the sidebar beside the list on wider screens (w-72), with no shadow, like the bars.
+// As wide as the sidebar beside the list on wider screens (w-72), with the glow of every popup.
 // A list with its filters on its end side: beside it in a sticky sidebar where it fits
 // (`sideBySide`), over it as a sheet on phones. `column` is the list's own box, which the sheet
 // lines up with. Torrents and Search lay out this way.
@@ -279,7 +279,7 @@ export function FilterSheet({ open, onOpenChange, list, children }: { open: bool
           onCloseAutoFocus={giveBack}
           onInteractOutside={keepOpenForNotices}
           style={box}
-          className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-xl border bg-card p-3 outline-hidden data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left"
+          className="filter-sheet select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-dialog border bg-card p-3 outline-hidden popup-glow data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left"
         >
           <DialogPrimitive.Title className="sr-only">{t('Filters')}</DialogPrimitive.Title>
           {note}

@@ -45,7 +45,7 @@ describe('column layout', () => {
   })
 
   it('keeps dates whole, even with a narrower saved width', () => {
-    expect(parseColumnLayout(JSON.stringify({ version: 2, order: [...COLUMN_IDS], hidden: [], widths: { added_on: 144 } })).widths.added_on).toBe(152)
+    expect(parseColumnLayout(JSON.stringify({ version: 2, order: [...COLUMN_IDS], hidden: [], widths: { added_on: 120 } })).widths.added_on).toBe(132)
   })
 
   it('keeps widths within limits', () => {

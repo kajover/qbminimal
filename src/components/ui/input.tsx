@@ -20,7 +20,7 @@ function setFieldValue(field: HTMLInputElement | HTMLTextAreaElement, value: str
 // which can't be styled and differs in each browser.
 function InvalidNote({ message }: { message: string }) {
   return (
-    <span role="alert" className="absolute start-0 top-full z-20 mt-1 flex items-center gap-1 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground ">
+    <span role="alert" className="absolute start-0 top-full z-20 mt-1 flex items-center gap-1 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground popup-glow">
       <CircleAlert className="size-3 shrink-0 text-destructive" aria-hidden />
       {message}
     </span>

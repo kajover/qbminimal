@@ -43,18 +43,39 @@ export function formatDateTime(seconds: number | undefined): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
-// With the digits of the rest of the page, which some languages have others for.
-const agoFormats = new Map<string, Intl.RelativeTimeFormat>()
+// Made once for each language, as making them is slow.
+function perKey<T>(make: (key: string) => T) {
+  const made = new Map<string, T>()
+  return (key: string): T => {
+    let value = made.get(key)
+    if (value === undefined) made.set(key, value = make(key))
+    return value
+  }
+}
+// In the app's language, with the digits and calendar of the exact dates.
+const shortTimes = perKey((language: string) => {
+  const locale = `${language}-u-ca-gregory-nu-latn`
+  const unit = (unit: string) => new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'narrow' })
+  return {
+    minute: unit('minute'),
+    hour: unit('hour'),
+    day: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }),
+    year: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }),
+  }
+})
 
-// How long ago in words for the last day, such as "2 hours ago", in the app's language; before that,
-// and for a time still to come, the date.
-export function formatAgo(seconds: number, now = Date.now() / 1000): string {
-  const minutes = Math.floor((now - seconds) / 60)
-  if (minutes < 0 || minutes >= 24 * 60) return formatDateTime(seconds)
-  const language = currentLanguage()
-  let format = agoFormats.get(language)
-  if (!format) agoFormats.set(language, format = new Intl.RelativeTimeFormat(`${language}-u-nu-latn`))
-  return minutes < 60 ? format.format(-Math.max(minutes, 1), 'minute') : format.format(-Math.floor(minutes / 60), 'hour')
+// A time in short: "35m" or "2h" for the last day, before that and for a time still to come the day,
+// with its year unless it's this one. Shown with the exact time on hover (ShortTime).
+export function formatShortTime(seconds: number | undefined, now = Date.now() / 1000): string {
+  if (formatDateTime(seconds) === '-') return '-'
+  const formats = shortTimes(currentLanguage())
+  const minutes = Math.floor((now - seconds!) / 60)
+  if (minutes >= 0 && minutes < 60) return formats.minute.format(Math.max(minutes, 1))
+  if (minutes >= 0 && minutes < 24 * 60) return formats.hour.format(Math.floor(minutes / 60))
+  const date = new Date(seconds! * 1000)
+  return (date.getFullYear() === new Date(now * 1000).getFullYear() ? formats.day : formats.year).format(date)
+    // Portuguese writes "28 de ago. de 2024", too long for a column.
+    .replaceAll(' de ', ' ')
 }
 
 // qBittorrent sends -1 for a ratio without end: something uploaded, nothing downloaded.

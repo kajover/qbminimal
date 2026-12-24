@@ -5,7 +5,8 @@ import { ArrowDown, ArrowUp } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { formatBytes, formatDateTime, formatDuration, formatRatio, wholePercent } from '@/lib/format'
+import { ShortTime } from '@/components/ShortTime'
+import { formatBytes, formatDuration, formatRatio, wholePercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { columnWidth, DEFAULT_COLUMN_LAYOUT, getColumn, isDefaultLayout, moveColumn, ratioLimitShown, resizeColumn, torrentColumnChoices, trackerHost, visibleColumns, type ColumnId, type ColumnLayout } from '@/lib/torrentColumns'
 import { getStateIcon } from '@/lib/stateIcons'
@@ -82,15 +83,15 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     case 'ratio': return formatRatio(torrent.ratio)
     case 'category': return <span title={torrent.category}>{torrent.category}</span>
     case 'tags': return <span title={torrent.tags}>{torrent.tags}</span>
-    case 'added_on': return formatDateTime(torrent.added_on)
-    case 'completion_on': return formatDateTime(torrent.completion_on)
+    case 'added_on': return <ShortTime seconds={torrent.added_on} />
+    case 'completion_on': return <ShortTime seconds={torrent.completion_on} />
     case 'tracker': return <span title={torrent.tracker}>{trackerHost(torrent.tracker)}</span>
     case 'downloaded': return formatBytes(torrent.downloaded ?? torrent.total_downloaded ?? 0)
     case 'uploaded': return formatBytes(torrent.uploaded ?? 0)
     case 'amount_left': return formatBytes(torrent.amount_left ?? 0)
     case 'time_active': return formatDuration(torrent.time_active)
     case 'seeding_time': return formatDuration(torrent.seeding_time)
-    case 'last_activity': return formatDateTime(torrent.last_activity)
+    case 'last_activity': return <ShortTime seconds={torrent.last_activity} />
     case 'availability': return torrent.availability !== undefined && torrent.availability >= 0 ? torrent.availability.toFixed(2) : '-'
     // qBittorrent's * for a torrent outside the queue.
     case 'priority': return torrent.priority > 0 ? torrent.priority : <span className="text-muted-foreground/60">*</span>
@@ -109,8 +110,8 @@ function Cell({ torrent, id }: { torrent: Torrent; id: ColumnId }): ReactNode {
     // Older qBittorrent versions don't report these: a dash, not a made-up zero.
     case 'downloaded_session': return torrent.downloaded_session === undefined ? '-' : formatBytes(torrent.downloaded_session)
     case 'uploaded_session': return torrent.uploaded_session === undefined ? '-' : formatBytes(torrent.uploaded_session)
-    case 'creation_date': return torrent.creation_date && torrent.creation_date > 0 ? formatDateTime(torrent.creation_date) : '-'
-    case 'seen_complete': return torrent.seen_complete && torrent.seen_complete > 0 ? formatDateTime(torrent.seen_complete) : '-'
+    case 'creation_date': return <ShortTime seconds={torrent.creation_date} />
+    case 'seen_complete': return <ShortTime seconds={torrent.seen_complete} />
     case 'reannounce': return torrent.reannounce === undefined ? '-' : formatDuration(torrent.reannounce)
     case 'private': return torrent.private == null ? '-' : torrent.private ? t('Yes') : t('No')
     case 'download_path': return torrent.download_path ? <span title={torrent.download_path}>{torrent.download_path}</span> : '-'

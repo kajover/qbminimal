@@ -272,7 +272,7 @@ export function SearchView() {
         <SearchInput id="search-pattern" aria-label={t('Search for')} placeholder={t('Search')} title={withKeys(t('Search'), 'S')} data-key="s" value={pattern} onValueChange={setPattern} required={!search.running} className="min-w-0 flex-1" />
         {/* While searching, the spinner turns into a stop button under the pointer. It stops the
             search even with the field emptied: the field is only required to start one. */}
-        <Button type="submit" className="group rounded-md has-[>svg]:px-3" aria-label={search.running ? t('Stop search') : t('Search')} title={search.running ? t('Stop search') : t('Search')}>
+        <Button type="submit" className="group has-[>svg]:px-3" aria-label={search.running ? t('Stop search') : t('Search')} title={search.running ? t('Stop search') : t('Search')}>
           {search.running ? (
             <>
               <Loader2 className="size-4 animate-spin group-hover:hidden group-focus-visible:hidden" />

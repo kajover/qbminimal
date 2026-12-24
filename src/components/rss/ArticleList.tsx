@@ -1,8 +1,8 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import type { MouseEvent } from 'react'
 import { Download, ExternalLink, Rss } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { formatAgo, formatDateTime } from '@/lib/format'
+import { ShortTime } from '@/components/ShortTime'
 import { webLink } from '@/lib/webLink'
 import type { RSSItem } from '@/types'
 import { t } from '@/i18n'
@@ -17,12 +17,6 @@ interface ArticleListProps {
 
 // A feed's articles, unread ones in bold, as rows like the Logs page's. Opening one marks it read.
 export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: ArticleListProps) {
-  // Drawn again every minute, so "2 minutes ago" goes on counting.
-  const [, tick] = useState(0)
-  useEffect(() => {
-    const timer = setInterval(() => tick(count => count + 1), 60_000)
-    return () => clearInterval(timer)
-  }, [])
   // Some feeds start every title with their own name, like "Distro releases: item 1".
   const shown = (title: string) => {
     const lower = title.toLowerCase()
@@ -54,7 +48,7 @@ export function ArticleList({ articles, feedNames = [], onOpened, onDownload }: 
               ) : (
                 <p className={cn('text-sm', article.isRead ? 'text-muted-foreground' : 'font-semibold')} title={title}><bdi>{shown(title)}</bdi></p>
               )}
-              {date && !Number.isNaN(date.getTime()) && <p className="text-xs text-muted-foreground"><time className="tabular-nums" dateTime={date.toISOString()} title={formatDateTime(date.getTime() / 1000)}>{formatAgo(date.getTime() / 1000)}</time></p>}
+              {date && !Number.isNaN(date.getTime()) && <p className="text-xs text-muted-foreground"><ShortTime seconds={date.getTime() / 1000} /></p>}
               {article.description && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{article.description}</p>}
             </div>
             {article.torrentUrl && (
