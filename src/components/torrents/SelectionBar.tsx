@@ -110,8 +110,7 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
       role="toolbar"
       aria-label={label}
       className={cn(
-        // The edge of the popups, over the fainter one of the other bars (.glass comes after the utilities).
-        'glass z-30 flex items-center border-(--popup-border)!',
+        'glass z-30 flex items-center',
         inHeader
           ? cn('gap-2 rounded-xl px-1.5 py-0.5', centered ? 'wide:absolute wide:top-1/2 wide:left-1/2 wide:max-w-[calc(100vw-38rem)] wide:-translate-1/2' : 'max-w-full')
           // The count at the start and the buttons together at the end, spaced as on wide screens.
