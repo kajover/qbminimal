@@ -50,6 +50,8 @@
   --secondary: oklch(0.965 0.002 260);
   --secondary-foreground: var(--primary);
   --muted: oklch(0.965 0.002 260);
+  /* Grey things under the mouse (search fields, close buttons): as big a step as for other buttons. */
+  --muted-hover: oklch(0.92 0.004 260);
   --muted-foreground: oklch(0.51 0.006 260);
   --accent: oklch(0.955 0.003 260);
   --accent-foreground: var(--primary);
@@ -64,6 +66,7 @@
   --popup-border: oklch(0.79 0.005 260);
   --popup-highlight: var(--accent);
   --popup-muted: var(--muted);
+  --popup-muted-hover: var(--muted-hover);
 }
 
 .dark {
@@ -76,6 +79,7 @@
   --secondary: oklch(0.27 0.006 260);
   --secondary-foreground: oklch(0.975 0 0);
   --muted: oklch(0.27 0.006 260);
+  --muted-hover: oklch(0.33 0.006 260);
   --muted-foreground: oklch(0.71 0.006 260);
   --accent: oklch(0.29 0.006 260);
   --accent-foreground: oklch(0.975 0 0);
@@ -87,6 +91,7 @@
   --popup-border: oklch(0.41 0.006 260);
   --popup-highlight: oklch(0.33 0.006 260);
   --popup-muted: oklch(0.3 0.006 260);
+  --popup-muted-hover: oklch(0.36 0.006 260);
 }
 
 @theme inline {
@@ -114,6 +119,7 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
+  --color-muted-hover: var(--muted-hover);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -911,6 +917,7 @@ select:not([multiple]):not([size]) {
   border-color: var(--popup-border);
   --accent: var(--popup-highlight);
   --muted: var(--popup-muted);
+  --muted-hover: var(--popup-muted-hover);
 }
 
 /* The cards of Torrents and Search: as many side by side as fit, sharing the width. At least

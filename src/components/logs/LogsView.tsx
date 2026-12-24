@@ -241,13 +241,13 @@ function LogFilter({ shown, onShownChange, counts, peerCount, hidden, onHiddenCh
             </span>
           </div>
           {LEVELS.map(level => (
-            <label key={level.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 hover:bg-muted">
+            <label key={level.key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 hover:bg-accent">
               <Checkbox checked={shown[level.key]} onCheckedChange={(on) => onShownChange(prev => ({ ...prev, [level.key]: !!on }))} />
               <span className={`rounded-md px-1.5 py-0.5 text-xs font-medium ${level.badge}`}>{level.label}</span>
               <span className="ms-auto text-xs tabular-nums text-muted-foreground">{counts[level.type] ?? 0}</span>
             </label>
           ))}
-          <label className="mt-1 flex cursor-pointer items-center gap-2 rounded border-t px-2 pt-2.5 pb-1.5 hover:bg-muted">
+          <label className="mt-1 flex cursor-pointer items-center gap-2 rounded border-t px-2 pt-2.5 pb-1.5 hover:bg-accent">
             <Checkbox checked={shown.peers} onCheckedChange={(on) => onShownChange(prev => ({ ...prev, peers: !!on }))} />
             <span className="text-sm">{t('Blocked peers')}</span>
             {shown.peers && peerCount !== undefined && <span className="ms-auto text-xs tabular-nums text-muted-foreground">{peerCount}</span>}
@@ -261,7 +261,7 @@ function LogFilter({ shown, onShownChange, counts, peerCount, hidden, onHiddenCh
             </div>
             <ul className="max-h-48 overflow-y-auto">
               {hidden.map(message => (
-                <li key={message} className="flex items-center gap-2 rounded py-0.5 ps-2 hover:bg-muted">
+                <li key={message} className="flex items-center gap-2 rounded py-0.5 ps-2 hover:bg-accent">
                   <span className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere]">{message}</span>
                   <Button variant="ghost" size="icon" className="size-7 shrink-0 text-muted-foreground hover:text-foreground" aria-label={t('Show {message} again', { message })} title={t('Show again')} onClick={() => onHiddenChange(hidden.filter(item => item !== message))}>
                     <X className="size-3.5" />

@@ -39,7 +39,7 @@ export function SectionNav<I extends string>({ label, sections, current, onChang
       {sections.map(({ id, title }) => {
         const open = current === id
         return (
-          <Button key={id} size="sm" variant="ghost" className={cn('px-2 hover:bg-accent/50', !open && 'text-muted-foreground')} aria-current={open ? 'page' : undefined} onClick={() => onChange(id)}>
+          <Button key={id} size="sm" variant="ghost" className={cn('px-2', !open && 'text-muted-foreground')} aria-current={open ? 'page' : undefined} onClick={() => onChange(id)}>
             <span className="relative grid h-full items-center justify-items-center">
               {/* Both weights keep their room, so nothing moves on a switch: in some fonts, as Arabic's,
                   the bold name is the narrower one. The one not shown isn't read out. */}

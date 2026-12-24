@@ -51,7 +51,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
         onClick={() => onSelect(feed.uid)}
         // Not from the menu's button or the menu, whose keys come through here too.
         onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(feed.uid) } }}
-        className={cn('flex cursor-pointer items-start gap-1 px-2 py-2 outline-hidden hover:bg-muted/60 focus-visible:bg-muted/60', selected === feed.uid && 'bg-muted')}
+        className={cn('flex cursor-pointer items-start gap-1 px-2 py-2 outline-hidden hover:bg-muted/60 focus-visible:bg-muted/60', selected === feed.uid && 'bg-muted hover:bg-muted')}
         style={{ marginInlineStart: depth * STEP }}
       >
         <span className="min-w-0 flex-1">

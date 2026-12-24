@@ -441,7 +441,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
               barClassName={cn(pinned, large && '-mx-4 -mb-2 top-[calc(env(safe-area-inset-top)+1.5rem)] px-4 pb-2')}
               end={(
                 <DialogPrimitive.Close asChild>
-                  <Button variant="ghost" size="icon" className="size-8 rounded-full bg-muted hover:bg-accent" aria-label={t('Close details')} title={t('Close')}>
+                  <Button variant="ghost" size="icon" className="size-8 rounded-full bg-muted hover:bg-muted-hover dark:hover:bg-muted-hover" aria-label={t('Close details')} title={t('Close')}>
                     <X className="size-4" />
                   </Button>
                 </DialogPrimitive.Close>

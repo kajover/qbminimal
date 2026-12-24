@@ -53,7 +53,7 @@ export function FilterItem({ label, icon: Icon, count, slides, checked, mixed, e
   return (
     <li
       ref={row}
-      className={cn('group relative flex items-center rounded-md hover:bg-accent/60', single && checked && 'bg-secondary', menuAt && 'bg-accent/60')}
+      className={cn('group relative flex items-center rounded-md hover:bg-accent', single && checked && 'bg-secondary', menuAt && 'bg-accent')}
       onContextMenu={menu ? (e) => {
         e.preventDefault()
         // The keyboard's menu key gives no pointer, so the menu opens below the row instead.

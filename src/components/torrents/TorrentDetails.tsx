@@ -284,7 +284,7 @@ export function TorrentDetailsPanel({ torrent, onClose, onDelete, edges }: Panel
             barProps={barProps}
             barClassName="touch-none"
             end={(
-              <Button variant="ghost" size="icon" className="size-8 rounded-full bg-muted hover:bg-accent" aria-label={t('Close details')} title={t('Close (Esc)')} onClick={onClose}>
+              <Button variant="ghost" size="icon" className="size-8 rounded-full bg-muted hover:bg-muted-hover dark:hover:bg-muted-hover" aria-label={t('Close details')} title={t('Close (Esc)')} onClick={onClose}>
                 <X className="size-4" />
               </Button>
             )}

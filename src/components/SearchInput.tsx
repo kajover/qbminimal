@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 // Round and grey, so a search is told from a form's fields at a glance. With the focus it turns to
 // the page's background with a border in the primary color. The border is always there, only
 // transparent at rest, so nothing moves. That border is the focus mark, for the keyboard as well.
-const SEARCH_FIELD = 'rounded-full border-transparent bg-muted dark:bg-muted focus:border-primary focus:bg-background dark:focus:bg-background focus-visible:border-primary focus-visible:ring-0'
+const SEARCH_FIELD = 'rounded-full border-transparent bg-muted dark:bg-muted group-hover/search:not-focus:bg-muted-hover dark:group-hover/search:not-focus:bg-muted-hover focus:border-primary focus:bg-background dark:focus:bg-background focus-visible:border-primary focus-visible:ring-0'
 
 // A search field: the shared field with a magnifying glass and its ×, taking the text instead of
 // the change event.
