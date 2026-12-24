@@ -51,12 +51,27 @@ function InstallRing({ className }: { className?: string }) {
   )
 }
 
+// The open page's icon has thicker lines. Not filled: most of these icons would lose what's drawn
+// inside them, and some have nothing to fill, so they'd no longer look like one set.
+const iconStroke = (current: boolean) => (current ? 2.75 : 2)
+
+// The open page's name is bold. Every name keeps the room of its plain and bold forms, held by
+// invisible copies that screen readers skip, so nothing moves when another page opens. Both,
+// because bold is the narrower one in some Arabic and Thai fonts.
+function PageLabel({ label, current, className }: { label: string; current: boolean; className?: string }) {
+  return (
+    <span data-label={label} className={cn('grid min-w-0 text-start grid-cols-[minmax(0,1fr)] before:invisible before:col-start-1 before:row-start-1 before:truncate before:content-[attr(data-label)] after:invisible after:col-start-1 after:row-start-1 after:truncate after:font-bold after:content-[attr(data-label)]', className)}>
+      <span className={cn('col-start-1 row-start-1 truncate', current && 'font-bold')}>{label}</span>
+    </span>
+  )
+}
+
 function PageItem({ id, label, icon: Icon, page, onNavigate }: (typeof MAIN_PAGES)[number] & { page: PageId; onNavigate: (page: PageId) => void }) {
   const notes = usePageNotes()
   return (
     <DropdownMenuItem aria-current={page === id ? 'page' : undefined} className={cn(page === id && 'bg-accent text-accent-foreground')} onSelect={() => onNavigate(id)}>
-      <Icon />
-      {label}
+      <Icon strokeWidth={iconStroke(page === id)} className={cn(page === id && 'text-accent-foreground')} />
+      <PageLabel label={label} current={page === id} />
       {(id === 'torrents' || id === 'statistics') && <StatusDots notes={notes[id]} />}
     </DropdownMenuItem>
   )
@@ -275,8 +290,8 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
   const navButton = ({ id, label, icon: Icon }: (typeof MAIN_PAGES)[number]) => (
     <Button key={id} variant={page === id ? 'secondary' : 'ghost'} className="justify-start gap-2 overflow-hidden" title={withKeys(label, pageKeys(MENU_PAGES.findIndex(item => item.id === id) + 1))} aria-current={page === id ? 'page' : undefined} onClick={() => onNavigate(id)}>
       {/* 14px labels like the tab bar's, with 16px icons beside them, as on the other buttons. */}
-      <Icon className="size-4" />
-      <span className="truncate">{label}</span>
+      <Icon strokeWidth={iconStroke(page === id)} className="size-4" />
+      <PageLabel label={label} current={page === id} />
       {(id === 'torrents' || id === 'statistics') && <StatusDots notes={notes[id]} />}
       {id === 'settings' && <InstallRing className="ms-auto" />}
     </Button>
@@ -372,16 +387,17 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
         className={cn('glass bottom-bar inset-x-[max(0.75rem,env(safe-area-inset-left))] z-30 mx-auto max-w-lg rounded-full wide:hidden', !menuBar && 'hidden')}
       >
         <div className="flex justify-around px-1 py-1.5">
+          {/* The side padding only counts where the names barely fit; elsewhere they share the spare room. */}
           {MAIN_PAGES.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => onNavigate(id)} className={cn('flex min-w-0 flex-auto flex-col items-center rounded-full px-1 py-1 [:root[data-tab-labels=off]_&]:py-2', page === id ? 'bg-foreground/10 text-foreground' : 'text-muted-foreground')}>
+            <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => onNavigate(id)} className={cn('flex min-w-0 flex-auto flex-col items-center rounded-full px-0.5 py-1 [:root[data-tab-labels=off]_&]:py-2', page === id ? 'bg-foreground/10 text-foreground' : 'text-muted-foreground')}>
               {/* 18px icons over 12px names; with the names hidden in Settings, 20px icons on their own. */}
               <span className="relative">
-                <Icon className="size-4.5 [:root[data-tab-labels=off]_&]:size-5" />
+                <Icon strokeWidth={iconStroke(page === id)} className="size-4.5 [:root[data-tab-labels=off]_&]:size-5" />
                 {id === 'torrents' && notes.torrents[0] && <span aria-hidden className={cn('absolute -end-1 -top-0.5 size-2 rounded-full ring-2 ring-background', notes.torrents[0].dot)} />}
                 {id === 'settings' && <InstallRing className="absolute -end-1.5 -top-1 rounded-full bg-background p-px [&_svg]:size-3" />}
               </span>
               {/* Hidden in Settings, the names stay for screen readers. */}
-              <span className="max-w-full truncate text-xs [:root[data-tab-labels=off]_&]:sr-only">{label}</span>
+              <PageLabel label={label} current={page === id} className="max-w-full text-center text-xs [:root[data-tab-labels=off]_&]:sr-only" />
               {id === 'torrents' && notes.torrents[0] && <span className="sr-only">{notes.torrents[0].label}</span>}
             </button>
           ))}
