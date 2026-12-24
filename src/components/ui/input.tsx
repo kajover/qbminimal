@@ -17,11 +17,11 @@ function setFieldValue(field: HTMLInputElement | HTMLTextAreaElement, value: str
 }
 
 // A small note under a field the browser finds incomplete, in place of the browser's own bubble,
-// which can't be styled and differs in each browser.
+// which can't be styled and differs in each browser. It looks like the hover labels.
 function InvalidNote({ message }: { message: string }) {
   return (
-    <span role="alert" className="absolute start-0 top-full z-20 mt-1 flex items-center gap-1 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground popup">
-      <CircleAlert className="size-3 shrink-0 text-destructive" aria-hidden />
+    <span role="alert" className="absolute start-0 top-full z-20 mt-1.5 flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs text-background">
+      <CircleAlert className="size-3 shrink-0" aria-hidden />
       {message}
     </span>
   )

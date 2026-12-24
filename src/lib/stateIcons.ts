@@ -1,14 +1,15 @@
-import { Ban, CircleArrowDown, CircleArrowUp, CircleCheck, CircleExclamationPoint, CirclePause, CirclePlay, CircleQuestionMark, Clock, type LucideIcon } from 'lucide-react'
-import { CircleActivity, CircleFileX, CircleFlat, CircleFolderInput, CircleHardDrive, CircleHourglass, CircleListChecks, CircleServerAlert, CircleServerCrash, CircleServerOff } from './circledIcons'
+import { Ban, CircleArrowDown, CircleArrowRight, CircleArrowUp, CircleCheck, CircleExclamationPoint, CirclePause, CirclePlay, CircleQuestionMark, CircleX, Clock, type LucideIcon } from 'lucide-react'
+import { CircleActivity, CircleFlat, CircleHardDrive, CircleHourglass, CircleRotate, CircleServerAlert, CircleServerCrash, CircleServerOff } from './circledIcons'
 import { isStoppedComplete, isStoppedState } from './torrentState'
 import type { StatusFilter } from './torrentFilters'
 
 // The icons of the sidebar's statuses, which the table's status icons reuse, each inside a circle.
 // Active and inactive are the same line, with and without a pulse; stalled is the same hourglass
 // either way; a tracker warning is the tracker error's server with an exclamation mark.
+// Simple shapes only: a folder or a list is a blur at this size.
 export const STATUS_ICONS: Record<StatusFilter, LucideIcon> = {
   downloading: CircleArrowDown, seeding: CircleArrowUp, completed: CircleCheck, running: CirclePlay, stopped: CirclePause, active: CircleActivity, inactive: CircleFlat,
-  stalled: CircleHourglass, stalledUploading: CircleHourglass, stalledDownloading: CircleHourglass, checking: CircleListChecks, moving: CircleFolderInput,
+  stalled: CircleHourglass, stalledUploading: CircleHourglass, stalledDownloading: CircleHourglass, checking: CircleRotate, moving: CircleArrowRight,
   errored: CircleExclamationPoint, trackerError: CircleServerCrash, unregistered: Ban, trackerDown: CircleServerOff, trackerWarning: CircleServerAlert,
 }
 
@@ -23,7 +24,7 @@ export function getStateIcon(state: string, completedOn: number): LucideIcon {
     case 'checkingDL': case 'checkingUP': case 'checkingResumeData': return STATUS_ICONS.checking
     case 'moving': return STATUS_ICONS.moving
     case 'error': return STATUS_ICONS.errored
-    case 'missingFiles': return CircleFileX
+    case 'missingFiles': return CircleX
     case 'allocating': return CircleHardDrive
     default: return CircleQuestionMark
   }

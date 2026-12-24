@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CircleQuestionMark, Clock } from 'lucide-react'
-import { CircleFileX, CircleHardDrive } from './circledIcons'
+import { CircleQuestionMark, CircleX, Clock } from 'lucide-react'
+import { CircleHardDrive } from './circledIcons'
 import { getStateIcon, STATUS_ICONS } from './stateIcons'
 
 describe('getStateIcon', () => {
@@ -12,7 +12,7 @@ describe('getStateIcon', () => {
       ['stoppedDL', 0, STATUS_ICONS.stopped], ['stoppedDL', 1, STATUS_ICONS.stopped], ['pausedDL', 0, STATUS_ICONS.stopped], ['stoppedUP', 1, STATUS_ICONS.completed], ['pausedUP', 1, STATUS_ICONS.completed],
       ['queuedDL', 0, Clock], ['queuedUP', 1, Clock],
       ['checkingDL', 0, STATUS_ICONS.checking], ['checkingUP', 1, STATUS_ICONS.checking], ['checkingResumeData', 0, STATUS_ICONS.checking],
-      ['moving', 0, STATUS_ICONS.moving], ['error', 0, STATUS_ICONS.errored], ['missingFiles', 0, CircleFileX], ['allocating', 0, CircleHardDrive],
+      ['moving', 0, STATUS_ICONS.moving], ['error', 0, STATUS_ICONS.errored], ['missingFiles', 0, CircleX], ['allocating', 0, CircleHardDrive],
       ['somethingNew', 0, CircleQuestionMark],
     ]
     for (const [state, completedOn, icon] of cases) expect(getStateIcon(state, completedOn), state).toBe(icon)

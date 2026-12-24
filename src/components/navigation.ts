@@ -1,12 +1,12 @@
-import { Activity, Download, FileText, Radio, Search, Server, Settings, type LucideIcon } from 'lucide-react'
+import { Activity, Download, FileText, Plus, Rss, Search, Settings, type LucideIcon } from 'lucide-react'
 import { t } from '@/i18n'
 
 export type PageId = 'torrents' | 'add' | 'rss' | 'search' | 'logs' | 'statistics' | 'settings'
 
 const PAGES: { id: PageId; label: string; icon: LucideIcon }[] = [
   { id: 'torrents', get label() { return t('Torrents') }, icon: Download },
-  { id: 'add', get label() { return t('Add') }, icon: Server },
-  { id: 'rss', label: 'RSS', icon: Radio },
+  { id: 'add', get label() { return t('Add') }, icon: Plus },
+  { id: 'rss', label: 'RSS', icon: Rss },
   { id: 'search', get label() { return t('Search') }, icon: Search },
   { id: 'logs', get label() { return t('Logs') }, icon: FileText },
   { id: 'statistics', get label() { return t('Statistics') }, icon: Activity },
