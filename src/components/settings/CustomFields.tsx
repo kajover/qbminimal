@@ -140,11 +140,11 @@ export function ApiKeyField({ value }: { value: unknown }) {
   )
 }
 
-export function NetworkInterfaceField({ value, onChange, disabled }: { value: unknown; onChange: (value: string) => void; disabled?: boolean }) {
+export function NetworkInterfaceField({ id, value, onChange, disabled }: { id: string; value: unknown; onChange: (value: string) => void; disabled?: boolean }) {
   const { data: interfaces } = useQuery({ queryKey: ['app', 'interfaces'], queryFn: () => qbitClient.getNetworkInterfaces() })
   const current = typeof value === 'string' ? value : ''
   return (
-    <select aria-label={t('Network interface')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
+    <select id={id} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
       <option value="">{t('Any interface')}</option>
       {current && !interfaces?.some(i => i.value === current) && <option value={current}>{current}</option>}
       {(interfaces ?? []).map(i => <option key={i.value} value={i.value}>{i.name}</option>)}
@@ -152,11 +152,11 @@ export function NetworkInterfaceField({ value, onChange, disabled }: { value: un
   )
 }
 
-export function InterfaceAddressField({ value, iface, onChange, disabled }: { value: unknown; iface: string; onChange: (value: string) => void; disabled?: boolean }) {
+export function InterfaceAddressField({ id, value, iface, onChange, disabled }: { id: string; value: unknown; iface: string; onChange: (value: string) => void; disabled?: boolean }) {
   const { data: addresses } = useQuery({ queryKey: ['app', 'interfaceAddresses', iface], queryFn: () => qbitClient.getInterfaceAddresses(iface) })
   const current = typeof value === 'string' ? value : ''
   return (
-    <select aria-label={t('IP address to bind to')} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
+    <select id={id} value={current} disabled={disabled} onChange={(e) => onChange(e.target.value)} className={endSelectClass}>
       <option value="">{t('All addresses')}</option>
       <option value="0.0.0.0">{t('All IPv4 addresses')}</option>
       <option value="::">{t('All IPv6 addresses')}</option>

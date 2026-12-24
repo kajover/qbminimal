@@ -5,7 +5,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { NativeSelect } from '@/components/NativeSelect'
 import { Input } from '@/components/ui/input'
 import { useApiFeature, useSetFilePriority, useTorrentAction, useTorrentFiles } from '@/hooks/useApi'
-import { toast } from '@/hooks/use-toast'
+import { reportFailure, toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { getFileDownloadUrl } from '@/lib/fileDownloads'
 import { getNameProblem, getRenamedPath, pathInFolder } from '@/lib/filePaths'
@@ -127,7 +127,7 @@ export function TorrentContentTab({ hash, folder, finished = false }: { hash: st
   const fullTree = useMemo(() => buildFileTree(incognito ? disguiseFiles(files ?? [], hash) : files ?? []), [files, incognito, hash])
 
   const prioritize = (indexes: number[], priority: number) =>
-    setPriority.mutateAsync({ hash, id: indexes.join('|'), priority }).catch(() => toast.error(t('Couldn\'t change which files download')))
+    setPriority.mutateAsync({ hash, id: indexes.join('|'), priority }).catch((e) => reportFailure(t('Couldn\'t change which files download'), e))
   const priorityOf = useMemo(() => new Map((files ?? []).map(file => [file.index, file.priority])), [files])
   // Searched, then sorted inside each folder. While searching, the folders leading to a match open.
   const searching = search.trim() !== ''

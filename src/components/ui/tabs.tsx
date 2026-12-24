@@ -57,7 +57,8 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 outline-hidden", className)}
+      // Tab stops at the panel too, so the arrow keys can scroll it.
+      className={cn("flex-1 outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid", className)}
       {...props}
     />
   )

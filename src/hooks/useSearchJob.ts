@@ -152,8 +152,8 @@ export function useSearchJob() {
       // What it found since the last look.
       void queryClient.invalidateQueries({ queryKey: ['search', 'results', job.id] })
       void queryClient.invalidateQueries({ queryKey: ['search', 'status'] })
-    } catch {
-      toast.error(t('Couldn\'t stop the search in qBittorrent'))
+    } catch (e) {
+      reportFailure(t('Couldn\'t stop the search in qBittorrent'), e)
     }
   }
 

@@ -68,11 +68,12 @@ export function PreferenceField({ def, value, getValue, onChange, onEdit, disabl
     )
   }
 
-  const label = (
-    <Label htmlFor={id} className="text-sm font-normal">
-      {def.until ? t('Time') : def.label}{def.unit ? ` (${def.unit})` : ''}
-    </Label>
-  )
+  const name = `${def.until ? t('Time') : def.label}${def.unit ? ` (${def.unit})` : ''}`
+  // A list with its own fields and buttons has no one field to point at: it's a named group.
+  const grouped = def.type === 'custom' && ['scanDirs', 'apiKey', 'trackerUrlList', 'bannedPeers', 'cookies'].includes(def.custom ?? '')
+  const label = grouped
+    ? <p id={`${id}-name`} className="text-sm leading-none">{name}</p>
+    : <Label htmlFor={id} className="text-sm font-normal">{name}</Label>
 
   let control
   // In the same row as the label, or below it across the card for paths, texts and lists.
@@ -131,11 +132,11 @@ export function PreferenceField({ def, value, getValue, onChange, onEdit, disabl
           break
         case 'networkInterface':
           beside = true
-          control = <NetworkInterfaceField value={value} onChange={onChange} disabled={disabled} />
+          control = <NetworkInterfaceField id={id} value={value} onChange={onChange} disabled={disabled} />
           break
         case 'interfaceAddress':
           beside = true
-          control = <InterfaceAddressField value={value} iface={String(getValue('current_network_interface') ?? '')} onChange={onChange} disabled={disabled} />
+          control = <InterfaceAddressField id={id} value={value} iface={String(getValue('current_network_interface') ?? '')} onChange={onChange} disabled={disabled} />
           break
         case 'testEmail':
           return <TestEmailButton disabled={disabled} unsaved={hasUnsavedChanges} />
@@ -185,7 +186,7 @@ export function PreferenceField({ def, value, getValue, onChange, onEdit, disabl
   }
 
   return (
-    <div className={`space-y-1.5 ${disabled ? 'opacity-60' : ''}`}>
+    <div role={grouped ? 'group' : undefined} aria-labelledby={grouped ? `${id}-name` : undefined} className={`space-y-1.5 ${disabled ? 'opacity-60' : ''}`}>
       {label}
       {control}
       {help}

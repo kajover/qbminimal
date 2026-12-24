@@ -12,7 +12,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useSearchPlugins } from '@/hooks/useApi'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useSearchJob } from '@/hooks/useSearchJob'
-import { confirmAdded, toast } from '@/hooks/use-toast'
+import { confirmAdded, reportFailure, toast } from '@/hooks/use-toast'
 import { hasStatus, qbitClient } from '@/lib/api'
 import { rememberPlaceForNext } from '@/lib/addDraft'
 import type { AddPlace } from '@/lib/addPlace'
@@ -226,7 +226,7 @@ export function SearchView() {
       running={search.running}
       onOpen={openSaved}
       onRun={runAgain}
-      onStop={(id) => void (id === search.jobId ? search.cancel() : qbitClient.stopSearch(id).then(() => queryClient.invalidateQueries({ queryKey: ['search', 'status'] }), () => toast.error(t('Couldn\'t stop the search in qBittorrent'))))}
+      onStop={(id) => void (id === search.jobId ? search.cancel() : qbitClient.stopSearch(id).then(() => queryClient.invalidateQueries({ queryKey: ['search', 'status'] }), (e) => reportFailure(t('Couldn\'t stop the search in qBittorrent'), e)))}
       onCleared={search.close}
       plugins={enabled}
       pluginsNote={plugins ? null : pluginsFailed ? t('Couldn\'t load plugins') : t('Loading...')}

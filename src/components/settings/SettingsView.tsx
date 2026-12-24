@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label'
 import { UpdateCheck } from './UpdateCheck'
 import { useApiFeature, useAppVersion, useBuildInfo, usePreferences, useProcessInfo, useSavePreferences, useWebApiVersion } from '@/hooks/useApi'
 import { formatDuration } from '@/lib/format'
-import { toast } from '@/hooks/use-toast'
+import { reportFailure, toast } from '@/hooks/use-toast'
 import { PREFERENCE_SECTIONS, getChangedPreferences, getSupportedPrefs, switchedOff, toFormValue, type PrefDef } from '@/lib/preferences'
 import { PreferenceField } from './PreferenceField'
 import { PageHeader } from '@/components/PageHeader'
@@ -154,8 +154,8 @@ async function changeLanguage(choice: LanguageChoice, queryClient: QueryClient) 
   try {
     await qbitClient.setPreferences({ locale })
     await queryClient.invalidateQueries({ queryKey: ['preferences'] })
-  } catch {
-    toast.error(t('Couldn\'t change qBittorrent\'s language'))
+  } catch (e) {
+    reportFailure(t('Couldn\'t change qBittorrent\'s language'), e)
     return
   }
   if (locale !== 'en' || typeof before !== 'string') return

@@ -24,6 +24,10 @@ import type { ColumnFilter, ColumnFilters } from '@/lib/columnFilters'
 import { modKey, withKeys } from '@/lib/shortcutKeys'
 import { t } from '@/i18n'
 
+// The tick box's cell stays in place over the row, so it draws its part of the row's focus outline itself,
+// with the line below the row as its last pixel.
+const PINNED_FOCUS = 'group-focus-visible:border-b-primary! group-focus-visible:[border-image:none]! group-focus-visible:shadow-[inset_2px_2px_0_var(--primary),inset_0_-1px_0_var(--primary)] rtl:group-focus-visible:shadow-[inset_-2px_2px_0_var(--primary),inset_0_-1px_0_var(--primary)]'
+
 const SELECT_WIDTH = 40
 // Where the browser can, the column titles follow the rows sideways through a scroll timeline,
 // which moves them in the same frame as the rows. Otherwise they're scrolled to match on each
@@ -141,13 +145,13 @@ const TorrentRow = memo(function TorrentRow({ torrent, columnIds, isSelected, is
       aria-selected={isSelected}
       aria-current={isOpen ? 'true' : undefined}
       className={cn(
-        'group cursor-pointer text-muted-foreground outline-hidden select-none hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary [-webkit-touch-callout:none]',
+        'group cursor-pointer text-muted-foreground outline-hidden select-none hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary [-webkit-touch-callout:none]',
         isSelected && 'bg-muted hover:bg-muted',
         isOpen && 'list-row-tinted bg-primary/10 hover:bg-primary/15 shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]',
       )}
     >
       {/* The whole cell toggles the tick box, without opening the details. */}
-      <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, isSelected && PINNED_SELECTED, isOpen && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', isOpen && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
+      <td data-row-select onClick={(e) => { if (!(e.target as HTMLElement).closest('[role="checkbox"]')) onToggle(e.shiftKey) }} className={cn('cursor-pointer px-2 py-1.5', PINNED_LEFT, PINNED_FOCUS, isSelected && PINNED_SELECTED, isOpen && 'bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] group-hover:bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))]', isOpen && 'shadow-[inset_3px_0_0_var(--open-line)] rtl:shadow-[inset_-3px_0_0_var(--open-line)]')}>
         <Checkbox
           className="block"
           // As its row: Tab would stop at the box of every other row, too. Space ticks the row with the focus.
