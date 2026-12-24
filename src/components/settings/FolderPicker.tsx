@@ -117,7 +117,7 @@ export function FolderPicker({ open, onOpenChange, start, mode, onPick }: Folder
         </div>
         <div className="flex flex-wrap justify-end gap-2 border-t pt-2">
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t('Cancel')}</Button>
-          {mode !== 'all' && <Button onClick={() => { onPick(field.current?.value.trim() || dir); onOpenChange(false) }}><FolderCheck />{t('Use this folder')}</Button>}
+          {mode !== 'all' && <Button className="h-auto min-h-9 max-w-full whitespace-normal" onClick={() => { onPick(field.current?.value.trim() || dir); onOpenChange(false) }}><FolderCheck />{t('Use this folder')}</Button>}
         </div>
       </DialogContent>
     </Dialog>

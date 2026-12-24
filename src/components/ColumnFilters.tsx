@@ -144,7 +144,7 @@ function ColumnFilterEditor({ target, filter, onApply }: { target: FilterTarget;
         </div>
       )}
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="ghost" size="sm" onClick={() => onApply(null)}>{t('Clear')}</Button>
+        <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => onApply(null)}>{t('Clear')}</Button>
         <Button type="submit" size="sm">{t('Apply')}</Button>
       </div>
     </form>

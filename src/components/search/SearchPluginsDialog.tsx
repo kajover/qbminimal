@@ -112,7 +112,7 @@ export function SearchPluginsDialog({ open, onOpenChange }: { open: boolean; onO
             </ul>
           )}
 
-          <Button type="button" variant="outline" size="sm" disabled={action.isPending} onClick={checkForUpdates}><RefreshCw />{t('Check for updates')}</Button>
+          <Button type="button" variant="outline" size="sm" className="h-auto min-h-8 max-w-full whitespace-normal" disabled={action.isPending} onClick={checkForUpdates}><RefreshCw />{t('Check for updates')}</Button>
 
           <form onSubmit={install} className="space-y-1 border-t pt-3">
             <Label htmlFor="plugin-source" className="text-xs text-muted-foreground">{t('Install from a link to a plugin\'s .py file')}</Label>

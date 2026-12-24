@@ -86,7 +86,7 @@ function RenameRow({ path, depth, onSave, onCancel }: { path: string; depth: num
       {/* Wide enough for a long name, not the whole row. */}
       <Input name="name" defaultValue={current} autoFocus aria-label={t('New name for {current}', { current })} wrapperClassName="max-w-md" className="h-7 text-xs" />
       <Button type="submit" size="sm" variant="outline" className="h-7 text-xs" disabled={busy}><Check />{t('Save')}</Button>
-      <Button type="button" size="sm" variant="ghost" className="h-7 text-xs" onClick={onCancel}>{t('Cancel')}</Button>
+      <Button type="button" size="sm" variant="ghost" className="h-7 rounded-full text-xs" onClick={onCancel}>{t('Cancel')}</Button>
     </form>
   )
 }

@@ -108,7 +108,7 @@ function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; trac
           <Input id={fieldId} value={url} autoFocus onChange={(e) => onType(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-8 text-xs" disabled={action.isPending}><Check />{t('Save')}</Button>
-            <Button type="button" size="sm" variant="ghost" className="h-8 text-xs" onClick={() => onType(null)}>{t('Cancel')}</Button>
+            <Button type="button" size="sm" variant="ghost" className="h-8 rounded-full text-xs" onClick={() => onType(null)}>{t('Cancel')}</Button>
           </div>
         </form>
   )

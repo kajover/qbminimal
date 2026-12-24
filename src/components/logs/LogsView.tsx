@@ -224,7 +224,7 @@ function LogFilter({ shown, onShownChange, counts, peerCount, hidden, onHiddenCh
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" className="min-w-0 max-w-48 shrink gap-1.5 px-2.5" aria-label={`${t('Levels')}: ${label}`}>
+        <Button variant="outline" className="min-w-0 max-w-48 shrink gap-1.5 rounded-md px-2.5 has-[>svg]:px-3" aria-label={`${t('Levels')}: ${label}`}>
           <ListFilter className="size-4" />
           <span className="truncate">{label}</span>
           {hidden.length > 0 && <span className="shrink-0 text-muted-foreground max-sm:hidden">· {t('{count} hidden', { count: hidden.length })}</span>}
