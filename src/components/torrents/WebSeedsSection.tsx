@@ -42,7 +42,7 @@ function WebSeedRow({ hash, url, canEdit }: { hash: string; url: string; canEdit
           <Input aria-label={t('Web seed URL')} value={value} autoFocus onChange={(e) => setValue(e.target.value)} className="h-8 font-mono text-xs" dir="ltr" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-8 text-xs" disabled={action.isPending}><Check />{t('Save')}</Button>
-            <Button type="button" size="sm" variant="ghost" className="h-8 text-xs" onClick={() => setEditing(false)}>{t('Cancel')}</Button>
+            <Button type="button" size="sm" variant="ghost" className="h-8 rounded-full text-xs" onClick={() => setEditing(false)}>{t('Cancel')}</Button>
           </div>
         </form>
       </li>

@@ -74,7 +74,7 @@ export function LogEntryDialog({ row, onClose, onHide }: { row: LogRow; onClose:
           <Button variant="outline" onClick={() => void copyAndSay(json, 'JSON')}><Copy />{t('Copy JSON')}</Button>
           <Button variant="outline" onClick={() => void copyAndSay(row.message, t('Message'))}><Copy />{t('Copy message')}</Button>
           {row.hideKey && (
-            <Button variant="outline" onClick={() => { onHide(row.hideKey!); onClose() }}><EyeOff />{t('Hide similar entries')}</Button>
+            <Button variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal" onClick={() => { onHide(row.hideKey!); onClose() }}><EyeOff />{t('Hide similar entries')}</Button>
           )}
         </DialogFooter>
       </DialogContent>

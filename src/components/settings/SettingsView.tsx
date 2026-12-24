@@ -48,7 +48,7 @@ const ROW = 'flex min-h-9 flex-wrap items-center justify-between gap-2 [&>:nth-c
 // its label on a phone.
 const CHOICES = 'ms-auto flex flex-wrap justify-end gap-1'
 // The chosen one keeps an invisible border as wide as the others' outline, so nothing moves on a click.
-const choice = (chosen: boolean) => cn('gap-1 has-[>svg]:px-2', chosen && 'border border-transparent')
+const choice = (chosen: boolean) => cn('gap-1 rounded-md has-[>svg]:px-2', chosen && 'border border-transparent')
 
 // Torrents' statuses and speeds in color, or plain.
 const colorOptions: { value: boolean; label: string; icon: typeof Monitor }[] = [
@@ -362,9 +362,9 @@ function PreferencesSection({ sectionId, edits, setEdits }: { sectionId: string;
 
       {changeCount > 0 && (
         // Kept in view above the tab bar while the page scrolls.
-        <div className="glass sticky bottom-[calc(var(--bottom-nav-height,0px)+0.25rem)] z-10 flex items-center justify-between gap-2 rounded-2xl p-3">
+        <div className="glass sticky bottom-[calc(var(--bottom-nav-height,0px)+0.25rem)] z-10 flex flex-wrap items-center justify-between gap-2 rounded-2xl p-3">
           <span className="text-sm">{changeCount === 1 ? t('1 unsaved change') : t('{changeCount} unsaved changes', { changeCount })}</span>
-          <div className="flex gap-2">
+          <div className="ms-auto flex flex-wrap justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => setEdits(() => ({}))}><Undo2 />{t('Discard')}</Button>
             <Button size="sm" disabled={save.isPending} onClick={submit}><Check />{save.isPending ? t('Saving...') : t('Save')}</Button>
           </div>

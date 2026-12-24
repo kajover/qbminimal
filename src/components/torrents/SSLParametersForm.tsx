@@ -59,7 +59,7 @@ export function SSLParametersForm({ hash }: { hash: string }) {
           ))}
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="outline" className="h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5" disabled={action.isPending}><Check />{t('Save SSL settings')}</Button>
-            <Button type="button" size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5" onClick={() => setOpen(false)}>{t('Hide')}</Button>
+            <Button type="button" size="sm" variant="ghost" className="h-7 gap-1 rounded-full px-2.5 text-xs [&_svg:not([class*=size-])]:size-3.5" onClick={() => setOpen(false)}>{t('Hide')}</Button>
           </div>
         </>
       )}

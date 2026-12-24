@@ -85,7 +85,7 @@ export function ActionBarDialog({ kind, open, onOpenChange, groups, pinned, onCh
         </div>
         <DialogFooter>
           {/* Only when the bar differs from the default, the order included. */}
-          <Button type="button" variant="ghost" disabled={isDefault} onClick={reset}>{t('Reset')}</Button>
+          <Button type="button" variant="ghost" className="rounded-full" disabled={isDefault} onClick={reset}>{t('Reset')}</Button>
           <Button type="button" onClick={() => onOpenChange(false)}>{t('Done')}</Button>
         </DialogFooter>
       </DialogContent>
