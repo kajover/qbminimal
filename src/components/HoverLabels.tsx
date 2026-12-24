@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils'
 // an aria-label, or reaching a control with the keyboard, shows its text just above it, quicker and
 // more legible than the browser's own tooltip, which it replaces. A greyed-out button shows its own
 // too, or its wrapper's title, which says why it's unavailable. Touch screens have no hover, so they
-// get none; buttons with their own Tooltip (data-own-tooltip) are left to it.
+// get none, except from a button that is there only to explain (data-tap-hint): a tap shows its label,
+// and a click leaves it. Buttons with their own Tooltip (data-own-tooltip) are left to it.
 const CONTROL = 'button, a[href], [role="button"], [role="tab"], [role="switch"], [role="checkbox"], select, summary'
 const TITLED = '[title], [data-hover-title]'
 const DELAY_MS = 400
@@ -44,6 +45,8 @@ function greyedOutAt(e: PointerEvent): HTMLElement | null {
   }
   return null
 }
+
+const tapHint = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tap-hint]') : null)
 
 function targetAt(e: PointerEvent): HTMLElement | null {
   const target = findTarget(e.target)
@@ -101,13 +104,24 @@ export function HoverLabels() {
     }
     // After a click, a key or scrolling it stays away until the mouse leaves. The title too, or the
     // browser's own tooltip would follow.
-    const dismiss = () => {
+    const dismiss = (e: Event) => {
+      if (e.type === 'pointerdown' && current && tapHint(e) === current) return
       if (!current?.matches(':hover')) return hide()
       clearTimeout(timer)
       setShown(null)
     }
     const show = (target: HTMLElement) => {
       if (isWorthShowing(target)) setShown({ text: labelOf(target), rect: target.getBoundingClientRect() })
+    }
+    const tap = (e: MouseEvent) => {
+      const target = tapHint(e)
+      if (!target) return
+      if (target !== current) {
+        hide()
+        take(target)
+      }
+      clearTimeout(timer)
+      show(target)
     }
     const over = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
@@ -148,6 +162,7 @@ export function HoverLabels() {
     document.addEventListener('pointerdown', point)
     document.addEventListener('focusin', focus)
     document.addEventListener('focusout', blur)
+    document.addEventListener('click', tap)
     document.addEventListener('pointerdown', dismiss, true)
     document.addEventListener('keydown', dismiss, true)
     window.addEventListener('scroll', dismiss, true)
@@ -161,6 +176,7 @@ export function HoverLabels() {
       document.removeEventListener('pointerdown', point)
       document.removeEventListener('focusin', focus)
       document.removeEventListener('focusout', blur)
+      document.removeEventListener('click', tap)
       document.removeEventListener('pointerdown', dismiss, true)
       document.removeEventListener('keydown', dismiss, true)
       window.removeEventListener('scroll', dismiss, true)

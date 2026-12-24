@@ -6,8 +6,6 @@ import { withKeys } from '@/lib/shortcutKeys'
 import { WIDE } from '@/lib/pageScroll'
 import { useTheme, type Theme } from '@/lib/theme'
 import { ALargeSmall, AppWindow, Captions, Check, Contrast, ExternalLink, Gauge, Info, Languages, Monitor, Moon, Paintbrush, Palette, PanelLeft, Rainbow, Sun, Undo2, VenetianMask, type LucideIcon } from 'lucide-react'
-import { Tooltip } from '@/components/ui/tooltip'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 import { setIncognito, useIncognito } from '@/lib/incognito'
 import { Button } from '@/components/ui/button'
@@ -99,17 +97,10 @@ function IncognitoSwitch() {
     <div data-setting="option-incognito" className={cn('mt-3', ROW)}>
       <span className="flex items-center gap-1">
         <IconLabel htmlFor="option-incognito" icon={VenetianMask}>{t('Incognito mode')}</IconLabel>
-        {/* What it does: under the pointer, and on a click or tap, since phones have no pointer to rest. */}
-        <Popover>
-          <Tooltip label={t('Hides the real torrent and file names')}>
-            <PopoverTrigger asChild>
-              <Button type="button" variant="ghost" size="icon" className="size-6 text-muted-foreground" aria-label={t('What incognito mode does')}>
-                <Info className="size-3.5" />
-              </Button>
-            </PopoverTrigger>
-          </Tooltip>
-          <PopoverContent className="w-auto px-2.5 py-2 text-xs">{t('Hides the real torrent and file names')}</PopoverContent>
-        </Popover>
+        {/* What it does: under the pointer, and on a tap, since phones have no pointer to rest. */}
+        <Button type="button" variant="ghost" size="icon" className="size-6 text-muted-foreground" aria-label={t('What incognito mode does')} aria-description={t('Hides the real torrent and file names')} title={t('Hides the real torrent and file names')} data-tap-hint>
+          <Info className="size-3.5" />
+        </Button>
       </span>
       <Switch id="option-incognito" checked={on} onCheckedChange={setIncognito} />
     </div>

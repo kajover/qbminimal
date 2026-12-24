@@ -41,6 +41,24 @@ describe('hover labels', () => {
     expect(screen.getByRole('button')).toHaveAttribute('title', '')
   })
 
+  it('keeps the one hint of an explaining button on a click, and shows it on a tap', () => {
+    render(<><HoverLabels /><button type="button" title="Hides the names" data-tap-hint>i</button><p>elsewhere</p></>)
+    const button = screen.getByRole('button')
+    rest(button)
+    fireEvent.pointerDown(button, { pointerType: 'mouse' })
+    fireEvent.click(button)
+    expect(screen.getAllByRole('tooltip')).toHaveLength(1)
+    fireEvent.pointerOut(button, { relatedTarget: document.body })
+    expect(screen.queryByRole('tooltip')).toBeNull()
+
+    fireEvent.pointerDown(button, { pointerType: 'touch' })
+    fireEvent.click(button)
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Hides the names')
+    fireEvent.pointerDown(screen.getByText('elsewhere'), { pointerType: 'touch' })
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    expect(button).toHaveAttribute('title', 'Hides the names')
+  })
+
   it('shows the hint of a greyed-out button, which ignores the pointer itself', () => {
     render(<><HoverLabels /><div data-testid="bar"><button type="button" disabled title="Clear results">x</button></div></>)
     const button = screen.getByRole('button')
