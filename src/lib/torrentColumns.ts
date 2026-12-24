@@ -4,7 +4,7 @@ import { readStored, writeStored } from '@/lib/storage'
 import { rankTexts } from '@/lib/collate'
 import type { Torrent } from '@/types'
 import { getTrackerHost, parseTags } from './torrentFilters'
-import { getStateLabel } from './torrentState'
+import { getStateLabel, stateOrder } from './torrentState'
 import type { FilterColumn, FilterKind } from './columnFilters'
 import { t } from '@/i18n'
 
@@ -223,11 +223,12 @@ export function ratioLimitShown(torrent: Torrent): { text: string; inherited: bo
   return { text: value < 0 ? '∞' : value.toFixed(2), inherited }
 }
 
-// What each column sorts by. Text sorts alphabetically, everything else by number.
+// What each column sorts by. Text sorts alphabetically, everything else by number; statuses in
+// qBittorrent's order.
 function sortValue(torrent: Torrent, id: ColumnId): number | string {
   switch (id) {
     case 'name': return torrent.name
-    case 'state': case 'state_icon': return torrent.state
+    case 'state': case 'state_icon': return stateOrder(torrent.state)
     case 'category': return torrent.category ?? ''
     case 'tags': return torrent.tags ?? ''
     case 'tracker': return trackerHost(torrent.tracker)

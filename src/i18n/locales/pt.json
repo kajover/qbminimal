@@ -1092,7 +1092,7 @@
   "Up limit": "Limite de uploads",
   "Up speed": "Vel. upload",
   "Choose the file or folder to share": "Escolha o ficheiro ou a pasta a partilhar",
-  "Active": "Ativo",
+  "Active": "Ativos",
   "Errored": "Com erro",
   "Seeding": "A seed",
   "Stopped": "Parado",
@@ -1552,8 +1552,8 @@
   "(F) Downloading metadata": "(F) A transferir os metadados",
   "(F) Downloading": "(F) A transferir",
   "(F) Seeding": "(F) A seed",
-  "Checking resume data": "A verificar os dados de retoma",
-  "Unknown": "Desconhecido",
+  "Checking resume data": "A analisar dados",
+  "Unknown": "Desconhecido(a)",
   "Other tracker error": "Outro erro do tracker",
   "Tracker warning": "Aviso do tracker"
 }

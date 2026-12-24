@@ -143,3 +143,11 @@ describe('sorting the list', () => {
     expect(names(sortTorrents(list, 'tracker', 'asc'))).toEqual(['y', 'x'])
   })
 })
+
+it("sorts statuses in qBittorrent's order, equal ones by name", () => {
+  const states = ['error', 'stoppedUP', 'stalledUP', 'uploading', 'queuedDL', 'downloading', 'forcedDL', 'unknown', 'metaDL']
+  const list = states.map(state => ({ hash: state, name: state, state }) as Torrent)
+  expect(sortTorrents(list, 'state', 'asc').map(torrent => torrent.state)).toEqual(['unknown', 'forcedDL', 'downloading', 'metaDL', 'uploading', 'stalledUP', 'queuedDL', 'stoppedUP', 'error'])
+  const same = ['b', 'a'].map(name => ({ hash: name, name, state: 'uploading' }) as Torrent)
+  expect(sortTorrents(same, 'state', 'asc').map(torrent => torrent.name)).toEqual(['a', 'b'])
+})
