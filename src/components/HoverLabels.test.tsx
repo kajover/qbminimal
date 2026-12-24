@@ -17,7 +17,7 @@ describe('hover labels', () => {
     const field = screen.getByRole('textbox')
     rest(field)
     expect(screen.getByRole('tooltip')).toHaveTextContent('Finds every word')
-    expect(field).not.toHaveAttribute('title')
+    expect(field).toHaveAttribute('title', '')
     fireEvent.pointerOut(field, { relatedTarget: document.body })
     expect(screen.queryByRole('tooltip')).toBeNull()
     expect(field).toHaveAttribute('title', 'Finds every word')
@@ -38,7 +38,7 @@ describe('hover labels', () => {
     rerender(view('Card view'))
     await act(() => Promise.resolve())
     expect(screen.getByRole('tooltip')).toHaveTextContent('Card view')
-    expect(screen.getByRole('button')).not.toHaveAttribute('title')
+    expect(screen.getByRole('button')).toHaveAttribute('title', '')
   })
 
   it('shows the hint of a greyed-out button, which ignores the pointer itself', () => {
@@ -52,5 +52,25 @@ describe('hover labels', () => {
     fireEvent.pointerMove(bar, { pointerType: 'mouse', clientX: 50, clientY: 15 })
     expect(screen.queryByRole('tooltip')).toBeNull()
     expect(button).toHaveAttribute('title', 'Clear results')
+  })
+
+  it('goes away with a title that no longer applies, and stays away', async () => {
+    const view = (title?: string) => <><HoverLabels /><button type="button" title={title}>Start</button></>
+    const { rerender } = render(view('Only queued torrents can be moved'))
+    const button = screen.getByRole('button')
+    rest(button)
+    rerender(view())
+    await act(() => Promise.resolve())
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    fireEvent.pointerOut(button, { relatedTarget: document.body })
+    expect(button).not.toHaveAttribute('title')
+  })
+
+  it('shows a name in full when the line around it cuts it off', () => {
+    render(<><HoverLabels /><p style={{ textOverflow: 'ellipsis' }}><span title="a-long-name.iso">a-long-name.iso</span></p></>)
+    const name = screen.getByText('a-long-name.iso')
+    Object.defineProperties(name.parentElement!, { clientWidth: { value: 50 }, scrollWidth: { value: 120 } })
+    rest(name)
+    expect(screen.getByRole('tooltip')).toHaveTextContent('a-long-name.iso')
   })
 })

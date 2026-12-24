@@ -19,8 +19,14 @@ function labelOf(element: Element): string {
   return (element.getAttribute('title') || element.getAttribute('data-hover-title') || element.getAttribute('aria-label') || '').trim()
 }
 
+// Texts for screen readers only are 1px wide, which isn't being cut off.
+const isCut = (element: Element) => element.clientWidth > 1 && element.scrollWidth > element.clientWidth + 1
+const isCutWithin = (element: Element): boolean => isCut(element) || [...element.children].some(isCutWithin)
+
+// The text may be cut by the element, one inside it, or the line around it.
 function isCutOff(element: Element): boolean {
-  return element.scrollWidth > element.clientWidth + 1 || [...element.children].some(isCutOff)
+  const line = element.parentElement
+  return isCutWithin(element) || (!!line && isCut(line) && getComputedStyle(line).textOverflow === 'ellipsis')
 }
 
 function findTarget(from: EventTarget | null): HTMLElement | null {
@@ -60,16 +66,18 @@ export function HoverLabels() {
     // The browser's tooltip would show as well, so the title is set aside while the mouse is there.
     const setTitleAside = (target: HTMLElement) => {
       const title = target.getAttribute('title')
-      if (title === null) return
+      if (!title) return
       target.setAttribute('data-hover-title', title)
-      target.removeAttribute('title')
+      // Emptied rather than removed: then taking it away for good can be told from this.
+      target.setAttribute('title', '')
     }
     // A click can change what a button says, or a list draw another torrent in the same row.
     const titles = new MutationObserver(() => {
-      if (!current?.hasAttribute('title')) return
-      setTitleAside(current)
+      if (!current || current.getAttribute('title') === '') return
+      if (current.hasAttribute('title')) setTitleAside(current)
+      else current.removeAttribute('data-hover-title')
       const text = labelOf(current)
-      setShown(now => now && { ...now, text })
+      setShown(now => now && (text ? { ...now, text } : null))
     })
     const take = (target: HTMLElement) => {
       current = target
@@ -80,7 +88,7 @@ export function HoverLabels() {
       const kept = current?.getAttribute('data-hover-title')
       if (current && kept !== null && kept !== undefined) {
         // A title React set meanwhile is newer than the one kept, and stays.
-        if (!current.hasAttribute('title')) current.setAttribute('title', kept)
+        if (current.getAttribute('title') === '') current.setAttribute('title', kept)
         current.removeAttribute('data-hover-title')
       }
     }

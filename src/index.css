@@ -504,6 +504,21 @@
 [dir='rtl'] .switch-mark[data-on]::before {
   translate: -0.7em 0;
 }
+/* High contrast drops every background, and with it the whole switch, so it's drawn in its colors. */
+@media (forced-colors: active) {
+  .switch-mark,
+  :root:not(.native-switch) .switch {
+    --switch-on: Highlight;
+    --switch-knob-on: HighlightText;
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+  .switch-mark:not([data-on])::before,
+  :root:not(.native-switch) .switch:not(:checked)::before {
+    background: CanvasText;
+  }
+}
 :root:not([data-pointer]) .switch:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;

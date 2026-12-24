@@ -5,8 +5,8 @@ import type { StatusFilter } from './torrentFilters'
 
 // The icons of the sidebar's statuses, which the table's status icons reuse, each inside a circle.
 // Active and inactive are the same line, with and without a pulse; stalled is the same hourglass
-// either way; trackers have a cross, a power sign
-// (down) and a warning triangle. Simple shapes only: a folder or a server is a blur at this size.
+// either way; trackers have a cross (error), a power sign (down) and a triangle (warning). Simple
+// shapes only: a folder or a server is a blur at this size.
 export const STATUS_ICONS: Record<StatusFilter, LucideIcon> = {
   downloading: CircleArrowDown, seeding: CircleArrowUp, completed: CircleCheck, running: CirclePlay, stopped: CirclePause, active: CircleActivity, inactive: CircleFlat,
   stalled: CircleHourglass, stalledUploading: CircleHourglass, stalledDownloading: CircleHourglass, checking: CircleRotate, moving: CircleArrowRight,

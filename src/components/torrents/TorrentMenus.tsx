@@ -39,8 +39,8 @@ const CONTEXT: MenuKit = { Item: ContextMenuItem as Item, Separator: ContextMenu
 // A menu item's shortcut shows only on hover, so the menu stays as short as its names.
 const keyTitle = (label: string, keys?: string) => (keys ? withKeys(label, keys) : undefined)
 
-// Every entry starts with its icon. On/off options end with a switch, like the
-// option buttons in a torrent's details.
+// Every entry starts with its icon. On/off options end with a switch, like the option buttons in a
+// torrent's details.
 const EntryItems = ({ entries, kit, className }: { entries: MenuEntry[]; kit: MenuKit; className?: string }) => entries.map(entry => {
   const { Item } = kit
   const Icon = entry.icon

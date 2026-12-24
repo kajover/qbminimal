@@ -97,7 +97,7 @@ export function RSSPromptDialog({ prompt, folders, onClose }: { prompt: Prompt; 
               <Label htmlFor="rss-prompt" className="text-xs text-muted-foreground">
                 {prompt.kind === 'addFeed' || prompt.kind === 'url' ? t('Feed address') : prompt.kind === 'interval' ? t('Minutes') : t('Name')}
               </Label>
-              <Input id="rss-prompt" autoFocus type={prompt.kind === 'interval' ? 'number' : 'text'} min={0} value={value} placeholder={prompt.kind === 'interval' ? t('Default') : undefined} onChange={(e) => setValue(e.target.value)} />
+              <Input id="rss-prompt" autoFocus required={prompt.kind !== 'interval'} type={prompt.kind === 'interval' ? 'number' : 'text'} min={0} value={value} placeholder={prompt.kind === 'interval' ? t('Default') : undefined} onChange={(e) => setValue(e.target.value)} />
             </div>
           )}
           {(prompt.kind === 'addFeed' || prompt.kind === 'addFolder') && folders.length > 0 && (

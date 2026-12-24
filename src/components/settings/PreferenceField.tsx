@@ -68,7 +68,7 @@ export function PreferenceField({ def, value, getValue, onChange, disabled, hasU
         disabled={disabled}
         onChange={(e) => { const [hour = '', minute = ''] = e.target.value.split(':'); onChange(hour, minute) }}
         // iPhone Safari's own is taller, narrower and centered.
-        className="h-9 w-28 appearance-none [&::-webkit-date-and-time-value]:text-start"
+        className="h-9 w-auto min-w-28 appearance-none [&::-webkit-date-and-time-value]:text-start"
         wrapperClassName="w-auto"
       />
     )
