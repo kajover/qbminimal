@@ -15,7 +15,7 @@ function PopoverContent({ className, align = "start", sideOffset = 4, ...props }
         sideOffset={sideOffset}
         collisionPadding={8}
         className={cn(
-          "bg-popover text-popover-foreground z-50 max-h-(--radix-popover-content-available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-menu border p-3 popup-glow outline-hidden",
+          "bg-popover text-popover-foreground z-50 max-h-(--radix-popover-content-available-height) w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-menu border p-3 popup outline-hidden",
           className,
         )}
         {...props}

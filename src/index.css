@@ -59,18 +59,18 @@
   --separator: oklch(0.935 0.003 260);
   --input: oklch(0.905 0.003 260);
   --ring: oklch(0.7 0.006 260);
-  /* The soft glow around popups, the only shadow in the app: even on all sides, so they stand out
-     from the page, which keeps its full brightness behind them. */
-  --glow-near: 0 0 3px rgb(0 0 0 / 0.05);
-  --glow-color: rgb(0 0 0 / 0.12);
-  --popup-glow: var(--glow-near), 0 0 24px var(--glow-color);
+  /* Popups stand out from the page by a clear edge, with no shadow, and in dark mode by a lighter
+     surface too, on which highlights and grey fields are lighter as well. */
+  --popup-border: oklch(0.7 0.006 260);
+  --popup-highlight: var(--accent);
+  --popup-muted: var(--muted);
 }
 
 .dark {
   --background: oklch(0.15 0.004 260);
   --foreground: oklch(0.975 0 0);
   --card: oklch(0.2 0.005 260);
-  --popover: oklch(0.2 0.005 260);
+  --popover: oklch(0.24 0.006 260);
   --primary: oklch(0.92 0.002 260);
   --primary-foreground: oklch(0.2 0.005 260);
   --secondary: oklch(0.27 0.006 260);
@@ -84,8 +84,9 @@
   --separator: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.006 260);
-  --glow-near: 0 0 3px rgb(255 255 255 / 0.07);
-  --glow-color: rgb(255 255 255 / 0.12);
+  --popup-border: oklch(0.48 0.006 260);
+  --popup-highlight: oklch(0.33 0.006 260);
+  --popup-muted: oklch(0.3 0.006 260);
 }
 
 @theme inline {
@@ -673,17 +674,6 @@
     }
   }
 }
-/* There, without the tab bar, the filters sheet ends just above Safari's cut-off, which would slice
-   its glow in a hard line. So its glow is made of a top, a left and a right part, each drawn in by
-   24px and moved back out to its own side: as strong there, and next to nothing below the sheet.
-   (Not a mask: Safari clips one to the sheet's own box, glow and all.) */
-@supports (-webkit-touch-callout: none) {
-  @media (display-mode: browser) and (orientation: portrait) and (max-width: 32rem) {
-    :root:not([data-menu-bar='on']) .filter-sheet {
-      box-shadow: var(--glow-near), 0 -24px 24px -24px var(--glow-color), -24px 0 24px -24px var(--glow-color), 24px 0 24px -24px var(--glow-color);
-    }
-  }
-}
 @media (min-width: 1200px), (min-width: 900px) and (min-height: 540px) and (orientation: landscape), (min-width: 660px) and (min-height: 840px) { /* wide */
   :root {
     --bottom-nav-height: 0px;
@@ -758,10 +748,10 @@
   }
 }
 
-/* Notifications glow like the other popups, in place of sonner's own shadow. Focused by the
-   keyboard they keep sonner's, which holds the focus ring. */
+/* No shadow of sonner's own: notifications have the edge of the other popups. Focused by the
+   keyboard they keep it, as it holds the focus ring. */
 [data-sonner-toaster] [data-sonner-toast][data-styled='true']:not(:focus-visible) {
-  box-shadow: var(--popup-glow);
+  box-shadow: none;
 }
 
 /* A short confirmation ("Settings saved") is a small pill in the main colour, only as wide as its
@@ -776,8 +766,6 @@
   padding: 0.6875rem 1.125rem;
   border-color: transparent;
   border-radius: 1.375rem;
-  /* Solid enough without the glow above. */
-  box-shadow: none;
   overflow-wrap: anywhere;
 }
 [data-sonner-toaster][data-x-position='center'] [data-sonner-toast][data-styled='true']:is([data-type='success'], [data-type='info']):not(:has([data-description], [data-button], [data-close-button])) {
@@ -874,7 +862,7 @@ select:not([multiple]):not([size]) {
    downward when its toolbar hides, while the fixed sheet keeps its place: without this, the
    cards showed through the strip below it. */
 [data-details-sheet='medium'] {
-  box-shadow: 0 6rem 0 0 var(--card), var(--popup-glow);
+  box-shadow: 0 6rem 0 0 var(--card);
 }
 
 /* While the medium phone sheet is open, the list scrolls in <main> instead of the window, so
@@ -929,8 +917,10 @@ select:not([multiple]):not([size]) {
   --open-line: var(--primary);
 }
 
-@utility popup-glow {
-  box-shadow: var(--popup-glow);
+@utility popup {
+  border-color: var(--popup-border);
+  --accent: var(--popup-highlight);
+  --muted: var(--popup-muted);
 }
 
 /* The cards of Torrents and Search: as many side by side as fit, sharing the width. At least

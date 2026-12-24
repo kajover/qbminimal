@@ -19,7 +19,7 @@ import { DetailsTabs, type DetailsProps } from './TorrentDetails'
 // dragging its handle up, or tapping it, gives the whole screen, and dragging it down (or the
 // details, from their top) steps back or closes it. Esc closes it too. It
 // doesn't hold the page: the torrents go on behind it, scroll, and a tap on another one shows
-// that one's details. The glow of every popup (index.css). Safari clips a fixed panel at its window's bottom edge, so only the maximized sheet,
+// that one's details. The clear edge of every popup (index.css). Safari clips a fixed panel at its window's bottom edge, so only the maximized sheet,
 // which is part of the page, scrolls on behind Safari's toolbar.
 type Detent = 'medium' | 'large'
 const DISMISS_DISTANCE = 90
@@ -408,7 +408,7 @@ export function TorrentDetailsDialog({ torrent, onClose, onDelete }: DetailsProp
               // bottom edge (above the tab bar where there is one), with only its top rounded and
               // bordered: Safari paints its toolbar strip below in the sheet's colour, so the two
               // run on as one.
-              : cn('fixed left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] bottom-(--sheet-bottom) overflow-hidden rounded-t-dialog border-x-0 border-b-0', sheetTop === undefined && 'h-[62dvh]'),
+              : cn('fixed left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] bottom-(--sheet-bottom) overflow-hidden rounded-t-dialog border-x-0 border-b-0 border-t-(--popup-border)', sheetTop === undefined && 'h-[62dvh]'),
             'transition-[height,inset,border-radius,translate] duration-300 ease-out',
           )}
           style={sheetStyle(large, sheetTop)}

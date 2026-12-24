@@ -96,7 +96,7 @@ export function SpeedChart({ hash }: { hash?: string } = {}) {
           </svg>
           {point && (
             <div
-              className="pointer-events-none absolute top-0 z-10 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground popup-glow"
+              className="pointer-events-none absolute top-0 z-10 rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground popup"
               style={{ left: `${place * 100}%`, transform: place > 0.5 ? 'translateX(calc(-100% - 8px))' : 'translateX(8px)' }}
             >
               <p className="text-muted-foreground">{ago(latest.time - point.time)}</p>
