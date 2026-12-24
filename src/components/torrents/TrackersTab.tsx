@@ -144,7 +144,7 @@ function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; trac
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <TrackerUrl url={tracker.url} />
-            {message && <p className="mt-0.5 text-muted-foreground">{message}</p>}
+            {message && <p className="mt-0.5 wrap-anywhere text-muted-foreground">{message}</p>}
             <p className="mt-0.5 text-muted-foreground tabular-nums">
               <span className={statusClass}>{statusLabel}</span>
               {' · '}{t('Seeds {seeds} · Peers {peers}', { seeds, peers })}
@@ -163,7 +163,7 @@ function TrackerRow({ hash, tracker, card, typed, onType }: { hash: string; trac
       {/* The tracker's own message, such as an error, under its address. */}
       <td className="min-w-0 px-2 py-1.5">
         <TrackerUrl url={tracker.url} />
-        {message && <p className="mt-0.5 text-muted-foreground">{message}</p>}
+        {message && <p className="mt-0.5 wrap-anywhere text-muted-foreground">{message}</p>}
       </td>
       <td className={cn('truncate px-2 py-1.5 whitespace-nowrap', statusClass)} title={statusLabel}>{statusLabel}</td>
       <td className="px-2 py-1.5 tabular-nums">{tracker.tier}</td>

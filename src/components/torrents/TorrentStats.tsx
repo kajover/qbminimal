@@ -66,12 +66,12 @@ function AlternativeLimitsButton({ on }: { on: boolean }) {
       title={rates ? `${label}: ${rates}` : label}
       // Not greyed out while it's sent: the keyboard would lose its place.
       onClick={() => { if (!pending) void toggle() }}
-      className={cn('h-auto min-h-11 grow justify-start gap-3 px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
+      className={cn('h-auto min-h-11 max-w-full grow justify-start gap-3 px-3 py-1.5 text-start whitespace-normal sm:grow-0', on && 'border-amber-500/40 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-400')}
     >
       {/* A rabbit at full speed, a turtle while the slower limits apply. */}
       {on ? <Turtle className="size-5" /> : <Rabbit className="size-5" />}
       <span className="min-w-0 font-normal">
-        <span className={cn('block text-xs', !on && 'text-muted-foreground')}>{t('Alternative speed limits')}</span>
+        <span className={cn('block text-xs wrap-anywhere', !on && 'text-muted-foreground')}>{t('Alternative speed limits')}</span>
         <span className="block">{on ? t('On') : t('Off')}</span>
       </span>
     </Button>

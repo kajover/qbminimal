@@ -64,7 +64,7 @@ function ProgressCell({ value, className }: { value: number; className?: string 
       <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary">
         <span className="block h-full bg-primary" style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} />
       </span>
-      <span className="w-8 shrink-0 text-end text-muted-foreground">{wholePercent(value)}%</span>
+      <span className="w-9 shrink-0 text-end text-muted-foreground">{wholePercent(value)}%</span>
     </span>
   )
 }

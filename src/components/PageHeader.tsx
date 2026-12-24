@@ -83,7 +83,8 @@ export function PageHeader({ title, middle, middleWidth, actions, className, ref
             <h2 ref={heading} className={cn('page-title min-w-0 shrink truncate', crowded && 'sr-only')}>{title}</h2>
             <div className="flex min-w-0 flex-1 justify-center">{inHeader && place(true)}</div>
             {/* As close together as the buttons above the search results. */}
-            {actions && <div ref={buttons} className="flex shrink-0 items-center gap-1">{actions}</div>}
+            {/* The search among them gives way to a selection bar that would otherwise cover it. */}
+            {actions && <div ref={buttons} className={cn('flex items-center gap-1', inHeader && !centered ? 'min-w-0 shrink-[99]' : 'shrink-0')}>{actions}</div>}
           </div>,
           slot.element,
         )}

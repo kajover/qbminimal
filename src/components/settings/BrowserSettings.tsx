@@ -18,7 +18,7 @@ function Row({ setting, icon, title, description, children }: { setting: string;
   return (
     // A button that wraps below the text stays at the row's end (the left in a right-to-left language).
     <div data-setting={setting} className="flex flex-wrap items-center justify-between gap-3 [&>:nth-child(2)]:ms-auto">
-      <div className="flex min-w-0 flex-1 gap-3">
+      <div className="flex min-w-0 flex-1 basis-36 gap-3">
         <span className="mt-0.5 text-muted-foreground">{icon}</span>
         <div className="min-w-0">
           <p className="text-sm font-medium">{title}</p>

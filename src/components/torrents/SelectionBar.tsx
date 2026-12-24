@@ -55,9 +55,14 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
   leading?: ReactNode
   trailing?: ReactNode
 }) {
-  useLayoutEffect(() => { onPlace(inHeader) }, [inHeader, onPlace])
-  // Its buttons' own widths, which are the same wherever it sits, so the header's choice is stable.
   const bar = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => { onPlace(inHeader) }, [inHeader, onPlace])
+  // The room it keeps in the header (below) goes with it.
+  useLayoutEffect(() => {
+    const place = bar.current?.parentElement
+    return () => { if (place) place.style.minWidth = '' }
+  }, [inHeader])
+  // Its buttons' own widths are the same wherever it sits, so the header's choice is stable.
   // Pinned actions that don't fit where it sits are left off (they're in More), so More and Delete
   // always stay in the bar rather than scrolling out of it. Each needs its button and some room.
   const withIcons = pinned.filter(entry => entry.icon)
@@ -82,6 +87,8 @@ export function SelectionBar({ label, count, total, pinned = [], inHeader, cente
       // The hundredth is for rounding, which could tip the sum either way.
       const needed = Math.ceil(base + withIcons.length * perAction - 0.01)
       onWidth(needed)
+      // The least it needs there: with larger text the header's search field narrows to leave it.
+      if (inHeader && box.parentElement) box.parentElement.style.minWidth = centered ? '' : `${Math.ceil(base)}px`
       // In the header it may take the room between the title and the buttons; at the bottom, its own width.
       const room = inHeader ? box.parentElement?.clientWidth ?? 0 : box.clientWidth
       const fit = Math.max(0, Math.min(withIcons.length, Math.floor((room - base + 0.01) / perAction)))

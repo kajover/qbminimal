@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -268,6 +268,8 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
   usePageScrollKeys()
   // Where each page's title row goes; on phones without the selection bar.
   const [slot, setSlot] = useState<HTMLDivElement | null>(null)
+  // The same object until something changes, or every page's title row is measured on each refresh.
+  const headerSlot = useMemo(() => (slot ? { element: slot, whole: wide } : null), [slot, wide])
 
   const notes = usePageNotes()
   const navButton = ({ id, label, icon: Icon }: (typeof MAIN_PAGES)[number]) => (
@@ -351,7 +353,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
             {/* Sized for the page on screen, which can trail the tapped tab by a few frames. Some fill
                 the frame's height, so only their lists scroll. */}
             <div className={cn(shownPage !== 'torrents' && shownPage !== 'search' && 'mx-auto w-full max-w-4xl', FILLS_FRAME.has(shownPage) && 'frame:h-full')}>
-              <HeaderSlot value={slot ? { element: slot, whole: wide } : null}>{children}</HeaderSlot>
+              <HeaderSlot value={headerSlot}>{children}</HeaderSlot>
             </div>
           </main>
         </div>

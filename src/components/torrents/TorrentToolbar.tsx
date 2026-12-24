@@ -84,7 +84,7 @@ export function QuickSearchField({ list, wide, onClose }: { list: TorrentList; w
         if (e.key === 'Enter') setQuery(draft)
         if (e.key === 'Escape') { empty(); onClose?.() }
       }}
-      className={wide ? 'w-56' : undefined}
+      className={wide ? 'w-56 min-w-24 shrink' : undefined}
       inputClassName="h-8"
     />
   )
