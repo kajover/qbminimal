@@ -61,7 +61,7 @@
   --ring: oklch(0.7 0.006 260);
   /* Popups stand out from the page by a clear edge, with no shadow, and in dark mode by a lighter
      surface too, on which highlights and grey fields are lighter as well. */
-  --popup-border: oklch(0.7 0.006 260);
+  --popup-border: oklch(0.79 0.005 260);
   --popup-highlight: var(--accent);
   --popup-muted: var(--muted);
 }
@@ -84,7 +84,7 @@
   --separator: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.006 260);
-  --popup-border: oklch(0.48 0.006 260);
+  --popup-border: oklch(0.41 0.006 260);
   --popup-highlight: oklch(0.33 0.006 260);
   --popup-muted: oklch(0.3 0.006 260);
 }

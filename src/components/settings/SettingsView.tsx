@@ -47,8 +47,8 @@ const ROW = 'flex min-h-9 flex-wrap items-center justify-between gap-2 [&>:nth-c
 // A row of choices, such as the theme: at the end of its row, and compact enough to stay beside
 // its label on a phone.
 const CHOICES = 'ms-auto flex flex-wrap justify-end gap-1'
-// The chosen one keeps an invisible border as wide as the others' outline, so nothing moves on a click.
-const choice = (chosen: boolean) => cn('gap-1 rounded-md has-[>svg]:px-2', chosen && 'border border-transparent')
+// The chosen one has the edge of a selected card, as wide as the others' outline, so nothing moves on a click.
+const choice = (chosen: boolean) => cn('gap-1 rounded-md has-[>svg]:px-2', chosen && 'border-primary bg-secondary hover:bg-secondary dark:border-primary dark:bg-secondary dark:hover:bg-secondary')
 
 // Torrents' statuses and speeds in color, or plain.
 const colorOptions: { value: boolean; label: string; icon: typeof Monitor }[] = [
@@ -211,7 +211,7 @@ function AppSection() {
             <IconLabel icon={Palette}>{t('Theme')}</IconLabel>
             <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Theme')}>
               {themeOptions.map(({ value, label, icon: Icon }) => (
-                <Button key={value} variant={theme === value ? 'secondary' : 'outline'} size="sm" aria-pressed={theme === value} onClick={() => setTheme(value)} className={choice(theme === value)}>
+                <Button key={value} variant="outline" size="sm" aria-pressed={theme === value} onClick={() => setTheme(value)} className={choice(theme === value)}>
                   <Icon className="size-3.5" />
                   <span>{label}</span>
                 </Button>
@@ -222,7 +222,7 @@ function AppSection() {
             <IconLabel icon={Paintbrush}>{t('Colors')}</IconLabel>
             <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Colors')}>
               {colorOptions.map(({ value, label, icon: Icon }) => (
-                <Button key={label} variant={colors === value ? 'secondary' : 'outline'} size="sm" aria-pressed={colors === value} onClick={() => setDisplayOption('colors', value)} className={choice(colors === value)}>
+                <Button key={label} variant="outline" size="sm" aria-pressed={colors === value} onClick={() => setDisplayOption('colors', value)} className={choice(colors === value)}>
                   <Icon className="size-3.5" />
                   <span>{label}</span>
                 </Button>
