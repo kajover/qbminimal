@@ -681,6 +681,20 @@
   background-image: repeating-linear-gradient(45deg, var(--color-amber-500) 0 2px, var(--color-amber-700, #b45309) 2px 4px);
 }
 
+/* A count that changed slides in (SlidingCount): from below when it grew, from above when it shrank.
+   Short enough to stay inside the small badges. At once for those who asked for less motion. */
+@keyframes count-in {
+  from { translate: 0 var(--count-from); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .count-up,
+  .count-down {
+    animation: count-in 150ms ease-out;
+  }
+  .count-up { --count-from: 0.4em; }
+  .count-down { --count-from: -0.4em; }
+}
+
 /* The torrent table's column titles follow its rows sideways on a scroll timeline (set up in
    TorrentTable), frame for frame. --table-scroll is how far the rows can scroll; the titles move
    that far left, or right in a right-to-left language, and the select-all box moves back by as

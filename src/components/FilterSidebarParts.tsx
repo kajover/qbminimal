@@ -5,6 +5,7 @@ import { useFocusReturn } from '@/hooks/useFocusReturn'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SearchInput } from '@/components/SearchInput'
+import { SlidingCount } from '@/components/SlidingCount'
 import { useLongPress } from '@/hooks/useLongPress'
 import { cn } from '@/lib/utils'
 import { formatCount } from '@/lib/format'
@@ -22,8 +23,10 @@ export const NothingMatches = () => <li className="px-2 py-1 text-sm text-muted-
 // One choice: a tick box, its name and how many torrents it has, at the far end. Its actions, such
 // as editing a category or starting its torrents, are in a menu that opens where it's right-clicked,
 // or held on a touch screen, as in qui; there it starts with Hide these, which a hold does otherwise.
-export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded, onToggle, onExclude, muted, menu, trailing, single }: {
+export function FilterItem({ label, icon: Icon, count, slides, checked, mixed, excluded, onToggle, onExclude, muted, menu, trailing, single }: {
   label: string; icon: LucideIcon; count?: number; checked: boolean; onToggle: (event: MouseEvent) => void; muted?: boolean
+  // The count slides when it changes; not for one that changes with every refresh.
+  slides?: boolean
   // The menu's items.
   menu?: ReactNode
   // Buttons after the row, such as a saved search's Stop and Delete.
@@ -77,7 +80,7 @@ export function FilterItem({ label, icon: Icon, count, checked, mixed, excluded,
         {/* The whole name on hover only where it's cut short; how choices work is on the section's title. */}
         <span className={cn('min-w-0 flex-1 truncate', muted && 'text-muted-foreground', excluded && 'text-muted-foreground line-through')} onPointerEnter={(e) => { const el = e.currentTarget; el.title = el.scrollWidth > el.clientWidth ? label : '' }}>{label}</span>
         {excluded && <span className="sr-only">{t('Hidden')}</span>}
-        {count !== undefined && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{count}</span>}
+        {count !== undefined && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{slides ? <SlidingCount count={count} /> : count}</span>}
       </button>
       {trailing}
       {menu && (
@@ -170,11 +173,11 @@ export function Section({ id, title, icon: Icon, chosen, onClear, folded, onFold
           <ChevronRight className={cn('size-3.5 shrink-0 transition-transform', !folded && 'rotate-90')} />
           <Icon aria-hidden className="size-3.5 shrink-0" />
           <span className="truncate">{title}</span>
-          {chosen > 0 && !onClear && <span className="rounded-full bg-primary px-1.5 text-[0.7rem] leading-4 text-primary-foreground normal-case">{chosen}</span>}
+          {chosen > 0 && !onClear && <span className="rounded-full bg-primary px-1.5 text-[0.7rem] leading-4 text-primary-foreground normal-case"><SlidingCount count={chosen} /></span>}
         </button>
         {chosen > 0 && onClear && (
           <button type="button" onClick={onClear} aria-label={t('Clear the {section} filter', { section: title })} title={t('Clear the {section} filter', { section: title })} className="group/clear me-auto flex h-4 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[0.7rem] leading-4 text-primary-foreground tabular-nums hover:bg-destructive focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden">
-            <span className="group-hover/clear:hidden group-focus-visible/clear:hidden">{chosen}</span>
+            <span className="group-hover/clear:hidden group-focus-visible/clear:hidden"><SlidingCount count={chosen} /></span>
             <X aria-hidden className="hidden size-3 group-hover/clear:block group-focus-visible/clear:block" />
           </button>
         )}
