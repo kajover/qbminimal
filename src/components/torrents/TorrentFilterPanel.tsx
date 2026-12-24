@@ -16,7 +16,7 @@ import { toast } from '@/hooks/use-toast'
 import { qbitClient } from '@/lib/api'
 import { readStored, writeStored } from '@/lib/storage'
 import { renameCategory, renameTag } from '@/lib/renameLabels'
-import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STATUS_FILTERS, TRACKER_STATUSES, TRACKERLESS, UNCATEGORIZED, UNTAGGED, type FilterList } from '@/lib/torrentFilters'
+import { getTrackerHost, choiceState, chosenCount, parseTags, renameChoice, STATUS_FILTERS, TRACKER_STATUSES, TRACKERLESS, UNCATEGORIZED, UNTAGGED, type FilterList, type StatusFilter } from '@/lib/torrentFilters'
 import { cn } from '@/lib/utils'
 import { STATUS_ICONS } from '@/lib/stateIcons'
 import type { TorrentList } from '@/hooks/useTorrentList'
@@ -52,11 +52,14 @@ function choicesFor(key: FilterList, list: TorrentList, categories: Record<strin
   }
 }
 
+// Their counts follow the speeds and change with nearly every refresh, so they don't slide.
+const RESTLESS: ReadonlySet<string> = new Set<StatusFilter>(['active', 'inactive', 'stalled', 'stalledUploading', 'stalledDownloading'])
+
 function ChoiceItem({ list, listKey, choice, menu }: { list: TorrentList; listKey: FilterList; choice: Choice; menu?: ReactNode }) {
   const state = choiceState(list.filters, listKey, choice.value)
   return (
     <FilterItem
-      icon={choice.icon} label={choice.label} muted={choice.value.startsWith('\u0000')} count={choice.count} checked={state === 'in'} excluded={state === 'out'}
+      icon={choice.icon} label={choice.label} muted={choice.value.startsWith('\u0000')} count={choice.count} slides={listKey !== 'statuses' || !RESTLESS.has(choice.value)} checked={state === 'in'} excluded={state === 'out'}
       onToggle={(e) => (e.ctrlKey || e.metaKey ? list.excludeFilter(listKey, choice.value) : list.toggleFilter(listKey, choice.value))}
       onExclude={() => list.excludeFilter(listKey, choice.value)}
       menu={menu}

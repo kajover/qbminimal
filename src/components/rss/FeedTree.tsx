@@ -1,6 +1,7 @@
 import { foldCase } from '@/lib/collate'
 import { copyAndSay } from '@/components/CopyButton'
 import { CheckCheck, Clock, Copy, Folder, FolderInput, Link, MoreVertical, Pencil, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
+import { SlidingCountText } from '@/components/SlidingCount'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useApiFeature } from '@/hooks/useApi'
@@ -57,7 +58,7 @@ export function FeedTree({ feeds, folders, selected, search = '', onSelect, onRe
           {/* The new count beside the name, so each feed takes two lines. */}
           <span className="flex min-w-0 items-center gap-2">
             <span className="truncate text-sm font-medium">{feed.title}</span>
-            {feed.unreadCount > 0 && <span className="shrink-0 rounded bg-primary px-1.5 py-0.5 text-xs text-primary-foreground">{t('{count} new', { count: feed.unreadCount })}</span>}
+            {feed.unreadCount > 0 && <span className="shrink-0 rounded bg-primary px-1.5 py-0.5 text-xs text-primary-foreground tabular-nums"><SlidingCountText text={t('{count} new', { count: feed.unreadCount })} count={feed.unreadCount} /></span>}
           </span>
           <span className="block truncate text-xs text-muted-foreground">{feed.url}</span>
           {(feed.isLoading || feed.hasError) && (
