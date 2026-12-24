@@ -391,7 +391,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
 
       {/* Outside the frame as tall as the screen below the search box (2.25rem and its 1rem gap),
           down to where the torrent table ends, so only the rows scroll. */}
-      <div ref={frame} data-list-edge className={cn('relative flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-4.25rem)]', (!showTable || sorted.length === 0) && 'hidden')}>
+      <div ref={frame} data-list-edge className={cn('relative flex min-h-0 flex-col rounded-xl border border-transparent bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-4.25rem)]', (!showTable || sorted.length === 0) && 'hidden')}>
         <TableEdge />
         <div
           ref={head}

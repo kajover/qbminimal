@@ -299,7 +299,7 @@ export function TorrentTable({ torrents, layout, onLayoutChange, onResetSort, se
   return (
     // Outside the frame it reaches as far down as the selection bar, which then covers its pages
     // bar; it sits into the page's bottom padding, so the page itself doesn't scroll.
-    <div ref={frame} data-list-edge className="relative flex min-h-0 flex-col rounded-xl border bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)]" style={LINKED_SCROLL ? { timelineScope: '--table-x', '--table-scroll': `${scrollRange}px` } as CSSProperties : undefined}>
+    <div ref={frame} data-list-edge className="relative flex min-h-0 flex-col rounded-xl border border-transparent bg-card max-sm:-mx-2 window-scroll:-mb-[calc(1rem-var(--selection-bar-gap,0.25rem))] window-scroll:max-h-[calc(100dvh-var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))-var(--bottom-nav-height,0px)-var(--selection-bar-gap,0.25rem)-1rem)]" style={LINKED_SCROLL ? { timelineScope: '--table-x', '--table-scroll': `${scrollRange}px` } as CSSProperties : undefined}>
         <TableEdge />
       <div
         ref={head}
