@@ -165,13 +165,13 @@ export function TorrentCreator() {
                     </p>
                   </div>
                   {task.status === 'Finished' && (
-                    <Button size="icon" variant="ghost" className="size-8" asChild>
+                    <Button size="icon" variant="ghost" tone="blue" className="size-8" asChild>
                       <a href={getCreatedTorrentUrl(task.taskID)} download={`${nameOf(task.sourcePath)}.torrent`} aria-label={t('Download the .torrent for {nameOf}', { nameOf: nameOf(task.sourcePath) })} title={t('Download .torrent')}>
                         <Download className="size-4" />
                       </a>
                     </Button>
                   )}
-                  <Button size="icon" variant="ghost" className="size-8" aria-label={t('Remove {nameOf} from this list', { nameOf: nameOf(task.sourcePath) })} title={t('Remove from list')} onClick={() => remove(task.taskID)}>
+                  <Button size="icon" variant="ghost" tone="red" className="size-8" aria-label={t('Remove {nameOf} from this list', { nameOf: nameOf(task.sourcePath) })} title={t('Remove from list')} onClick={() => remove(task.taskID)}>
                     <Trash2 className="size-4" />
                   </Button>
                 </li>

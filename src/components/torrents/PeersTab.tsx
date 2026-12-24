@@ -250,7 +250,7 @@ export function PeersTab({ hash }: { hash: string }) {
   // The question is asked here, not in the row, as the row goes when the peer disconnects.
   const [banning, setBanning] = useState({ open: false, id: '', ip: '' })
   const banButton = (id: string, { ip }: TorrentPeer) => ip && (
-    <Button type="button" variant="ghost" size="icon" className="size-6 shrink-0" aria-label={t('Ban {value}', { value: ip })} title={t('Ban {value}', { value: ip })} disabled={action.isPending} onClick={() => setBanning({ open: true, id, ip })}>
+    <Button type="button" variant="ghost" size="icon" tone="red" className="size-6 shrink-0" aria-label={t('Ban {value}', { value: ip })} title={t('Ban {value}', { value: ip })} disabled={action.isPending} onClick={() => setBanning({ open: true, id, ip })}>
       <Ban className="size-3" />
     </Button>
   )

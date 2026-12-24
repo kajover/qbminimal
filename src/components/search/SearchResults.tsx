@@ -311,7 +311,7 @@ export function SearchResults({ searchId, results, onAdd, onSearchText, toolbarS
     return (
       <span className={cn('flex items-center', inTable ? 'gap-0.5' : 'gap-1')}>
         {result.fileUrl && (
-          <Button variant="ghost" size="icon" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Add {fileName}', { fileName: result.fileName })} title={t('Add')} onClick={(e) => { e.stopPropagation(); onAdd(result) }}>
+          <Button variant="ghost" size="icon" tone="blue" className={inTable ? 'size-7' : 'size-8'} aria-label={t('Add {fileName}', { fileName: result.fileName })} title={t('Add')} onClick={(e) => { e.stopPropagation(); onAdd(result) }}>
             <Download className="size-4" />
           </Button>
         )}

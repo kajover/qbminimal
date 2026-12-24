@@ -394,15 +394,15 @@ export function TorrentsView() {
       pinned={pinnedEntries}
       leading={(
         <>
-          <BarButton label={t('Start')} keys={altKey('S')} disabled={!canStart} onClick={start}><Play className="size-4" /></BarButton>
-          <BarButton label={t('Stop')} keys={altKey('P')} disabled={!canStop} onClick={stop}><Pause className="size-4" /></BarButton>
+          <BarButton label={t('Start')} keys={altKey('S')} disabled={!canStart} tone="green" onClick={start}><Play className="size-4" /></BarButton>
+          <BarButton label={t('Stop')} keys={altKey('P')} disabled={!canStop} tone="yellow" onClick={stop}><Pause className="size-4" /></BarButton>
         </>
       )}
       trailing={(
         <>
           <MoreMenu torrents={selectedTorrents} groups={groups} onDetails={toggleDetails} detailsHash={detailsHash} onStart={start} onStop={stop} onDelete={() => askToDelete(selectedTorrents)} onCancelSchedule={() => cancelScheduledDelete(selectedTorrents)} onCustomize={() => setBarDialogOpen(true)} cards={list.showTable ? undefined : { onSelectAll: matchingSelected < list.matching.length ? () => selection.replace(list.matching.map(t => t.hash)) : undefined, onClear: selection.clear }} />
           <Tooltip label={withKeys(t('Delete'), `${altKey('D')}, Del`)}>
-            <Button variant="ghost" size="icon" className="size-8 shrink-0 text-destructive hover:text-destructive" aria-label={t('Delete')} onClick={() => askToDelete(selectedTorrents)}><Trash2 className="size-4" /></Button>
+            <Button variant="ghost" size="icon" tone="red" className="size-8 shrink-0 text-destructive" aria-label={t('Delete')} onClick={() => askToDelete(selectedTorrents)}><Trash2 className="size-4" /></Button>
           </Tooltip>
         </>
       )}

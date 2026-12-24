@@ -323,9 +323,9 @@ function GroupItems({ list, listKey, value, actions }: { list: TorrentList; list
   if (!torrents.length) return null
   return (
     <>
-      <DropdownMenuItem disabled={!torrents.some(torrent => isStartable(torrent.state))} onClick={() => actions.start(torrents)}><Play />{t('Start torrents')}</DropdownMenuItem>
+      <DropdownMenuItem tone="green" disabled={!torrents.some(torrent => isStartable(torrent.state))} onClick={() => actions.start(torrents)}><Play />{t('Start torrents')}</DropdownMenuItem>
       <DropdownMenuItem onClick={() => actions.forceStart(torrents)}><Zap />{t('Force start torrents')}</DropdownMenuItem>
-      <DropdownMenuItem disabled={torrents.every(torrent => isStoppedState(torrent.state))} onClick={() => actions.stop(torrents)}><Pause />{t('Stop torrents')}</DropdownMenuItem>
+      <DropdownMenuItem tone="yellow" disabled={torrents.every(torrent => isStoppedState(torrent.state))} onClick={() => actions.stop(torrents)}><Pause />{t('Stop torrents')}</DropdownMenuItem>
       <DropdownMenuItem variant="destructive" onClick={() => actions.remove(torrents)}><Trash2 />{t('Delete torrents')}</DropdownMenuItem>
     </>
   )

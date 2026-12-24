@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { Tooltip } from '@/components/ui/tooltip'
 import type { MenuEntry } from './bulkActions'
 import { withKeys } from '@/lib/shortcutKeys'
+import type { Tone } from '@/lib/tones'
 import { t } from '@/i18n'
 
 // The bar of actions for what's selected: torrents, or search results. Phones: where a thumb reaches, just above the tab
@@ -17,17 +18,18 @@ const PINNED_BUTTON = 2
 
 // An icon with its label on hover. One that isn't possible now is greyed out and does nothing, but
 // by aria-disabled, as a disabled button shows no label.
-export function BarButton({ label, keys, pressed, disabled = false, onClick, children }: {
+export function BarButton({ label, keys, pressed, disabled = false, tone, onClick, children }: {
   label: string
   keys?: string
   pressed?: boolean
   disabled?: boolean
+  tone?: Tone
   onClick: () => void
   children: ReactNode
 }) {
   return (
     <Tooltip label={keys ? withKeys(label, keys) : label}>
-      <Button variant={pressed ? 'secondary' : 'ghost'} size="icon" className={cn('size-8 shrink-0', disabled && 'cursor-default opacity-50 hover:bg-transparent hover:text-current dark:hover:bg-transparent')} aria-label={label} aria-pressed={pressed} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick}>
+      <Button variant={pressed ? 'secondary' : 'ghost'} size="icon" tone={tone} className={cn('size-8 shrink-0', disabled && 'cursor-default opacity-50 hover:bg-transparent hover:text-current dark:hover:bg-transparent')} aria-label={label} aria-pressed={pressed} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick}>
         {children}
       </Button>
     </Tooltip>

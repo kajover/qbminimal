@@ -532,6 +532,52 @@
   background-color: var(--muted-foreground);
 }
 
+/* An action with a color of its own shows it under the mouse: a faint tint behind it, and its icon
+   and text in that color (`tone` on buttons and menu items). Menu items show it for the keyboard too.
+   Delete stays red in Monochrome, as it is without the mouse; the others keep the plain grey there.
+   Touch screens don't hover, so no tint stays behind after a tap, and what's greyed out has none.
+   A little of the text color goes into it, for a contrast of 4.5 on the tint. */
+.tone-red {
+  --tone: var(--destructive);
+  --tone-text: var(--destructive);
+}
+.tone-blue {
+  --tone: var(--color-blue-500);
+  --tone-text: var(--color-blue-600);
+}
+.dark .tone-blue {
+  --tone-text: var(--color-blue-400);
+}
+.tone-green {
+  --tone: var(--color-green-500);
+  --tone-text: var(--color-green-600);
+}
+.tone-yellow {
+  --tone: var(--color-yellow-500);
+  --tone-text: var(--color-yellow-700);
+}
+:root {
+  --tone-strength: 10%;
+}
+:root.dark {
+  --tone-strength: 15%;
+}
+@media (hover: hover) {
+  :is(.tone-red, :root:not([data-colors='off']) .tone):is(button, a):hover:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--tone) var(--tone-strength), transparent);
+    color: color-mix(in oklab, var(--tone-text) 85%, var(--foreground));
+  }
+}
+:is(.tone-red, :root:not([data-colors='off']) .tone)[role^='menuitem']:focus {
+  background-color: color-mix(in oklab, var(--tone) var(--tone-strength), transparent);
+  color: color-mix(in oklab, var(--tone-text) 85%, var(--foreground));
+}
+/* The icon follows the item's text: always for Delete, which is red throughout. */
+.tone-red[role^='menuitem'] svg,
+:root:not([data-colors='off']) .tone[role^='menuitem']:focus svg {
+  color: inherit;
+}
+
 /* A name that may be in another direction than the page (dir="auto" beside it): cut at its own end,
    so its start always shows, but lined up with the rest of the page. */
 .own-direction {

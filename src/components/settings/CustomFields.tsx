@@ -64,7 +64,7 @@ export function ScanDirsEditor({ value, onChange, disabled }: { value: unknown; 
         <div key={i} className="space-y-1 rounded-md border p-2">
           <div className="flex gap-2">
             <Input {...folder.props} autoFocus={typing === `path-${i}`} aria-label={t('Watched folder')} placeholder={t('Folder to watch')} onChange={(e) => update(rows.map((row, j) => (j === i ? [e.target.value, row[1]] : row)))} />
-            <Button type="button" size="icon" variant="ghost" className="size-8 shrink-0" aria-label={t('Remove watched folder')} disabled={disabled} onClick={() => update(rows.filter((_, j) => j !== i))}>
+            <Button type="button" size="icon" variant="ghost" tone="red" className="size-8 shrink-0" aria-label={t('Remove watched folder')} disabled={disabled} onClick={() => update(rows.filter((_, j) => j !== i))}>
               <Trash2 className="size-4" />
             </Button>
           </div>
@@ -301,7 +301,7 @@ export function CookiesEditor() {
             onChange={(e) => update(i, { expirationDate: Math.floor(new Date(e.target.value).getTime() / 1000) || -1 })}
             className="h-8 text-sm"
           />
-          <Button type="button" size="sm" variant="ghost" onClick={() => setRows(rows.filter((_, j) => j !== i))}><Trash2 />{t('Remove')}</Button>
+          <Button type="button" size="sm" variant="ghost" tone="red" onClick={() => setRows(rows.filter((_, j) => j !== i))}><Trash2 />{t('Remove')}</Button>
         </div>
       ))}
       <div className="flex flex-wrap gap-2">
