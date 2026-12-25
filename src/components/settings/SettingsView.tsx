@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+import { JoinedChoices } from '@/components/JoinedChoices'
 import { SectionNav } from '@/components/SectionNav'
 import { SearchInput } from '@/components/SearchInput'
 import { findSettings, type FoundSetting } from '@/lib/settingsSearch'
@@ -38,15 +39,9 @@ const themeOptions: { value: Theme; label: string; icon: typeof Monitor }[] = [
 
 // Each row under Appearance is as tall as its tallest, a drop-down, so the rows are evenly spaced
 // whether they hold buttons, a drop-down or a switch. A control that wraps below its label stays
-// at the row's end, like the theme's buttons: the right, or the left in a right-to-left language.
+// at the row's end, like the theme's choices: the right, or the left in a right-to-left language.
 // The second child is the control; a switch reads it from --switch-start (see index.css).
 const ROW = 'flex min-h-9 flex-wrap items-center justify-between gap-2 [&>:nth-child(2)]:ms-auto [&>:nth-child(2)]:[--switch-start:auto]'
-
-// A row of choices, such as the theme: at the end of its row, and compact enough to stay beside
-// its label on a phone.
-const CHOICES = 'ms-auto flex flex-wrap justify-end gap-1'
-// The chosen one has the edge of a selected card, as wide as the others' outline, so nothing moves on a click.
-const choice = (chosen: boolean) => cn('gap-1 rounded-md has-[>svg]:px-2', chosen && 'border-primary bg-secondary hover:bg-secondary dark:border-primary dark:bg-secondary dark:hover:bg-secondary')
 
 // Torrents' statuses and speeds in color, or plain.
 const colorOptions: { value: boolean; label: string; icon: typeof Monitor }[] = [
@@ -107,31 +102,31 @@ function IncognitoSwitch() {
   )
 }
 
-// Whether either row of choice buttons (theme, colors) is too narrow for its label and buttons side
-// by side. Then both rows put their buttons below the label, so the two always look alike.
-function useStackedChoices() {
+// Where the joined choices (theme, colors) go: beside their labels, below them if either row is too
+// narrow for that, and without their icons if it still is. Both rows do the same, so they look alike.
+function useChoicesPlace() {
   // Set once the rows are on the page, which starts the measuring.
   const [themeRow, setThemeRow] = useState<HTMLDivElement | null>(null)
   const [colorsRow, setColorsRow] = useState<HTMLDivElement | null>(null)
-  const [stacked, setStacked] = useState(false)
+  const [place, setPlace] = useState<'beside' | 'below' | 'tight'>('beside')
   useLayoutEffect(() => {
     const rows = [themeRow, colorsRow].filter((row): row is HTMLDivElement => !!row)
     if (!rows.length) return
-    const tooNarrow = (row: HTMLDivElement) => {
-      const [label, group] = [row.firstElementChild as HTMLElement, row.lastElementChild as HTMLElement]
-      const gap = parseFloat(getComputedStyle(row).columnGap) || 0
-      const buttons = [...group.children] as HTMLElement[]
-      const buttonGap = parseFloat(getComputedStyle(group).columnGap) || 0
-      const needed = label.offsetWidth + gap + buttons.reduce((sum, button) => sum + button.offsetWidth, 0) + buttonGap * (buttons.length - 1)
-      return needed > row.clientWidth
-    }
-    const measure = () => setStacked(rows.some(tooNarrow))
+    // As wide as the choices are with their icons, also while those are left out.
+    const icon = 1.125 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const choicesWidth = (row: HTMLDivElement) =>
+      [...row.querySelectorAll('button')].reduce((sum, button) => sum + button.offsetWidth + (button.querySelector('svg') ? 0 : icon), 0)
+    const besideWidth = (row: HTMLDivElement) =>
+      (row.firstElementChild as HTMLElement).offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0) + choicesWidth(row)
+    const measure = () => setPlace(
+      rows.every(row => besideWidth(row) <= row.clientWidth) ? 'beside' : rows.every(row => choicesWidth(row) <= row.clientWidth) ? 'below' : 'tight',
+    )
     const observer = new ResizeObserver(measure)
     rows.forEach(row => observer.observe(row))
     measure()
     return () => observer.disconnect()
   }, [themeRow, colorsRow])
-  return { themeRow: setThemeRow, colorsRow: setColorsRow, stacked }
+  return { themeRow: setThemeRow, colorsRow: setColorsRow, place }
 }
 
 // As qBittorrent's own Web UI does, a new language is qBittorrent's too: it loads it at once, so the
@@ -166,7 +161,7 @@ function AppSection() {
   }, [])
   const queryClient = useQueryClient()
   const { theme, setTheme } = useTheme()
-  const { themeRow, colorsRow, stacked } = useStackedChoices()
+  const { themeRow, colorsRow, place } = useChoicesPlace()
   const menuBar = useDisplayOption('menuBar')
   const colors = useDisplayOption('colors')
   const [textSize, setTextSizeState] = useState(chosenTextSize)
@@ -200,24 +195,14 @@ function AppSection() {
         <CardContent>
           <div ref={themeRow} data-setting="theme" className={ROW}>
             <IconLabel icon={Palette}>{t('Theme')}</IconLabel>
-            <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Theme')}>
-              {themeOptions.map(({ value, label, icon: Icon }) => (
-                <Button key={value} variant="outline" size="sm" aria-pressed={theme === value} onClick={() => setTheme(value)} className={choice(theme === value)}>
-                  <Icon className="size-3.5" />
-                  <span>{label}</span>
-                </Button>
-              ))}
+            <div className={cn('flex justify-end', place !== 'beside' && 'basis-full')}>
+              <JoinedChoices icons={place !== 'tight'} label={t('Theme')} options={themeOptions} current={theme} onChange={setTheme} />
             </div>
           </div>
           <div ref={colorsRow} data-setting="colors" className={cn('mt-3', ROW)}>
             <IconLabel icon={Paintbrush}>{t('Colors')}</IconLabel>
-            <div className={cn(CHOICES, stacked && 'basis-full')} role="group" aria-label={t('Colors')}>
-              {colorOptions.map(({ value, label, icon: Icon }) => (
-                <Button key={label} variant="outline" size="sm" aria-pressed={colors === value} onClick={() => setDisplayOption('colors', value)} className={choice(colors === value)}>
-                  <Icon className="size-3.5" />
-                  <span>{label}</span>
-                </Button>
-              ))}
+            <div className={cn('flex justify-end', place !== 'beside' && 'basis-full')}>
+              <JoinedChoices icons={place !== 'tight'} label={t('Colors')} options={colorOptions} current={colors} onChange={value => setDisplayOption('colors', value)} />
             </div>
           </div>
           <div data-setting="language" className={cn('mt-3', ROW)}>
