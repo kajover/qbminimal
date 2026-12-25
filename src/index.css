@@ -140,6 +140,18 @@
     touch-action: manipulation;
   }
 
+  /* A finger held on a control, or on the bars, selects nothing; nor does one on nothing at all
+     (main.tsx). Links keep their menu, and fields their text. */
+  button, summary, header, nav, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="menu"], .sr-only, :root[data-touched-nothing], :root[data-touched-nothing] * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
   /* The browser's own scrollbars never show: they took room even when hidden, a blank strip over
      the table's last column. Scrolling works as ever (wheel, trackpad, keys, touch); with a mouse,
      a thin scrollbar of our own appears over the content where it's wanted (src/lib/scrollbars.ts). */
