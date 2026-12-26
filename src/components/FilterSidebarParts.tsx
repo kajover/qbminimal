@@ -212,13 +212,15 @@ function useListBox(list: HTMLElement | null | undefined, open: boolean): CSSPro
       const right = edges.length ? Math.max(...edges.map(edge => edge.right)) : column.right + past
       const left = edges.length ? Math.min(...edges.map(edge => edge.left)) : column.left - past
       const rtl = getComputedStyle(list).direction === 'rtl'
+      const end = rtl ? left : window.innerWidth - right
       setBox({
         top: `max(${column.top}px, var(--header-height, calc(3rem + 1px + env(safe-area-inset-top))))`,
         // Where the table ends at its largest: above the tab bar and selection bar, or in the wide
         // layout (an upright tablet) 16px above the window's bottom, as the lists end there.
         bottom: window.matchMedia(WIDE).matches ? '1rem' : 'calc(var(--bottom-nav-height, 0px) + var(--selection-bar-gap, 0.25rem))',
-        insetInlineEnd: rtl ? left : window.innerWidth - right,
-      })
+        insetInlineEnd: end,
+        '--sheet-end': `${end}px`,
+      } as CSSProperties)
     }
     measure()
     window.addEventListener('resize', measure)
@@ -271,7 +273,7 @@ export function FilterSheet({ open, onOpenChange, list, children }: { open: bool
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         {/* Not greyed out behind: the overlay only catches taps outside, which close it. */}
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50" />
+        <DialogPrimitive.Overlay data-covers-page className="fixed inset-0 z-50" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           // On the sheet itself, so the keyboard goes on in it: in its search field, a phone's own would open.
@@ -279,7 +281,9 @@ export function FilterSheet({ open, onOpenChange, list, children }: { open: bool
           onCloseAutoFocus={giveBack}
           onInteractOutside={keepOpenForNotices}
           style={box}
-          className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-dialog border bg-popover p-3 outline-hidden popup data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left"
+          // It slides past the screen's edge, not just its own width: it sits a little way in, and its
+          // border stood there for a moment before it was gone. Faster towards the end for the same reason.
+          className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-dialog border bg-popover p-3 outline-hidden popup [--sheet-away:calc(100%+var(--sheet-end,0px))] rtl:[--sheet-away:calc(-100%-var(--sheet-end,0px))] data-[state=open]:animate-in data-[state=open]:ease-out data-[state=open]:[--tw-enter-translate-x:var(--sheet-away)] data-[state=closed]:animate-out data-[state=closed]:ease-in data-[state=closed]:[--tw-exit-translate-x:var(--sheet-away)]"
         >
           <DialogPrimitive.Title className="sr-only">{t('Filters')}</DialogPrimitive.Title>
           {note}

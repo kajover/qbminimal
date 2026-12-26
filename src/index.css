@@ -1013,3 +1013,17 @@ select:not([multiple]):not([size]) {
   margin-inline: auto;
   max-width: calc(max(22.375rem, round(down, 100% + 0.5rem, 22.375rem)) * 26.167 / 22.375 - 0.5rem);
 }
+
+/* An open dialog turns taps off for the whole body, and every row and card then had its style worked
+   out again, on opening and on closing: a fifth of a second on a slow phone. The dialog's clear layer
+   covers the page and catches the taps already, so the page keeps its own value. */
+body:has(> [data-covers-page]) > #root {
+  pointer-events: auto;
+}
+
+/* Set on the body while a dialog or menu locks the page's scrolling. Nothing below the body reads it,
+   so it isn't handed down, or every element's style would be worked out again for it as well. */
+@property --removed-body-scroll-bar-size {
+  syntax: '*';
+  inherits: false;
+}

@@ -27,7 +27,7 @@ function DialogOverlay({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
-    <DialogPrimitive.Overlay
+    <DialogPrimitive.Overlay data-covers-page
       data-slot="dialog-overlay"
       className={cn(
         "fixed inset-0 z-50",
