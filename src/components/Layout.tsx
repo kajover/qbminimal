@@ -363,7 +363,7 @@ export function Layout({ page, shownPage = page, onNavigate, children }: LayoutP
               </Button>
             </div>
           </div>
-          <main id={PAGE_SCROLL_ID} className={cn('min-w-0 flex-1 frame:h-full frame:overflow-y-auto pt-4 window-scroll:pt-[calc(var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))+1rem)] pb-4 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] narrow:pb-[calc(var(--bottom-nav-height,5rem)+1rem)]')}>
+          <main id={PAGE_SCROLL_ID} className={cn('min-w-0 flex-1 frame:h-full frame:overflow-x-hidden frame:overflow-y-auto pt-4 window-scroll:pt-[calc(var(--header-height,calc(3rem+1px+env(safe-area-inset-top)))+1rem)] pb-4 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] narrow:pb-[calc(var(--bottom-nav-height,5rem)+1rem)]')}>
             {/* The torrent list and search results take the whole width; the other pages are easier to read narrower. */}
             {/* Sized for the page on screen, which can trail the tapped tab by a few frames. Some fill
                 the frame's height, so only their lists scroll. */}

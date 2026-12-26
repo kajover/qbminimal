@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SearchInput } from '@/components/SearchInput'
 import { SlidingCount } from '@/components/SlidingCount'
+import { useSlide } from '@/hooks/useSlide'
 import { useLongPress } from '@/hooks/useLongPress'
 import { cn } from '@/lib/utils'
 import { formatCount } from '@/lib/format'
@@ -212,15 +213,13 @@ function useListBox(list: HTMLElement | null | undefined, open: boolean): CSSPro
       const right = edges.length ? Math.max(...edges.map(edge => edge.right)) : column.right + past
       const left = edges.length ? Math.min(...edges.map(edge => edge.left)) : column.left - past
       const rtl = getComputedStyle(list).direction === 'rtl'
-      const end = rtl ? left : window.innerWidth - right
       setBox({
         top: `max(${column.top}px, var(--header-height, calc(3rem + 1px + env(safe-area-inset-top))))`,
         // Where the table ends at its largest: above the tab bar and selection bar, or in the wide
         // layout (an upright tablet) 16px above the window's bottom, as the lists end there.
         bottom: window.matchMedia(WIDE).matches ? '1rem' : 'calc(var(--bottom-nav-height, 0px) + var(--selection-bar-gap, 0.25rem))',
-        insetInlineEnd: end,
-        '--sheet-end': `${end}px`,
-      } as CSSProperties)
+        insetInlineEnd: rtl ? left : window.innerWidth - right,
+      })
     }
     measure()
     window.addEventListener('resize', measure)
@@ -235,7 +234,6 @@ function useListBox(list: HTMLElement | null | undefined, open: boolean): CSSPro
 
 // On phones the sidebar slides in over the list, under the filter button, as tall as the list and
 // at its end edge, like the sidebar beside it on wider screens.
-// As wide as the sidebar beside the list on wider screens (w-72), with the clear edge of every popup.
 // A list with its filters on its end side: beside it in a sticky sidebar where it fits
 // (`sideBySide`), over it as a sheet on phones. `column` is the list's own box, which the sheet
 // lines up with. Torrents and Search lay out this way.
@@ -250,40 +248,49 @@ export function FilterLayout({ sideBySide, open, sheetOpen = open, onSheetOpenCh
 }) {
   // On a small tablet held sideways the sidebar is a little narrower, which leaves room for two cards.
   return (
-    <div className={cn('frame:flex frame:min-h-0 frame:flex-1', open && sideBySide && 'flex items-start gap-4 frame:items-stretch')}>
+    <div className={cn('frame:flex frame:min-h-0 frame:flex-1', sideBySide && 'flex items-start frame:items-stretch')}>
       {!sideBySide && <FilterSheet open={sheetOpen} onOpenChange={onSheetOpenChange} list={column}>{sidebar}</FilterSheet>}
       {children}
-      {open && sideBySide && (
-        // No text here is selectable: a double click on a filter marked the title of another section.
-        <aside aria-label={t('Filters')} className="select-none sticky top-0 max-h-[calc(100dvh-var(--header-height,3rem)-2rem)] w-66 shrink-0 min-[1048px]:w-72 overflow-y-auto rounded-xl border bg-card p-3 window-scroll:top-[calc(var(--header-height,3rem)+1rem)] window-scroll:max-h-[calc(100dvh-var(--header-height,3rem)-var(--bottom-nav-height,0px)-2rem)]">
-          {/* Sticks at the top of the scrolling area, whose own padding already leaves the gap; an
-              offset would add to it and push the sidebar below what's beside it. Where the window
-              scrolls, it sticks below the header, which lies over the page. */}
-          {sidebar}
-        </aside>
-      )}
+      {sideBySide && <FilterAside open={open}>{sidebar}</FilterAside>}
     </div>
   )
 }
 
+// Beside the list, which takes its new width at once: the sidebar slides into the room left for it,
+// and out over the list. On its way out it takes no room (the negative margin is its width).
+function FilterAside({ open, children }: { open: boolean; children: ReactNode }) {
+  const { present, panel } = useSlide(open)
+  if (!present) return null
+  return (
+    // No text here is selectable: a double click on a filter marked the title of another section.
+    // Sticks at the top of the scrolling area, whose own padding already leaves the gap; an offset
+    // would add to it and push the sidebar below what's beside it. Where the window scrolls, it
+    // sticks below the header, which lies over the page.
+    <aside ref={panel} inert={!open} aria-label={t('Filters')} className={cn('select-none sticky top-0 max-h-[calc(100dvh-var(--header-height,3rem)-2rem)] w-66 shrink-0 min-[1048px]:w-72 overflow-y-auto rounded-xl border bg-card p-3 window-scroll:top-[calc(var(--header-height,3rem)+1rem)] window-scroll:max-h-[calc(100dvh-var(--header-height,3rem)-var(--bottom-nav-height,0px)-2rem)]', open ? 'ms-4' : 'z-30 -ms-66 min-[1048px]:-ms-72')}>
+      {children}
+    </aside>
+  )
+}
+
 export function FilterSheet({ open, onOpenChange, list, children }: { open: boolean; onOpenChange: (open: boolean) => void; list?: HTMLElement | null; children: ReactNode }) {
-  const box = useListBox(list, open)
+  const { present, panel } = useSlide(open)
+  const box = useListBox(list, present)
   const { note, giveBack } = useFocusReturn()
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <DialogPrimitive.Root open={present} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         {/* Not greyed out behind: the overlay only catches taps outside, which close it. */}
         <DialogPrimitive.Overlay data-covers-page className="fixed inset-0 z-50" />
         <DialogPrimitive.Content
+          ref={panel}
           aria-describedby={undefined}
           // On the sheet itself, so the keyboard goes on in it: in its search field, a phone's own would open.
           onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
           onCloseAutoFocus={giveBack}
           onInteractOutside={keepOpenForNotices}
           style={box}
-          // It slides past the screen's edge, not just its own width: it sits a little way in, and its
-          // border stood there for a moment before it was gone. Faster towards the end for the same reason.
-          className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-dialog border bg-popover p-3 outline-hidden popup [--sheet-away:calc(100%+var(--sheet-end,0px))] rtl:[--sheet-away:calc(-100%-var(--sheet-end,0px))] data-[state=open]:animate-in data-[state=open]:ease-out data-[state=open]:[--tw-enter-translate-x:var(--sheet-away)] data-[state=closed]:animate-out data-[state=closed]:ease-in data-[state=closed]:[--tw-exit-translate-x:var(--sheet-away)]"
+          // The same border and surface as the sidebar beside the list, the cards and the table.
+          className="select-none fixed inset-y-0 end-0 z-50 w-72 max-w-[85vw] overflow-y-auto rounded-xl border bg-card p-3 outline-hidden"
         >
           <DialogPrimitive.Title className="sr-only">{t('Filters')}</DialogPrimitive.Title>
           {note}
