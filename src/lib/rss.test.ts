@@ -48,3 +48,10 @@ it('lists feeds and folders as they read, not capitals first and 10 before 2', (
   expect(flattenRSSTree(tree).map(({ feed: { title } }) => title)).toEqual(['apple', 'news', 'Zebra'])
   expect(listRSSFolders(tree)).toEqual(['Feed 2', 'Feed 10'])
 })
+
+it('lists articles newest first, whatever their time zone, and those without a date last', () => {
+  const article = (id: string, date?: string) => ({ id, title: id, date })
+  const articles = [article('none'), article('old', '01 Dec 2026 10:00:00 +0000'), article('unreadable', 'soon'), article('newest', '02 Dec 2026 09:00:00 -0500'), article('new', '02 Dec 2026 10:00:00 +0000')]
+  const [feed] = flattenRSSTree({ Feed: { uid: 'f', url: 'https://f.test', articles } })
+  expect(feed.articles.map(({ id }) => id)).toEqual(['newest', 'new', 'old', 'none', 'unreadable'])
+})

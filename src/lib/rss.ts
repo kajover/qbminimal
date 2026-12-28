@@ -48,13 +48,21 @@ const titleOf = (name: string, node: RawFeed | RawRSSTree): string => (isFeed(no
 // A folder's items as their names read: qBittorrent sends capitals before small letters, and 10 before 2.
 const inOrder = (tree: RawRSSTree) => Object.entries(tree).sort(([a, one], [b, other]) => compareNumbered(titleOf(a, one), titleOf(b, other)))
 
+// Sort articles by date, newest first, because qBittorrent lists articles in no specific order.
+// Articles without a readable date go last.
+const timeOf = ({ date }: RawArticle) => Date.parse(date ?? '') || 0
+const newestFirst = (articles: RawArticle[]) => articles
+  .map(article => ({ article, time: timeOf(article) }))
+  .sort((a, b) => b.time - a.time)
+  .map(({ article }) => article)
+
 export function flattenRSSTree(tree: RawRSSTree, parent = ''): FlatFeed[] {
   return inOrder(tree).flatMap(([name, node]) => {
     // qBittorrent separates item paths with a backslash.
     const path = parent ? `${parent}\\${name}` : name
     if (!isFeed(node)) return flattenRSSTree(node, path)
 
-    const articles = node.articles ?? []
+    const articles = newestFirst(node.articles ?? [])
     return [{
       feed: {
         uid: node.uid,
